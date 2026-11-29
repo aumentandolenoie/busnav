@@ -1,0 +1,47 @@
+name: Comuni delle fermate
+# comuni.json: simplified OSM boundaries of the comuni crossed by the official GPX,
+# to group the stops of a trip by place. Rebuild when the GPX catalog changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, beta]
+    paths: ['scripts/build_comuni.py', '.github/workflows/comuni.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          python3 -m pip install shapely
+      - name: Week of the OSM data
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: osm
+        with:
+          path: build/osm
+          key: osm-italy-admins-${{ steps.week.outputs.week }}
+      - name: Italy OSM
+        if: steps.osm.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p build/osm
+          curl -fL --retry 3 --retry-delay 20 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
+      - name: Boundaries of the comuni
+        run: |
+          osmium tags-filter build/osm/italy.osm.pbf r/boundary=administrative -o build/boundaries.osm.pbf --overwrite
+          osmium export build/boundaries.osm.pbf -f geojson -o build/boundaries.geojson --overwrite
+          python3 scripts/build_comuni.py build/boundaries.geojson
+      - name: Publish comuni.json
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add comuni.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish comuni.json (confini comunali per raggruppare le fermate)'
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
