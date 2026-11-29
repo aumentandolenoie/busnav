@@ -70,8 +70,8 @@
   if(w.some(x=>x.from>now))return 'programmata';
   return 'conclusa';
  }
- /** Communications to show: in progress and planned first, then those replaced in the
-     last days (so the driver sees what no longer applies). Concluded ones drop after 2 days. */
+ /** Communications to show: in progress and planned first, then those replaced by one
+     still in force or planned (so the driver sees what no longer applies). Expired ones are not shown. */
  function list(data,now=new Date()){
   const order={'in-corso':0,programmata:1,sostituita:2,annullata:2,conclusa:3};
   return (data?.communications||[]).map(c=>{
@@ -79,7 +79,8 @@
    const next=w.find(x=>x.to>now)||null;
    return {communication:c,state:st,next,last:last?new Date(last):null};
   }).filter(x=>{
-   if(x.state==='conclusa')return x.last&&now-x.last<2*864e5;
+   // Expired: no longer listed, so it cannot look as if it were still in force.
+   if(x.state==='conclusa')return false;
    if(x.state==='sostituita'||x.state==='annullata'){
     const by=communication(data,x.communication.replacedBy);
     const end=windows(by).map(w=>+w.to);

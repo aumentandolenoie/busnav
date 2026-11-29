@@ -22,6 +22,7 @@ import sys
 import unicodedata
 import urllib.request
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import enrich_road_guidance as road  # noqa: E402
@@ -352,8 +353,23 @@ def main():
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     REPORTS.mkdir(parents=True, exist_ok=True)
     report, routes, communications = [], [], []
+    # Expired communications (all windows over, or replaced by one that is over) stay in
+    # deviazioni-src as history but are not published: the app must not show them.
+    now = datetime.now(ZoneInfo('Europe/Rome')).replace(tzinfo=None)
+    last_end = {int(x['number']): max((datetime.fromisoformat(w['to']) for w in x.get('windows', [])), default=None) for x in sources}
+
+    def expired(number):
+        st = status.get(number)
+        if st and st.get('replacedBy') is not None:
+            return expired(st['replacedBy'])
+        end = last_end.get(number)
+        return end is not None and end <= now
+
     for s in sources:
         number = int(s['number'])
+        if expired(number):
+            print(f'Com. n.{number}: scaduta, non pubblicata', flush=True)
+            continue
         st = status.get(number, {'status': 'valida'})
         detours = []
         if st['status'] == 'valida':

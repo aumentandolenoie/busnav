@@ -15,7 +15,7 @@ channel = 'chrome' if '--chrome' in sys.argv else None
 
 def stand_in():
     path = ROOT / 'deviazioni.json'
-    if path.exists():
+    if path.exists() and any(c.get('number') == 665 for c in json.loads(path.read_text()).get('communications', [])):
         return path.read_text()
     routes = {r['id']: r for r in json.loads((ROOT / 'official-routes.json').read_text()) if r['id'] in (132, 135)}
     windows = [{'from': f'2026-11-{d}T20:30', 'to': f'2026-11-{d + 1}T05:30'} for d in (25, 26, 27)]
@@ -68,7 +68,7 @@ def run(engine):
             page.evaluate("pickAcademyRoute(academy.find(r=>r.id===135),false)")
             assert page.evaluate("selectedOfficial.id") == 665135
             assert page.evaluate("current.academy.id") == 665135 and page.evaluate("!!current.academy._detour")
-            if (ROOT / 'deviazioni.json').exists():
+            if '"guidance":{' in body:
                 # The detour's own voice instructions pass the same validation as official GPX.
                 page.wait_for_function("turns.length>0", timeout=10000)
                 assert page.evaluate("turns.some(t=>/Forte Carpenedo/.test(t.text))"), page.evaluate("turns.map(t=>t.text)")

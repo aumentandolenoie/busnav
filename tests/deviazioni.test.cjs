@@ -81,7 +81,7 @@ test('states and list', () => {
   assert.equal(D.state(data.communications[0], at(25, '22:00')), 'sostituita');
   const list = D.list(data, at(25, '16:00'));
   assert.deepEqual(list.map(x => x.communication.number), [665, 656]);
-  assert.deepEqual(D.list(data, at(29, '12:00')).map(x => x.communication.number), [665]);
+  assert.deepEqual(D.list(data, at(28, '06:00')).map(x => x.communication.number), []);
   assert.deepEqual(D.list(data, at(31, '12:00')), []);
 });
 
