@@ -10,12 +10,12 @@ final class StopsListViewController: UITableViewController {
     private let offsets: [Double]
     private let groups: [Group]
     private let progress: Double
-    private let next: Int
+    private let nextIndex: Int
     private var opened = Set<Int>()
     var onSelect: ((Int) -> Void)?
 
     init(names: [String], towns: [String]?, offsets: [Double], progress: Double, next: Int) {
-        self.names = names; self.offsets = offsets; self.progress = progress; self.next = next
+        self.names = names; self.offsets = offsets; self.progress = progress; self.nextIndex = next
         var groups: [Group] = []
         for index in names.indices {
             let town = towns.flatMap { $0.indices.contains(index) ? $0[index] : nil } ?? ""
@@ -30,7 +30,7 @@ final class StopsListViewController: UITableViewController {
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    private func passed(_ section: Int) -> Bool { groups[section].stops.allSatisfy { $0 < next } && !opened.contains(section) }
+    private func passed(_ section: Int) -> Bool { groups[section].stops.allSatisfy { $0 < nextIndex } && !opened.contains(section) }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -56,8 +56,8 @@ final class StopsListViewController: UITableViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        guard next < names.count, let section = groups.firstIndex(where: { $0.stops.contains(next) }),
-              let row = groups[section].stops.firstIndex(of: next) else { return }
+        guard nextIndex < names.count, let section = groups.firstIndex(where: { $0.stops.contains(nextIndex) }),
+              let row = groups[section].stops.firstIndex(of: nextIndex) else { return }
         tableView.scrollToRow(at: IndexPath(row: row, section: section), at: .middle, animated: false)
     }
 
@@ -87,19 +87,19 @@ final class StopsListViewController: UITableViewController {
         }
         let index = groups[indexPath.section].stops[indexPath.row]
         content.text = names[index]
-        content.textProperties.font = .systemFont(ofSize: 16, weight: index == next ? .bold : .semibold)
+        content.textProperties.font = .systemFont(ofSize: 16, weight: index == nextIndex ? .bold : .semibold)
         content.textProperties.numberOfLines = 2
-        if index < next {
+        if index < nextIndex {
             content.textProperties.color = .tertiaryLabel
             content.secondaryText = "passata"
             content.secondaryTextProperties.color = .tertiaryLabel
         } else {
             let left = offsets.indices.contains(index) ? max(0, offsets[index] - progress) : 0
-            content.secondaryText = (index == next ? "prossima · " : "") + DistanceText.display(left)
+            content.secondaryText = (index == nextIndex ? "prossima · " : "") + DistanceText.display(left)
             content.secondaryTextProperties.color = .systemBlue
             content.secondaryTextProperties.font = .monospacedDigitSystemFont(ofSize: 15, weight: .semibold)
         }
-        if index == next { cell.backgroundColor = UIColor.systemBlue.withAlphaComponent(0.12) }
+        if index == nextIndex { cell.backgroundColor = UIColor.systemBlue.withAlphaComponent(0.12) }
         cell.contentConfiguration = content
         cell.accessibilityIdentifier = "stop-\(index)"
         return cell
