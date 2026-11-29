@@ -120,12 +120,19 @@ if(window.LineaPilotAndroid)loadItalianVoices();
 const RELEASES_URL='https://api.github.com/repos/aumentandolenoie/busnav/releases?per_page=40';
 let availableUpdate=null,updateCheckManual=false,lastUpdateCheck=0;
 // Re-check on app resume without flooding GitHub API during GPS navigation.
+// Build tag "ios-preview-<sha>" (the app colleagues install), "ios-beta-<sha>"
+// (LineaPilot Beta, a separate app for testing) or "android-preview-<sha>": each build
+// is offered only newer builds of its own platform and channel.
+function buildChannel(tag=String(window.LINEAPILOT_BUILD_TAG||'')){
+ const m=/^(ios|android)-(preview|beta)-/.exec(tag);
+ return m?{platform:m[1],channel:m[2],prefix:m[0],asset:m[1]==='android'?'LineaPilot-debug.apk':m[2]==='beta'?'LineaPilot-Beta.ipa':'LineaPilot-unsigned.ipa'}:null;
+}
 function processAppReleases(releases,manual=false){
  const tag=String(window.LINEAPILOT_BUILD_TAG||'');
- const platform=tag.startsWith('ios-preview-')?'ios':tag.startsWith('android-preview-')?'android':null;
- if(!platform)return;
- const assetName=platform==='ios'?'LineaPilot-unsigned.ipa':'LineaPilot-debug.apk';
- const matching=releases.filter(r=>!r.draft&&r.tag_name?.startsWith(platform+'-preview-')&&
+ const build=buildChannel(tag);
+ if(!build)return;
+ const assetName=build.asset;
+ const matching=releases.filter(r=>!r.draft&&r.tag_name?.startsWith(build.prefix)&&
   r.assets?.some(a=>a.name===assetName&&a.browser_download_url?.startsWith('https://github.com/aumentandolenoie/busnav/releases/download/')));
  matching.sort((a,b)=>Date.parse(b.published_at||b.created_at)-Date.parse(a.published_at||a.created_at));
  const newest=matching[0],installed=matching.find(r=>r.tag_name===tag);
@@ -145,9 +152,7 @@ function processAppReleases(releases,manual=false){
 }
 async function checkForAppUpdates(manual=false){
  lastUpdateCheck=Date.now();
- const tag=String(window.LINEAPILOT_BUILD_TAG||'');
- const platform=tag.startsWith('ios-preview-')?'ios':tag.startsWith('android-preview-')?'android':null;
- if(!platform){
+ if(!buildChannel()){
   if(manual)$('updateStatus').textContent='La versione web si aggiorna al ricaricamento della pagina.';
   return;
  }

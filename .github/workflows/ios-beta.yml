@@ -1,0 +1,67 @@
+name: LineaPilot Beta (IPA, solo test)
+# A separate app for testing new versions before colleagues get them:
+#  - built only from the "beta" branch,
+#  - bundle id app.lineapilot.native.beta, name "LineaPilot Beta", icon with BETA band,
+#    so it installs next to the official app in LiveContainer,
+#  - published as "ios-beta-<sha>" with LineaPilot-Beta.ipa: the official app only looks
+#    at "ios-preview-*", the Beta only at "ios-beta-*".
+# Road instructions are those already validated for the official app (same GPX).
+on:
+  workflow_dispatch:
+  push:
+    branches: [beta]
+permissions:
+  contents: write
+concurrency:
+  group: ios-beta
+  cancel-in-progress: true
+jobs:
+  build-beta:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validated road instructions of the official app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release list --limit 60 --json tagName,createdAt --jq '[.[]|select(.tagName|startswith("ios-preview-"))]|sort_by(.createdAt)|reverse|.[].tagName' | while read t; do
+            gh release view "$t" --json assets --jq '.assets[].name' | grep -qx navigation-data.zip && { echo "$t"; break; }; done)
+          test -n "$TAG"
+          echo "Road instructions from $TAG"
+          gh release download "$TAG" --pattern navigation-data.zip
+          find road-guidance -maxdepth 1 -name '*.json' -delete
+          unzip -oq navigation-data.zip
+      - name: Regression tests
+        run: |
+          node --test tests/*.test.cjs
+          swiftc ios/Sources/GPXTracker.swift ios/Sources/GuidanceCoverage.swift ios/Sources/VoiceCueQueue.swift ios/Sources/DistanceText.swift ios/Sources/TicketData.swift tests/main.swift -o /tmp/gpx-tests
+          /tmp/gpx-tests
+      - name: Prepare bundled web assets (Beta channel)
+        env:
+          LINEAPILOT_CHANNEL: beta
+        run: bash scripts/prepare-ios.sh
+      - name: Beta identity (bundle id, name, icon)
+        run: |
+          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER: app.lineapilot.native$/PRODUCT_BUNDLE_IDENTIFIER: app.lineapilot.native.beta/' ios/project.yml
+          grep -q 'app.lineapilot.native.beta' ios/project.yml
+          sed -i '' 's#<key>CFBundleDisplayName</key><string>LineaPilot</string>#<key>CFBundleDisplayName</key><string>LineaPilot Beta</string>#' ios/Sources/Info.plist
+          grep -q 'LineaPilot Beta' ios/Sources/Info.plist
+          python3 -m pip install --quiet pillow || python3 -m pip install --quiet --break-system-packages pillow
+          python3 scripts/beta_icon.py ios/Sources/Assets.xcassets/AppIcon.appiconset
+      - name: Generate Xcode project
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          (cd ios && xcodegen generate)
+      - name: Compile unsigned device IPA for LiveContainer
+        run: |
+          bash scripts/build-ios-unsigned.sh
+          mv build/ios/LineaPilot-unsigned.ipa build/ios/LineaPilot-Beta.ipa
+      - name: Publish LineaPilot Beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-beta-${GITHUB_SHA:0:12}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "LineaPilot Beta · ${GITHUB_SHA:0:12}" \
+            --notes "Versione Beta, solo per prova. App separata (LineaPilot Beta): si installa accanto a quella ufficiale e riceve solo aggiornamenti Beta. Gli altri autisti non la ricevono."
+          gh release upload "$TAG" build/ios/LineaPilot-Beta.ipa --clobber

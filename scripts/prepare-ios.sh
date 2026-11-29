@@ -11,7 +11,8 @@ cp fares/polimetriche-padova.json "ios/Web/fares/"
 mkdir -p "ios/Web/icons"
 cp icons/*.png "ios/Web/icons/"
 if [ -n "${GITHUB_SHA:-}" ]; then
-  TAG="ios-preview-${GITHUB_SHA:0:12}"
+  # Channel: "preview" = the app colleagues install, "beta" = LineaPilot Beta (only the tester).
+  TAG="ios-${LINEAPILOT_CHANNEL:-preview}-${GITHUB_SHA:0:12}"
   { printf "window.LINEAPILOT_BUILD_TAG='%s';\n" "$TAG"; cat ios/Web/app.js; } > ios/Web/app.js.versioned
   mv ios/Web/app.js.versioned ios/Web/app.js
 fi
