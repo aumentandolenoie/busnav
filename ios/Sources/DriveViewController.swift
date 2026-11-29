@@ -138,6 +138,9 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             footer.append(swap)
         }
         // "Fermate": all the stops of the trip, grouped by town; a tap shows the stop on the map.
+        // In the bottom bar; on lines with a detour switch (no room left on a 320 pt
+        // iPhone) it is an icon beside "PROSSIMA FERMATA".
+        var listButton: UIButton?
         if route.stops.count > 1 {
             var config = UIButton.Configuration.plain()
             config.image = UIImage(systemName:"list.bullet")
@@ -156,7 +159,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             list.setContentHuggingPriority(.required, for: .horizontal)
             list.setContentCompressionResistancePriority(.required, for: .horizontal)
             list.addTarget(self, action: #selector(showStops), for: .touchUpInside)
-            footer.append(list)
+            listButton = list
+            if alternativeTitle == nil { footer.append(list) }
         }
         let buttons = UIStackView(arrangedSubviews:footer + [UIView(),sound,center]); buttons.spacing = 4; buttons.alignment = .center
         end.setContentCompressionResistancePriority(.required,for:.horizontal)
@@ -172,6 +176,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         info.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         label.setContentCompressionResistancePriority(.required, for: .horizontal)
         let header = UIStackView(arrangedSubviews:[label,info]); header.spacing = 8; header.alignment = .firstBaseline
+        if alternativeTitle != nil, let listButton { header.alignment = .center; header.addArrangedSubview(listButton) }
         let bottom = UIStackView(arrangedSubviews:[header,stopName,stopDistance,roadStatus,status,attribution]); bottom.axis = .vertical; bottom.spacing = 8
         bottomPanel = panel(bottom,dark:false,footer:buttons); bottomPanel.accessibilityIdentifier = "stopPanel"; view.addSubview(bottomPanel); view.addSubview(compass)
         let safe = view.safeAreaLayoutGuide
