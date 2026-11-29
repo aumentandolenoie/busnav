@@ -34,6 +34,9 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private var progress = 0.0
     private var reliable = false
     private var stopAnnotations: [MKPointAnnotation] = []
+    /// Next stop (index in route.stops) and the stop shown from the "Fermate" list.
+    private var nextStop = 0
+    private let shownStop = MKPointAnnotation()
     var onEnd: (() -> Void)?
     var onVoiceToggle: ((Bool) -> Void)?
     var onRepeat: (() -> Void)?
@@ -133,6 +136,27 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             swap.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
             swap.addTarget(self, action: #selector(switchRoute), for: .touchUpInside)
             footer.append(swap)
+        }
+        // "Fermate": all the stops of the trip, grouped by town; a tap shows the stop on the map.
+        if route.stops.count > 1 {
+            var config = UIButton.Configuration.plain()
+            config.image = UIImage(systemName:"list.bullet")
+            config.imagePadding = 5
+            config.baseForegroundColor = .systemBlue
+            config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)
+            if alternativeTitle == nil {
+                config.title = "Fermate"
+                config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = .systemFont(ofSize:17,weight:.semibold); return a }
+            }
+            let list = UIButton(configuration: config)
+            list.accessibilityIdentifier = "stopsButton"; list.accessibilityLabel = "Elenco fermate"
+            list.translatesAutoresizingMaskIntoConstraints = false
+            list.heightAnchor.constraint(equalToConstant: 44).isActive = true
+            list.widthAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+            list.setContentHuggingPriority(.required, for: .horizontal)
+            list.setContentCompressionResistancePriority(.required, for: .horizontal)
+            list.addTarget(self, action: #selector(showStops), for: .touchUpInside)
+            footer.append(list)
         }
         let buttons = UIStackView(arrangedSubviews:footer + [UIView(),sound,center]); buttons.spacing = 4; buttons.alignment = .center
         end.setContentCompressionResistancePriority(.required,for:.horizontal)
@@ -399,6 +423,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             turnDistance.text = route.supportsGuidance(at: along) ? distance(geometry.distances.last!-along) : "Tratto non coperto"
             symbol.image = UIImage(systemName:"arrow.up")
         }
+        nextStop = stop
         if stop < route.stops.count {
             stopName.text = route.stops[stop]; stopDistance.text = distance(max(0,route.offsets[stop]-along))+" · fermata \(stop+1) di \(route.stops.count)"
         } else {
@@ -468,7 +493,33 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     @objc private func mapGesture(_ gesture: UIGestureRecognizer) {
         if gesture.state == .began || gesture.state == .changed { following = false }
     }
-    @objc private func recenter() { following = true; updateCamera() }
+    @objc private func recenter() { map.removeAnnotation(shownStop); following = true; updateCamera() }
+    @objc private func showStops() {
+        guard presentedViewController == nil else { return }
+        let list = StopsListViewController(names: route.stops, towns: route.stopTowns, offsets: route.offsets,
+                                           progress: progress, next: nextStop)
+        list.onSelect = { [weak self] index in self?.focusStop(index) }
+        let nav = UINavigationController(rootViewController: list)
+        if let sheet = nav.sheetPresentationController {
+            sheet.detents = [.medium(), .large()]
+            sheet.prefersGrabberVisible = true
+            sheet.prefersScrollingExpandsWhenScrolledToEdge = false
+        }
+        present(nav, animated: true)
+    }
+    /// The stop from the list on the map; the location button goes back to following the bus.
+    private func focusStop(_ index: Int) {
+        guard let coords = route.stopCoordinates, coords.indices.contains(index), coords[index].count == 2 else { return }
+        let coordinate = CLLocationCoordinate2D(latitude: coords[index][0], longitude: coords[index][1])
+        guard CLLocationCoordinate2DIsValid(coordinate) else { return }
+        following = false
+        shownStop.coordinate = coordinate
+        shownStop.title = route.stops.indices.contains(index) ? route.stops[index] : "Fermata"
+        if !map.annotations.contains(where: { $0 === shownStop }) { map.addAnnotation(shownStop) }
+        map.setCamera(MKMapCamera(lookingAtCenter: coordinate, fromDistance: 700, pitch: 0, heading: map.camera.heading), animated: true)
+        map.selectAnnotation(shownStop, animated: true)
+        status.text = "Fermata sulla mappa · tocca la freccia per tornare alla tua posizione"
+    }
     @objc private func repeatCue() { onRepeat?() }
     @objc private func switchRoute() { onSwitchRoute?() }
 
@@ -539,6 +590,10 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             puckView = view
             orientPuck()
             return view
+        }
+        if annotation === shownStop {
+            let pin = MKMarkerAnnotationView(annotation:annotation,reuseIdentifier:"shownStop"); pin.markerTintColor = .systemOrange
+            pin.glyphImage = UIImage(systemName:"bus.fill"); pin.canShowCallout = true; pin.displayPriority = .required; return pin
         }
         let pin = MKMarkerAnnotationView(annotation:annotation,reuseIdentifier:"stop"); pin.markerTintColor = .systemBlue; pin.glyphImage = UIImage(systemName:"bus.fill"); pin.canShowCallout = true; pin.displayPriority = .defaultLow; return pin
     }

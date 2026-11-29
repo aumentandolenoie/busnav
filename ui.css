@@ -1,0 +1,205 @@
+/* LineaPilot · interfaccia a schede (ui.js). Light and dark, iPhone first. */
+body.ui-tabs{
+ --ui-bg:#f3f4f6;--ui-card:#fff;--ui-text:#0f172a;--ui-muted:#475569;--ui-faint:#64748b;
+ --ui-blue:#0b63f6;--ui-line:#e5e7eb;--ui-soft:#f1f4f8;--ui-next:#f6f8fb;--ui-purple:#5b3fbf;
+ --ui-tab-h:58px;--ui-safe-b:env(safe-area-inset-bottom,0px);
+ background:var(--ui-bg);color:var(--ui-text);
+}
+@media (prefers-color-scheme:dark){
+ body.ui-tabs{--ui-bg:#0b0f17;--ui-card:#161b26;--ui-text:#eef2f8;--ui-muted:#a6b0c0;--ui-faint:#8a94a6;
+  --ui-blue:#3b8bff;--ui-line:#262d3b;--ui-soft:#1e2532;--ui-next:#1b2230;--ui-purple:#a48bff}
+}
+body.ui-tabs>header{display:none}
+body.ui-tabs .sidebar-scroll>h1,body.ui-tabs .sidebar-scroll>.sub{display:none}
+body.ui-tabs main{height:auto;min-height:100dvh}
+body.ui-tabs .sidebar{background:var(--ui-bg);border:0;min-height:100dvh}
+body.ui-tabs .sidebar-scroll{padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(var(--ui-tab-h) + var(--ui-safe-b) + 24px);color:var(--ui-text)}
+body.ui-tabs.native-preview .sidebar-scroll{padding-top:10px}
+.ui-view[hidden]{display:none!important}
+.ui-view{display:flex;flex-direction:column;gap:14px}
+
+/* Map: only in "Linee", above the controls (phone) or beside them (wide screens). */
+@media (max-width:800px){
+ body.ui-tabs main{display:flex;flex-direction:column}
+ body.ui-tabs .map-wrap{order:0;display:none;height:42dvh;min-height:260px}
+ body.ui-tabs.ui-map .map-wrap{display:grid}
+ body.ui-tabs .sidebar{order:1;min-height:0}
+ body.ui-tabs.ui-map .sidebar-scroll{padding-top:12px}
+}
+@media (min-width:801px){
+ body.ui-tabs main{display:grid;grid-template-columns:410px minmax(0,1fr);height:100dvh}
+ body.ui-tabs .sidebar{overflow:auto}
+ body.ui-tabs .ui-tabbar{right:auto;width:410px}
+}
+body.ui-tabs.navigating .ui-tabbar,body.ui-tabs.navigating .ui-stops-sheet:not(.in-drive){display:none}
+
+/* Tab bar */
+.ui-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);
+ height:calc(var(--ui-tab-h) + var(--ui-safe-b));padding:4px 6px var(--ui-safe-b);
+ background:color-mix(in srgb,var(--ui-card) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+ border-top:1px solid var(--ui-line)}
+.ui-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border:0;background:none;box-shadow:none;
+ color:var(--ui-faint);font-size:11px;font-weight:600;padding:0;border-radius:12px}
+.ui-tab svg{width:25px;height:25px}
+.ui-tab[aria-current="page"]{color:var(--ui-blue)}
+.ui-tab:active{background:var(--ui-soft)}
+
+/* Headings */
+.ui-brand{display:flex;align-items:center;gap:10px;padding:6px 4px 0}
+.ui-brand>strong{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.ui-logo{width:32px;height:32px;border-radius:9px;background:var(--ui-blue);display:flex;align-items:center;justify-content:center;flex:none}
+.ui-logo svg{width:18px;height:18px}
+.ui-brand .pill{margin-left:auto;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:#e7f6ec;color:#14632f;border:0}
+.ui-head{padding:4px 4px 0}
+.ui-head h1{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.1;color:var(--ui-text)}
+.ui-date{display:block;font-size:13px;font-weight:600;color:var(--ui-muted)}
+.ui-back{align-self:flex-start;border:0;background:none;box-shadow:none;color:var(--ui-blue);font-size:16px;font-weight:600;padding:6px 4px;min-height:40px}
+
+/* Cards */
+.ui-card{background:var(--ui-card);border-radius:20px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);color:var(--ui-text)}
+.ui-kicker{font-size:13px;font-weight:700;color:var(--ui-muted);text-transform:uppercase;letter-spacing:.6px}
+.ui-shift-top{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+.ui-code{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.05}
+.ui-hours{font-size:15px;font-weight:600;color:var(--ui-muted)}
+.ui-meta{margin:2px 0 0;font-size:13px;color:var(--ui-muted);line-height:1.4}
+.ui-next{margin-top:14px;padding:12px;border-radius:14px;background:var(--ui-next);display:flex;align-items:center;gap:12px}
+.ui-next-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ui-next-kicker{font-size:12px;font-weight:700;color:var(--ui-blue)}
+.ui-next-text strong{font-size:15px;font-weight:700;line-height:1.25}
+.ui-next-text span{font-size:12px;color:var(--ui-muted)}
+.ui-led{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:78px;max-width:120px;padding:8px 10px;border-radius:8px;background:#141414;
+ color:#ffb21a;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:700;font-size:14px;line-height:1.15;letter-spacing:.5px;text-align:center;
+ text-shadow:0 0 6px rgba(255,178,26,.45);overflow-wrap:anywhere}
+.ui-actions{display:flex;gap:10px;margin-top:14px}
+.ui-primary{flex:1;min-height:52px;border:0;border-radius:14px;background:var(--ui-blue);color:#fff;font-size:16px;font-weight:700;box-shadow:none;padding:0 14px}
+.ui-primary.small{flex:none;min-height:46px;font-size:15px;padding:0 16px}
+.ui-primary:active{filter:brightness(.92)}
+.ui-sim{flex:none;width:52px;min-height:52px;border-radius:14px;border:1px solid var(--ui-line);background:var(--ui-card);color:var(--ui-purple);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:none}
+.ui-sim svg{width:22px;height:22px}
+.ui-link{border:0;background:none;box-shadow:none;color:var(--ui-blue);font-size:14px;font-weight:600;padding:10px 2px;min-height:40px;text-align:left}
+.ui-link.center{display:block;width:100%;text-align:center;margin-top:2px}
+.ui-link.quiet{color:var(--ui-faint);font-weight:500;font-size:13px;padding:4px 2px;min-height:32px}
+.ui-shift-form{display:flex;gap:8px;margin-top:12px}
+.ui-shift-form input{flex:1;min-width:0;height:46px;border-radius:14px;border:1px solid var(--ui-line);background:var(--ui-soft);color:var(--ui-text);padding:0 14px;font-size:17px;font-weight:600;letter-spacing:.5px}
+.ui-hint{margin:8px 2px 0;font-size:13px;color:var(--ui-muted)}
+.ui-resume{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border-radius:14px;background:#fff4e0;color:#8a4b00;font-weight:600;font-size:14px}
+.ui-search{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;height:48px;border-radius:14px;border:0;background:var(--ui-soft);color:var(--ui-faint);padding:0 14px;font-size:15px;box-shadow:none;text-align:left}
+.ui-search svg{width:18px;height:18px;flex:none}
+.ui-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ui-chip{display:flex;align-items:center;gap:6px;max-width:100%;min-height:36px;padding:4px 12px 4px 4px;border-radius:999px;border:0;background:var(--ui-soft);color:var(--ui-text);font-size:13px;font-weight:600;box-shadow:none}
+.ui-chip b{background:#141414;color:#ffb21a;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11px;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.ui-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.ui-detour-row{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;border:0;text-align:left;font-size:15px;font-weight:600}
+.ui-detour-text{flex:1}
+.ui-dot{width:10px;height:10px;border-radius:50%;background:#15803d;flex:none}
+.ui-detour-row.live .ui-dot{background:#ea580c;box-shadow:0 0 0 4px rgba(234,88,12,.18)}
+.ui-detour-row.planned .ui-dot{background:#d97706}
+.ui-chevron{color:var(--ui-faint);font-size:22px;line-height:1}
+.ui-empty{margin:0;padding:18px;border-radius:20px;background:var(--ui-card);color:var(--ui-muted);font-size:14px;line-height:1.5}
+.ui-empty[hidden]{display:none}
+
+/* Altro: grouped list */
+.ui-section{display:flex;flex-direction:column;gap:8px}
+.ui-section-title{padding:0 6px;font-size:13px;font-weight:700;color:var(--ui-muted);text-transform:uppercase;letter-spacing:.6px}
+.ui-list{padding:4px 16px}
+.ui-row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 0;border:0;border-bottom:1px solid var(--ui-line);border-radius:0;background:none;box-shadow:none;color:var(--ui-text);text-align:left}
+.ui-list>.ui-row:last-child{border-bottom:0}
+.ui-row-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ui-row-text strong{font-size:16px;font-weight:600}
+.ui-row-text small{font-size:13px;color:var(--ui-muted)}
+.ui-settings{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.ui-settings label,.ui-settings .help{color:var(--ui-text)}
+.ui-settings .help{color:var(--ui-muted)}
+.ui-list .network-status{margin:10px 0;border:0;background:var(--ui-soft);border-radius:14px}
+.ui-update{display:flex;flex-direction:column;gap:6px;padding:12px 0}
+.ui-update button{min-height:46px;border-radius:12px}
+#view-altro .sidebar-footer{position:static;padding:4px 8px;background:none;border:0;font-size:11px;color:var(--ui-faint)}
+
+/* Linee: the wizard as cards */
+#view-linee .wizard-progress{margin:0}
+#view-linee .wizard-step,#view-linee .stops-panel{background:var(--ui-card);border-radius:20px;padding:16px;border:0;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+#view-linee .wizard-buttons{position:sticky;bottom:calc(var(--ui-tab-h) + var(--ui-safe-b) + 8px);z-index:5;display:flex;gap:10px;margin:0;padding:0}
+#view-linee .wizard-buttons button{min-height:50px;border-radius:14px;font-weight:700}
+#view-linee #wizardNext{background:var(--ui-blue);border:0;color:#fff}
+
+/* Turno: compact timeline, sticky start */
+#view-turno .shift-card{margin:0;padding:0;background:none;box-shadow:none;gap:12px}
+#view-turno .shift-card-head{display:none}
+#view-turno .shift-search{background:var(--ui-card);border-radius:18px;padding:12px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+#view-turno .shift-summary{background:var(--ui-card);border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+#view-turno .shift-summary-head strong{font-size:24px;font-weight:800;letter-spacing:-.5px}
+#view-turno .shift-legs{gap:8px;margin-top:4px}
+#view-turno .shift-leg.driven{background:var(--ui-card);border:1px solid var(--ui-line);border-radius:18px;padding:12px;color:var(--ui-text)}
+#view-turno .shift-leg.driven.current{border:2px solid var(--ui-blue)}
+#view-turno .shift-leg.info{background:none;border:0;padding:2px 4px;color:var(--ui-faint)}
+#view-turno .shift-leg.info .shift-body strong{font-size:13px;font-weight:500;color:var(--ui-faint)}
+#view-turno .shift-leg.info .shift-time{font-size:13px;color:var(--ui-faint)}
+#view-turno .shift-leg.info small{display:none}
+#view-turno .shift-time{width:46px;flex:none;font-weight:800;font-size:15px}
+#view-turno .shift-pause{padding:6px 4px;color:var(--ui-faint);font-size:13px;font-weight:600;border-left:3px solid var(--ui-line);margin-left:20px;padding-left:12px;background:none}
+#view-turno .chip.led,.shift-meta .chip.led{background:#141414;color:#ffb21a;border:0;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.3px}
+#view-turno .shift-actions{position:sticky;bottom:calc(var(--ui-tab-h) + var(--ui-safe-b) + 8px);z-index:5;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--ui-card) 94%,transparent);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(15,23,42,.16)}
+#view-turno .shift-start{min-height:52px;border-radius:14px;background:var(--ui-blue);border:0;color:#fff;font-weight:700}
+
+/* Deviazioni */
+#view-deviazioni .detour-list{margin:0}
+#view-deviazioni .detour-item{background:var(--ui-card);border-radius:18px;padding:12px 14px;border:0;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+
+/* Capolinea: route indicator as on the bus display */
+#shiftSheet .shift-indicator b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:24px;padding:10px 16px;border-radius:10px;background:#141414;color:#ffb21a;letter-spacing:1px;text-shadow:0 0 8px rgba(255,178,26,.5)}
+#shiftSheet .shift-indicator span{font-size:17px}
+
+/* Guida (web): "Fermate" in the bottom bar and the stops list grouped by town */
+.drive-stops-button{flex:none;display:flex;align-items:center;gap:6px;height:44px;min-height:44px;margin-left:4px;padding:0 8px;border:0;background:none;box-shadow:none;color:#007aff;font-size:17px;font-weight:600}
+.drive-stops-button svg{width:20px;height:20px}
+.drive-stops-button[hidden]{display:none}
+.ui-stops-sheet{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:1200;display:flex;flex-direction:column;max-height:72%;
+ background:#fff;color:#0f172a;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
+.ui-stops-sheet[hidden]{display:none}
+.ui-stops-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px;border-bottom:1px solid #e5e7eb}
+.ui-stops-head strong{display:block;font-size:20px;font-weight:800}
+.ui-stops-head small{display:block;font-size:13px;color:#475569;margin-top:2px}
+.ui-stops-close{border:0;background:#eef2f7;color:#0f172a;border-radius:999px;padding:8px 14px;font-weight:600;box-shadow:none}
+.ui-stops-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 8px}
+.ui-stops-town{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:8px;padding:10px 16px 6px;background:#f6f8fb;border-bottom:1px solid #eef0f4}
+.ui-stops-town strong{font-size:15px;font-weight:800}
+.ui-stops-town small{font-size:12px;color:#64748b;flex:1}
+.ui-stops-more{border:0;background:none;box-shadow:none;color:#0b63f6;font-size:13px;font-weight:600;padding:2px 0;min-height:0}
+.ui-stops-group.passed .ui-stop{display:none}
+.ui-stop{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 16px;border:0;border-radius:0;border-bottom:1px solid #f1f3f6;background:none;box-shadow:none;color:#0f172a;text-align:left;font-size:15px}
+.ui-stop-dot{width:10px;height:10px;border-radius:50%;border:2px solid #0b63f6;flex:none}
+.ui-stop-name{flex:1;min-width:0;font-weight:600}
+.ui-stop-dist{font-variant-numeric:tabular-nums;color:#0b63f6;font-weight:700;font-size:14px;white-space:nowrap}
+.ui-stop-tag{font-size:11px;font-weight:800;color:#fff;background:#0b63f6;border-radius:999px;padding:3px 8px;text-transform:uppercase}
+.ui-stop.next{background:#eef4ff}
+.ui-stop.next .ui-stop-dot{background:#0b63f6}
+.ui-stop.done{color:#94a3b8}
+.ui-stop.done .ui-stop-dot{border-color:#cbd5e1}
+.ui-stop.done .ui-stop-dist{color:#94a3b8;font-weight:500}
+.ui-stops-foot{margin:0;padding:8px 16px 12px;font-size:12px;color:#64748b;border-top:1px solid #e5e7eb}
+@media (prefers-color-scheme:dark){
+ .ui-stops-sheet{background:#161b26;color:#eef2f8}
+ .ui-stops-head{border-color:#262d3b}.ui-stops-head small{color:#a6b0c0}
+ .ui-stops-close{background:#1e2532;color:#eef2f8}
+ .ui-stops-town{background:#1b2230;border-color:#262d3b}
+ .ui-stop{color:#eef2f8;border-color:#1f2633}
+ .ui-stop.next{background:#18253d}
+ .ui-stops-foot{border-color:#262d3b;color:#8a94a6}
+ .ui-brand .pill{background:#12301d;color:#9be2b0}
+ .ui-resume{background:#3a2a0d;color:#ffd28a}
+}
+.ui-tab:hover{background:none}
+.ui-brand .pill.warn{background:#fff4e0;color:#8a4b00}
+@media (prefers-color-scheme:dark){.ui-brand .pill.warn{background:#3a2a0d;color:#ffd28a}}
+/* Linee before departure: only the route on the map, no "next stop" card */
+body.ui-tabs:not(.navigating) .map-wrap .map-top,body.ui-tabs:not(.navigating) .map-wrap .next-card{display:none}
+/* Driving (web): the map takes the whole screen whatever section was open */
+body.ui-tabs.navigating .map-wrap{display:grid!important}
+/* Every tappable control at least 44 pt */
+.ui-link,.ui-link.quiet,.ui-back,.ui-chip,.ui-stops-close,.ui-stops-more{min-height:44px}
+.ui-tabbar .ui-tab,.ui-tabbar .ui-tab:hover,.ui-tabbar .ui-tab:focus{background:none!important;box-shadow:none!important;border:0!important}
+.ui-tabbar .ui-tab:active{background:var(--ui-soft)!important}
+#view-turno .shift-summary{color:var(--ui-text)}
+#view-turno .shift-summary span,#view-turno .shift-summary small,#view-turno .shift-arr{color:var(--ui-muted)}
+#view-turno .shift-summary-head span{color:var(--ui-text);font-weight:700}

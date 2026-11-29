@@ -24,7 +24,7 @@ with sync_playwright() as p:
         return r.abort()
     page.route('**/*',route)
     errs=[];page.on('pageerror',lambda e:errs.append(str(e)));page.on('console',lambda m:print('console',m.text) if 'ferm' in m.text.lower() or 'stop' in m.text.lower() else None)
-    page.goto(base+'/index.html');page.wait_for_function("academy.length>0",timeout=30000)
+    page.goto(base+'/index.html');sv.all_views(page);page.wait_for_function("academy.length>0",timeout=30000)
     page.fill('#shiftSearch','P054');page.press('#shiftSearch','Enter')
     page.wait_for_selector('#shiftResult .shift-leg',timeout=20000)
     page.evaluate("initializeGTFS()")

@@ -6,6 +6,7 @@ import AVFoundation
 final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
     private var webView: WKWebView!
     let routePreview = RoutePreviewView()
+    private var previewHeight: NSLayoutConstraint!
     private let navigation = NativeNavigation()
     private var drive: DriveViewController?
     private var lastLocation: CLLocation?
@@ -32,16 +33,21 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         routePreview.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(routePreview)
         view.addSubview(webView)
+        // The map of the route is the top of the "Linee" section (the page sends
+        // previewLayout); in the other sections the page uses the whole screen.
+        previewHeight = routePreview.heightAnchor.constraint(equalToConstant:0)
         NSLayoutConstraint.activate([
-            routePreview.bottomAnchor.constraint(equalTo:view.safeAreaLayoutGuide.bottomAnchor),
+            routePreview.topAnchor.constraint(equalTo:view.safeAreaLayoutGuide.topAnchor),
             routePreview.leadingAnchor.constraint(equalTo:view.safeAreaLayoutGuide.leadingAnchor),
             routePreview.trailingAnchor.constraint(equalTo:view.safeAreaLayoutGuide.trailingAnchor),
-            routePreview.heightAnchor.constraint(equalTo:view.safeAreaLayoutGuide.heightAnchor,multiplier:0.38),
-            webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            webView.bottomAnchor.constraint(equalTo: routePreview.topAnchor,constant:-8),
+            previewHeight,
+            webView.topAnchor.constraint(equalTo: routePreview.bottomAnchor),
+            webView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
             webView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
         ])
+        routePreview.isHidden = true
+        view.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red:0.04,green:0.06,blue:0.09,alpha:1) : UIColor(red:0.953,green:0.957,blue:0.965,alpha:1) }
         navigation.onLocation = { [weak self] fix in self?.deliverLocation(fix) }
         navigation.onArrived = { [weak self] in self?.deliverArrival() }
         navigation.onSplit = { [weak self] in self?.deliverSplit() }
@@ -54,6 +60,18 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             NotificationCenter.default.addObserver(self, selector: #selector(refreshVoiceCatalog), name: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil)
         }
         NotificationCenter.default.addObserver(self, selector: #selector(didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    private func setPreviewVisible(_ visible: Bool) {
+        previewHeight.isActive = false
+        previewHeight = visible
+            ? routePreview.heightAnchor.constraint(equalTo:view.safeAreaLayoutGuide.heightAnchor,multiplier:0.42)
+            : routePreview.heightAnchor.constraint(equalToConstant:0)
+        previewHeight.isActive = true
+        if visible { routePreview.isHidden = false; routePreview.refit() }
+        UIView.animate(withDuration:0.22, animations:{ self.view.layoutIfNeeded() }) { _ in
+            self.routePreview.isHidden = !visible
+        }
     }
 
     @objc private func refreshVoiceCatalog() {
@@ -78,6 +96,8 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         guard message.name == "lineaPilot", let body = message.body as? [String: Any],
               let type = body["type"] as? String else { return }
         switch type {
+        case "previewLayout":
+            setPreviewVisible(body["visible"] as? Bool ?? false)
         case "previewRoute":
             routePreview.show(body["route"] as? [String:Any])
             deliver(event:"previewReady",data:[:])

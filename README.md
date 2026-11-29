@@ -236,3 +236,16 @@ oltre ±15 m o a più di 8 m dal GPX nascondeva il cartello. Ora:
 - per **mostrare** un limite servono ancora GPS ±15 m e 8 m dal GPX; per **mantenere** quello
   già visibile bastano ±30 m e 20 m, finché il bus resta nel tratto con quel valore.
 Stesse regole su web (`webSpeedLimit`), iOS e Android.
+
+## LineaPilot Beta (nuova interfaccia)
+
+Il ramo `beta` produce **LineaPilot Beta**, un'app iOS separata per provare le novità prima che arrivino ai colleghi:
+bundle id `app.lineapilot.native.beta`, nome "LineaPilot Beta", icona con la fascia BETA, release `ios-beta-<sha>`
+con `LineaPilot-Beta.ipa` (workflow `ios-beta.yml`). Si installa accanto all'app ufficiale; l'app ufficiale considera
+solo le release `ios-preview-*`, la Beta solo `ios-beta-*`. Quando la Beta è approvata, `beta` si unisce a `main`.
+
+La Beta contiene la nuova interfaccia a schede (`ui.js`, `ui.css`): **Oggi** (turno del giorno con la prima corsa,
+indicatore di percorso e corsia, corsa singola con le linee recenti, stato delle deviazioni), **Turno** (elenco compatto
+con avvio in basso), **Linee** (mappa sopra, preparazione della corsa sotto), **Altro** (voce, deviazioni, dati,
+versione). In guida il pulsante **Fermate** apre l'elenco di tutte le fermate raggruppate per comune
+(`comuni.json`, confini OSM generati da `scripts/build_comuni.py`); toccando una fermata la mappa la mostra.

@@ -1,0 +1,399 @@
+/* LineaPilot · interfaccia a schede (Oggi · Turno · Linee · Altro).
+ * Loaded after app.js. It only rearranges the existing controls into views and adds the
+ * home page, the stops list of the drive screen and the native map layout: every
+ * button keeps the id and the listener app.js gave it, so behaviour does not change. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined&&text!==null)e.textContent=text;return e}
+function button(text,cls,onClick){const b=el('button',cls,text);b.type='button';b.addEventListener('click',onClick);return b}
+const store={
+ get(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fallback}catch{return fallback}},
+ set(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+};
+const VIEWS=['oggi','turno','linee','deviazioni','altro'];
+const TABS=[['oggi','Oggi','M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z'],
+ ['turno','Turno','M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 12h3M8 16h6'],
+ ['linee','Linee','M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 16V9a3 3 0 0 1 3-3h7M18 8v7a3 3 0 0 1-3 3H8'],
+ ['altro','Altro','M5 12h.01M12 12h.01M19 12h.01']];
+const MONTHS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const DAYS=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const UI={view:'oggi',back:'oggi',comuni:null,views:{}};
+
+// ---- Comuni (towns) of the stops ---------------------------------------------
+fetch('comuni.json').then(r=>r.ok?r.json():null).then(d=>{UI.comuni=d;renderStopsSheet()}).catch(()=>{});
+function stopPoints(route=current){
+ return (route?.stops||[]).map((s,i)=>({name:s.stop?.stop_name||'',lat:s.stop?.lat,lng:s.stop?.lng,at:route.offsets?.[i]}));
+}
+UI.stopTowns=function(route=current){
+ const pts=stopPoints(route);
+ return UI.comuni&&globalThis.Comuni&&pts.length?Comuni.towns(UI.comuni,pts):null;
+};
+
+// ---- Views ---------------------------------------------------------------------
+function buildViews(){
+ const scroll=document.querySelector('.sidebar-scroll');
+ const host=el('div','ui-views');host.id='uiViews';
+ for(const v of VIEWS){const s=el('section','ui-view');s.id='view-'+v;s.dataset.view=v;s.hidden=v!=='oggi';host.append(s);UI.views[v]=s}
+ scroll.prepend(host);
+ // Oggi: built by renderHome.
+ const brand=el('div','ui-brand');
+ const logo=el('div','ui-logo');logo.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg>';
+ const build=String(window.LINEAPILOT_BUILD_TAG||'');
+ brand.append(logo,el('strong','',/-beta-/.test(build)?'LineaPilot Beta':'LineaPilot'));
+ const pill=$('dataStatus');if(pill)brand.append(pill);
+ const homeHead=el('div','ui-head');
+ const date=el('small','ui-date');date.id='uiDate';
+ homeHead.append(date,el('h1','','Oggi'));
+ UI.views.oggi.append(brand);
+ const home=el('div','ui-home');home.id='uiHome';
+ UI.views.oggi.append(homeHead,home);
+ // Turno: the shift card of app.js (search, resume, list, actions).
+ UI.views.turno.append(viewHead('Il mio turno'),$('shiftCard'));
+ // Linee: the three steps of a single trip, the stops of the trip.
+ const linee=UI.views.linee;
+ linee.append(viewHead('Corsa singola'));
+ for(const node of [document.querySelector('.wizard-progress'),$('wizardRoute'),$('wizardStops'),$('wizardReady'),document.querySelector('.wizard-buttons'),document.querySelector('.stops-panel')])if(node)linee.append(node);
+ // Deviazioni: list of the communications, reachable from Oggi and Altro.
+ const dev=UI.views.deviazioni;
+ const back=button('‹ Indietro','ui-back',()=>show(UI.back||'oggi'));
+ dev.append(back,viewHead('Deviazioni'),$('detourList'));
+ const empty=el('p','ui-empty','Nessuna deviazione temporanea in vigore o programmata. Quando arriva una comunicazione, la trovi qui con i giorni e gli orari in cui vale.');empty.id='uiDetourEmpty';
+ dev.append(empty);
+ buildAltro();
+ // Old header and title of the single-page layout.
+ document.body.classList.add('ui-tabs');
+ const bar=el('nav','ui-tabbar');bar.id='uiTabBar';bar.setAttribute('aria-label','Sezioni');
+ for(const [v,label,path] of TABS){
+  const b=button('','ui-tab',()=>show(v));b.dataset.view=v;
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  b.append(el('span','',label));bar.append(b);
+ }
+ document.body.append(bar);
+}
+function viewHead(text){const h=el('div','ui-head');h.append(el('h1','',text));return h}
+function section(title){const s=el('div','ui-section');if(title)s.append(el('div','ui-section-title',title));const card=el('div','ui-card ui-list');s.append(card);return [s,card]}
+function row(label,detail,onClick,id){
+ const r=onClick?button('','ui-row',onClick):el('div','ui-row');
+ if(id)r.id=id;
+ const t=el('span','ui-row-text');t.append(el('strong','',label));const d=el('small','',detail||'');t.append(d);
+ r.append(t);if(onClick)r.append(el('span','ui-chevron','›'));
+ return r;
+}
+function buildAltro(){
+ const v=UI.views.altro;v.append(viewHead('Altro'));
+ // Guida: voice and turn announcements (the settings panel of app.js, always open).
+ const panel=document.querySelector('.advanced-panel');
+ const [guida,guidaCard]=section('Guida');
+ if(panel){
+  const upd=[$('checkUpdates'),$('updateStatus')];
+  for(const node of [...panel.childNodes])if(node.nodeName!=='SUMMARY'&&!upd.includes(node))guidaCard.append(node);
+  UI.updateNodes=upd.filter(Boolean);for(const node of UI.updateNodes)node.remove();
+  panel.remove();
+ }
+ guidaCard.classList.add('ui-settings');
+ const [tools,toolsCard]=section('Strumenti');
+ toolsCard.append(row('Deviazioni','',()=>{UI.back='altro';show('deviazioni')},'uiAltroDetours'));
+ const [data,dataCard]=section('Dati');
+ const net=document.querySelector('.network-status');if(net)dataCard.append(net);
+ dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'));
+ const build=String(window.LINEAPILOT_BUILD_TAG||'');
+ const m=/^(ios|android)-(preview|beta)-(\w+)/.exec(build);
+ dataCard.append(row('Versione app',m?(m[2]==='beta'?'LineaPilot Beta · ':'LineaPilot · ')+m[3].slice(0,7):'Versione web',null,'uiVersion'));
+ const upd=el('div','ui-update');for(const node of UI.updateNodes||[])upd.append(node);
+ dataCard.append(upd);
+ v.append(guida,tools,data);
+ const foot=document.querySelector('.sidebar-footer');if(foot)v.append(foot);
+}
+
+// ---- Navigation between views ----------------------------------------------------
+function show(view,opts={}){
+ if(!VIEWS.includes(view))view='oggi';
+ UI.view=view;
+ for(const v of VIEWS)UI.views[v].hidden=v!==view;
+ document.body.dataset.uiView=view;
+ const tab=view==='deviazioni'?UI.back:view;
+ document.querySelectorAll('.ui-tab').forEach(b=>{if(b.dataset.view===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(view==='oggi')renderHome();
+ if(view==='altro')renderAltro();
+ if(view==='deviazioni')renderDetours();
+ syncMap();
+ if(!opts.keepScroll){const s=document.querySelector('.sidebar-scroll');if(s)s.scrollTop=0;window.scrollTo(0,0)}
+}
+UI.show=show;
+// The map is part of "Linee" (the route being prepared). On the iPhone app it is the
+// native map above the page; on the web, the Leaflet map above the controls.
+function syncMap(){
+ const visible=UI.view==='linee';
+ document.body.classList.toggle('ui-map',visible);
+ if(typeof nativeMode!=='undefined'&&nativeMode)nativePost({type:'previewLayout',visible});
+ else if(visible&&typeof map!=='undefined'&&map)setTimeout(()=>{try{map.invalidateSize()}catch{}},60);
+}
+UI.onWizard=function(step){if(step>0&&UI.view!=='linee')show('linee')};
+
+// ---- Oggi --------------------------------------------------------------------------
+function placesOf(desc){return String(desc||'').split(/\s*-\s*/).map(x=>shiftTitle(x.trim())).filter(Boolean)}
+function journeyPlaces(a,b){
+ const x=placesOf(a),y=placesOf(b);
+ if(x.length&&y.length&&x[x.length-1].toLowerCase()===y[0].toLowerCase())return [...x,...y.slice(1)];
+ return [...x,...y];
+}
+function shortDate(iso){const [y,m,d]=String(iso||'').split('-').map(Number);if(!y)return '';const dt=new Date(y,m-1,d);return ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][dt.getDay()]+' '+String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')}
+function longPause(shift){
+ let best=null;
+ for(let i=1;i<shift.legs.length;i++){
+  const gap=Turni.minutes(shift.legs[i].dep)-Turni.minutes(shift.legs[i-1].arr);
+  if(gap>=20&&(!best||gap>best.gap))best={gap,from:shift.legs[i-1].arr,to:shift.legs[i].dep};
+ }
+ return best;
+}
+function nextLegOf(shift){
+ const first=Turni.firstDriven(shift);
+ if(shiftRun&&shiftRun.code===shift.code&&shiftRun.date===shift.date){
+  const i=shiftRun.done===shiftRun.index?Turni.nextDriven(shift,shiftRun.index):shiftRun.index;
+  return {index:i,label:shiftRun.sim?'SIMULAZIONE':'CORSA IN CORSO'};
+ }
+ if(first<0)return {index:-1};
+ if(shift.date===todayISO()){const now=shiftIndexNow(shift);if(now>first)return {index:now,label:'PROSSIMA CORSA'}}
+ return {index:first,label:'PRIMA CORSA'};
+}
+// Route indicator as on the bus display: number on the first line, place below.
+function led(text){
+ const box=el('div','ui-led');const m=/^(\S+)\s+(.+)$/.exec(String(text).trim());
+ if(m&&/\d/.test(m[1])){box.append(el('span','',m[1]),el('span','',m[2]))}else box.append(el('span','',text));
+ return box;
+}
+UI.led=led;
+function clickIn(selector){const b=document.querySelector('#shiftResult '+selector);if(b&&!b.disabled){b.click();return true}return false}
+function renderShiftCard(home){
+ const card=el('article','ui-card ui-shift');
+ const shift=shiftShown;
+ const kicker=el('div','ui-kicker','Il mio turno'+(shift?' · '+shortDate(shift.date):''));
+ card.append(kicker);
+ if(!shift){
+  const form=el('form','ui-shift-form');
+  const input=el('input');input.type='search';input.placeholder='Numero turno, es. P085';input.autocomplete='off';input.setAttribute('autocapitalize','characters');input.spellcheck=false;input.enterKeyHint='search';input.setAttribute('aria-label','Numero turno');
+  input.value=$('shiftSearch').value||'';
+  const go=el('button','ui-primary small','Cerca');go.type='submit';
+  form.append(input,go);
+  form.addEventListener('submit',e=>{e.preventDefault();input.blur();$('shiftSearch').value=input.value;searchShift().then(renderHome)});
+  card.append(form);
+  const day=$('shiftDay'),opt=day?.selectedOptions?.[0];
+  if(opt)card.append(button('Giorno: '+opt.textContent+' ›','ui-link',()=>{show('turno');setTimeout(()=>day.focus(),50)}));
+  const hint=$('shiftHint')?.textContent;if(hint)card.append(el('p','ui-hint',hint));
+  const saved=typeof savedShiftRun==='function'?savedShiftRun():null;
+  if(saved){
+   const r=el('div','ui-resume');r.append(el('span','','Turno '+saved.code+' ancora in corso'));
+   r.append(button('Riprendi','ui-primary small',()=>{$('shiftResume').hidden=true;restoreShiftRun();setTimeout(renderHome,400)}));
+   card.append(r);
+  }
+  home.append(card);return;
+ }
+ const info=Turni.summary(shift);
+ const top=el('div','ui-shift-top');top.append(el('strong','ui-code',shift.code),el('span','ui-hours',info.start+' → '+info.end));
+ const pause=longPause(shift);
+ const meta=[info.trips+(info.trips===1?' corsa':' corse'),shift.depot?'Deposito '+shiftTitle(shift.depot):'',pause?'pausa '+pause.from+' → '+pause.to:''].filter(Boolean).join(' · ');
+ card.append(top,el('p','ui-meta',meta));
+ const {index,label}=nextLegOf(shift);
+ if(index>=0){
+  const leg=shift.legs[index],route=shiftRoute(leg),journey=shiftJourney(index,shift);
+  const next=el('div','ui-next');
+  const indicator=route?routeIndicator(route):'';
+  if(indicator)next.append(led(indicator));
+  const corsia=shiftCorsia(leg,route);
+  const text=el('div','ui-next-text');next.append(text);
+  text.append(el('small','ui-next-kicker',[label,leg.dep,corsia?corsia.toUpperCase():''].filter(Boolean).join(' · ')));
+  if(journey&&journey.part===0&&shift.legs[index+1]){
+   const b=shift.legs[index+1];
+   text.append(el('strong','',journeyPlaces(leg.desc,b.desc).join(' → ')));
+   text.append(el('span','','Due corse unite · arrivo '+b.arr));
+  }else{
+   text.append(el('strong','',placesOf(leg.desc).join(' → ')||shiftTitle(leg.desc)));
+   text.append(el('span','',(route?'':'GPX da scegliere · ')+'arrivo '+leg.arr));
+  }
+  card.append(next);
+ }
+ const start=document.querySelector('#shiftResult .shift-start');
+ const actions=el('div','ui-actions');
+ if(start)actions.append(button(start.textContent.replace(/ · prima corsa.*$/,''),'ui-primary',()=>clickIn('.shift-start')));
+ const sim=document.querySelector('#shiftResult .shift-sim');
+ if(sim&&!sim.disabled){
+  const b=button('','ui-sim',()=>clickIn('.shift-sim'));
+  b.setAttribute('aria-label',sim.textContent);b.title=sim.textContent;
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+  actions.append(b);
+ }
+ card.append(actions);
+ card.append(button('Vedi tutte le corse del turno','ui-link center',()=>show('turno')));
+ const running=shiftRun&&shiftRun.code===shift.code;
+ if(!running)card.append(button('Cambia turno','ui-link quiet',()=>{$('shiftSearch').value='';shiftShown=null;store.set('lineapilot-ui-shift',null);searchShift().then(renderHome)}));
+ home.append(card);
+}
+function recentRoutes(){
+ const ids=store.get('lineapilot-ui-recent',[]);
+ return ids.map(id=>academy.find(r=>r.id===id)).filter(Boolean);
+}
+UI.picked=function(route){
+ if(!route||shiftRun||(typeof detourPreviewPicking!=='undefined'&&detourPreviewPicking))return;
+ const ids=store.get('lineapilot-ui-recent',[]).filter(id=>id!==route.id);
+ ids.unshift(route.id);store.set('lineapilot-ui-recent',ids.slice(0,6));
+};
+function renderSingleCard(home){
+ const card=el('article','ui-card ui-single');
+ card.append(el('div','ui-kicker','Corsa singola'));
+ const fake=button('','ui-search',()=>{show('linee');showWizardStep(0);setTimeout(()=>$('academySearch').focus(),60)});
+ fake.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>';
+ fake.append(el('span','','Cerca linea o percorso'));
+ card.append(fake);
+ const recent=recentRoutes();
+ if(recent.length){
+  const chips=el('div','ui-chips');
+  for(const r of recent.slice(0,4)){
+   const ind=routeIndicator(r);
+   const c=button('','ui-chip',()=>{show('linee');showWizardStep(0);pickAcademyRoute(r,false)});
+   c.append(el('b','',ind||r.line||String(r.id)),el('span','',r.name));
+   c.title=r.name+' · GPX '+r.id;chips.append(c);
+  }
+  card.append(chips);
+ }
+ home.append(card);
+}
+function detourCount(){
+ if(!globalThis.Deviazioni||typeof deviazioniData==='undefined'||!deviazioniData)return {live:0,planned:0};
+ const items=Deviazioni.list(deviazioniData,new Date());
+ return {live:items.filter(i=>i.state==='in-corso').length,planned:items.filter(i=>i.state==='programmata').length};
+}
+function detourText(){
+ const {live,planned}=detourCount();
+ if(live)return [live===1?'1 deviazione in corso':live+' deviazioni in corso','live'];
+ if(planned)return [planned===1?'1 deviazione programmata':planned+' deviazioni programmate','planned'];
+ return ['Nessuna deviazione in vigore','none'];
+}
+function renderHome(){
+ const home=$('uiHome');if(!home)return;
+ const d=new Date();$('uiDate').textContent=DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()];
+ home.replaceChildren();
+ if(typeof Turni!=='undefined')renderShiftCard(home);
+ renderSingleCard(home);
+ const [text,state]=detourText();
+ const r=button('','ui-card ui-detour-row '+state,()=>{UI.back='oggi';show('deviazioni')});
+ r.append(el('span','ui-dot'),el('span','ui-detour-text',text),el('span','ui-chevron','›'));
+ home.append(r);
+}
+function renderAltro(){
+ const [text]=detourText();
+ const d=$('uiAltroDetours');if(d)d.querySelector('small').textContent=text;
+ const t=$('uiAltroTurni');
+ if(t&&typeof turniData!=='undefined'&&turniData){
+  const days=Object.values(turniData.days||{});
+  t.querySelector('small').textContent=days.map(x=>x.label).join(', ')+(days[0]?.validFrom?' · validi dal '+days[0].validFrom:'');
+ }
+}
+function renderDetours(){
+ const list=$('detourList');
+ $('uiDetourEmpty').hidden=!!(list&&!list.hidden&&list.childElementCount);
+}
+// Shift remembered for the day it was searched: the home shows it without typing again.
+// A shift ended with "Termina turno" is not shown again; a shift still running is
+// offered by app.js with "Riprendi".
+function rememberShift(){
+ if(!shiftShown)return;
+ const old=store.get('lineapilot-ui-shift',null);
+ if(old&&old.code===shiftShown.code&&old.date===shiftShown.date)return;
+ store.set('lineapilot-ui-shift',{code:shiftShown.code,date:shiftShown.date});
+}
+UI.forgetShift=function(){if(shiftShown)store.set('lineapilot-ui-shift',{code:shiftShown.code,date:shiftShown.date,ended:true})};
+function restoreRememberedShift(){
+ if(shiftRun||$('shiftSearch').value||(typeof savedShiftRun==='function'&&savedShiftRun()))return;
+ const saved=store.get('lineapilot-ui-shift',null);
+ if(!saved?.code||!saved.date||saved.ended||saved.date<todayISO())return;
+ if(typeof setShiftDate==='function')setShiftDate(saved.date);
+ $('shiftSearch').value=saved.code;
+ Promise.resolve(typeof academyReady!=='undefined'?academyReady:null).then(()=>searchShift());
+}
+UI.stopsChanged=()=>renderStopsSheet();
+function pillState(){const p=$('dataStatus');if(p)p.classList.toggle('warn',/non |errore|offline|scadut|non disponibil/i.test(p.textContent))}
+if(window.MutationObserver&&$('dataStatus'))new MutationObserver(pillState).observe($('dataStatus'),{childList:true,characterData:true,subtree:true});
+UI.refresh=function(){
+ rememberShift();
+ if(UI.view==='oggi')renderHome();
+ if(UI.view==='deviazioni')renderDetours();
+ if(UI.view==='altro')renderAltro();
+ renderStopsSheet();
+};
+
+// ---- Guida: elenco fermate per località ---------------------------------------
+// Web drive screen (the iPhone app has the same list in its native drive screen).
+function buildStopsSheet(){
+ const footer=document.querySelector('#driveBottom .drive-footer');
+ if(!footer)return;
+ const b=button('','drive-stops-button',openStopsSheet);b.id='driveStops';b.hidden=true;
+ b.setAttribute('aria-haspopup','dialog');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg>';
+ b.append(el('span','','Fermate'));
+ footer.insertBefore(b,footer.querySelector('.drive-spacer'));
+ const sheet=el('section','ui-stops-sheet');sheet.id='uiStopsSheet';sheet.hidden=true;
+ sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Elenco fermate');
+ const head=el('div','ui-stops-head');
+ const titles=el('div');titles.append(el('strong','','Fermate'),el('small','',''));titles.querySelector('small').id='uiStopsRoute';
+ head.append(titles,button('Chiudi','ui-stops-close',closeStopsSheet));
+ const body=el('div','ui-stops-body');body.id='uiStopsBody';
+ sheet.append(head,body,el('p','ui-stops-foot','Tocca una fermata per vederla sulla mappa'));
+ (document.querySelector('.map-wrap')||document.body).append(sheet);
+ $('driveRecenter')?.addEventListener('click',()=>{if(stopMarker){try{map.removeLayer(stopMarker)}catch{}stopMarker=null}});
+}
+let stopMarker=null;
+function openStopsSheet(){renderStopsSheet(true);$('uiStopsSheet').hidden=false;$('driveStops')?.setAttribute('aria-expanded','true')}
+function closeStopsSheet(){const s=$('uiStopsSheet');if(s)s.hidden=true;$('driveStops')?.setAttribute('aria-expanded','false')}
+function renderStopsSheet(force){
+ const pts=stopPoints();
+ const b=$('driveStops');if(b)b.hidden=pts.length<2;
+ const sheet=$('uiStopsSheet');if(!sheet||(sheet.hidden&&!force))return;
+ const body=$('uiStopsBody');body.replaceChildren();
+ const groups=UI.comuni&&globalThis.Comuni?Comuni.groups(UI.comuni,pts):[{town:'',stops:pts.map((s,index)=>({...s,index}))}];
+ $('uiStopsRoute').textContent=(globalThis.Comuni?Comuni.routeText(groups):'')||current?.academy?.name||'';
+ const along=typeof lastAlong==='number'?lastAlong:0,next=typeof nextStopIdx==='number'?nextStopIdx:0;
+ let scrollTo=null;
+ for(const g of groups){
+  const passed=g.stops.every(s=>s.index<next);
+  const box=el('div','ui-stops-group'+(passed?' passed':''));
+  const head=el('div','ui-stops-town');
+  head.append(el('strong','',g.town||'Fermate'),el('small','',passed?g.stops.length+(g.stops.length===1?' fermata passata':' fermate passate'):g.stops.length+(g.stops.length===1?' fermata':' fermate')));
+  box.append(head);
+  if(passed){
+   const more=button('Mostra','ui-stops-more',()=>{box.classList.remove('passed');more.remove()});
+   head.append(more);
+  }
+  for(const s of g.stops){
+   const isNext=s.index===next;
+   const r=button('','ui-stop'+(s.index<next?' done':'')+(isNext?' next':''),()=>focusStop(s));
+   const dist=Number.isFinite(s.at)?s.at-along:NaN;
+   r.append(el('span','ui-stop-dot'),el('span','ui-stop-name',s.name),el('span','ui-stop-dist',s.index<next?'passata':Number.isFinite(dist)?niceDistance(Math.max(0,dist)):''));
+   if(isNext){r.append(el('span','ui-stop-tag','prossima'));scrollTo=r}
+   box.append(r);
+  }
+  body.append(box);
+ }
+ if(scrollTo&&force)requestAnimationFrame(()=>scrollTo.scrollIntoView({block:'center'}));
+}
+function focusStop(s){
+ closeStopsSheet();
+ if(typeof map==='undefined'||!map||!Number.isFinite(s.lat))return;
+ $('followToggle').checked=false;
+ try{map.setView([s.lat,s.lng],17,{animate:true})}catch{}
+ if(stopMarker){try{map.removeLayer(stopMarker)}catch{}}
+ stopMarker=L.circleMarker([s.lat,s.lng],{radius:11,color:'#fff',weight:3,fillColor:'#ff9500',fillOpacity:1}).bindTooltip(s.name,{permanent:true,direction:'top',offset:[0,-10]}).addTo(map);
+ toast(s.name+' · tocca la freccia per tornare alla tua posizione');
+}
+$('driveRecenter')?.addEventListener('click',()=>{$('followToggle').checked=true},{capture:true});
+
+// ---- Start ---------------------------------------------------------------------------
+buildViews();
+buildStopsSheet();
+$('academyRoute')?.addEventListener('change',()=>{const id=+$('academyRoute').value;UI.picked(academy.find(r=>r.id===id))});
+window.LineaUI=UI;
+restoreRememberedShift();
+show('oggi');
+// Data that arrives later (turni, GTFS, deviazioni) refreshes the visible view.
+setTimeout(UI.refresh,1500);setTimeout(UI.refresh,5000);
+})();

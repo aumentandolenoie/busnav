@@ -49,6 +49,8 @@ final class RoutePreviewView: UIView, MKMapViewDelegate, CLLocationManagerDelega
         }
         pendingFit = true; setNeedsLayout()
     }
+    /// Shown again (the "Linee" section): fit the route to the new size.
+    func refit() { pendingFit = line != nil; setNeedsLayout() }
     override func layoutSubviews() { super.layoutSubviews(); if pendingFit && bounds.width > 0 && bounds.height > 0 { pendingFit = false; fitRoute() } }
     @objc private func fitRoute() { if let line = focus ?? line { map.setVisibleMapRect(line.boundingMapRect,edgePadding:UIEdgeInsets(top:56,left:28,bottom:28,right:28),animated:false) } }
     @objc private func centerGPS() {

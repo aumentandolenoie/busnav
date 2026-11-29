@@ -57,6 +57,19 @@ def camera_route():
 CAMERA_ROUTE = camera_route()
 
 
+# Behaviour tests reach every control without tapping through the sections of the
+# tabbed interface (ui.js): all sections shown at once, tab bar out of the way.
+# The sections themselves are covered by tests/ui-browser.py.
+ALL_VIEWS = ".ui-view[hidden]{display:flex!important}#view-oggi,.ui-tabbar{display:none!important}"
+
+
+def all_views(page):
+    css = ALL_VIEWS.replace('"', '\\"')
+    page.add_init_script('document.addEventListener("DOMContentLoaded",()=>{const s=document.createElement("style");'
+                         's.textContent="' + css + '";document.head.append(s)})')
+    page.add_style_tag(content=ALL_VIEWS)
+
+
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):
@@ -81,6 +94,7 @@ def open_route(page, base):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base + '/index.html')
+    all_views(page)
     page.wait_for_function("academyCount.textContent.includes('percorsi')", timeout=20000)
     page.evaluate(f"pickAcademyRoute(academy.find(r=>r.id==={CAMERA_ROUTE}))")
     page.wait_for_function("current&&turns.some(t=>t.verifiedRoad)&&current.roadCameras.length>0", timeout=20000)

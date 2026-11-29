@@ -59,6 +59,7 @@ def run(engine):
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(base + '/index.html')
+            sv.all_views(page)
             page.wait_for_function("academy.length>0&&deviazioniData", timeout=30000)
             listing = page.inner_text('#detourList')
             assert 'Com. n.665' in listing and 'In corso' in listing, listing

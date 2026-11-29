@@ -1205,6 +1205,7 @@ function pickAcademyRoute(route,focus=true){
  // In the WKWebView of iOS a focused <select> opens its menu during a tap, which
  // keeps the native drive screen from appearing: shift mode starts without focus.
  if(focus)$('academyRoute').focus({preventScroll:true});
+ if(focus)globalThis.LineaUI?.picked(route);
 }
 // A route chosen by hand ends the detour preview.
 for(const id of ['academyCategory','academyLine','academyRoute'])$(id).addEventListener('change',()=>{detourPreview=null},{capture:true});
@@ -1291,7 +1292,7 @@ function pointAt(pts,dists,at){
 function computeTurns(pts,dists){const list=[];const total=dists.at(-1)||0;for(let d=100;d<total-100;d+=30){const a=pointAt(pts,dists,d-75),b=pointAt(pts,dists,d),c=pointAt(pts,dists,d+75);const deg=deltaHeading(bearing(a,b),bearing(b,c));if(Math.abs(deg)>47&&(!list.length||d-list.at(-1).at>170))list.push({at:d,side:deg>0?'destra':'sinistra',deg})}return list}
 function selectTrip(){stopNavigation();const trip=tripsInDirection().find(t=>t.trip_id===$('tripSelect').value);if(!trip)return;const stops=(feed.timesByTrip.get(trip.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng));let points=feed.shapesById.get(trip.shape_id)||[];let fallback=false;if(points.length<2){points=stops.map(s=>({lat:s.stop.lat,lng:s.stop.lng}));fallback=true}if(points.length<2){toast('La corsa non ha una geometria valida');return}const dists=shapeMetrics(points),offsets=stopOffsets(stops,points,dists);current={trip,stops,points,dists,offsets,fallback};nextStopIdx=0;lastSpokenStop=-1;lastSpokenTurn=-1;lastProgress=0;lastAlong=0;turns=fallback?[]:computeTurns(points,dists);if(lineLayer)map.removeLayer(lineLayer);if(stopLayer)map.removeLayer(stopLayer);lineLayer=L.polyline(points,{color:'#2869ed',weight:6,opacity:.9}).addTo(map);stopLayer=L.layerGroup();stops.forEach((s,i)=>L.circleMarker([s.stop.lat,s.stop.lng],{radius:6,color:'#fff',weight:2,fillColor:'#2362e7',fillOpacity:1}).bindPopup(`${i+1}. ${escapeHTML(s.stop.stop_name)}`).addTo(stopLayer));stopLayer.addTo(map);fitWebBounds(lineLayer.getBounds(),{padding:[55,55]});$('stopCount').textContent=stops.length+' fermate';$('navStatus').textContent='Percorso caricato';$('nextName').textContent=stops[0]?.stop.stop_name||'—';$('nextDetail').textContent='Avvia il GPS o la simulazione';$('nextDistance').textContent='—';$('demoBtn').disabled=false;renderStops();$('progressLabel').textContent='0 / '+stops.length+' fermate';$('turnHint').textContent=fallback?'Shape assente · svolte disabilitate':'Svolte indicative dalla shape';if(fallback)toast('ATTENZIONE: tracciato mancante; collegamento semplificato tra fermate, non valido per la guida');}
 function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderStops(){if(!current)return;if(!current.stops.length){$('stopList').innerHTML='<p class="empty">GPX Academy: importa e associa una corsa GTFS per vedere le fermate.</p>';return}const frag=document.createDocumentFragment();current.stops.forEach((s,i)=>{const el=document.createElement('div');el.className='stop-row '+(i<nextStopIdx?'done':i===nextStopIdx?'current':'');el.innerHTML=`<div class="stop-num">${i+1}</div><div><strong>${escapeHTML(s.stop.stop_name)}</strong><small>${escapeHTML(s.arrival||'')} · ${escapeHTML(s.stop.stop_id)}</small></div>`;frag.append(el)});$('stopList').replaceChildren(frag);
+function renderStops(){globalThis.LineaUI?.stopsChanged?.();if(!current)return;if(!current.stops.length){$('stopList').innerHTML='<p class="empty">GPX Academy: importa e associa una corsa GTFS per vedere le fermate.</p>';return}const frag=document.createDocumentFragment();current.stops.forEach((s,i)=>{const el=document.createElement('div');el.className='stop-row '+(i<nextStopIdx?'done':i===nextStopIdx?'current':'');el.innerHTML=`<div class="stop-num">${i+1}</div><div><strong>${escapeHTML(s.stop.stop_name)}</strong><small>${escapeHTML(s.arrival||'')} · ${escapeHTML(s.stop.stop_id)}</small></div>`;frag.append(el)});$('stopList').replaceChildren(frag);
  // Keep the current stop easy to find without changing the map camera.
  if(nextStopIdx<current.stops.length&&$('stopList').scrollHeight>$('stopList').clientHeight){
   const active=$('stopList').querySelector('.stop-row.current');
@@ -1724,6 +1725,7 @@ async function startGPS(simulated=false){
    points:current.points.map(p=>[p.lat,p.lng]),
    offsets:current.offsets,
    stops:current.stops.map(s=>s.stop?.stop_name||''),
+   stopTowns:globalThis.LineaUI?.stopTowns(current)||null,
    turns:turns.filter(t=>t.verifiedRoad).map(t=>({at:t.at,side:t.side,kind:t.kind||'turn',text:t.verifiedRoad?t.text:null,verifiedRoad:!!t.verifiedRoad})),
    tickets:nativeTicketPayload(),
    ticketRoute:{category:current.academy.category||'',line:String(current.academy.line||'').trim(),name:current.academy.name||'',aliases:Tickets.evidenceLines(current.academy)}
@@ -1944,6 +1946,7 @@ function showWizardStep(step){
  document.querySelector('.sidebar-scroll').scrollTop=0;
  window.scrollTo({top:0,behavior:'smooth'});
  if(wizardStep===1&&selectedOfficial&&feed&&!academyGtfsMatches.size)findGtfsForAcademy();
+ globalThis.LineaUI?.onWizard(wizardStep);
 }
 $('wizardBack').addEventListener('click',()=>showWizardStep(wizardStep-1));
 $('wizardNext').addEventListener('click',()=>{
@@ -2091,8 +2094,10 @@ function renderShift(){
   const body=shiftEl('div','shift-body');
   if(!Turni.driven(leg)){body.append(shiftEl('strong','',shiftInfoText(leg)),shiftEl('small','','fino alle '+leg.arr+' · senza navigazione'))}
   else{
-   body.append(shiftEl('strong','',(leg.kind==='empty'?'Diretta · ':'')+shiftTitle(leg.desc)));
+   body.append(shiftEl('strong','',(leg.kind==='empty'?'Diretta · ':'')+shiftTitle(leg.desc).replace(/\s+-\s+/g,' → ')));
    const meta=shiftEl('div','shift-meta'),route=shiftRoute(leg);
+   const indicator=route?routeIndicator(route):'';
+   if(indicator)meta.append(shiftEl('span','chip led',indicator));
    meta.append(shiftEl('span','chip line',leg.line||'—'));
    const corsia=shiftCorsia(leg,route);
    if(corsia)meta.append(shiftEl('span','chip line',corsia));
@@ -2164,6 +2169,7 @@ function renderShift(){
  actions.append(sim,shiftSpeedPicker());
  if(running||simulating){const end=shiftEl('button','shift-end',simulating?'Termina simulazione':'Termina turno');end.type='button';end.addEventListener('click',endShift);actions.append(end)}
  box.append(actions);
+ globalThis.LineaUI?.refresh();
 }
 async function searchShift(){
  const query=$('shiftSearch').value;
@@ -2324,10 +2330,10 @@ function openShiftSheet(state){
  links.append(shiftButton('Vedi tutto il turno','shift-link',showShiftList),shiftButton(shiftRun.sim?'Termina simulazione':'Termina turno','shift-link danger',endShift));
  box.append(links);
 }
-function showShiftList(){closeShiftSheet();showWizardStep(0);if(shiftRun){setShiftDate(shiftRun.date);$('shiftSearch').value=shiftRun.code}searchShift().then(()=>$('shiftCard').scrollIntoView({block:'start'}))}
+function showShiftList(){closeShiftSheet();showWizardStep(0);globalThis.LineaUI?.show('turno');if(shiftRun){setShiftDate(shiftRun.date);$('shiftSearch').value=shiftRun.code}searchShift().then(()=>$('shiftCard').scrollIntoView({block:'start'}))}
 function endShift(){
  const sim=shiftRun?.sim;if(sim)stopNavigation();shiftRun=null;shiftClock=null;
- if(!sim)saveShiftRun();closeShiftSheet();
+ if(!sim){saveShiftRun();globalThis.LineaUI?.forgetShift?.()}closeShiftSheet();
  // After a simulation, a real shift started today comes back as it was.
  if(!(sim&&restoreShiftRun()))renderShift();
  toast(sim?'Simulazione terminata':'Turno terminato');
@@ -2491,12 +2497,14 @@ function renderDetourList(){
   if(Deviazioni.usable(c)&&(c.detours||[]).length)row.append(shiftSpeedPicker());
   box.append(row);
  }
+ globalThis.LineaUI?.refresh();
 }
 // "Vedi deviazione" / "Simula deviazione": the detour GPX outside its hours too.
 function showDetourPreview(route,base,simulate){
  if(shiftRun?.sim)endShift();
  if(shiftRun){if(!confirm('Chiudere il turno in corso per vedere la deviazione?'))return;endShift()}
  detourPreview={route:route.id,base:base.id,sim:simulate};
+ globalThis.LineaUI?.show('linee');
  detourPreviewPicking=true;try{pickAcademyRoute(base,false)}finally{detourPreviewPicking=false}
  if(current?.academy?.id!==route.id){toast('Deviazione non disponibile');return}
  if(simulate){showWizardStep(2);startDemo();return}

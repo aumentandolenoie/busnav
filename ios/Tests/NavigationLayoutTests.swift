@@ -139,6 +139,42 @@ import MapKit
         XCTAssertEqual(route.roadCameras?.map(\.title), ["Autovelox fisso","Possibile controllo semaforico","Possibile autovelox fisso"])
     }
 
+    func testStopsListGroupsByTownAndFoldsPassedTowns() throws {
+        let list = StopsListViewController(names:["Padova Autostazione","Padova Bassanello","Este Motta","Montagnana"],
+                                           towns:["Padova","Padova","Este","Montagnana"],
+                                           offsets:[0,900,15000,30000], progress:1200, next:2)
+        list.loadViewIfNeeded()
+        XCTAssertEqual(list.numberOfSections(in:list.tableView),3)
+        XCTAssertEqual(list.tableView(list.tableView,numberOfRowsInSection:0),1)   // Padova behind the bus: one line
+        XCTAssertEqual(list.tableView(list.tableView,numberOfRowsInSection:1),1)
+        XCTAssertEqual(list.tableView(list.tableView,titleForHeaderInSection:0),"Padova · 2 fermate")
+        XCTAssertEqual(list.tableView(list.tableView,titleForHeaderInSection:2),"Montagnana · 1 fermata")
+    }
+    func testStopsButtonFitsBesideTheDetourSwitch() throws {
+        let payload: [String: Any] = [
+            "name":"Prova fermate", "points":[[45.0,11.0],[45.0,11.01]], "offsets":[0,300,700],
+            "stops":["Padova Autostazione","Padova Bassanello","Albignasego"], "stopTowns":["Padova","Padova","Albignasego"],
+            "stopCoordinates":[[45.0,11.0],[45.0,11.004],[45.0,11.009]], "turns":[]
+        ]
+        let route = try JSONDecoder().decode(NativeRoute.self,from:JSONSerialization.data(withJSONObject:payload))
+        XCTAssertEqual(route.stopTowns?.count,3)
+        for size in [CGSize(width:320,height:568),CGSize(width:390,height:844)] {
+            let window = UIWindow(frame:CGRect(origin:.zero,size:size))
+            let drive = DriveViewController(route:route,voiceEnabled:true)
+            drive.alternativeTitle = "Percorso normale"
+            window.rootViewController = drive; window.isHidden = false
+            drive.view.frame = window.bounds
+            drive.view.setNeedsLayout(); drive.view.layoutIfNeeded()
+            let ids = ["endNavigation","switchRoute","stopsButton","toggleVoice","recenter"]
+            let buttons = ids.compactMap { id in descendants(drive.view).first { $0.accessibilityIdentifier == id } }
+            XCTAssertEqual(buttons.count,ids.count)
+            let frames = buttons.map { $0.convert($0.bounds,to:drive.view) }
+            for (i,frame) in frames.enumerated() {
+                XCTAssertGreaterThanOrEqual(frame.width,43.9,"\(ids[i]) width at \(size)")
+                for other in frames.dropFirst(i+1) { XCTAssertFalse(frame.intersects(other),"\(ids[i]) overlaps at \(size)") }
+            }
+        }
+    }
     func testPreparationUsesMapKitAndPreservesGpx() {
         let preview = RoutePreviewView(frame:CGRect(x:0,y:0,width:375,height:280))
         let points = [[45.0,11.0],[45.0,11.01],[45.01,11.01]]

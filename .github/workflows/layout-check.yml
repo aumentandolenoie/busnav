@@ -2,7 +2,7 @@ name: iPhone web layout checks
 on:
   workflow_dispatch:
   push:
-    paths: ['style.css', 'index.html', 'app.js', 'tickets.js', 'corsie.js', 'turni.js', 'turni.json', 'deviazioni.js', 'deviazioni.json', 'fares/**', 'tests/layout-browser.py', 'tests/safari-voice-browser.py', 'tests/shift-browser.py', 'tests/deviazioni-browser.py', 'tests/shift-stops-browser.py', 'tests/journey-browser.py', '.github/workflows/layout-check.yml']
+    paths: ['style.css', 'index.html', 'app.js', 'tickets.js', 'corsie.js', 'turni.js', 'turni.json', 'deviazioni.js', 'deviazioni.json', 'ui.js', 'ui.css', 'comuni.js', 'fares/**', 'tests/layout-browser.py', 'tests/safari-voice-browser.py', 'tests/shift-browser.py', 'tests/deviazioni-browser.py', 'tests/shift-stops-browser.py', 'tests/journey-browser.py', 'tests/ui-browser.py', 'comuni.json', '.github/workflows/layout-check.yml']
 permissions:
   contents: write
 jobs:
@@ -21,6 +21,8 @@ jobs:
       - run: python3 tests/deviazioni-browser.py
       - run: python3 tests/shift-stops-browser.py
       - run: python3 tests/journey-browser.py
+      # Tabbed interface: Oggi, Turno, Linee, Altro, Deviazioni, stops list by town.
+      - run: python3 tests/ui-browser.py
       - name: Save browser screenshots without Actions artifact storage
         if: always()
         env:
@@ -28,12 +30,14 @@ jobs:
         run: |
           test -d build/layout-browser || exit 0
           TAG="ios-preview-${GITHUB_SHA:0:12}"
+          [ "$GITHUB_REF_NAME" = main ] || TAG="layout-audit-${GITHUB_SHA:0:12}"
           gh release view "$TAG" >/dev/null 2>&1 || TAG="layout-audit-${GITHUB_SHA:0:12}"
           zip -qr layout-screenshots.zip build/layout-browser
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target main --title "Verifica layout iPhone · $TAG" --notes "Screenshot e risultati dei controlli su safe area, sovrapposizioni e dimensioni dei pulsanti. Non contiene una IPA."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "Verifica layout iPhone · $TAG" --notes "Screenshot e risultati dei controlli su safe area, sovrapposizioni e dimensioni dei pulsanti. Non contiene una IPA."
           gh release upload "$TAG" layout-screenshots.zip --clobber
       - name: Preserve representative browser layout previews
-        if: success()
+        # Only main keeps evidence on main: other branches (beta) never push there.
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           mkdir -p reports/layout-previews
           cp build/layout-browser/webkit-navigation-390x844-0.png reports/layout-previews/iphone-navigation.png

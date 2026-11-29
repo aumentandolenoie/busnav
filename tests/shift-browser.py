@@ -37,6 +37,7 @@ def run(engine):
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(base + '/index.html')
+            sv.all_views(page)
             page.wait_for_function("academy.length>0", timeout=30000)
             assert page.evaluate("shiftDay.value") == '2026-11-23'
             assert page.evaluate("shiftDay.options[0].textContent") == 'Oggi · Lun 23/11 · Feriale'
@@ -139,7 +140,7 @@ def run(engine):
             assert 'SIMULAZIONE · TURNO P085' in sheet.upper() and 'Capolinea raggiunto' in sheet and 'Pausa fino alle 06:59' not in sheet, sheet
             assert page.evaluate("Math.round(shiftNow())") == 6 * 60 + 59  # virtual clock at the scheduled arrival
             assert page.evaluate("localStorage.getItem('lineapilot-shift-run')") == saved, 'a simulation never replaces the real shift'
-            page.get_by_role('button', name='Termina simulazione').click()
+            page.locator('#shiftSheet').get_by_role('button', name='Termina simulazione').click()
             assert page.evaluate("shiftRun&&!shiftRun.sim&&shiftRun.code") == 'P085', 'the real shift is back'
             # Reopen the app: the search is empty; the shift left running today is offered with "Riprendi".
             page.reload()
@@ -148,7 +149,7 @@ def run(engine):
             # (the fake clock may start after the first script run: offer again under it)
             page.evaluate("offerShiftResume()")
             assert 'Turno P085 ancora in corso' in page.inner_text('#shiftResume')
-            page.get_by_role('button', name='Riprendi', exact=True).click()
+            page.locator('#shiftResume').get_by_role('button', name='Riprendi', exact=True).click()
             page.wait_for_selector('#shiftResult .shift-leg.current', timeout=30000)
             assert 'Riprendi turno' in page.inner_text('#shiftResult')
             # Ending the shift: next time nothing is offered.

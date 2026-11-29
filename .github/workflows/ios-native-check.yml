@@ -34,10 +34,11 @@ jobs:
           TAG="ios-preview-${GITHUB_SHA:0:12}"
           gh release view "$TAG" >/dev/null 2>&1 || TAG="layout-audit-${GITHUB_SHA:0:12}"
           zip -qr native-layout-results.zip build/layout-tests.log build/navigation-layout.xcresult || true
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target main --title "Verifica layout iPhone · $TAG" --notes "Risultati e screenshot del test nel simulatore iOS. Non contiene una IPA."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "Verifica layout iPhone · $TAG" --notes "Risultati e screenshot del test nel simulatore iOS. Non contiene una IPA."
           gh release upload "$TAG" native-layout-results.zip --clobber
       - name: Preserve a native navigation preview
-        if: success()
+        # Only main keeps evidence on main: other branches (beta) never push there.
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           xcrun xcresulttool export attachments --path build/navigation-layout.xcresult --output-path build/native-layout-previews
           python3 - <<'PYIMAGE'
