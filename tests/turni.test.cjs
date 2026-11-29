@@ -109,3 +109,13 @@ test('festivo: trips misread as transfers in the Academy reading are driven (P00
         if (l.kind === 'transfer' && l.line && /^(PADOVA|Padova) - /.test(l.desc || '') && !/DEPOSITO/i.test(l.desc))
           assert.fail(`${day} ${code} ${l.dep} ${l.desc}`);
 });
+
+test('back-to-back trips on one GPX: Padova → Noale → Treviso (P034 sabato)', () => {
+  const legs = data.days.saturday.shifts.P034.legs;
+  const a = legs.find(l => l.dep === '05:30'), b = legs.find(l => l.dep === '06:04');
+  assert.equal(a.journey.part, 0); assert.equal(b.journey.part, 1); assert.equal(a.journey.pause, 0);
+  assert.deepEqual(a.journey.pick.map(p => p[2]).sort(), [516, 517]);
+  // ACTV trips turn at Noale: never merged.
+  for (const d of Object.values(data.days)) for (const s of Object.values(d.shifts))
+    for (const l of s.legs) if (/ACTV/i.test(l.desc || '')) assert.equal(l.journey, undefined);
+});

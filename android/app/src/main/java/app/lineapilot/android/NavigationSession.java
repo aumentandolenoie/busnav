@@ -7,7 +7,7 @@ import java.util.*;
 
 final class NavigationSession implements LocationListener {
     final MainActivity owner;final NativeRoute route;final GPXTracker tracker;final DriverView screen;
-    final boolean demo;double demoProgress;double altPromptAt=Double.NaN;String altVoice;private boolean altAsked;double demoSpeed=1;boolean detectTerminus;private boolean arrivedAnnounced;private double maxAlong; // shift simulation pace: 1x, 2x, 5x, 10x
+    final boolean demo;double demoProgress;double altPromptAt=Double.NaN;String altVoice;private boolean altAsked;double demoSpeed=1;boolean detectTerminus;double splitAtM=Double.NaN;boolean splitIsTerminus;private boolean splitDone;private boolean arrivedAnnounced;private double maxAlong; // shift simulation pace: 1x, 2x, 5x, 10x
    boolean active=true,voice,turnVoice,matched;int stopIndex;double along;
     private final Set<Integer> spokenCameras = new HashSet<>();
     private double chainedStopAfter = Double.NEGATIVE_INFINITY;
@@ -44,6 +44,12 @@ final class NavigationSession implements LocationListener {
         matched=true;along=hit.along;maxAlong=Math.max(maxAlong,along);
         // Detour ↔ normal GPX: asked once, about 700 m before the point where they part.
         if(!Double.isNaN(altPromptAt)&&!altAsked&&along>=altPromptAt-700&&along<altPromptAt-60&&hit.distance<60){altAsked=true;final String said=altVoice;if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative();}
+        // Back-to-back trips on one GPX: where the next trip begins. With a stop in the shift it is a terminus.
+        if(detectTerminus&&!Double.isNaN(splitAtM)&&!splitDone&&along>=splitAtM-30&&hit.distance<60&&maxAlong>=splitAtM-30){
+            splitDone=true;
+            if(splitIsTerminus){if(voice)enqueueCue("terminus",null,left->"Capolinea raggiunto. Scegli se avviare la prossima corsa o andare in pausa.");owner.send("arrived",new org.json.JSONObject());}
+            else owner.send("split",new org.json.JSONObject());
+        }
         // Shift mode: terminus = end of the GPX after driving most of it; works with the screen off.
         if(detectTerminus&&!arrivedAnnounced&&along>=tracker.total()-50&&hit.distance<60&&maxAlong>=Math.min(tracker.total()*.5,tracker.total()-200)){
             arrivedAnnounced=true;

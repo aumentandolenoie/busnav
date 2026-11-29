@@ -19,6 +19,7 @@ window.lineaPilotNativeReceive=(type,data)=>{
  if(type==='updateError'){$('updateStatus').textContent='Verifica aggiornamenti non riuscita: '+(data?.message||'Errore rete');return}
  if(!nativeActive)return;
  if(type==='arrived'){if(shiftRun)shiftArrived(4000);return}
+ if(type==='split'){if(shiftRun)shiftSplitReached();return}
  if(type==='switchRoute'){switchRouteAlternative(data);return}
  if(type==='location'&&data&&Number.isFinite(data.lat)&&Number.isFinite(data.lng)){
   // Native drive screen, stop progression and speech share one GPXTracker.
@@ -1726,7 +1727,7 @@ async function startGPS(simulated=false){
   setupVoice();lastAlong=0;lastSpokenStop=-1;lastSpokenTurn=-1;nextStopIdx=0;renderStops();
   enterNavigationView();
   nativeActive=true;
-  const ok=nativePost({type:'start',route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
+  const ok=nativePost({type:'start',route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftSplitM:shiftRun&&current?.academy?.id===shiftRun.routeId?shiftRun.split??null:null,shiftSplitPause:!!shiftRun?.splitPause,shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
   if(!ok){nativeActive=false;leaveNavigationView();toast('Impossibile avviare il GPS nativo');return}
   $('gpsStatus').textContent='GPS nativo in avvio…';
   setVoiceStatus(demo?'SIMULAZIONE · posizione virtuale':'Voce italiana nativa · mantieni l’app in primo piano');
@@ -1962,7 +1963,7 @@ let shiftSimSpeed=(()=>{try{const v=+localStorage.getItem('lineapilot-sim-speed'
 let shiftClock=null;
 function demoSpeed(){return shiftRun?.sim||detourPreview?.sim?shiftSimSpeed:1}
 // "Simula deviazione" starts 1.5 km before the detour instead of at the terminus.
-function demoStartM(){if(resumeSimPoint&&current?.points?.length)return Math.max(0,nearestOnShape(resumeSimPoint,current.points,current.dists).along-40);const d=current?.academy?._detour;return !shiftRun?.sim&&detourPreview?.sim&&d?Math.max(0,(d.leaveAtM||0)-1500):0}
+function demoStartM(){if(shiftSimStartM!=null)return shiftSimStartM;if(resumeSimPoint&&current?.points?.length)return Math.max(0,nearestOnShape(resumeSimPoint,current.points,current.dists).along-40);const d=current?.academy?._detour;return !shiftRun?.sim&&detourPreview?.sim&&d?Math.max(0,(d.leaveAtM||0)-1500):0}
 function setShiftClock(minutes){shiftClock={base:minutes,at:Date.now()}}
 function setShiftSimSpeed(v){
  if(shiftClock)setShiftClock(shiftNow()); // keep the virtual time, change only the pace
@@ -2105,6 +2106,12 @@ function renderShift(){
     const days=[...new Set(leg.market.map(m=>m.day.toLowerCase()))].join(' e ');
     body.append(shiftEl('small','shift-source','Il '+days+': deviazione mercatale scelta in automatico'));
    }
+   const journey=shiftJourney(i,shift);
+   if(journey)body.append(shiftEl('small','shift-source',journey.part===0
+    ?(journey.pause?'Prosegue dopo '+journey.pause+' min':'Prosegue senza fermarsi')+' con la corsa successiva sul GPX '+journey.route.id+' '+journey.route.name
+    :'Stesso viaggio della corsa precedente: GPX '+journey.route.id));
+   else if(leg.journey?.part===0&&shift.legs[i+1]&&shiftPlan(shift.legs[i+1],shift).route===null)
+    body.append(shiftEl('small','shift-source','Scegli il GPX della corsa delle '+shift.legs[i+1].dep+': le due corse proseguiranno sullo stesso percorso'));
    const detourBox=shiftDetourBox(leg,shift,()=>renderShift());
    if(detourBox)body.append(detourBox);
    if(states[i]==='missing')body.append(shiftEl('small','shift-missing','Nessun GPX trovato per questa corsa: la guidi senza navigazione'));
@@ -2174,12 +2181,15 @@ function startShiftLeg(index){
  const shift=currentShift();if(!shift)return;
  const leg=shift.legs[index];if(!leg)return;
  shiftRun.index=index;saveShiftRun();shiftAlong=0;shiftArrivedFor=null;
- const route=shiftRoute(leg);
+ // Back to back with the next or previous trip on one GPX (Padova → Noale → Treviso).
+ const journey=shiftJourney(index,shift);
+ const own=shiftRoute(leg),route=journey?journey.route:own;
+ shiftRun.split=journey?.part===0?journey.split:null;shiftRun.splitPause=!!(journey&&journey.pause>0);
  if(!route){openShiftSheet(Turni.legState(leg,shiftChoices,shiftDateOf(shift))==='needs-choice'?'choose':'missing');return}
  const plan=shiftPlan(leg,shift);
  const notes=[];
  if(plan.market&&!plan.marketOff)notes.push(shiftMarketText(plan.market)+': GPX '+route.id+' (percorso normale dall’elenco del turno)');
- const detour=shiftDetour(leg,shift);
+ const detour=journey?null:shiftDetour(leg,shift);
  if(detour&&!detour.off)notes.push(detourTitle(detour)+' (percorso normale dall’elenco del turno)');
  closeShiftSheet();
  try{document.activeElement?.blur?.()}catch{}
@@ -2188,14 +2198,14 @@ function startShiftLeg(index){
  try{pickAcademyRoute(route,false)}finally{detourContext=null}
  shiftRun.routeId=current?.academy?.id??route.id;saveShiftRun();
  // Stops of this very trip (GTFS, same line and departure): announced like an associated trip.
- const gtfsTrip=leg.kind==='service'?shiftGtfsTrip(leg,route):null;
+ const gtfsTrip=leg.kind!=='service'?null:journey?journeyTrip(shift,journey):shiftGtfsTrip(leg,route);
  if(gtfsTrip)showAcademyRoute(true,gtfsTrip);
  const stopCount=current?.stops?.length||0;
  shiftRun.stops=stopCount;
   if(leg.kind==='service'&&!stopCount)notes.push(!feed?'Fermate non ancora disponibili (orari GTFS in caricamento): navigazione sul GPX':gtfsTrip?'Fermate della corsa non allineate al GPX: navigazione senza annunci fermate':'Corsa delle '+leg.dep+' non trovata negli orari GTFS: navigazione senza annunci fermate');
  if(notes.length)toast(notes.join(' · '));
  showWizardStep(2);
- if(shiftRun.sim){setShiftClock(Turni.minutes(leg.dep));startDemo()}
+ if(shiftRun.sim){setShiftClock(Turni.minutes(leg.dep));if(journey?.part===1)shiftSimStartM=Math.max(0,journey.split-40);startDemo()}
  else startGPS();
 }
 // Terminus: the end of the GPX, reached after driving most of it (start and end
@@ -2205,6 +2215,8 @@ function shiftTrack(along,distance){
  const total=current.dists.at(-1)||0;
  if(!(total>0)||!Number.isFinite(along))return;
  shiftAlong=Math.max(shiftAlong,along);
+ // Where the next trip of the same journey begins (Noale on Padova → Noale → Treviso).
+ if(shiftRun.split!=null&&along>=shiftRun.split-30&&distance<60&&shiftAlong>=shiftRun.split-30){shiftSplitReached();return}
  if(along>=total-50&&distance<60&&shiftAlong>=Math.min(total*.5,total-200))shiftArrived();
 }
 // Terminus of the current trip. On iOS and Android the native navigation detects it
@@ -2514,7 +2526,7 @@ setInterval(renderDetourList,5*60000);
 // where the two GPX part, a sheet asks which one to follow (only with a reliable GPS fix on
 // the GPX). Navigation restarts on the other GPX from the current position.
 let navDemo=false,resumeSimPoint=null,switchPrompted=false,switchPromptTimer=null,currentAlt=null,lastNavPoint=null;const divergenceCache=new Map();
-function takeDemoStart(demo){const v=demo?demoStartM():0;resumeSimPoint=null;return v}
+function takeDemoStart(demo){const v=demo?demoStartM():0;resumeSimPoint=null;shiftSimStartM=null;return v}
 // Market detours from the shifts: normal GPX ↔ market GPX (same trip, same weekday when known).
 function marketPartner(routeId){
  if(!turniData?.days)return null;
@@ -2645,4 +2657,44 @@ function routeInfoText(route){
  if(!route)return '';
  const corsia=globalThis.Corsie?Corsie.label(route,ticketData):'';
  return [routeIndicator(route),corsia].filter(Boolean).join(' · ');
+}
+
+// ---- Corse unite (stesso mezzo, un solo GPX: Padova → Noale → Treviso) ----
+// turni.json "journey" (scripts/build_journeys.py): two back-to-back trips of a shift
+// navigated on the GPX that covers both. Used only when the GPX the shift resolved for
+// both trips are the ones the journey was built for.
+let shiftSimStartM=null;
+function shiftJourney(index,shift=currentShift()){
+ const legs=shift?.legs||[],j=legs[index]?.journey;if(!j?.pick?.length)return null;
+ const ai=j.part===0?index:index-1,bi=ai+1,a=legs[ai],b=legs[bi];
+ if(!a?.journey||!b?.journey||a.journey.part!==0||b.journey.part!==1)return null;
+ const ra=shiftPlan(a,shift).route,rb=shiftPlan(b,shift).route;
+ const hit=j.pick.find(p=>p[0]===ra&&p[1]===rb);if(!hit)return null;
+ const route=academy.find(r=>r.id===hit[2]);if(!route)return null;
+ return {route,split:hit[3],part:j.part,pause:j.pause||0,a:ai,b:bi};
+}
+// Stops of both trips (GTFS) as one trip on the journey GPX.
+function journeyTrip(shift,journey){
+ const a=shift.legs[journey.a],b=shift.legs[journey.b];
+ const ta=shiftGtfsTrip(a,shiftRoute(a,shift)),tb=shiftGtfsTrip(b,shiftRoute(b,shift));
+ if(!ta||!tb||!feed)return ta||tb||null;
+ const id='journey:'+ta.trip_id+'+'+tb.trip_id;
+ if(!feed.timesByTrip.has(id)){
+  const A=feed.timesByTrip.get(ta.trip_id)||[],B=feed.timesByTrip.get(tb.trip_id)||[];
+  const same=x=>A.length&&x?.stop&&A.at(-1).stop&&(x.stop.stop_id===A.at(-1).stop.stop_id||metres(x.stop,A.at(-1).stop)<60);
+  feed.timesByTrip.set(id,A.concat(B.filter((x,i)=>!(i===0&&same(x)))));
+ }
+ return {...ta,trip_id:id,trip_headsign:tb.trip_headsign||ta.trip_headsign};
+}
+// The bus reached the start of the next trip of the journey. No stop in the shift: the
+// trip changes on its own and navigation goes on. A stop: the usual terminus sheet.
+function shiftSplitReached(){
+ if(!shiftRun||shiftRun.split==null)return;
+ const shift=currentShift(),journey=shiftJourney(shiftRun.index,shift);
+ shiftRun.split=null;
+ if(!journey||journey.part!==0){saveShiftRun();return}
+ if(journey.pause>0){saveShiftRun();shiftArrived(nativeActive?4000:0);return}
+ shiftRun.done=journey.a;shiftRun.index=journey.b;shiftArrivedFor=null;saveShiftRun();
+ if(shiftRun.sim)setShiftClock(Turni.minutes(shift.legs[journey.b].dep));
+ refreshReadySummary();
 }

@@ -1,0 +1,95 @@
+"""Back-to-back trips on one GPX (P034 saturday: Padova → Noale 05:30, Noale → Treviso 06:04,
+same bus, no stop): one navigation on "Padova - Noale - Treviso", the shift moves to the
+Noale → Treviso trip on its own at Noale without stopping, the terminus sheet comes only at
+Treviso. A stop at the change (P408 weekday Este → Monselice + Monselice → Conselve, 8 min)
+opens the usual terminus sheet."""
+import importlib.util, pathlib, sys
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location('sv', ROOT / 'tests' / 'safari-voice-browser.py')
+sv = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sv)
+ENGINES = [a for a in sys.argv[1:] if not a.startswith('--')] or ['chromium', 'webkit']
+channel = 'chrome' if '--chrome' in sys.argv else None
+
+
+def open_shift(page, base, code):
+    page.fill('#shiftSearch', code)
+    page.press('#shiftSearch', 'Enter')
+    page.wait_for_selector('#shiftResult .shift-sim', timeout=20000)
+
+
+def run(engine):
+    server = sv.serve()
+    base = f'http://127.0.0.1:{server.server_address[1]}'
+    out = ROOT / 'build'
+    out.mkdir(exist_ok=True)
+    try:
+        with sync_playwright() as p:
+            browser = getattr(p, engine).launch(**({'channel': channel} if channel and engine == 'chromium' else {}))
+            page = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2).new_page()
+            page.clock.install(time='2026-12-05T05:00:00')   # Saturday
+
+            def route(request):
+                url = request.request.url
+                if url.startswith(base):
+                    return request.continue_()
+                if 'leaflet' in url and url.endswith('.js'):
+                    return request.fulfill(status=200, content_type='application/javascript', body=sv.LEAFLET_STUB)
+                return request.abort()
+            page.route('**/*', route)
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.goto(base + '/index.html')
+            page.wait_for_function("academy.length>0", timeout=30000)
+            open_shift(page, base, 'P034')
+            listing = page.inner_text('#shiftResult')
+            # Noale → Treviso has two GPX (with or without Hub Madonnina): until one is chosen
+            # the journey cannot be built, and the list says so.
+            assert 'Scegli il GPX della corsa delle 06:04' in listing, listing
+            page.evaluate("(()=>{const s=currentShift()||shiftShown;for(const l of s.legs)if(l.desc==='NOALE - TREVISO')shiftChoices[Turni.tripKey(l)]=516;saveShiftChoices();renderShift()})()")
+            listing = page.inner_text('#shiftResult')
+            assert 'Prosegue senza fermarsi con la corsa successiva' in listing, listing
+            page.screenshot(path=str(out / f'journey-list-{engine}.png'), full_page=True)
+            page.evaluate("setShiftSimSpeed(10)")
+            page.click('.shift-sim')
+            page.wait_for_function("!!simulation&&shiftRun&&shiftRun.split!=null", timeout=20000)
+            first = page.evaluate("({route:current.academy.id,index:shiftRun.index,split:shiftRun.split,dep:currentShift().legs[shiftRun.index].dep,total:current.dists.at(-1)})")
+            assert first['route'] in (516, 517) and first['dep'] == '05:30', first
+            assert 20000 < first['split'] < first['total'] - 10000, first
+            # Jump close to Noale: the trip changes on its own, navigation goes on.
+            page.evaluate("simIndex=shiftRun.split-200")
+            page.wait_for_function("currentShift().legs[shiftRun.index].dep==='06:04'", timeout=20000)
+            assert page.evaluate("!!simulation&&current.academy.id") == first['route']
+            assert page.is_hidden('#shiftSheet')
+            # Treviso: the terminus sheet for the Noale → Treviso trip.
+            page.evaluate("simIndex=current.dists.at(-1)-150")
+            page.wait_for_function("!document.getElementById('shiftSheet').hidden", timeout=20000)
+            assert page.evaluate("shiftRun.done") == page.evaluate("shiftRun.index")
+            page.screenshot(path=str(out / f'journey-terminus-{engine}.png'))
+            page.evaluate("endShift();showWizardStep(0)")
+            # A stop at the change of trip: the usual terminus sheet at the intermediate place.
+            page.clock.set_system_time('2026-12-02T13:00:00')  # Wednesday
+            page.evaluate("fillShiftDays&&fillShiftDays()")
+            # Any weekday shift whose journey resolves and has a stop at the change of trip.
+            code = page.evaluate("""(()=>{for(const [c,s] of Object.entries(turniData.days.weekday.shifts)){const sh={...s,code:c,day:'weekday'};
+               for(let i=0;i<s.legs.length;i++){const j=s.legs[i].journey;if(j&&j.part===0&&j.pause>0&&shiftJourney(i,sh))return c}}return null})()""")
+            assert code, 'no weekday journey with a stop'
+            open_shift(page, base, code)
+            idx = page.evaluate("""(()=>{const s=currentShift()||shiftShown;return s.legs.findIndex((l,i)=>l.journey&&l.journey.part===0&&l.journey.pause>0&&shiftJourney(i,s))})()""")
+            page.evaluate(f"(()=>{{const s=currentShift()||shiftShown;shiftRun={{code:s.code,day:s.day,date:s.date,index:{idx},sim:true}};startShiftLeg({idx})}})()")
+            page.wait_for_function("!!simulation&&shiftRun.split!=null&&shiftRun.splitPause", timeout=20000)
+            page.evaluate("simIndex=shiftRun.split-150")
+            page.wait_for_function("!document.getElementById('shiftSheet').hidden", timeout=20000)
+            assert page.evaluate("shiftRun.done") == idx
+            print('pause at the change of trip:', code, idx)
+            assert not errors, errors
+            browser.close()
+    finally:
+        server.shutdown()
+    print('Journey checks passed on', engine)
+
+
+for engine in ENGINES:
+    run(engine)

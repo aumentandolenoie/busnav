@@ -199,6 +199,12 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     /// Shift mode: detect the terminus here, so it works with the screen locked too.
     var detectTerminus = false
     var onArrived: (() -> Void)?
+    /// Back-to-back trips on one GPX: where the next trip begins (metres). With a stop in
+    /// the shift it is handled like a terminus, otherwise onSplit changes trip silently.
+    var splitAtM: Double?
+    var splitIsTerminus = false
+    var onSplit: (() -> Void)?
+    private var splitDone = false
     /// Detour ↔ normal GPX: where the two part (metres). Asked once, about 700 m before,
     /// only with a fix matched on the GPX.
     var alternativePromptAt: Double?
@@ -246,7 +252,7 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     func start(route: NativeRoute, voiceEnabled: Bool, turnsEnabled: Bool, simulated: Bool = false, simulationSpeed: Double = 1, simulationStart: Double = 0) {
         stop()
         isSimulating = simulated
-        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false
+        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false; splitDone = false
         self.route = route
         self.voiceEnabled = voiceEnabled
         self.turnsEnabled = turnsEnabled
@@ -418,6 +424,17 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
             alternativeAsked = true
             if voiceEnabled, let text = alternativeVoice { _ = enqueueCue("alternative") { _ in text } }
             onAlternativePrompt?()
+        }
+        if detectTerminus, let split = splitAtM, !splitDone, along >= split - 30, hit.distance < 60, maxAlong >= split - 30 {
+            splitDone = true
+            if splitIsTerminus {
+                if voiceEnabled {
+                    _ = enqueueCue("terminus") { _ in "Capolinea raggiunto. Scegli se avviare la prossima corsa o andare in pausa." }
+                }
+                onArrived?()
+            } else {
+                onSplit?()
+            }
         }
         // End of the GPX reached after driving most of it (start and end of a circular
         // line are the same place): announce it and tell the shift.

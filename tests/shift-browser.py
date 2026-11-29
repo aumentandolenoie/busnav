@@ -61,6 +61,9 @@ def run(engine):
               feed={routes:[route],routesById:new Map([['R1',route]]),tripsByRoute:new Map([['R1',[{trip_id:'T1',route_id:'R1',trip_headsign:'PADOVA - MONSELICE - ESTE'}]]]),
                 timesByTrip:new Map([['T1',times]]),stopsById:new Map(),shapesById:new Map(),calendar:[],calendarDates:[]};
             })()""")
+            # Terminus, pause and next trip of separate trips: back-to-back trips on one GPX
+            # (turni.json "journey") are checked in tests/journey-browser.py.
+            page.evaluate("for(const s of [shiftShown,currentShift(),...Object.values(turniData.days).flatMap(d=>Object.values(d.shifts))])for(const l of s?.legs||[])delete l.journey")
             page.click('.shift-start')
             page.wait_for_function("current&&current.academy&&shiftRun&&current.academy.id===shiftRun.routeId", timeout=20000)
             assert page.evaluate("current.stops.length") == 12 and page.evaluate("current.reliable"), 'stops of the shift trip associated'

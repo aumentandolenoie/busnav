@@ -1,0 +1,2910 @@
+[
+ {
+  "day": "weekday",
+  "shift": "P005",
+  "a": "12:10 E060V PADOVA - NOALE",
+  "b": "12:56 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P005",
+  "a": "13:50 E060Z TREVISO - NOALE",
+  "b": "14:31 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P010",
+  "a": "14:00 E005Z PADOVA - PIOVE S.",
+  "b": "14:43 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P010",
+  "a": "15:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "16:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P028",
+  "a": "17:50 E060V PADOVA - NOALE",
+  "b": "18:38 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P028",
+  "a": "19:50 E060Z TREVISO - NOALE",
+  "b": "20:26 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P041",
+  "a": "13:30 E005Z PADOVA - PIOVE S.",
+  "b": "14:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P041",
+  "a": "15:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "15:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P041",
+  "a": "18:00 E005Z PADOVA - PIOVE S.",
+  "b": "18:45 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P041",
+  "a": "19:40 E005V SOTTOMARINA - PIOVE S.",
+  "b": "20:22 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P044",
+  "a": "17:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "18:31 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P044",
+  "a": "19:15 E013Z MONTAGNANA - ESTE",
+  "b": "19:41 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P045",
+  "a": "06:41 E060Z SCORZE' - NOALE",
+  "b": "06:49 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "510 1026 | Scorzè - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P045",
+  "a": "15:40 E060V PADOVA - NOALE",
+  "b": "16:26 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P045",
+  "a": "17:30 E060Z TREVISO - NOALE",
+  "b": "18:19 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P049",
+  "a": "17:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "19:01 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P049",
+  "a": "19:45 E013Z MONTAGNANA - ESTE",
+  "b": "20:11 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P051",
+  "a": "17:10 E060V PADOVA - NOALE",
+  "b": "17:58 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P051",
+  "a": "19:15 E060Z TREVISO - NOALE",
+  "b": "19:53 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P057",
+  "a": "09:05 E013Z MONTAGNANA - ESTE",
+  "b": "09:31 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P064",
+  "a": "05:30 E060V PADOVA - NOALE",
+  "b": "06:04 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P064",
+  "a": "07:00 E060Z TREVISO - NOALE",
+  "b": "07:44 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P071",
+  "a": "18:40 E060V PADOVA - NOALE",
+  "b": "19:28 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P071",
+  "a": "20:15 E060Z TREVISO - NOALE",
+  "b": "20:51 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P076",
+  "a": "05:50 E060V PADOVA - NOALE",
+  "b": "06:29 E060Z NOALE - TREVISO via HUB Madonnina",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P076",
+  "a": "07:25 E060Z TREVISO - NOALE",
+  "b": "08:19 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P080",
+  "a": "13:10 E060V PADOVA - NOALE",
+  "b": "13:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P080",
+  "a": "14:50 E060Z TREVISO - NOALE",
+  "b": "15:28 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P081",
+  "a": "06:35 E013V PADOVA - MONSELICE - ESTE",
+  "b": "07:36 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P081",
+  "a": "08:35 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "09:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P084",
+  "a": "16:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "17:24 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P084",
+  "a": "18:40 E013Z MONTAGNANA - ESTE",
+  "b": "19:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P085",
+  "a": "06:10 E013V PADOVA - MONSELICE - ESTE",
+  "b": "06:59 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P085",
+  "a": "08:00 E013Z MONTAGNANA - ESTE",
+  "b": "08:26 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P086",
+  "a": "16:30 E005Z PADOVA - PIOVE S.",
+  "b": "17:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P086",
+  "a": "18:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "18:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P090",
+  "a": "06:10 E060V PADOVA - NOALE",
+  "b": "06:49 E060Z NOALE - TREVISO via HUB Madonnina",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P090",
+  "a": "08:10 E060Z TREVISO - NOALE",
+  "b": "08:59 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P090",
+  "a": "11:30 E005Z PADOVA - PIOVE S.",
+  "b": "12:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P090",
+  "a": "13:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "13:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P092",
+  "a": "12:40 E060V PADOVA - NOALE",
+  "b": "13:26 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P092",
+  "a": "14:10 E060Z TREVISO - NOALE",
+  "b": "14:48 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P092",
+  "a": "17:30 E005Z PADOVA - PIOVE S.",
+  "b": "18:15 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P092",
+  "a": "19:10 E005V SOTTOMARINA - PIOVE S.",
+  "b": "19:52 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P119",
+  "a": "06:42 E034 ANGUILLARA - OLMO - PERNUMIA - MONSELICE",
+  "b": "07:20 E013V MONSELICE - ESTE",
+  "pause": 2,
+  "gpx": [
+   "335 1185 | Anguillara - Olmo - Pernumia - Monselice - Este",
+   "336 1185 | Anguillara - Olmo - Pernumia - Monselice - Este"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P221",
+  "a": "08:30 E005Z PADOVA - PIOVE S.",
+  "b": "09:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P221",
+  "a": "10:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "10:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P251",
+  "a": "14:10 E013V PADOVA - MONSELICE - ESTE",
+  "b": "15:09 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P251",
+  "a": "16:00 E013Z MONTAGNANA - ESTE",
+  "b": "16:26 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P291",
+  "a": "09:00 E005Z PADOVA - PIOVE S.",
+  "b": "09:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P291",
+  "a": "10:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "11:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P293",
+  "a": "07:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "08:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P293",
+  "a": "09:40 E013Z MONTAGNANA - ESTE",
+  "b": "10:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P307",
+  "a": "06:15 E066 ROTTANOVA - PIOVE DI SACCO",
+  "b": "06:50 E066 PIOVE DI SACCO - Z.I. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "582 544 | Rottanova - Piove Di Sacco - Z.I. - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P310",
+  "a": "08:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "09:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P310",
+  "a": "10:40 E013Z MONTAGNANA - ESTE",
+  "b": "11:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P337",
+  "a": "13:25 E005Z PADOVA - PIOVE S.",
+  "b": "14:06 E001 PIOVE S - CANDIANA - ROTTANOVA",
+  "pause": 3,
+  "gpx": [
+   "10 703 | Padova - Piove Di Sacco - Candiana - Rottanova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P355",
+  "a": "10:30 E005Z PADOVA - PIOVE S.",
+  "b": "11:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P355",
+  "a": "12:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "12:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P357",
+  "a": "09:30 E005Z PADOVA - PIOVE S.",
+  "b": "10:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P357",
+  "a": "11:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "11:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P365",
+  "a": "15:30 E005Z PADOVA - PIOVE S.",
+  "b": "16:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P365",
+  "a": "17:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "17:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P408",
+  "a": "13:25 E034 ESTE - MONSELICE",
+  "b": "13:45 E034 MONSELICE - PERNUMIA - CONSELVE",
+  "pause": 8,
+  "gpx": [
+   "340 1196 | Este - Schiavonia - Monselice - FS - Pernumia - Conselve",
+   "342 1291 | Este - Schiavonia - Monselice - Pernumia - Conselve"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P409",
+  "a": "07:40 E013Z MONTAGNANA - ESTE",
+  "b": "08:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P409",
+  "a": "10:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "11:49 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P439",
+  "a": "07:00 E008 ESTE - BADIA P.",
+  "b": "07:35 E008 BADIA - BADIA ISTITUTI",
+  "pause": 0,
+  "gpx": [
+   "89 862 | Este - Badia Polesine - Badia Polesine Ist."
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P455",
+  "a": "13:50 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "14:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P455",
+  "a": "17:00 E005Z PADOVA - PIOVE S.",
+  "b": "17:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P455",
+  "a": "18:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "19:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P455",
+  "a": "20:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "21:19 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P456",
+  "a": "12:50 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "13:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P456",
+  "a": "18:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "19:56 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P457",
+  "a": "06:57 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "07:36 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 8,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P457",
+  "a": "13:50 E013V PADOVA - MONSELICE - ESTE",
+  "b": "14:56 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P458",
+  "a": "05:55 E013Z MONTAGNANA - ESTE",
+  "b": "06:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P458",
+  "a": "12:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "13:24 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P459",
+  "a": "06:35 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "07:06 E013V ESTE - PADOVA VIA RIVIERE",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P459",
+  "a": "18:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "19:31 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P460",
+  "a": "13:25 E013Z MONTAGNA -IST. SACCHIERI - ESTE",
+  "b": "13:54 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P460",
+  "a": "19:40 E013V PADOVA - MONSELICE - ESTE",
+  "b": "20:34 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P461",
+  "a": "14:55 E013Z MONTAGNANA - ESTE",
+  "b": "15:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P461",
+  "a": "16:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "18:03 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P462",
+  "a": "05:30 E013Z MONTAGNANA - ESTE",
+  "b": "05:56 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P462",
+  "a": "11:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "12:49 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P463",
+  "a": "06:15 E013Z MONTAGNANA - ESTE",
+  "b": "06:46 E013V ESTE - PADOVA VIA RIVIERE",
+  "pause": 5,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P463",
+  "a": "13:10 E013V PADOVA - MONSELICE - ESTE",
+  "b": "14:09 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P520",
+  "a": "15:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "16:28 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P520",
+  "a": "17:10 E013Z MONTAGNANA - ESTE",
+  "b": "17:36 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P566",
+  "a": "15:00 E005Z PADOVA - PIOVE S.",
+  "b": "15:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P566",
+  "a": "16:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "17:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P568",
+  "a": "17:25 E013V ESTE - MONSELICE",
+  "b": "17:40 E034 MONSELICE - PERNUMIA - V. CRISTO - AGNA",
+  "pause": 3,
+  "gpx": [
+   "323 858 | Este - Monselice - Pernumia - Via Cristo - Agna"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P586",
+  "a": "16:00 E005Z PADOVA - PIOVE S.",
+  "b": "16:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P586",
+  "a": "17:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "18:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P590",
+  "a": "07:00 E060V PADOVA - NOALE",
+  "b": "07:42 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P590",
+  "a": "08:40 E060Z TREVISO - NOALE",
+  "b": "09:29 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P620",
+  "a": "14:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "15:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P620",
+  "a": "20:40 E005Z PADOVA - PIOVE S.",
+  "b": "21:15 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P621",
+  "a": "06:10 E005V SOTTOMARINA - PIOVE S.",
+  "b": "06:52 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P621",
+  "a": "08:00 E005Z PADOVA - PIOVE S.",
+  "b": "08:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P621",
+  "a": "09:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "10:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P621",
+  "a": "12:45 E005Z PADOVA - PIOVE S.",
+  "b": "13:23 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P624",
+  "a": "13:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "14:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P624",
+  "a": "19:40 E005Z PADOVA - PIOVE S.",
+  "b": "20:18 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P625",
+  "a": "06:55 E005V SOTTOMARINA - PIOVE S.",
+  "b": "07:37 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P625",
+  "a": "18:30 E005Z PADOVA - PIOVE S.",
+  "b": "19:15 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P626",
+  "a": "05:55 E005V SOTTOMARINA - PIOVE S.",
+  "b": "06:35 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P626",
+  "a": "07:30 E005Z PADOVA - PIOVE S.",
+  "b": "08:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P626",
+  "a": "09:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "09:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P627",
+  "a": "05:00 E005V SOTTOMARINA - PIOVE S.",
+  "b": "05:40 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P627",
+  "a": "06:30 E005Z PADOVA - PIOVE S.",
+  "b": "07:05 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P627",
+  "a": "08:00 E005V SOTTOMARINA - PIOVE S.",
+  "b": "08:42 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P628",
+  "a": "14:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "14:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P628",
+  "a": "20:10 E005Z PADOVA - PIOVE S.",
+  "b": "20:48 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P629",
+  "a": "07:25 E005V SOTTOMARINA - PIOVE S.",
+  "b": "08:07 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P629",
+  "a": "19:00 E005Z PADOVA - PIOVE S.",
+  "b": "19:45 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P630",
+  "a": "06:40 E005V SOTTOMARINA - PIOVE S.",
+  "b": "07:22 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P630",
+  "a": "10:00 E005Z PADOVA - PIOVE S.",
+  "b": "10:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P630",
+  "a": "11:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "12:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P631",
+  "a": "05:30 E005V SOTTOMARINA - PIOVE S.",
+  "b": "06:10 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P631",
+  "a": "07:00 E005Z PADOVA - PIOVE S.",
+  "b": "07:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P631",
+  "a": "08:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "09:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P632",
+  "a": "06:25 E005V SOTTOMARINA - PIOVE S.",
+  "b": "07:07 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P632",
+  "a": "13:00 E005Z PADOVA - PIOVE S.",
+  "b": "13:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P634",
+  "a": "12:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "13:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P634",
+  "a": "17:45 E005Z PADOVA - PIOVE S.",
+  "b": "18:30 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P651",
+  "a": "09:10 E060V PADOVA - NOALE",
+  "b": "09:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P651",
+  "a": "10:40 E060Z TREVISO - NOALE",
+  "b": "11:21 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P686",
+  "a": "14:30 E005Z PADOVA - PIOVE S.",
+  "b": "15:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P686",
+  "a": "16:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "16:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P689",
+  "a": "10:10 E060V PADOVA - NOALE",
+  "b": "10:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P689",
+  "a": "11:40 E060Z TREVISO - NOALE",
+  "b": "12:21 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "P690",
+  "a": "11:10 E017 PADOVA - M.MERLO - VO' - NOVENTA V.",
+  "b": "12:36 E017 NOVENTA V. - VO'",
+  "pause": 5,
+  "gpx": [
+   "150 466 | Padova - Montemerlo - Vo’ - Noventa V."
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P001",
+  "a": "06:40 E013V PADOVA - MONSELICE - ESTE",
+  "b": "07:34 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P001",
+  "a": "08:35 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "09:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P009",
+  "a": "09:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "10:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P009",
+  "a": "11:30 E013Z MONTAGNANA - ESTE",
+  "b": "11:56 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P013",
+  "a": "11:00 E005Z PADOVA - PIOVE S.",
+  "b": "11:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P013",
+  "a": "12:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "13:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P018",
+  "a": "12:40 E060V PADOVA - NOALE",
+  "b": "13:22 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P018",
+  "a": "14:10 E060Z TREVISO - NOALE",
+  "b": "14:48 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P020",
+  "a": "06:10 E060V PADOVA - NOALE",
+  "b": "06:44 E060Z NOALE - TREVISO via HUB Madonnina",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P020",
+  "a": "08:10 E060Z TREVISO - NOALE",
+  "b": "08:48 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P023",
+  "a": "17:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "18:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P023",
+  "a": "19:45 E013Z MONTAGNANA - ESTE",
+  "b": "20:11 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P026",
+  "a": "05:50 E060V PADOVA - NOALE",
+  "b": "06:24 E060Z NOALE - TREVISO via HUB Madonnina",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P026",
+  "a": "07:25 E060Z TREVISO - NOALE",
+  "b": "08:03 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P034",
+  "a": "05:30 E060V PADOVA - NOALE",
+  "b": "06:04 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P034",
+  "a": "07:00 E060Z TREVISO - NOALE",
+  "b": "07:38 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P034",
+  "a": "12:10 E060V PADOVA - NOALE",
+  "b": "12:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P034",
+  "a": "13:50 E060Z TREVISO - NOALE",
+  "b": "14:28 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P039",
+  "a": "18:40 E060V PADOVA - NOALE",
+  "b": "19:22 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P039",
+  "a": "20:15 E060Z TREVISO - NOALE",
+  "b": "20:51 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P052",
+  "a": "06:10 E013V PADOVA - MONSELICE - ESTE",
+  "b": "06:59 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P052",
+  "a": "08:00 E013Z MONTAGNANA - ESTE",
+  "b": "08:26 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P052",
+  "a": "11:30 E005Z PADOVA - PIOVE S.",
+  "b": "12:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P052",
+  "a": "13:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "13:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P053",
+  "a": "13:30 E005Z PADOVA - PIOVE S.",
+  "b": "14:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P053",
+  "a": "15:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "15:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P053",
+  "a": "18:00 E005Z PADOVA - PIOVE S.",
+  "b": "18:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P053",
+  "a": "19:40 E005V SOTTOMARINA - PIOVE S.",
+  "b": "20:22 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P055",
+  "a": "16:30 E005Z PADOVA - PIOVE S.",
+  "b": "17:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P055",
+  "a": "18:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "18:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P059",
+  "a": "14:00 E005Z PADOVA - PIOVE S.",
+  "b": "14:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P059",
+  "a": "15:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "16:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P061",
+  "a": "17:50 E060V PADOVA - NOALE",
+  "b": "18:32 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P061",
+  "a": "19:50 E060Z TREVISO - NOALE",
+  "b": "20:26 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P066",
+  "a": "13:10 E060V PADOVA - NOALE",
+  "b": "13:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P066",
+  "a": "14:50 E060Z TREVISO - NOALE",
+  "b": "15:28 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P066",
+  "a": "17:30 E005Z PADOVA - PIOVE S.",
+  "b": "18:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P066",
+  "a": "19:10 E005V SOTTOMARINA - PIOVE S.",
+  "b": "19:52 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P071",
+  "a": "17:10 E060V PADOVA - NOALE",
+  "b": "17:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P071",
+  "a": "19:15 E060Z TREVISO - NOALE",
+  "b": "19:53 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P074",
+  "a": "09:05 E013Z MONTAGNANA - ESTE",
+  "b": "09:31 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P146",
+  "a": "14:30 E005Z PADOVA - PIOVE S.",
+  "b": "15:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P146",
+  "a": "16:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "16:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P147",
+  "a": "06:42 E034 ANGUILLARA - OLMO - PERNUMIA - MONSELICE",
+  "b": "07:20 E013V MONSELICE - ESTE",
+  "pause": 2,
+  "gpx": [
+   "335 1185 | Anguillara - Olmo - Pernumia - Monselice - Este",
+   "336 1185 | Anguillara - Olmo - Pernumia - Monselice - Este"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P150",
+  "a": "14:10 E013V PADOVA - MONSELICE - ESTE",
+  "b": "15:04 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P150",
+  "a": "16:00 E013Z MONTAGNANA - ESTE",
+  "b": "16:26 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P191",
+  "a": "14:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "15:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P191",
+  "a": "16:40 E013Z MONTAGNANA - ESTE",
+  "b": "17:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P192",
+  "a": "09:00 E005Z PADOVA - PIOVE S.",
+  "b": "09:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P192",
+  "a": "10:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "11:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P221",
+  "a": "09:30 E005Z PADOVA - PIOVE S.",
+  "b": "10:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P221",
+  "a": "11:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "11:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P224",
+  "a": "17:00 E005Z PADOVA - PIOVE S.",
+  "b": "17:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P224",
+  "a": "18:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "19:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P293",
+  "a": "07:30 E005Z PADOVA - PIOVE S.",
+  "b": "08:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P293",
+  "a": "09:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "09:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P303",
+  "a": "07:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "08:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P303",
+  "a": "09:40 E013Z MONTAGNANA - ESTE",
+  "b": "10:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P310",
+  "a": "10:00 E005Z PADOVA - PIOVE S.",
+  "b": "10:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P310",
+  "a": "11:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "12:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P336",
+  "a": "11:50 E005Z PADOVA - PIOVE S.",
+  "b": "12:40 E001 PIOVE S - CANDIANA - ROTTANOVA",
+  "pause": 12,
+  "gpx": [
+   "10 703 | Padova - Piove Di Sacco - Candiana - Rottanova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P354",
+  "a": "10:30 E005Z PADOVA - PIOVE S.",
+  "b": "11:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P354",
+  "a": "12:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "12:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P355",
+  "a": "08:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "09:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P355",
+  "a": "10:40 E013Z MONTAGNANA - ESTE",
+  "b": "11:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P356",
+  "a": "11:10 E017 PADOVA - M.MERLO - VO' - NOVENTA V.",
+  "b": "12:36 E017 NOVENTA V. - VO'",
+  "pause": 5,
+  "gpx": [
+   "150 466 | Padova - Montemerlo - Vo’ - Noventa V."
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P396",
+  "a": "07:40 E013Z MONTAGNANA - ESTE",
+  "b": "08:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P396",
+  "a": "10:10 E060V PADOVA - NOALE",
+  "b": "10:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P396",
+  "a": "11:40 E060Z TREVISO - NOALE",
+  "b": "12:18 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P397",
+  "a": "13:25 E034 CONSELVE - PERNUMIA - MONSELICE",
+  "b": "13:42 E013V MONSELICE - ESTE",
+  "pause": 0,
+  "gpx": [
+   "329 1045 | Conselve - Pernumia - Monselice - Este"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P403",
+  "a": "13:25 E034 ESTE - MONSELICE",
+  "b": "13:45 E034 MONSELICE - PERNUMIA - CONSELVE",
+  "pause": 8,
+  "gpx": [
+   "340 1196 | Este - Schiavonia - Monselice - FS - Pernumia - Conselve",
+   "342 1291 | Este - Schiavonia - Monselice - Pernumia - Conselve"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P408",
+  "a": "10:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "11:49 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P435",
+  "a": "07:00 E008 ESTE - BADIA P.",
+  "b": "07:35 E008 BADIA - BADIA ISTITUTI",
+  "pause": 0,
+  "gpx": [
+   "89 862 | Este - Badia Polesine - Badia Polesine Ist."
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P455",
+  "a": "13:50 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "14:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P455",
+  "a": "16:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "17:19 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P455",
+  "a": "18:40 E013Z MONTAGNANA - ESTE",
+  "b": "19:06 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P455",
+  "a": "20:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "21:19 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P456",
+  "a": "12:50 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "13:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P456",
+  "a": "18:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "19:49 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P457",
+  "a": "06:15 E013Z MONTAGNANA - ESTE",
+  "b": "06:46 E013V ESTE - PADOVA VIA RIVIERE",
+  "pause": 5,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P457",
+  "a": "13:10 E013V PADOVA - MONSELICE - ESTE",
+  "b": "14:04 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P458",
+  "a": "05:55 E013Z MONTAGNANA - ESTE",
+  "b": "06:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P458",
+  "a": "12:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "13:24 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P459",
+  "a": "06:35 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "07:06 E013V ESTE - PADOVA VIA RIVIERE",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P459",
+  "a": "18:25 E013V PADOVA - MONSELICE - ESTE",
+  "b": "19:19 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P460",
+  "a": "13:25 E013Z MONTAGNA -IST. SACCHIERI - ESTE",
+  "b": "13:54 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P460",
+  "a": "16:00 E005Z PADOVA - PIOVE S.",
+  "b": "16:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P460",
+  "a": "17:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "18:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P460",
+  "a": "19:40 E013V PADOVA - MONSELICE - ESTE",
+  "b": "20:34 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P461",
+  "a": "14:55 E013Z MONTAGNANA - ESTE",
+  "b": "15:21 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P461",
+  "a": "16:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "17:49 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P462",
+  "a": "05:30 E013Z MONTAGNANA - ESTE",
+  "b": "05:56 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P462",
+  "a": "11:55 E013V PADOVA - MONSELICE - ESTE",
+  "b": "12:49 E013Z ESTE - MEGLIADINO S.F. - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "116 429 | Padova - Monselice - Este - Megliadino S.F. - Montagnana",
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P463",
+  "a": "07:00 E013Z MONTAGNANA - MEGLIADINO S.F. - ESTE",
+  "b": "07:36 E013V ESTE - MONSELICE - PADOVA",
+  "pause": 5,
+  "gpx": [
+   "123 1026 | Montagnana - Este - Monselice - Padova",
+   "124 1026 | Montagnana - Megliadino S.F. - Este - Monselice - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P463",
+  "a": "13:50 E013V PADOVA - MONSELICE - ESTE",
+  "b": "14:44 E013Z ESTE - MONTAGNANA",
+  "pause": 0,
+  "gpx": [
+   "118 436 | Padova - Monselice - Este - Montagnana"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P516",
+  "a": "06:20 E074 PADOVA-VILLAFRANCA-PIAZZOLA",
+  "b": "07:01 E074 PIAZZOLA-CARMIGNANO-TERM.CITT.-CITTADELLA P.TA TREVISO",
+  "pause": 0,
+  "gpx": [
+   "614 263 | Padaova - Piazzola - Carmignano - Cittadella"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P538",
+  "a": "09:10 E060V PADOVA - NOALE",
+  "b": "09:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P538",
+  "a": "10:40 E060Z TREVISO - NOALE",
+  "b": "11:18 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P567",
+  "a": "07:04 E033 TRIBANO - MONSELICE",
+  "b": "07:25 E013V MONSELICE - ESTE",
+  "pause": 3,
+  "gpx": [
+   "288 341 | Tribano - Este via Monselice Mare"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P572",
+  "a": "15:00 E005Z PADOVA - PIOVE S.",
+  "b": "15:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P572",
+  "a": "16:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "17:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P590",
+  "a": "07:00 E060V PADOVA - NOALE",
+  "b": "07:42 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P590",
+  "a": "08:40 E060Z TREVISO - NOALE",
+  "b": "09:18 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P594",
+  "a": "14:10 E060V PADOVA - NOALE",
+  "b": "14:52 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P594",
+  "a": "16:40 E060Z TREVISO - NOALE",
+  "b": "17:18 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P621",
+  "a": "13:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "14:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P621",
+  "a": "19:40 E005Z PADOVA - PIOVE S.",
+  "b": "20:18 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P622",
+  "a": "14:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "15:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P622",
+  "a": "20:40 E005Z PADOVA - PIOVE S.",
+  "b": "21:15 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P623",
+  "a": "06:25 E005V SOTTOMARINA - PIOVE S.",
+  "b": "07:07 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P623",
+  "a": "08:00 E005Z PADOVA - PIOVE S.",
+  "b": "08:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P623",
+  "a": "09:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "10:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P623",
+  "a": "13:00 E005Z PADOVA - PIOVE S.",
+  "b": "13:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P624",
+  "a": "12:45 E005Z PADOVA - PIOVE S.",
+  "b": "13:23 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P625",
+  "a": "06:55 E005V SOTTOMARINA - PIOVE S.",
+  "b": "07:37 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P625",
+  "a": "18:30 E005Z PADOVA - PIOVE S.",
+  "b": "19:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P626",
+  "a": "05:55 E005V SOTTOMARINA - PIOVE S.",
+  "b": "06:35 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P627",
+  "a": "05:00 E005V SOTTOMARINA - PIOVE S.",
+  "b": "05:40 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P627",
+  "a": "06:30 E005Z PADOVA - PIOVE S.",
+  "b": "07:05 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P627",
+  "a": "08:00 E005V SOTTOMARINA - PIOVE S.",
+  "b": "08:42 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P628",
+  "a": "14:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "14:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P628",
+  "a": "20:10 E005Z PADOVA - PIOVE S.",
+  "b": "20:48 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P629",
+  "a": "07:25 E005V SOTTOMARINA - PIOVE S.",
+  "b": "08:07 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P629",
+  "a": "19:00 E005Z PADOVA - PIOVE S.",
+  "b": "19:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P631",
+  "a": "05:30 E005V SOTTOMARINA - PIOVE S.",
+  "b": "06:10 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P631",
+  "a": "07:00 E005Z PADOVA - PIOVE S.",
+  "b": "07:38 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P631",
+  "a": "08:35 E005V SOTTOMARINA - PIOVE S.",
+  "b": "09:17 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P632",
+  "a": "06:10 E005V SOTTOMARINA - PIOVE S.",
+  "b": "06:52 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P650",
+  "a": "15:30 E005Z PADOVA - PIOVE S.",
+  "b": "16:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P650",
+  "a": "17:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "17:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P682",
+  "a": "15:40 E060V PADOVA - NOALE",
+  "b": "16:22 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P682",
+  "a": "17:30 E060Z TREVISO - NOALE",
+  "b": "18:08 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P689",
+  "a": "08:30 E005Z PADOVA - PIOVE S.",
+  "b": "09:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "P689",
+  "a": "10:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "10:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P004",
+  "a": "06:30 E005Z PADOVA - PIOVE S.",
+  "b": "07:05 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P004",
+  "a": "08:00 E005V SOTTOMARINA - PIOVE S.",
+  "b": "08:42 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P040",
+  "a": "11:30 E005Z PADOVA - PIOVE S.",
+  "b": "12:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P040",
+  "a": "13:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "13:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P043",
+  "a": "07:00 E060V PADOVA - NOALE",
+  "b": "07:39 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P043",
+  "a": "08:40 E060Z TREVISO - NOALE",
+  "b": "09:16 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P059",
+  "a": "13:10 E060V PADOVA - NOALE",
+  "b": "13:49 E060Z NOALE - TREVISO",
+  "pause": 0,
+  "gpx": [
+   "516 1344 | Padova - Noale - Treviso",
+   "517 1344 | Padova - Noale - Treviso via Hub “La Madonnina”"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P059",
+  "a": "14:30 E060Z TREVISO - NOALE",
+  "b": "15:06 E060V NOALE - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "515 1326 | Treviso - Noale - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P059",
+  "a": "17:30 E005Z PADOVA - PIOVE S.",
+  "b": "18:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P059",
+  "a": "19:10 E005V SOTTOMARINA - PIOVE S.",
+  "b": "19:52 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P620",
+  "a": "15:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "15:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P620",
+  "a": "20:40 E005Z PADOVA - PIOVE S.",
+  "b": "21:15 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P621",
+  "a": "06:55 E005V SOTTOMARINA - PIOVE S.",
+  "b": "07:37 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P621",
+  "a": "09:30 E005Z PADOVA - PIOVE S.",
+  "b": "10:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P621",
+  "a": "11:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "11:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P622",
+  "a": "14:05 E005V SOTTOMARINA - PIOVE S.",
+  "b": "14:47 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P622",
+  "a": "19:30 E005Z PADOVA - PIOVE S.",
+  "b": "20:08 E005V PIOVE S. - SOTTOMARINA",
+  "pause": 0,
+  "gpx": [
+   "58 1054 | Padova - Sottomarina"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "P623",
+  "a": "05:30 E005V SOTTOMARINA - PIOVE S.",
+  "b": "06:10 E005Z PIOVE S. - PADOVA",
+  "pause": 0,
+  "gpx": [
+   "57 1026 | Sottomarina - Padova"
+  ]
+ }
+]

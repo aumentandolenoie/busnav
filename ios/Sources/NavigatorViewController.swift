@@ -44,6 +44,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         ])
         navigation.onLocation = { [weak self] fix in self?.deliverLocation(fix) }
         navigation.onArrived = { [weak self] in self?.deliverArrival() }
+        navigation.onSplit = { [weak self] in self?.deliverSplit() }
         navigation.onStatus = { [weak self] message in self?.deliverStatus(message); self?.drive?.message(message) }
         navigation.onProgress = { [weak self] along, deviation, stop, reliable in
             self?.drive?.update(along: along, deviation: deviation, stop: stop, reliable: reliable)
@@ -66,6 +67,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         refreshVoiceCatalog()
         if let lastLocation { deliverLocation(lastLocation) }
         // Terminus reached while the phone was locked: the shift sheet opens now.
+        if pendingSplit { pendingSplit = false; deliver(event: "split", data: [:]) }
         if pendingArrival { pendingArrival = false; deliver(event: "arrived", data: [:]) }
         // Recheck published IPA updates after a return from the background.
         // The JS side throttles network requests to once per 10 minutes.
@@ -97,7 +99,9 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             let simulationSpeed = min(10, max(1, body["demoSpeed"] as? Double ?? 1))
             let simulationStart = max(0, body["demoStartM"] as? Double ?? 0)
             navigation.detectTerminus = body["shiftTerminus"] as? Bool ?? false
-            pendingArrival = false
+            navigation.splitAtM = body["shiftSplitM"] as? Double
+            navigation.splitIsTerminus = body["shiftSplitPause"] as? Bool ?? false
+            pendingArrival = false; pendingSplit = false
             let screen = DriveViewController(route: route, voiceEnabled: voice, simulated:simulated)
             screen.onEnd = { [weak self] in
                 self?.navigation.stop(); self?.drive = nil
@@ -312,6 +316,12 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
     }
 
     private var pendingArrival = false
+    private var pendingSplit = false
+    /// Next trip of the same journey: the web layer moves the shift on (later if in background).
+    private func deliverSplit() {
+        guard UIApplication.shared.applicationState == .active else { pendingSplit = true; return }
+        deliver(event: "split", data: [:])
+    }
     private func deliverArrival() {
         UIApplication.shared.isIdleTimerDisabled = true
         guard UIApplication.shared.applicationState == .active else { pendingArrival = true; return }
