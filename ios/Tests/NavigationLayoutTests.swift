@@ -1,4 +1,5 @@
 import XCTest
+import WebKit
 import UIKit
 import MapKit
 @testable import LineaPilot
@@ -139,6 +140,14 @@ import MapKit
         XCTAssertEqual(route.roadCameras?.map(\.title), ["Autovelox fisso","Possibile controllo semaforico","Possibile autovelox fisso"])
     }
 
+    func testPageReachesTheBottomEdgeForTheTabBar() throws {
+        let window = UIWindow(frame:CGRect(x:0,y:0,width:390,height:844))
+        let navigator = NavigatorViewController()
+        window.rootViewController = navigator; window.isHidden = false
+        navigator.view.setNeedsLayout(); navigator.view.layoutIfNeeded()
+        let web = try XCTUnwrap(descendants(navigator.view).first { $0 is WKWebView })
+        XCTAssertEqual(web.convert(web.bounds,to:navigator.view).maxY,navigator.view.bounds.maxY,accuracy:0.5)
+    }
     func testStopsListGroupsByTownAndFoldsPassedTowns() throws {
         let list = StopsListViewController(names:["Padova Autostazione","Padova Bassanello","Este Motta","Montagnana"],
                                            towns:["Padova","Padova","Este","Montagnana"],

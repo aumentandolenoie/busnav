@@ -42,7 +42,9 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             routePreview.trailingAnchor.constraint(equalTo:view.safeAreaLayoutGuide.trailingAnchor),
             previewHeight,
             webView.topAnchor.constraint(equalTo: routePreview.bottomAnchor),
-            webView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            // Down to the screen edge: the page pads its tab bar by the home indicator
+            // (env(safe-area-inset-bottom)), so the bar reaches the bottom like an iOS tab bar.
+            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             webView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
         ])
