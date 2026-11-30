@@ -1,9 +1,9 @@
 # Posizione delle fermate sul GPX (GTFS Busitalia vs OpenStreetMap)
 
-Fermate GTFS sui GPX ufficiali: 3576; con fermata OSM dello stesso nome: 900.
-Confronti fermata×GPX: 9279. Scarto lungo la strada: mediana 14.6 m, 90% entro 66.5 m.
-Entro 10 m 40.1% · 20 m 61.8% · 30 m 74.0% · 50 m 85.3% · oltre 50 m: 1366.
-Correzioni affidabili (stop-fixes.json): 194.
+Fermate GTFS sui GPX ufficiali: 3576; con fermata OSM dello stesso nome: 678.
+Confronti fermata×GPX: 7333. Scarto lungo la strada: mediana 14.0 m, 90% entro 59.3 m.
+Entro 10 m 41.9% · 20 m 63.9% · 30 m 76.4% · 50 m 87.8% · oltre 50 m: 896.
+Correzioni affidabili (stop-fixes.json): 121.
 
 | Fermata | GPX | Scarto (m, + = GTFS indietro) | Fermata OSM | Corretta |
 |---|---|---|---|---|
@@ -27,7 +27,6 @@ Correzioni affidabili (stop-fixes.json): 194.
 | PADOVA STANGA V. VENEZIA | 822 | Padova - Villanova | -249 | Via Venezia / Stanga | no |
 | PADOVA STANGA V. VENEZIA | 852 | Padova - Zeminiana | -249 | Via Venezia / Stanga | no |
 | PADOVA STANGA V. VENEZIA | 1218 | Padova - Pionca - Bv. Bussedo (diretta) | -249 | Via Venezia / Stanga | no |
-| S. MARIA DI SALA | 1344 | Padova - Noale - Treviso via Hub “La Madonnina” | -249 | Santa Maria di Sala Luxore | no |
 | Querini 2 | 13G | Limena - Voltabarozzo | +249 | Via Querini | no |
 | Querini 2 | 13LG | Altichiero - Ferrovia via Giotto | +249 | Via Querini | no |
 | Querini 2 | 13LG | Altichiero - Ferrovia via Giotto | +249 | Via Querini | no |
@@ -39,31 +38,32 @@ Correzioni affidabili (stop-fixes.json): 194.
 | PADOVA STANGA V. VENEZIA | 463 | Padova - Noale ACTV | -248 | Via Venezia / Stanga | no |
 | PADOVA STANGA V. VENEZIA | 439 | Padova - Villanova - Murelle | -248 | Via Venezia / Stanga | no |
 | PADOVA STANGA V. VENEZIA | 439 | Padova - Villanova - Murelle | -248 | Via Venezia / Stanga | no |
-| Cavallotti 61 | 88C | Circolare Carpanedo via Prato Della Valle | +247 | Cavallotti | no |
-| Cavallotti 61 | A | Abano Configliachi - Padova via Giarre | +246 | Cavallotti | no |
-| Cavallotti 61 | A | Monteortone - Abano - Padova via Giarre | +246 | Cavallotti | no |
-| Cavallotti 61 | A | Monteortone - Abano - Padova via Giarre (transita per Parcheggio Fidia) | +246 | Cavallotti | no |
-| Cavallotti 61 | A | Scuola Alberghiera - Padova via Giarre | +246 | Cavallotti | no |
-| Cavallotti 61 | A | Scuola Alberghiera - Padova via Giarre | +246 | Cavallotti | no |
-| Cavallotti 61 | AT | Torreglia - Padova | +246 | Cavallotti | no |
-| Cavallotti 61 | ATL | Luvignano - Torreglia - Padova | +246 | Cavallotti | no |
-| Cavallotti 61 | T | Torreglia - Padova via Mandria | +246 | Cavallotti | no |
-| Cavallotti 61 | 22A | Giarre - Torre | +246 | Cavallotti | no |
-| Cavallotti 61 | 22A | Mandria via Carnia - Torre | +246 | Cavallotti | no |
-| Cavallotti 61 | 22A | Mandria via Carnia - Torre | +246 | Cavallotti | no |
-| Cavallotti 61 | 22A | Mandria via Monselice - Torre | +246 | Cavallotti | no |
-| Cavallotti 61 | 22E | Giarre - Ferrovia | +246 | Cavallotti | no |
-| Cavallotti 61 | 24E | Mandriola - Plebiscito | +246 | Cavallotti | no |
-| Cavallotti 61 | 24E | Mandriola - Plebiscito via Riviere | +246 | Cavallotti | no |
-| Cavallotti 61 | 43D | Mandriola - Ferrovia | +246 | Cavallotti | no |
-| Cavallotti 61 | 88E | Carpanedo - Ferrovia | +246 | Cavallotti | no |
 | NOVENTA VICENTINA | 1249 | Cologna V. - Noventa V. (diretta) | +246 | Stazione Bus Noventa Vicentina | no |
 | NOVENTA VICENTINA | 1249 | Pilastro - Noventa V. (diretta) | +246 | Stazione Bus Noventa Vicentina | no |
 | NOVENTA VICENTINA | 328 | Cologna V. - Noventa V. - Este via Dossi Chiesa | +246 | Stazione Bus Noventa Vicentina | no |
-| Sorio 6 | 12 | Ferrovia - Caselle | +245 | Via Sorio / Tripoli | no |
-| Sorio 6 | 12B | Ferrovia - Tencarola | +245 | Via Sorio / Tripoli | no |
-| Sorio 6 | 12C | Ferrovia - Selvazzano | +245 | Via Sorio / Tripoli | no |
-| Sorio 6 | 12E | Ferrovia - Duca Degli Abruzzi | +245 | Via Sorio / Tripoli | no |
-| Sorio 6 | 1201 | Padova - Parco Pescarini | +245 | Via Sorio / Tripoli | no |
-| Sorio 6 | M | Padova - Turri | +245 | Via Sorio / Tripoli | no |
-| Sorio 6 | T | Padova - Torreglia | +245 | Via Sorio / Tripoli | no |
+| ABBAZIA PISANI | 256 | Arsego - Villa Del Conte - Terminal Cittadella | +244 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 534 | Cittadella - Villa Del Conte - Cavino - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 534 | Cittadella - Villa Del Conte - Cavino - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | Terminal Cittadella - Villa Del Conte | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 618 | Cittadella - Villa Del Conte - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 618 | Terminal Cittadella - Ist. Girardi - Villa Del Conte - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 618 | Terminal Cittadella - Ist. Girardi - Villa Del Conte - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 618 | Terminal Cittadella - Ist. Girardi - Villa Del Conte - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 618 | Terminal Cittadella - Villa Del Conte - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI R | 618 | Terminal Cittadella - Villa Del Conte - Padova | -243 | Abbazia Pisani | no |
+| ABBAZIA PISANI | 257 | Padova - Villa Del Conte - Cittadella | +242 | Abbazia Pisani | no |
+| ABBAZIA PISANI | 257 | Padova - Villa Del Conte - Cittadella | +242 | Abbazia Pisani | no |
+| ABBAZIA PISANI | 257 | Padova - Villa Del Conte - Terminal Cittadella | +242 | Abbazia Pisani | no |
+| ABBAZIA PISANI | 883 | Padova - Cavino - Villa Del Conte - Cittadella | +242 | Abbazia Pisani | no |
+| ABBAZIA PISANI | 883 | Padova - Cavino - Villa Del Conte - Cittadella | +242 | Abbazia Pisani | no |
+| ABBAZIA PISANI | 883 | Padova - Cavino - Villa Del Conte - Cittadella | +242 | Abbazia Pisani | no |
+| Ca Panosso 3 | 13A | Borgomagno - Altichiero | -242 | Via Ca' Panosso / Salutare | no |
+| Ca Panosso 3 | 13A | Prato Della Valle - Altichiero | -242 | Via Ca' Panosso / Salutare | no |
+| Ca Panosso 3 | 13A | Via Boccaccio - Altichiero | -242 | Via Ca' Panosso / Salutare | no |
+| Ca Panosso 3 | 13C | Via Boccaccio - Limena | -242 | Via Ca' Panosso / Salutare | no |
+| BUSA DI VIGONZA | 439 | Padova - Villanova - Murelle | -238 | Busa di Vigonza Centro | no |
+| BUSA DI VIGONZA | 439 | Padova - Villanova - Murelle | -238 | Busa di Vigonza Centro | no |
+| BUSA DI VIGONZA | 852 | Padova - Zeminiana | -238 | Busa di Vigonza Centro | no |
+| BUSA DI VIGONZA | 1218 | Padova - Pionca - Bv. Bussedo (diretta) | -238 | Busa di Vigonza Centro | no |
+| BUSA DI VIGONZA | 229 | Padova - Caselle | -238 | Busa di Vigonza Centro | no |
+| BUSA DI VIGONZA | 463 | Padova - Noale ACTV | -238 | Busa di Vigonza Centro | no |
