@@ -79,9 +79,22 @@ def run(engine):
             page.click('.ui-tab[data-view=linee]')
             assert page.is_visible('.map-wrap') and page.is_visible('#academySearch')
             page.evaluate("pickAcademyRoute(academy.find(r=>r.id===1278)||academy[0])")
+            # iPhone app: the native map is above the page, the web map must not appear too.
+            page.evaluate("document.body.classList.add('native-preview')")
+            assert not page.is_visible('.map-wrap')
+            page.evaluate("document.body.classList.remove('native-preview')")
+            # Turno fields inside their box (no overlap of number and day).
+            page.click('.ui-tab[data-view=turno]')
+            a, b = page.locator('#shiftSearch').bounding_box(), page.locator('#shiftDay').bounding_box()
+            assert a['y'] + a['height'] <= b['y'] + 0.5 or a['x'] + a['width'] <= b['x'] + 0.5, (a, b)
+            page.click('.ui-tab[data-view=linee]')
             page.click('.ui-tab[data-view=oggi]')
             assert not page.is_visible('.map-wrap')
             assert page.locator('#uiHome .ui-chip').count() == 1
+            cards = page.locator('#uiHome > .ui-card').all()
+            for x, y in zip(cards, cards[1:]):
+                bx, by = x.bounding_box(), y.bounding_box()
+                assert bx['y'] + bx['height'] + 8 <= by['y'], ('home cards overlap', bx, by)
             # Deviazioni from Oggi, back to Oggi.
             page.click('.ui-detour-row')
             assert page.is_visible('#view-deviazioni')

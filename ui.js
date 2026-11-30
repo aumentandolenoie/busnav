@@ -172,7 +172,7 @@ function renderShiftCard(home){
  card.append(kicker);
  if(!shift){
   const form=el('form','ui-shift-form');
-  const input=el('input');input.type='search';input.placeholder='Numero turno, es. P085';input.autocomplete='off';input.setAttribute('autocapitalize','characters');input.spellcheck=false;input.enterKeyHint='search';input.setAttribute('aria-label','Numero turno');
+  const input=el('input');input.type='search';input.placeholder='Es. P085';input.autocomplete='off';input.setAttribute('autocapitalize','characters');input.spellcheck=false;input.enterKeyHint='search';input.setAttribute('aria-label','Numero turno');
   input.value=$('shiftSearch').value||'';
   const go=el('button','ui-primary small','Cerca');go.type='submit';
   form.append(input,go);

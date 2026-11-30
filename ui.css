@@ -203,3 +203,22 @@ body.ui-tabs.navigating .map-wrap{display:grid!important}
 #view-turno .shift-summary{color:var(--ui-text)}
 #view-turno .shift-summary span,#view-turno .shift-summary small,#view-turno .shift-arr{color:var(--ui-muted)}
 #view-turno .shift-summary-head span{color:var(--ui-text);font-weight:700}
+
+/* --- Fix iPhone (Beta 1) --- */
+/* Oggi: space between the cards, no extra space inside them */
+.ui-home{display:flex;flex-direction:column;gap:14px}
+.ui-home>.ui-card{margin:0;box-sizing:border-box}
+.ui-shift-form{align-items:stretch}
+.ui-shift-form input{-webkit-appearance:none;appearance:none;box-sizing:border-box;margin:0}
+.ui-shift-form .ui-primary.small{margin:0}
+/* Turno: shift number and day one below the other, inputs inside their box */
+#view-turno .shift-search{display:flex;flex-direction:column;gap:12px}
+#view-turno .shift-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px;font-weight:600;color:var(--ui-muted)}
+#view-turno .shift-field input,#view-turno .shift-field select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0;margin:0;height:48px;
+ border-radius:14px;border:1px solid var(--ui-line);background:var(--ui-soft);color:var(--ui-text);padding:0 14px;font-size:17px;font-weight:600}
+#view-turno .shift-field select{background-image:linear-gradient(45deg,transparent 50%,var(--ui-muted) 50%),linear-gradient(135deg,var(--ui-muted) 50%,transparent 50%);
+ background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+/* iPhone app: the map of "Linee" is the native one above the page, never the web map too */
+body.ui-tabs.native-preview:not(.navigating) .map-wrap,body.ui-tabs.native-preview.ui-map:not(.navigating) .map-wrap{display:none!important}
+/* Linee: buttons after the steps (with the map above there is no room for a floating bar) */
+#view-linee .wizard-buttons{position:static}
