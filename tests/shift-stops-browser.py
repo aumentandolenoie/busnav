@@ -40,6 +40,11 @@ with sync_playwright() as p:
     assert legs['11:25']['trip'] == '590006' and legs['11:25']['stops'] == 36, legs['11:25']
     # Started from the shift: always the stop sequence with the most stops among those that
     # line up with the whole GPX, never fewer than the trip of that departure.
+    # Stops moved to the same-name OSM bus stop (stop-fixes.json) when the GTFS position matches the audit.
+    page.wait_for_function("stopFixes",timeout=30000)
+    fixed=page.evaluate("(()=>{applyStopFixes(feed);const want=Object.keys(stopFixes.stops).length;let n=0;for(const s of feed.stopsById.values())if(s._fixed)n++;return [n,want]})()")
+    print('stop fixes applied',fixed)
+    assert fixed[0]==fixed[1], fixed
     page.evaluate("loadTurni()");page.wait_for_function("!!turniData",timeout=30000)
     picks=page.evaluate("""(()=>{const out=[];const want=[['P054',null],['P118','08:05'],['P028','20:26'],['P314','16:00']];
       for(const [code,dep] of want)for(const d of Object.values(turniData.days)){const s=d.shifts[code];if(!s)continue;
