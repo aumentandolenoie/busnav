@@ -2131,6 +2131,14 @@ function renderShift(){
     const ids=[...new Set([leg.route,...(leg.options||[]),Turni.routeFor(leg,shiftChoices)].filter(Number.isInteger))];
     if(states[i]==='needs-choice')select.add(asOption('','Scegli il GPX ('+ids.length+' simili)…'));
     for(const id of ids){const r=academy.find(x=>x.id===id);if(r)select.add(asOption(String(id),r.name+' · GPX '+id))}
+    // Any other GPX with the places of the trip in its name, to choose by hand.
+    const more=Turni.similar(leg,academy).filter(id=>!ids.includes(id));
+    if(more.length){
+     const group=document.createElement('optgroup');
+     group.label='Altri GPX con '+Turni.places(leg.desc).map(p=>shiftTitle(p.join(' '))).join(', ')+' ('+more.length+')';
+     for(const id of more){const r=academy.find(x=>x.id===id);if(r)group.append(asOption(String(id),r.name+' · GPX '+id))}
+     select.append(group);
+    }
     select.value=plan.normal!==null?String(plan.normal):'';
     select.addEventListener('change',()=>{if(!select.value)return;const id=+select.value;shiftChoices[Turni.legKey(leg)]=id;shiftChoices[Turni.tripKey(leg)]=id;saveShiftChoices();renderShift()});
     label.append(select);body.append(label);

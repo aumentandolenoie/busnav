@@ -74,6 +74,16 @@ def run(engine):
             assert page.is_visible('#view-turno') and page.is_visible('#shiftResult .shift-leg')
             assert page.get_attribute('.ui-tab[data-view=turno]', 'aria-current') == 'page'
             assert page.locator('#shiftResult .chip.led').count() > 0
+            # GPX chosen automatically, others with the same places selectable by hand.
+            sel = page.locator('#shiftResult select[aria-label="GPX della corsa delle 05:30"]')
+            assert sel.input_value() != ''
+            other = sel.locator('optgroup option', has_text='Padova - Noale - Treviso').first
+            assert 'Altri GPX con Padova, Noale' in sel.locator('optgroup').get_attribute('label')
+            value = other.get_attribute('value')
+            sel.select_option(value)
+            page.wait_for_timeout(200)
+            sel = page.locator('#shiftResult select[aria-label="GPX della corsa delle 05:30"]')
+            assert sel.input_value() == value
             page.screenshot(path=str(out / f'{engine}-turno.png'))
             # Linee: map above the controls, recent line on the home page.
             page.click('.ui-tab[data-view=linee]')

@@ -68,6 +68,38 @@
   if(routeOn(leg,choices,date).route!==null)return 'ok';
   return leg.options?.length?'needs-choice':'missing';
  }
+ /** Other GPX a driver may pick for a trip: every route whose name has the places of the
+     trip in the same order ("PADOVA - NOALE" → "Padova - Noale ACTV", "Padova - Noale -
+     Treviso", …). Abbreviations count as the start of a word ("PIOVE S." → Piove di Sacco,
+     "IST." → Istituti). Best matches first; at most `limit`. */
+ function words(text){
+  return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+   .replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+ }
+ function places(desc){
+  return String(desc||'').split(/\s+-\s+|\s*-\s*(?=[A-Z])/).map(p=>words(p).filter(w=>w.length>=3)).filter(p=>p.length);
+ }
+ function similar(leg,routes,limit=40){
+  const want=places(leg?.desc);
+  if(want.length<2)return [];
+  const first=want[0][0],last=want[want.length-1][0];
+  const out=[];
+  for(const r of routes||[]){
+   const name=words(r.name);
+   const at=t=>name.findIndex(w=>w.startsWith(t));
+   const a=at(first);
+   if(a<0)continue;
+   // last place after the first one (same direction); a round trip "Padova - Padova" needs it twice
+   const b=name.findIndex((w,i)=>i>a&&w.startsWith(last));
+   if(b<0)continue;
+   let score=0,missing=0;
+   for(const p of want)for(const t of p)if(name.some(w=>w.startsWith(t)))score++;else missing++;
+   // middle places of the trip not on the route make it a weaker match, extra places too
+   out.push({id:r.id,score:score*10-missing*6-Math.max(0,name.length-score)});
+  }
+  out.sort((x,y)=>y.score-x.score||x.id-y.id);
+  return out.slice(0,limit).map(x=>x.id);
+ }
  function minutes(hhmm){const m=/^(\d{1,2})[:.](\d{2})/.exec(String(hhmm||''));return m?+m[1]*60+ +m[2]:null}
  function duration(min){
   if(!Number.isFinite(min))return '';
@@ -102,5 +134,5 @@
   const [best,second]=scored;
   return best.share>=.9&&(!second||best.share-second.share>=.1)?best.id:null;
  }
- return {dayFor,code,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
+ return {similar,places,dayFor,code,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
 });

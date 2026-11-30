@@ -119,3 +119,14 @@ test('back-to-back trips on one GPX: Padova → Noale → Treviso (P034 sabato)'
   for (const d of Object.values(data.days)) for (const s of Object.values(d.shifts))
     for (const l of s.legs) if (/ACTV/i.test(l.desc || '')) assert.equal(l.journey, undefined);
 });
+
+test('other GPX for a trip: places of the trip in the same order', () => {
+  const routes = require('../official-routes.json').map((r, id) => ({id, name: r.name}));
+  const names = ids => ids.map(id => routes[id].name);
+  const padovaNoale = names(Turni.similar({desc: 'PADOVA - NOALE'}, routes));
+  assert.ok(padovaNoale.some(n => /Padova - Noale ACTV/.test(n)));
+  assert.ok(padovaNoale.some(n => /Padova - Noale - Treviso/.test(n)));
+  assert.ok(!padovaNoale.some(n => /Noale.*Padova/.test(n.replace(/^Padova/, ''))), 'opposite direction excluded');
+  assert.ok(names(Turni.similar({desc: 'BASSANO-TERMINAL CIT.-PADOVA'}, routes)).some(n => /Bassano - Terminal Cittadella - Padova/.test(n)));
+  assert.deepEqual(Turni.similar({desc: 'PADOVA'}, routes), []);
+});
