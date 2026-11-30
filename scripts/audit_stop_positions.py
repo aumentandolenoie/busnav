@@ -10,10 +10,11 @@ places the stop.
 
 A correction is written to stop-fixes.json only when it is reliable:
   * the OSM stop has the same name (or the same stop code in ref),
-  * every OSM stop with that name nearby gives the same position along the road
-    (the two poles of the two directions face each other),
+  * the OSM stop is on the right of the bus (Italy drives on the right),
   * the OSM stop is on the GPX (<= 20 m) on every route using the stop,
-  * the shift is 20-200 m and in the same direction on every route,
+  * the shift is 20-120 m and in the same direction on every route, and the stop stays
+    between the previous and the next stop of every sequence,
+  * no GTFS stop with another name stands within 25 m of the OSM stop,
   * no other GTFS stop claims the same OSM stop.
 
   python3 scripts/audit_stop_positions.py osm-stops.geojson [live-feed.json]
@@ -145,14 +146,20 @@ def main():
             codes[s['stop_id']] = s.get('stop_code') or ''
     routes = {i: r for i, r in enumerate(json.loads((ROOT / 'official-routes.json').read_text()))}
     g = grid(osm)
+    gs = grid([{'id': k, 'lat': v['lat'], 'lng': v['lng']} for k, v in stops.items()])
+
+    def gstops_near(lat, lng):
+        for it, _ in nearby(gs, lat, lng, 40):
+            yield it['id'], stops[it['id']]
 
     # 1. Name match of each GTFS stop used on the GPX.
     used = defaultdict(list)    # stop_id -> [(route id, offset)]
     for r in cov['routes']:
         props = [p for p in r.get('proposals', []) if not p.get('reviewRequired')] or r.get('proposals', [])[:1]
         for p in props[:3]:
-            for sid, off in zip(p['stopIds'], p['offsetsM']):
-                used[sid].append((r['id'], off))
+            offs = p['offsetsM']
+            for k, (sid, off) in enumerate(zip(p['stopIds'], offs)):
+                used[sid].append((r['id'], off, offs[k - 1] if k else None, offs[k + 1] if k + 1 < len(offs) else None))
     match = {}
     for sid in used:
         s = stops.get(sid)
@@ -162,7 +169,7 @@ def main():
         for it, d in nearby(g, s['lat'], s['lng'], 250):
             ref = codes.get(sid) and codes[sid] in it['refs']
             sim = 1.0 if ref else similarity(s['name'], it['name'])
-            if sim >= 0.75:
+            if sim >= 0.85:
                 cands.append({'osm': it, 'd': d, 'sim': sim, 'ref': bool(ref)})
         nearest_any = min((d for _, d in nearby(g, s['lat'], s['lng'], 60)), default=None)
         match[sid] = {'cands': sorted(cands, key=lambda c: (-c['sim'], c['d'])), 'nearestAny': nearest_any}
@@ -175,7 +182,7 @@ def main():
         m = match.get(sid)
         if not m or not m['cands']:
             continue
-        for rid, off in uses:
+        for rid, off, prev_off, next_off in uses:
             route = routes.get(rid)
             if not route:
                 continue
@@ -202,6 +209,8 @@ def main():
                    'osmName': best_c['osm']['name'], 'sim': round(best_c['sim'], 2), 'ref': best_c['ref'],
                    'twinSpreadM': round(spread, 1), 'osmLat': best_c['osm']['lat'], 'osmLng': best_c['osm']['lng'],
                    'gtfsToOsmM': round(best_c['d'], 1), 'osmRightSide': bool(right),
+                   # the stop stays between the previous and the next stop of the sequence
+                   'keepsOrder': (prev_off is None or along >= prev_off + 15) and (next_off is None or along <= next_off - 15),
                    'rightSpreadM': round(max(a[1][0] for a in right) - min(a[1][0] for a in right), 1) if right else None}
             rows.append(row)
             per_stop[sid].append(row)
@@ -210,18 +219,23 @@ def main():
     fixes, claimed = {}, defaultdict(list)
     for sid, rs in per_stop.items():
         deltas = [r['deltaM'] for r in rs]
-        if not all(20 <= abs(d) <= 200 for d in deltas):
+        if not all(20 <= abs(d) <= 120 for d in deltas):
             continue
         if not (all(d > 0 for d in deltas) or all(d < 0 for d in deltas)):
             continue
         if max(deltas) - min(deltas) > 25:
             continue
-        if any(r['osmOffGpxM'] > 20 or not r['osmRightSide'] or r['rightSpreadM'] > 25 for r in rs):
+        if any(r['osmOffGpxM'] > 20 or not r['osmRightSide'] or r['rightSpreadM'] > 25 or not r['keepsOrder'] for r in rs):
+            continue
+        # another GTFS stop right at that OSM pole: the pole is probably that stop
+        r0 = rs[0]
+        if any(o != sid and keywords(st['name']) != keywords(r0['name'])
+               and metres((r0['osmLat'], r0['osmLng']), (st['lat'], st['lng'])) < 25
+               for o, st in gstops_near(r0['osmLat'], r0['osmLng'])):
             continue
         osm_ids = {r['osm'] for r in rs}
         if len(osm_ids) != 1:
             continue
-        r0 = rs[0]
         claimed[r0['osm']].append(sid)
         fixes[sid] = {'name': r0['name'], 'lat': round(r0['osmLat'], 6), 'lng': round(r0['osmLng'], 6),
                       'from': [stops[sid]['lat'], stops[sid]['lng']], 'shiftM': round(sum(deltas) / len(deltas)),
