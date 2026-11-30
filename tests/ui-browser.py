@@ -19,14 +19,14 @@ STOPS = """(()=>{
 
 
 def big_enough(page, scope):
-    for b in page.locator(scope + ' button').all():
-        if not b.is_visible():
-            continue
-        b.scroll_into_view_if_needed()
-        r = b.bounding_box()
-        assert r['width'] >= 43.9 and r['height'] >= 43.9, (scope, b.inner_text(), r)
-        covered = b.evaluate("e=>{const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !(e===h||e.contains(h))}")
-        assert not covered, (scope, 'covered', b.inner_text())
+    # Measured in one pass inside the page: the home page may re-render while data arrives.
+    problems = page.evaluate("""scope=>{const out=[];for(const b of document.querySelectorAll(scope+' button')){
+      const st=getComputedStyle(b);if(b.offsetParent===null&&st.position!=='fixed')continue;
+      b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();if(!r.width||!r.height)continue;
+      if(r.width<43.9||r.height<43.9)out.push([b.textContent.trim(),'size',r.width,r.height]);
+      const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(!(b===h||b.contains(h)))out.push([b.textContent.trim(),'covered'])}
+      return out}""", scope)
+    assert not problems, (scope, problems)
 
 
 def run(engine):
