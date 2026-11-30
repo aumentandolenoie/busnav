@@ -1,0 +1,53 @@
+name: Posizione fermate (GTFS vs OpenStreetMap)
+# Measures how far ahead or behind the GTFS stops sit along the official GPX, against the
+# same-name bus stops mapped in OpenStreetMap, and writes the reliable corrections to
+# stop-fixes.json (scripts/audit_stop_positions.py). Weekly and on demand.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+  push:
+    branches: [main, beta]
+    paths: ['scripts/audit_stop_positions.py', '.github/workflows/stop-positions.yml']
+permissions:
+  contents: write
+concurrency:
+  group: stop-positions-${{ github.ref }}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Week of the OSM data
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: build/osm/veneto-stops.osm.pbf
+          key: osm-veneto-stops-${{ steps.week.outputs.week }}
+      - name: Bus stops of OpenStreetMap (north-east Italy)
+        run: |
+          mkdir -p build/osm
+          if [ ! -s build/osm/veneto-stops.osm.pbf ]; then
+            curl -fL --retry 3 --retry-delay 20 https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf -o build/osm/nord-est.osm.pbf
+            osmium tags-filter build/osm/nord-est.osm.pbf nwr/highway=bus_stop nwr/public_transport=platform -o build/osm/veneto-stops.osm.pbf --overwrite
+            rm build/osm/nord-est.osm.pbf
+          fi
+          osmium export build/osm/veneto-stops.osm.pbf -f geojson -o build/osm-stops.geojson --overwrite --add-unique-id=type_id
+      - name: Current Busitalia GTFS
+        continue-on-error: true
+        run: python3 scripts/download_gtfs_for_audit.py build/live-feed.json
+      - name: Compare and write reliable corrections
+        run: python3 scripts/audit_stop_positions.py build/osm-stops.geojson build/live-feed.json
+      - name: Publish report and corrections
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/stop-positions.json reports/stop-positions.md stop-fixes.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Posizione fermate: confronto GTFS / OpenStreetMap e correzioni affidabili'
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

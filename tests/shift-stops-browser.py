@@ -38,6 +38,20 @@ with sync_playwright() as p:
     # starts and ends where the GPX does; its stops must be shown and announced.
     assert legs['12:20']['stops'] and legs['12:20']['stops'] > 20, legs['12:20']
     assert legs['11:25']['trip'] == '590006' and legs['11:25']['stops'] == 36, legs['11:25']
+    # Started from the shift: always the stop sequence with the most stops among those that
+    # line up with the whole GPX, never fewer than the trip of that departure.
+    page.evaluate("loadTurni()");page.wait_for_function("!!turniData",timeout=30000)
+    picks=page.evaluate("""(()=>{const out=[];const want=[['P054',null],['P118','08:05'],['P028','20:26'],['P314','16:00']];
+      for(const [code,dep] of want)for(const d of Object.values(turniData.days)){const s=d.shifts[code];if(!s)continue;
+       for(const l of s.legs){if(l.kind!=='service'||(dep&&l.dep!==dep))continue;const id=Turni.routeFor(l,{});if(id===null)continue;
+        const r=academy.find(x=>x.id===id),t=shiftGtfsTrip(l,r),p=shiftStopsFor(r,t);
+        let exact=0;if(t){const c=(feed.timesByTrip.get(t.trip_id)||[]).filter(x=>x.stop);const pts=r.points.map(([lat,lng])=>({lat,lng}));if(c.length>1&&matchStopsStrict(c,pts,shapeMetrics(pts)).ok)exact=c.length}
+        out.push({code,dep:l.dep,route:r.name,stops:p?p.stops.length:0,exact,ok:p?matchStopsStrict(p.stops,r.points.map(([lat,lng])=>({lat,lng})),shapeMetrics(r.points.map(([lat,lng])=>({lat,lng})))).ok:false})}}
+      return out})()""")
+    for r in picks: print('shift stops',r)
+    assert picks and all(r['stops']>=2 and r['ok'] and r['stops']>=r['exact'] for r in picks), picks
+    assert any(r['code']=='P118' and r['stops']>=20 for r in picks), picks
+    assert any(r['code']=='P028' and r['stops']>=30 for r in picks), picks
     assert not errs, errs
     print('Shift stop association checks passed')
 server.shutdown()

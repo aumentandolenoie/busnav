@@ -1229,10 +1229,10 @@ function syncNativeRoutePreview(){
  const route=current?.academy?{focus:detourFocus(current.academy),points:current.points.map(p=>[p.lat,p.lng]),stopCoordinates:current.stops.map(s=>[s.stop.lat,s.stop.lng]),stops:current.stops.map(s=>s.stop.stop_name)}:null;
  nativePost({type:'previewRoute',route});
 }
-function showAcademyRoute(merge=false,shiftTrip=null){const chosen=selectedOfficial;if(!chosen){toast('Seleziona un GPX Academy');return}const points=chosen.points.map(([lat,lng])=>({lat,lng}));const dists=shapeMetrics(points);let stops=[],offsets=[],diagnostic='GPX pronto. Per annunciare le fermate scegli una sequenza GTFS Busitalia verificata.';let trip={trip_headsign:chosen.name};let reliable=false;
+function showAcademyRoute(merge=false,shiftTrip=null,shiftStops=null){const chosen=selectedOfficial;if(!chosen){toast('Seleziona un GPX Academy');return}const points=chosen.points.map(([lat,lng])=>({lat,lng}));const dists=shapeMetrics(points);let stops=[],offsets=[],diagnostic='GPX pronto. Per annunciare le fermate scegli una sequenza GTFS Busitalia verificata.';let trip={trip_headsign:chosen.name};let reliable=false;
 if(chosen._evidence?.serviceStatus==='out-of-service'){if(merge&&shiftTrip)return;if(merge){toast('Indicatore FUORI SERVIZIO: nessuna fermata passeggeri');return}diagnostic='Trasferimento FUORI SERVIZIO, confermato dagli indicatori Academy. Navigazione stradale sul GPX.'}
 if(merge){if(!feed){toast('Prima importa il GTFS');return}const academyMatch=shiftTrip?null:academyGtfsMatches.get($('academyGtfsTrip').value);if(academyMatch?.reviewRequired&&!$('confirmStopProposal').checked){toast('Verifica e conferma la proposta di fermate prima di usarla');return}const gt=shiftTrip||academyMatch?.trip||selectedGTFS();if(!gt){toast('Seleziona una corsa GTFS corrispondente');return}const gtfsRoute=feed.routesById.get(gt.route_id);const num=normAcademyCode(gtfsRoute?.route_short_name||'');const officialNum=[...academyRouteCodes(chosen)].join(', ');if(gtfsRoute?._stopAuthority==='supplemental'){$('officialInfo').textContent='Le fermate MOM non sono utilizzate. Importa Busitalia come feed principale; le fermate comuni sono già nel suo GTFS.';toast('Fermate MOM escluse');return}if(!shiftTrip&&!academyMatch&&!gtfsFitsAcademyCode(chosen,gtfsRoute||{})){$('officialInfo').textContent=`Abbinamento bloccato: linea GTFS ${num} diversa dal GPX ${officialNum}. Seleziona la corsa corretta.`;toast('Linea GPX e GTFS non corrispondono');return}
-const candidates=academyMatch?.stops||(feed.timesByTrip.get(gt.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng));if(candidates.length<2){toast('Nessuna sequenza di fermate disponibile');return}const match=matchStopsStrict(candidates,points,dists);diagnostic=match.message;if(!match.ok){$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast('Abbinamento non affidabile: navigazione fermate non abilitata');return}stops=candidates;offsets=match.offsets;trip={...gt,trip_headsign:academyMatch?.legs?.length>1?chosen.name:gt.trip_headsign};reliable=true}
+const candidates=shiftStops||academyMatch?.stops||(feed.timesByTrip.get(gt.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng));if(candidates.length<2){toast('Nessuna sequenza di fermate disponibile');return}const match=matchStopsStrict(candidates,points,dists);diagnostic=match.message;if(!match.ok){$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast('Abbinamento non affidabile: navigazione fermate non abilitata');return}stops=candidates;offsets=match.offsets;trip={...gt,trip_headsign:academyMatch?.legs?.length>1?chosen.name:gt.trip_headsign};reliable=true}
 stopNavigation();current={trip,stops,points,dists,offsets,fallback:false,academy:chosen,reliable,stopProposal:merge&&!shiftTrip?academyGtfsMatches.get($('academyGtfsTrip').value):null};nextStopIdx=0;lastSpokenStop=-1;lastSpokenTurn=-1;lastAlong=0;turns=[];roadGuidanceReady=loadRoadGuidance(chosen,dists);if(lineLayer)map.removeLayer(lineLayer);if(stopLayer)map.removeLayer(stopLayer);lineLayer=L.polyline(points,{color:'#0da2a5',weight:6,opacity:.9}).addTo(map);stopLayer=L.layerGroup();stops.forEach((s,i)=>L.circleMarker([s.stop.lat,s.stop.lng],{radius:6,color:'#fff',weight:2,fillColor:'#2362e7',fillOpacity:1}).bindPopup(`${i+1}. ${escapeHTML(s.stop.stop_name)}`).addTo(stopLayer));stopLayer.addTo(map);fitWebBounds(detourFocusBounds(chosen)||lineLayer.getBounds(),{padding:[55,55]});$('stopCount').textContent=stops.length?stops.length+' fermate':chosen._evidence?.serviceStatus==='out-of-service'?'Fuori servizio':'Fermate non associate';$('navStatus').textContent='GPX Academy caricato';$('nextName').textContent=stops[0]?.stop.stop_name||'GPX senza fermate';$('nextDetail').textContent=chosen._evidence?.serviceStatus==='out-of-service'?'Trasferimento: seguire il GPX ufficiale':merge?'GPS e simulazione disponibili':'Associa prima una corsa GTFS per gli annunci';$('nextDistance').textContent='—';$('demoBtn').disabled=false;$('startNav').disabled=false;renderStops();$('progressLabel').textContent='0 / '+stops.length+' fermate';$('turnHint').textContent='Verifica istruzioni stradali…';const evidence=chosen._evidence;const indicator=evidence?.indicatorRecords?.[0];const shift=evidence?.shiftMatches?.[0];if(indicator)diagnostic+=' Indicatore '+indicator.display+': '+indicator.fixed+' (pag. '+indicator.page+').';if(shift)diagnostic+=' Riscontro nei turni: '+shift.shift+', '+shift.departure+'–'+shift.arrival+', linea '+shift.line+' (pag. '+shift.page+').';if(evidence?.serviceStatus==='conflicting-indicator')diagnostic+=' Codici indicatore discordanti: verifica la corsa prima di confermare le fermate.';$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast(merge?'GPX Academy e fermate GTFS associati':'Tracciato GPX Academy visualizzato');syncNativeRoutePreview();}
 function matchStopsStrict(stops,points,dists){return RouteStops.match(stops,points,dists)}
 $('showOfficial').addEventListener('click',()=>showAcademyRoute(false));$('mergeOfficial').addEventListener('click',()=>showAcademyRoute(true));
@@ -1266,7 +1266,22 @@ function appendOfficialFeed(base,additional){
  for(const [id,pts] of additional.shapesById)shapesById.set(prefix+id,pts);
  return {...base,routes:[...base.routes,...routes],routesById,tripsByRoute,timesByTrip,shapesById,stopsById:new Map([...base.stopsById,...stops]),sources:(base.sources||1)+1,updated:new Date().toISOString()};
 }
-function handleFeed(f,append=false){if(!append||!feed)f={...f,routes:f.routes.map(r=>({...r,_stopAuthority:'busitalia'})),sources:1};feed=append&&feed?appendOfficialFeed(feed,f):f;resetAcademyGtfs();const routes=feed.routes.filter(r=>r._stopAuthority!=='supplemental'&&feed.tripsByRoute.has(r.route_id)).sort((a,b)=>(a.route_short_name||a.route_long_name).localeCompare(b.route_short_name||b.route_long_name,'it',{numeric:true}));setOptions($('routeSelect'),routes.map(r=>[r.route_id,(r.route_short_name||'—')+' · '+(r.route_long_name||'Percorso')]),'Scegli una linea…');$('dataStatus').textContent=routes.length+' linee';status(`Pronto: ${routes.length} linee, ${feed.stopsById.size} fermate, ${feed.sources||1} feed. I GPX Academy restano invariati.`);$('routeSelect').dispatchEvent(new Event('change'));}
+// Stops that the Busitalia GTFS places 20-200 m off along the road, moved to the same-name
+// bus stop of OpenStreetMap (scripts/audit_stop_positions.py: reliable cases only). A stop
+// whose GTFS position changed since the check keeps the GTFS position.
+let stopFixes=null;
+loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear()}}).catch(()=>{});
+function applyStopFixes(f){
+ if(!stopFixes?.stops||!f?.stopsById)return 0;
+ let n=0;
+ for(const [id,fix] of Object.entries(stopFixes.stops)){
+  const s=f.stopsById.get(id);if(!s||s._fixed||!Number.isFinite(fix.lat)||!Number.isFinite(fix.lng))continue;
+  if(fix.from&&RouteStops.distance(s,{lat:fix.from[0],lng:fix.from[1]})>5)continue;
+  s._gtfs={lat:s.lat,lng:s.lng};s.lat=fix.lat;s.lng=fix.lng;s._fixed=true;n++;
+ }
+ return n;
+}
+function handleFeed(f,append=false){if(!append||!feed)f={...f,routes:f.routes.map(r=>({...r,_stopAuthority:'busitalia'})),sources:1};feed=append&&feed?appendOfficialFeed(feed,f):f;applyStopFixes(feed);shiftStopCache.clear();resetAcademyGtfs();const routes=feed.routes.filter(r=>r._stopAuthority!=='supplemental'&&feed.tripsByRoute.has(r.route_id)).sort((a,b)=>(a.route_short_name||a.route_long_name).localeCompare(b.route_short_name||b.route_long_name,'it',{numeric:true}));setOptions($('routeSelect'),routes.map(r=>[r.route_id,(r.route_short_name||'—')+' · '+(r.route_long_name||'Percorso')]),'Scegli una linea…');$('dataStatus').textContent=routes.length+' linee';status(`Pronto: ${routes.length} linee, ${feed.stopsById.size} fermate, ${feed.sources||1} feed. I GPX Academy restano invariati.`);$('routeSelect').dispatchEvent(new Event('change'));}
 function groupTrips(){if(!feed)return[];const trips=feed.tripsByRoute.get($('routeSelect').value)||[];const groups=new Map();for(const t of trips){const label=(t.trip_headsign||'Direzione '+(t.direction_id||'0')).trim();const key=(t.direction_id||'')+'|'+label;if(!groups.has(key))groups.set(key,{label,trips:[]});groups.get(key).trips.push(t)}return [...groups.entries()].map(([key,g])=>[key,g.label+' ('+g.trips.length+' corse)']);}
 function tripsInDirection(){const trips=feed?.tripsByRoute.get($('routeSelect').value)||[];return trips.filter(t=>((t.direction_id||'')+'|'+(t.trip_headsign||'Direzione '+(t.direction_id||'0')).trim())===$('directionSelect').value)}
 function tripLabel(t){const times=feed.timesByTrip.get(t.trip_id)||[];const a=times[0]?.departure||'—';const b=times.at(-1)?.arrival||'—';const n=times.length;return `${a} → ${b} · ${n} fermate · ${t.service_id||'servizio'}`}
@@ -2045,6 +2060,47 @@ function shiftGtfsTrip(leg,route=shiftRoute(leg)){
   .sort((x,y)=>x.gap-y.gap||y.times.length-x.times.length);
  return fits[0]?.trip||null;
 }
+// Stops of a trip started from the shift: among the stop sequences that line up with the
+// whole GPX, the one with the most stops (the GTFS trip of that very departure first when
+// it has as many). Accepted: complete GTFS trips; a trip with a few stops off this GPX left
+// out (>= 95% of the GPX); the part of a longer trip that covers >= 97% of the GPX; two GTFS
+// trips one after the other covering >= 95%. Every one is checked stop by stop, in order,
+// against the GPX (RouteStops.match), like a trip associated by hand.
+const shiftStopCache=new Map();
+function shiftStopVariants(route){
+ const key=route.id+'|'+route.points.length;
+ if(!shiftStopCache.has(key)){
+  let list=[];
+  try{list=uniqueAcademyVariants(buildAcademyMatches(route).results)}catch(e){console.warn(e)}
+  shiftStopCache.set(key,list);
+ }
+ return shiftStopCache.get(key);
+}
+function shiftStopRank(v){
+ if(!v.reviewRequired)return 1;
+ if(v.association==='detour-subset'&&v.coverage>=.95)return 2;
+ if(v.association==='subsequence'&&v.coverage>=.97)return 3;
+ if(v.association==='chain'&&v.legs.length<=2&&v.coverage>=.95)return 4;
+ return null;
+}
+function shiftStopsFor(route,exactTrip){
+ if(!feed||!route||route._evidence?.serviceStatus==='out-of-service')return null;
+ const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts);
+ const found=[];
+ if(exactTrip){
+  const stops=(feed.timesByTrip.get(exactTrip.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng));
+  if(stops.length>=2&&feed.routesById.get(exactTrip.route_id)?._stopAuthority!=='supplemental'){
+   const m=matchStopsStrict(stops,pts,dists);
+   if(m.ok)found.push({trip:exactTrip,stops,rank:0,error:m.meanError,exact:true});
+  }
+ }
+ for(const v of shiftStopVariants(route)){
+  const rank=shiftStopRank(v);
+  if(rank!==null)found.push({trip:v.trip,stops:v.stops,rank,error:v.averageError||0,association:v.association});
+ }
+ found.sort((a,b)=>b.stops.length-a.stops.length||a.rank-b.rank||a.error-b.error);
+ return found[0]||null;
+}
 // Several GPX fit a trip: the GTFS trip leaving at that time tells which one passes by its stops.
 function shiftResolveWithGtfs(shift){
  if(!feed)return 0;
@@ -2218,7 +2274,9 @@ function startShiftLeg(index){
  shiftRun.routeId=current?.academy?.id??route.id;saveShiftRun();
  // Stops of this very trip (GTFS, same line and departure): announced like an associated trip.
  const gtfsTrip=leg.kind!=='service'?null:journey?journeyTrip(shift,journey):shiftGtfsTrip(leg,route);
- if(gtfsTrip)showAcademyRoute(true,gtfsTrip);
+ const stopPick=leg.kind!=='service'?null:shiftStopsFor(current?.academy||route,gtfsTrip);
+ if(stopPick)showAcademyRoute(true,stopPick.trip,stopPick.stops);
+ else if(gtfsTrip)showAcademyRoute(true,gtfsTrip);
  const stopCount=current?.stops?.length||0;
  shiftRun.stops=stopCount;
   if(leg.kind==='service'&&!stopCount)notes.push(!feed?'Fermate non ancora disponibili (orari GTFS in caricamento): navigazione sul GPX':gtfsTrip?'Fermate della corsa non allineate al GPX: navigazione senza annunci fermate':'Corsa delle '+leg.dep+' non trovata negli orari GTFS: navigazione senza annunci fermate');
