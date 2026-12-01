@@ -57,7 +57,7 @@ final class DriverView extends FrameLayout {
             stopsButton.setTextColor(Color.rgb(0,122,255));stopsButton.setAllCaps(false);stopsButton.setTypeface(Typeface.DEFAULT_BOLD);stopsButton.setTextSize(17);stopsButton.setBackground(null);stopsButton.setSingleLine(true);stopsButton.setPadding(dp(10),0,dp(10),0);
             LinearLayout.LayoutParams sl=new LinearLayout.LayoutParams(-2,dp(48));sl.setMargins(dp(4),0,0,0);controls.addView(stopsButton,sl);
         }
-        View spacer=new View(c);controls.addView(spacer,new LinearLayout.LayoutParams(0,1,1));
+        spacer=new View(c);controls.addView(spacer,new LinearLayout.LayoutParams(0,1,1));
         ImageButton sound=iconButton(c,s.voice?"sound":"muted",Color.rgb(0,122,255),"Attiva o disattiva annunci","nav-sound",null);sound.setOnClickListener(v->{s.voice=!s.voice;if(!s.voice)c.stopNativeSpeech();sound.setImageDrawable(new NavigationIcon(s.voice?"sound":"muted",Color.rgb(0,122,255)));});controls.addView(sound,new LinearLayout.LayoutParams(dp(48),dp(48)));
         ImageButton center=iconButton(c,"location",Color.rgb(0,122,255),"Centra GPS","nav-center",()->{following=true;nativeMap.showStop(null);if(lastFix!=null)location(lastFix,session.matched,session.along);else nativeMap.fitRoute();});controls.addView(center,new LinearLayout.LayoutParams(dp(48),dp(48)));bottom.addView(controls);
         LayoutParams bp=new LayoutParams(-1,-2,Gravity.BOTTOM);bp.setMargins(dp(12),0,dp(12),dp(8));addView(bottom,bp);
@@ -100,8 +100,12 @@ final class DriverView extends FrameLayout {
         // Plain blue text, like the distance to the terminus.
         swap.setTextColor(Color.rgb(0,122,255));swap.setAllCaps(false);swap.setTypeface(Typeface.DEFAULT_BOLD);swap.setTextSize(17);swap.setBackground(null);swap.setSingleLine(true);
         swap.setPadding(dp(10),0,dp(10),0);
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(44));lp.setMargins(dp(6),0,0,0);
+        // It takes the free width of the bar and shortens its text when there is not enough,
+        // so the voice and position buttons keep their size on narrow phones.
+        swap.setEllipsize(android.text.TextUtils.TruncateAt.END);swap.setMinWidth(dp(48));swap.setMinimumWidth(dp(48));
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(48),1);lp.setMargins(dp(6),0,0,0);
         controls.addView(swap,1,lp);
+        spacer.setLayoutParams(new LinearLayout.LayoutParams(0,1,0));
         // Detour switch and stops list side by side: the list keeps only its symbol.
         // No room for both in the bottom bar of a narrow phone: the list goes beside
         // "PROSSIMA FERMATA" as a symbol (same as iOS).
@@ -109,7 +113,7 @@ final class DriverView extends FrameLayout {
         alternative=a;
     }
     private org.json.JSONObject alternative;
-    private Button stopsButton;private LinearLayout header;private int nextStop;private double lastAlong;
+    private Button stopsButton;private LinearLayout header;private View spacer;private int nextStop;private double lastAlong;
     private void openStops(){
         MainActivity c=(MainActivity)getContext();NativeRoute r=session.route;int n=r.stops.length;
         ScrollView scroll=new ScrollView(c);LinearLayout list=column(c);list.setPadding(0,dp(4),0,dp(8));scroll.addView(list);
