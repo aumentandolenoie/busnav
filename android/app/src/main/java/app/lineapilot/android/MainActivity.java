@@ -66,11 +66,12 @@ public final class MainActivity extends Activity {
         if(Build.VERSION.SDK_INT>=30&&getWindow().getInsetsController()!=null)getWindow().getInsetsController().setSystemBarsAppearance(WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
         root.requestApplyInsets();
         web = new WebView(this);root.addView(web,new FrameLayout.LayoutParams(-1,-1));
-        preview=new FrameLayout(this);previewMap=new NativeMap(this,savedInstanceState,layoutTest);preview.addView(previewMap,new FrameLayout.LayoutParams(-1,-1));
+        // Touches reach the map only while it is shown; otherwise they go to the page below.
+        preview=new FrameLayout(this){@Override public boolean dispatchTouchEvent(android.view.MotionEvent e){return previewVisible&&super.dispatchTouchEvent(e);}};previewMap=new NativeMap(this,savedInstanceState,layoutTest);preview.addView(previewMap,new FrameLayout.LayoutParams(-1,-1));
         TextView caption=new TextView(this);caption.setText("Anteprima · GPX ufficiale");caption.setTextSize(12);caption.setTextColor(Color.DKGRAY);caption.setPadding(dp(8),dp(6),dp(8),dp(6));caption.setBackgroundColor(0xeeffffff);FrameLayout.LayoutParams cp=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.START);cp.setMargins(dp(12),dp(8),dp(64),0);preview.addView(caption,cp);
         previewLocation=new PreviewLocation(this,previewMap);
         ImageButton fit=new ImageButton(this);fit.setImageDrawable(new NavigationIcon("location",Color.rgb(0,122,255)));fit.setScaleType(ImageView.ScaleType.FIT_CENTER);fit.setContentDescription("Centra posizione attuale");fit.setTag("preview-center");fit.setPadding(dp(12),dp(12),dp(12),dp(12));fit.setMinimumWidth(dp(48));GradientDrawable bg=new GradientDrawable();bg.setColor(Color.WHITE);bg.setCornerRadius(dp(12));fit.setBackground(bg);fit.setOnClickListener(v->centerPreview());FrameLayout.LayoutParams fp=new FrameLayout.LayoutParams(dp(48),dp(48),Gravity.TOP|Gravity.END);fp.setMargins(0,dp(8),dp(12),0);preview.addView(fit,fp);
-        root.addView(preview,new FrameLayout.LayoutParams(-1,dp(240),Gravity.BOTTOM));root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->layoutPreparation());
+        root.addView(preview,new FrameLayout.LayoutParams(-1,dp(240),Gravity.TOP));preview.setAlpha(0f);root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->layoutPreparation());
         audio=(AudioManager)getSystemService(AUDIO_SERVICE);
         focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).setOnAudioFocusChangeListener(change->{if(change==AudioManager.AUDIOFOCUS_LOSS||change==AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)stopNativeSpeech();}).build();
         assetLoader = new WebViewAssetLoader.Builder()
@@ -174,10 +175,21 @@ public final class MainActivity extends Activity {
         if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED&&checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},44);return;}
         previewLocation.request();
     }
+    private boolean previewVisible;
+    /** "Linee" shows the map, the other sections hide it: a short fade, the page does not move. */
+    void setPreviewVisible(boolean visible){
+        if(preview==null||visible==previewVisible)return;previewVisible=visible;
+        if(session!=null)return;
+        preview.animate().cancel();
+        if(visible)previewMap.fitRoute();
+        preview.animate().alpha(visible?1f:0f).setDuration(160).start();
+    }
     private int dp(float value){return Math.round(value*getResources().getDisplayMetrics().density);}
     private void layoutPreparation(){
         if(root==null||preview==null)return;int h=root.getHeight()-root.getPaddingTop()-root.getPaddingBottom();if(h<=0)return;
-        int ph=Math.round(h*.38f),wh=h-ph-dp(8);
+        // The map of the route lies over the top of the page in the "Linee" section (the page
+        // leaves that 42% free, ui.css); the page keeps the whole height, so nothing jumps.
+        int ph=Math.round(h*.42f),wh=h;
         FrameLayout.LayoutParams wp=(FrameLayout.LayoutParams)web.getLayoutParams();if(wp.height!=wh){wp.height=wh;wp.gravity=Gravity.TOP;web.setLayoutParams(wp);}
         FrameLayout.LayoutParams pp=(FrameLayout.LayoutParams)preview.getLayoutParams();if(pp.height!=ph){pp.height=ph;preview.setLayoutParams(pp);}
     }
@@ -197,7 +209,7 @@ public final class MainActivity extends Activity {
     void endNavigation(){endNavigation(true);}
     private void endNavigation(boolean notify){
         if(session!=null){session.screen.dismissTickets();session.stop();root.removeView(session.screen);session.screen.nativeMap.destroy();session=null;}
-        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);if(web!=null)web.setVisibility(View.VISIBLE);if(preview!=null)preview.setVisibility(View.VISIBLE);if(previewMap!=null)previewMap.start();
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);if(web!=null)web.setVisibility(View.VISIBLE);if(preview!=null){preview.setVisibility(View.VISIBLE);preview.setAlpha(previewVisible?1f:0f);}if(previewMap!=null)previewMap.start();
         if(notify)send("ended",new JSONObject());
     }
     private void configureVoice(JSONObject body){voiceIdentifier=body.optString("voiceId",voiceIdentifier);double rate=body.optDouble("rate",voiceRate);if(Double.isFinite(rate))voiceRate=Math.max(.75,Math.min(1.25,rate));}
@@ -244,6 +256,7 @@ public final class MainActivity extends Activity {
     private void handleMessage(JSONObject body){
         switch(body.optString("type")){
             case "previewRoute":try{JSONObject r=body.optJSONObject("route");double[][] points=r==null?new double[0][2]:NativeRoute.coordinates(r.getJSONArray("points"));if(points.length>0)new GPXTracker(points);double[][] stops=r==null?new double[0][2]:NativeRoute.coordinates(r.optJSONArray("stopCoordinates"));JSONArray ss=r==null?null:r.optJSONArray("stops");String[] names=new String[ss==null?0:ss.length()];for(int i=0;i<names.length;i++)names[i]=ss.getString(i);double[][] focus=r==null?new double[0][2]:NativeRoute.coordinates(r.optJSONArray("focus"));previewMap.show(points,stops,names,focus);send("previewReady",new JSONObject());}catch(Exception ignored){}break;
+            case "previewLayout":setPreviewVisible(body.optBoolean("visible",false));break;
             case "start":startNavigation(body);break;
             case "stop":endNavigation(false);break;
             // The shift sheet (terminus, next trip) keeps the screen on until the driver chooses.

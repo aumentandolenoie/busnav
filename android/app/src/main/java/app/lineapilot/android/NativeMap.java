@@ -102,6 +102,10 @@ final class NativeMap extends FrameLayout {
             style.addSource(new GeoJsonSource("stops", FeatureCollection.fromFeatures(new Feature[0])));
             style.addLayer(new CircleLayer("stop-dots", "stops").withProperties(
                     circleColor("#007aff"), circleRadius(5f), circleStrokeColor("#ffffff"), circleStrokeWidth(2f)));
+            // Stop chosen from the "Fermate" list.
+            style.addSource(new GeoJsonSource("shown-stop", FeatureCollection.fromFeatures(new Feature[0])));
+            style.addLayer(new CircleLayer("shown-stop-dot", "shown-stop").withProperties(
+                    circleColor("#ff9500"), circleRadius(10f), circleStrokeColor("#ffffff"), circleStrokeWidth(3f)));
             style.addSource(new GeoJsonSource("gps", FeatureCollection.fromFeatures(new Feature[0])));
             style.addLayer(new CircleLayer("gps-dot", "gps").withProperties(
                     circleColor("#007aff"), circleRadius(10f), circleStrokeColor("#ffffff"), circleStrokeWidth(4f)));
@@ -154,6 +158,13 @@ final class NativeMap extends FrameLayout {
         GeoJsonSource doneSource=style.getSourceAs("gpx-done");
         if(doneSource!=null)doneSource.setGeoJson(done.size()>1?FeatureCollection.fromFeatures(new Feature[]{Feature.fromGeometry(LineString.fromLngLats(done))}):FeatureCollection.fromFeatures(new Feature[0]));
         List<Feature> features=new ArrayList<>();for(int i=0;i<stops.length;i++){double[] p=stops[i];if(!Double.isFinite(p[0])||!Double.isFinite(p[1]))continue;Feature f=Feature.fromGeometry(Point.fromLngLat(p[1],p[0]));f.addStringProperty("name",i<names.length?names[i]:"Fermata");features.add(f);}stopSource.setGeoJson(FeatureCollection.fromFeatures(features));
+    }
+    /** Stop from the "Fermate" list on the map (orange dot, camera on it); null removes it. */
+    void showStop(double[] p){
+        if(map==null||map.getStyle()==null)return;GeoJsonSource s=map.getStyle().getSourceAs("shown-stop");if(s==null)return;
+        if(p==null||!Double.isFinite(p[0])||!Double.isFinite(p[1])){s.setGeoJson(FeatureCollection.fromFeatures(new Feature[0]));return;}
+        s.setGeoJson(FeatureCollection.fromFeatures(new Feature[]{Feature.fromGeometry(Point.fromLngLat(p[1],p[0]))}));
+        map.animateCamera(CameraUpdateFactory.newCameraPosition(new CameraPosition.Builder().target(new LatLng(p[0],p[1])).zoom(16.5).tilt(0).build()),600);
     }
     void location(double lat,double lon){location(lat,lon,Double.NaN);}
     /** With a finite bearing (degrees from north) the position is drawn as a navigation arrow. */

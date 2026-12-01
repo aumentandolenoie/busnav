@@ -51,9 +51,15 @@ final class DriverView extends FrameLayout {
         bottomText.addView(info);bottom.addView(bottomText,new LinearLayout.LayoutParams(-1,-2));
         controls=new LinearLayout(c);controls.setGravity(Gravity.CENTER_VERTICAL);controls.setPadding(0,dp(8),0,0);
         Button end=button(c,"Termina","Termina navigazione","nav-end",c::endNavigation);end.setTextColor(Color.rgb(235,60,60));controls.addView(end,new LinearLayout.LayoutParams(-2,dp(48)));
+        // "Fermate": all the stops of the trip grouped by town; a tap shows the stop on the map.
+        if(s.route.stops.length>1){
+            stopsButton=button(c,"☰ Fermate","Elenco fermate","nav-stops",this::openStops);
+            stopsButton.setTextColor(Color.rgb(0,122,255));stopsButton.setAllCaps(false);stopsButton.setTypeface(Typeface.DEFAULT_BOLD);stopsButton.setTextSize(17);stopsButton.setBackground(null);stopsButton.setSingleLine(true);stopsButton.setPadding(dp(10),0,dp(10),0);
+            LinearLayout.LayoutParams sl=new LinearLayout.LayoutParams(-2,dp(48));sl.setMargins(dp(4),0,0,0);controls.addView(stopsButton,sl);
+        }
         View spacer=new View(c);controls.addView(spacer,new LinearLayout.LayoutParams(0,1,1));
         ImageButton sound=iconButton(c,s.voice?"sound":"muted",Color.rgb(0,122,255),"Attiva o disattiva annunci","nav-sound",null);sound.setOnClickListener(v->{s.voice=!s.voice;if(!s.voice)c.stopNativeSpeech();sound.setImageDrawable(new NavigationIcon(s.voice?"sound":"muted",Color.rgb(0,122,255)));});controls.addView(sound,new LinearLayout.LayoutParams(dp(48),dp(48)));
-        ImageButton center=iconButton(c,"location",Color.rgb(0,122,255),"Centra GPS","nav-center",()->{following=true;if(lastFix!=null)location(lastFix,session.matched,session.along);else nativeMap.fitRoute();});controls.addView(center,new LinearLayout.LayoutParams(dp(48),dp(48)));bottom.addView(controls);
+        ImageButton center=iconButton(c,"location",Color.rgb(0,122,255),"Centra GPS","nav-center",()->{following=true;nativeMap.showStop(null);if(lastFix!=null)location(lastFix,session.matched,session.along);else nativeMap.fitRoute();});controls.addView(center,new LinearLayout.LayoutParams(dp(48),dp(48)));bottom.addView(controls);
         LayoutParams bp=new LayoutParams(-1,-2,Gravity.BOTTOM);bp.setMargins(dp(12),0,dp(12),dp(8));addView(bottom,bp);
         north=iconButton(c,"north",Color.DKGRAY,"Orienta a nord","nav-north",()->{if(nativeMap.map!=null)nativeMap.map.animateCamera(CameraUpdateFactory.bearingTo(0));following=false;});
         north.setBackground(background(Color.WHITE));
@@ -96,9 +102,56 @@ final class DriverView extends FrameLayout {
         swap.setPadding(dp(10),0,dp(10),0);
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(44));lp.setMargins(dp(6),0,0,0);
         controls.addView(swap,1,lp);
+        // Detour switch and stops list side by side: the list keeps only its symbol.
+        if(stopsButton!=null){stopsButton.setText("☰");stopsButton.setMinWidth(dp(48));}
         alternative=a;
     }
     private org.json.JSONObject alternative;
+    private Button stopsButton;private int nextStop;private double lastAlong;
+    private void openStops(){
+        MainActivity c=(MainActivity)getContext();NativeRoute r=session.route;int n=r.stops.length;
+        ScrollView scroll=new ScrollView(c);LinearLayout list=column(c);list.setPadding(0,dp(4),0,dp(8));scroll.addView(list);
+        android.app.AlertDialog[] dialog=new android.app.AlertDialog[1];View[] next=new View[1];
+        int i=0;
+        while(i<n){
+            String town=r.stopTowns!=null?r.stopTowns[i]:"";int j=i;while(j<n&&(r.stopTowns!=null?r.stopTowns[j]:"").equals(town))j++;
+            final int from=i,to=j;int count=to-from;boolean passed=to<=nextStop;
+            LinearLayout head=new LinearLayout(c);head.setOrientation(LinearLayout.HORIZONTAL);head.setGravity(Gravity.CENTER_VERTICAL);head.setBackgroundColor(Color.rgb(246,248,251));head.setPadding(dp(18),dp(8),dp(18),dp(6));
+            head.addView(label(c,(town.isEmpty()?"Fermate":town)+" · "+count+(count==1?" fermata":" fermate"),15,Color.BLACK,true),new LinearLayout.LayoutParams(0,-2,1));
+            list.addView(head);
+            LinearLayout rows=column(c);list.addView(rows);
+            for(int k=from;k<to;k++){
+                final int index=k;boolean done=k<nextStop;
+                LinearLayout row=new LinearLayout(c);row.setOrientation(LinearLayout.HORIZONTAL);row.setGravity(Gravity.CENTER_VERTICAL);row.setMinimumHeight(dp(52));row.setPadding(dp(18),dp(6),dp(18),dp(6));
+                TextView name=label(c,r.stops[k],16,done?Color.rgb(148,163,184):Color.BLACK,k==nextStop);name.setMaxLines(2);
+                String left=done?"passata":(k==nextStop?"prossima · ":"")+metres(Math.max(0,r.offsets[k]-lastAlong));
+                TextView dist=label(c,left,15,done?Color.rgb(148,163,184):Color.rgb(0,122,255),!done);
+                row.addView(name,new LinearLayout.LayoutParams(0,-2,1));row.addView(dist);
+                if(k==nextStop){row.setBackgroundColor(Color.rgb(238,244,255));next[0]=row;}
+                row.setTag("stop-"+k);row.setClickable(true);
+                row.setOnClickListener(v->{if(dialog[0]!=null)dialog[0].dismiss();focusStop(index);});
+                rows.addView(row);
+            }
+            if(passed){
+                rows.setVisibility(GONE);
+                TextView more=label(c,count+(count==1?" fermata passata · Mostra":" fermate passate · Mostra"),14,Color.rgb(0,122,255),true);
+                more.setPadding(dp(18),dp(12),dp(18),dp(12));more.setMinHeight(dp(48));more.setClickable(true);
+                more.setOnClickListener(v->{rows.setVisibility(VISIBLE);more.setVisibility(GONE);});
+                list.addView(more,list.indexOfChild(rows));
+            }
+            i=to;
+        }
+        TextView foot=label(c,"Tocca una fermata per vederla sulla mappa",12,Color.GRAY,false);foot.setPadding(dp(18),dp(10),dp(18),dp(4));list.addView(foot);
+        dialog[0]=new android.app.AlertDialog.Builder(c).setTitle("Fermate").setView(scroll).setNegativeButton("Chiudi",null).create();
+        dialog[0].show();
+        if(next[0]!=null)scroll.post(()->scroll.scrollTo(0,Math.max(0,((View)next[0].getParent()).getTop()+next[0].getTop()-scroll.getHeight()/2)));
+    }
+    /** The stop from the list on the map; the location button goes back to following the bus. */
+    private void focusStop(int index){
+        NativeRoute r=session.route;if(index<0||index>=r.stopCoordinates.length)return;
+        following=false;nativeMap.showStop(r.stopCoordinates[index]);
+        status.setText("Fermata sulla mappa · tocca la posizione per tornare al bus");
+    }
     /** Near the point where detour and normal GPX part: which one to follow (no answer: stays). */
     void askAlternative(){
         org.json.JSONObject a=alternative;if(a==null||!isAttachedToWindow())return;
@@ -186,6 +239,7 @@ final class DriverView extends FrameLayout {
         if(!reliable){distance.setText("Annunci sospesi");instruction.setText(deviation>85?"Fuori dal percorso ufficiale":"Verifica posizione GPS");symbol.setImageDrawable(new NavigationIcon("warning",Color.WHITE));return;}
         NativeRoute.Turn next=session.route.nextTurn(along);if(next!=null){distance.setText(metres(Math.max(0,next.at-along)));instruction.setText(next.text);symbol.setImageDrawable(new NavigationIcon("roundabout".equals(next.kind)?"roundabout":"sinistra".equals(next.side)?"left":"right",Color.WHITE));}
         else{boolean covered=session.route.covered(along,along);distance.setText(covered?metres(session.tracker.total()-along):"Tratto non coperto");instruction.setText(covered?"Segui il GPX ufficiale":"Manovre non disponibili qui: segui il GPX ufficiale");symbol.setImageDrawable(new NavigationIcon("forward",Color.WHITE));}
+        nextStop=stop;lastAlong=along;
         if(stop<session.route.stops.length){stopName.setText(session.route.stops[stop]);stopDistance.setText(metres(Math.max(0,session.route.offsets[stop]-along))+" · fermata "+(stop+1)+" di "+session.route.stops.length);}
         else{stopName.setText(session.route.stops.length==0?"Solo percorso GPX":"Capolinea raggiunto");stopDistance.setText(metres(Math.max(0,session.tracker.total()-along))+" al termine");}
     }

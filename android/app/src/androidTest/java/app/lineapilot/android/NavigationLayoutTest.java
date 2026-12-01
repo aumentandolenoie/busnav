@@ -233,5 +233,27 @@ import static org.junit.Assert.*;
         }
     }
 
+    @Test public void stopsButtonFitsBesideTheDetourSwitch() throws Exception {
+        Intent intent=new Intent(ApplicationProvider.getApplicationContext(),MainActivity.class).putExtra("layoutTest",true);
+        try(ActivityScenario<MainActivity> scenario=ActivityScenario.launch(intent)){
+            scenario.onActivity(a->{try{
+                JSONObject route=new JSONObject("{\"name\":\"Prova fermate\",\"points\":[[45,11],[45,11.01]],\"offsets\":[0,300,700],\"stops\":[\"Padova Autostazione\",\"Padova Bassanello\",\"Albignasego\"],\"stopTowns\":[\"Padova\",\"Padova\",\"Albignasego\"],\"stopCoordinates\":[[45,11],[45,11.004],[45,11.009]],\"turns\":[]}");
+                JSONObject body=new JSONObject();body.put("route",route);body.put("voice",false);a.startNavigation(body);
+                a.session.screen.setAlternative(new JSONObject("{\"button\":\"Percorso normale\"}"));
+                assertEquals("Albignasego",a.session.route.stopTowns[2]);
+            }catch(Exception e){throw new AssertionError(e);}});
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            scenario.onActivity(a->{
+                DriverView screen=a.session.screen;float d=a.getResources().getDisplayMetrics().density;
+                List<View> controls=new ArrayList<>();collect(screen,controls);
+                View stops=screen.findViewWithTag("nav-stops");assertNotNull(stops);assertTrue(controls.contains(stops));
+                List<Rect> used=new ArrayList<>();
+                for(View control:controls){if(!control.isShown())continue;Rect r=new Rect();assertTrue(control.getGlobalVisibleRect(r));
+                    assertTrue(control.getTag()+" too small",r.width()>=44*d&&r.height()>=44*d);
+                    for(Rect other:used)assertFalse(control.getTag()+" overlaps",Rect.intersects(r,other));used.add(r);}
+            });
+        }
+    }
+
     private void collect(View root,List<View> out){if(root.getTag()!=null&&root.getTag().toString().startsWith("nav-")&&root.isClickable())out.add(root);if(root instanceof ViewGroup){ViewGroup group=(ViewGroup)root;for(int i=0;i<group.getChildCount();i++)collect(group.getChildAt(i),out);}}
 }
