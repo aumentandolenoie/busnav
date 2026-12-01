@@ -28,6 +28,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/reuse_road_guidance.py
+      - name: Week of the OSM data
+        id: week
+        if: steps.reuse.outputs.reused != 'true'
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # Italy file + admin boundaries for the week, shared with deviazioni.yml: a slow or
+      # unreachable Geofabrik does not stop a build that already has them.
+      - uses: actions/cache@v4
+        if: steps.reuse.outputs.reused != 'true'
+        with:
+          path: build/osm
+          key: osm-italy-admins-${{ steps.week.outputs.week }}
       - name: Build current OSM graph and annotate immutable official GPX
         if: steps.reuse.outputs.reused != 'true'
         run: bash scripts/build-road-guidance.sh
