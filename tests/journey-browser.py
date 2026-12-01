@@ -84,6 +84,33 @@ def run(engine):
             page.wait_for_function("!document.getElementById('shiftSheet').hidden", timeout=20000)
             assert page.evaluate("shiftRun.done") == idx
             print('pause at the change of trip:', code, idx)
+            page.evaluate("endShift();showWizardStep(0)")
+            # Padova → Noale with the whole Padova - Noale - Treviso GPX chosen by hand, the
+            # Noale → Treviso GPX not chosen: still one journey. At Treviso the next trip is
+            # Treviso → Noale, never Noale → Treviso again (field report 1 Dec 2026).
+            page.clock.set_system_time('2026-12-05T05:00:00')  # Saturday
+            page.evaluate("fillShiftDays&&fillShiftDays()")
+            page.evaluate("for(const k of Object.keys(shiftChoices))delete shiftChoices[k];saveShiftChoices()")
+            open_shift(page, base, 'P034')
+            page.evaluate("(()=>{const s=currentShift()||shiftShown;const a=s.legs.find(l=>l.dep==='05:30');shiftChoices[Turni.legKey(a)]=516;saveShiftChoices();renderShift()})()")
+            assert 'Prosegue senza fermarsi con la corsa successiva' in page.inner_text('#shiftResult')
+            for missed in (False, True):
+                page.click('.shift-sim')
+                page.wait_for_function("!!simulation&&shiftRun&&shiftRun.split!=null", timeout=20000)
+                assert page.evaluate("current.academy.id") == 516
+                if missed:   # the change of trip at Noale not detected: arrival at Treviso
+                    page.evaluate("shiftArrived()")
+                else:
+                    page.evaluate("simIndex=shiftRun.split-200")
+                    page.wait_for_function("currentShift().legs[shiftRun.index].dep==='06:04'", timeout=20000)
+                    page.evaluate("simIndex=current.dists.at(-1)-150")
+                page.wait_for_function("!document.getElementById('shiftSheet').hidden", timeout=20000)
+                state = page.evaluate("(()=>{const s=currentShift();return [s.legs[shiftRun.done].desc,s.legs[Turni.nextDriven(s,shiftRun.done)].desc]})()")
+                assert state == ['NOALE - TREVISO', 'TREVISO - NOALE'], (missed, state)
+                assert 'TREVISO' in page.inner_text('#shiftSheet').upper()
+                page.evaluate("endShift();showWizardStep(0);shiftRun=null;localStorage.removeItem('lineapilot-shift-run')")
+                open_shift(page, base, 'P034')
+            print('whole GPX chosen for the first trip: one journey')
             assert not errors, errors
             browser.close()
     finally:

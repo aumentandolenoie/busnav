@@ -2224,6 +2224,16 @@ function shiftTrack(along,distance){
 // drive screen stays a few seconds so the sentence is not cut, then the shift sheet opens.
 function shiftArrived(delay=0){
  if(!shiftRun||shiftArrivedFor===shiftRun.index)return;
+ // End of a journey GPX reached while still on its first trip (the point where the next
+ // trip starts was not detected): both trips are done. With a stop in between, an
+ // arrival there is the stop, not the end.
+ const shift=currentShift(),journey=shiftRun.split!=null?shiftJourney(shiftRun.index,shift):null;
+ if(journey&&journey.part===0&&current?.academy?.id===journey.route.id){
+  const end=journey.route.points.at(-1),fix=realGpsFix&&Date.now()-realGpsFixAt<120000?realGpsFix:null;
+  const atEnd=journey.pause===0||(fix?metres(fix,{lat:end[0],lng:end[1]})<400:Number.isFinite(lastAlong)&&lastAlong>=(current.dists?.at(-1)||Infinity)-300);
+  shiftRun.split=null;
+  if(atEnd){shiftRun.index=journey.b;if(shiftArrivedFor===journey.b)return}
+ }
  shiftArrivedFor=shiftRun.index;shiftRun.done=shiftRun.index;saveShiftRun();
  if(shiftRun.sim)setShiftClock(Turni.minutes(currentShift()?.legs[shiftRun.index]?.arr));
  const finish=()=>{stopNavigation();try{navigator.vibrate?.([200,100,200])}catch{};openShiftSheet('arrived')};
@@ -2689,14 +2699,37 @@ function routeInfoText(route){
 // navigated on the GPX that covers both. Used only when the GPX the shift resolved for
 // both trips are the ones the journey was built for.
 let shiftSimStartM=null;
+// Also when the GPX chosen for the first trip is itself the whole journey (Padova - Noale -
+// Treviso picked for Padova → Noale): the next trip is driven on the same GPX, so it is
+// done at the end of it, not offered again at Treviso.
 function shiftJourney(index,shift=currentShift()){
- const legs=shift?.legs||[],j=legs[index]?.journey;if(!j?.pick?.length)return null;
- const ai=j.part===0?index:index-1,bi=ai+1,a=legs[ai],b=legs[bi];
- if(!a?.journey||!b?.journey||a.journey.part!==0||b.journey.part!==1)return null;
+ const legs=shift?.legs||[],j=legs[index]?.journey;
+ if(j?.pick?.length)return journeyAt(j.part===0?index:index-1,shift,j.part);
+ return journeyAt(index,shift,0)||journeyAt(index-1,shift,1);
+}
+function journeyAt(ai,shift,part){
+ const legs=shift?.legs||[],a=legs[ai],b=legs[ai+1];
+ if(a?.kind!=='service'||b?.kind!=='service')return null;
  const ra=shiftPlan(a,shift).route,rb=shiftPlan(b,shift).route;
- const hit=j.pick.find(p=>p[0]===ra&&p[1]===rb);if(!hit)return null;
- const route=academy.find(r=>r.id===hit[2]);if(!route)return null;
- return {route,split:hit[3],part:j.part,pause:j.pause||0,a:ai,b:bi};
+ const pick=a.journey?.part===0&&b.journey?.part===1?a.journey.pick||[]:[];
+ const hit=pick.find(p=>p[0]===ra&&p[1]===rb)||(ra!==a.route?pick.find(p=>p[2]===ra):null);
+ if(hit){
+  const route=academy.find(r=>r.id===hit[2]);
+  return route?{route,split:hit[3],part,pause:a.journey.pause||0,a:ai,b:ai+1}:null;
+ }
+ if(pick.length||ra===null||ra===a.route)return null;
+ // No journey data: a GPX chosen by hand for the first trip that ends where the next
+ // trip ends and passes where it starts, back to back (<= 30 min) in the shift.
+ const gap=Turni.minutes(b.dep)-Turni.minutes(a.arr);
+ if(!(gap>=0&&gap<=30))return null;
+ const route=academy.find(r=>r.id===ra),own=academy.find(r=>r.id===(rb??b.route??b.options?.[0]));
+ if(!route||!own||own.id===route.id)return null;
+ const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts),total=dists.at(-1);
+ const ll=([lat,lng])=>({lat,lng});
+ if(metres(ll(route.points.at(-1)),ll(own.points.at(-1)))>300)return null;
+ const start=nearestOnShape(ll(own.points[0]),pts,dists);
+ if(!(start.d<=60&&start.along>=total*.15&&start.along<=total-500))return null;
+ return {route,split:start.along,part,pause:gap,a:ai,b:ai+1};
 }
 // Stops of both trips (GTFS) as one trip on the journey GPX.
 function journeyTrip(shift,journey){
