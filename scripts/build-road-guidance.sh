@@ -5,23 +5,36 @@ mkdir -p build/valhalla
 IMAGE=ghcr.io/valhalla/valhalla-scripted:latest
 # Country borders must be complete BEFORE building routing tiles. A Nord-Est
 # extract can omit the Italian country relation and corrupt drive_on_right.
-curl -fL --retry 3 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/valhalla/admin-italy.osm.pbf
-docker run --rm --entrypoint /bin/bash -v "$PWD/build/valhalla:/custom_files" "$IMAGE" -ec '
-  valhalla_build_config --mjolnir-admin /custom_files/admins.sqlite > /custom_files/admin-config.json
-  valhalla_build_admins --config /custom_files/admin-config.json /custom_files/admin-italy.osm.pbf
-'
-python3 scripts/check-road-admins.py build/valhalla/admins.sqlite
-# Routing graph: Geofabrik Nord-Est extract. When Geofabrik does not serve it
-# (404 during their updates), cut the same area from the Italy file just used.
-if ! curl -fL --retry 3 --retry-delay 20 https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf \
-     -o build/valhalla/nord-est-latest.osm.pbf; then
-  echo 'Nord-Est extract unavailable: cutting it from italy-latest.osm.pbf'
-  rm -f build/valhalla/nord-est-latest.osm.pbf
-  command -v osmium >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool)
-  osmium extract --bbox 9.19,43.72,13.94,47.11 --strategy complete_ways \
-    build/valhalla/admin-italy.osm.pbf -o build/valhalla/nord-est-latest.osm.pbf
+# The Italy file and its admin boundaries are kept for the week in build/osm (Actions
+# cache, shared with deviazioni.yml); when they are not there they are downloaded from
+# Geofabrik, or from the openstreetmap.fr mirror when Geofabrik is down or very slow.
+fetch() {
+  local out=$1; shift
+  for url in "$@"; do
+    curl -fL --retry 2 --retry-delay 15 --speed-limit 1500000 --speed-time 120 "$url" -o "$out" && return 0
+    echo "Unavailable or too slow: $url"; rm -f "$out"
+  done
+  return 1
+}
+mkdir -p build/osm
+if [ -s build/osm/italy.osm.pbf ] && [ -s build/osm/admins.sqlite ]; then
+  echo 'Italy OSM and admin boundaries from the weekly cache'
+else
+  fetch build/osm/italy.osm.pbf \
+    https://download.geofabrik.de/europe/italy-latest.osm.pbf \
+    https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf
+  docker run --rm --entrypoint /bin/bash -v "$PWD/build/osm:/custom_files" "$IMAGE" -ec '
+    valhalla_build_config --mjolnir-admin /custom_files/admins.sqlite > /custom_files/admin-config.json
+    valhalla_build_admins --config /custom_files/admin-config.json /custom_files/italy.osm.pbf
+  '
+  sudo chown -R "$(id -u)" build/osm 2>/dev/null || true
 fi
-rm build/valhalla/admin-italy.osm.pbf
+python3 scripts/check-road-admins.py build/osm/admins.sqlite
+cp build/osm/admins.sqlite build/valhalla/admins.sqlite
+# Routing graph: the Nord-Est area cut from the same Italy file (no second download).
+command -v osmium >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool)
+osmium extract --bbox 9.19,43.72,13.94,47.11 --strategy complete_ways --overwrite \
+  build/osm/italy.osm.pbf -o build/valhalla/nord-est-latest.osm.pbf
 
 # Use upstream's scripted image; no dependency on a public routing demo or API key.
 # It builds the tiles from the local .pbf in /custom_files.
