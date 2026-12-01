@@ -1,9 +1,9 @@
 # Posizione delle fermate sul GPX (GTFS Busitalia vs OpenStreetMap)
 
 Fermate GTFS sui GPX ufficiali: 3576; con fermata OSM dello stesso nome: 678.
-Confronti fermata×GPX: 7333. Scarto lungo la strada: mediana 14.0 m, 90% entro 59.3 m.
-Entro 10 m 41.9% · 20 m 63.9% · 30 m 76.4% · 50 m 87.8% · oltre 50 m: 896.
-Correzioni affidabili (stop-fixes.json): 121.
+Confronti fermata×GPX: 7348. Scarto lungo la strada: mediana 14.0 m, 90% entro 59.3 m.
+Entro 10 m 41.9% · 20 m 63.8% · 30 m 76.4% · 50 m 87.8% · oltre 50 m: 897.
+Correzioni affidabili (stop-fixes.json): 120.
 
 | Fermata | GPX | Scarto (m, + = GTFS indietro) | Fermata OSM | Corretta |
 |---|---|---|---|---|
