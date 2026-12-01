@@ -2118,7 +2118,7 @@ function renderShift(){
    else if(!(plan.market&&!plan.marketOff)){
     const label=shiftEl('label','shift-choice');
     const select=document.createElement('select');select.setAttribute('aria-label','GPX della corsa delle '+leg.dep);
-    const ids=[...new Set([leg.route,...(leg.options||[]),Turni.routeFor(leg,shiftChoices)].filter(Number.isInteger))];
+    const ids=[...new Set([leg.route,...(leg.options||[]),...(leg.alternatives||[]),Turni.routeFor(leg,shiftChoices)].filter(Number.isInteger))];
     if(states[i]==='needs-choice')select.add(asOption('','Scegli il GPX ('+ids.length+' simili)…'));
     for(const id of ids){const r=academy.find(x=>x.id===id);if(r)select.add(asOption(String(id),r.name+' · GPX '+id))}
     select.value=plan.normal!==null?String(plan.normal):'';
@@ -2580,7 +2580,31 @@ function routeAlternative(){
    question:market.onMarket?'Tra poco inizia la deviazione mercatale. Continui sulla deviazione o passi al percorso normale?':'Tra poco c’è il punto della deviazione mercatale. Resti sul percorso normale o passi alla deviazione?',
    stay:market.onMarket?'Continua sulla deviazione':'Resta sul normale',change:market.onMarket?'Passa al percorso normale':'Passa alla deviazione'};
  }
+ const gpx=gpxDetourPartner(route);
+ if(gpx){
+  const key=route.id+'>'+gpx.target.id;
+  if(!divergenceCache.has(key))divergenceCache.set(key,divergenceAlong(route.points,gpx.target.points));
+  return {kind:'gpx',onDetour:gpx.onDetour,promptAt:divergenceCache.get(key),target:gpx.target,
+   button:gpx.onDetour?'Percorso normale':'Deviazione',title:'Deviazione',
+   question:gpx.onDetour?'Tra poco inizia la deviazione. Continui sulla deviazione o passi al percorso normale?':'Tra poco c’è il punto della deviazione. Resti sul percorso normale o passi alla deviazione?',
+   stay:gpx.onDetour?'Continua sulla deviazione':'Resta sul normale',change:gpx.onDetour?'Passa al percorso normale':'Passa alla deviazione'};
+ }
  return null;
+}
+// A GPX "(deviazione)" sent by the driver (scripts/add_detour_gpx.py) and the official route
+// it stands for: on one, the switch goes to the other. Back from the detour to the route the
+// shift trip uses, when it is one of them.
+function gpxDetourPartner(route){
+ if(!route||!academy?.length)return null;
+ const of=route._evidence?.detourOf;
+ if(of?.length){
+  const shift=shiftRun&&currentShift(),leg=shift?.legs?.[shiftRun.index];
+  const back=[leg?.route,...(leg?.options||[])].find(id=>of.includes(id))??of[0];
+  const target=academy.find(r=>r.id===back);
+  return target?{onDetour:true,target}:null;
+ }
+ const target=academy.find(r=>r._evidence?.detourOf?.[0]===route.id)||academy.find(r=>r._evidence?.detourOf?.includes(route.id));
+ return target?{onDetour:false,target}:null;
 }
 // Sent with 'start' to iOS/Android: button label and, when reliable, where to ask.
 function nativeAlternative(){
@@ -2636,7 +2660,8 @@ function switchRouteAlternative(data){
  }else{
   detourContext={found:null,off:false};
   try{pickAcademyRoute(alt.target,false)}finally{detourContext=null}
-  if(leg)toggleShiftMarket(leg,alt.onDetour);
+  if(leg&&alt.kind==='market')toggleShiftMarket(leg,alt.onDetour);
+  if(leg&&alt.kind==='gpx'){shiftChoices[Turni.legKey(leg)]=alt.target.id;saveShiftChoices()}
  }
  if(shiftRun){shiftRun.routeId=current?.academy?.id;saveShiftRun();shiftAlong=0}
  if(trip&&current)showAcademyRoute(true,trip);

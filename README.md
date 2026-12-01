@@ -236,3 +236,13 @@ oltre ±15 m o a più di 8 m dal GPX nascondeva il cartello. Ora:
 - per **mostrare** un limite servono ancora GPS ±15 m e 8 m dal GPX; per **mantenere** quello
   già visibile bastano ±30 m e 20 m, finché il bus resta nel tratto con quel valore.
 Stesse regole su web (`webSpeedLimit`), iOS e Android.
+
+## GPX di deviazione inviati dall'autista
+
+`scripts/add_detour_gpx.py <file.gpx> --base <id> --name "<località>" [--also <id> …]` aggiunge un GPX
+come versione "(deviazione)" di un percorso ufficiale: in coda a `official-routes.json` (gli id restano 0..N-1),
+stessa linea, variante e indicatore del percorso ufficiale, originale salvato in `gpx-aggiunti/`. Nei turni compare
+nel menu GPX delle corse di quel percorso (`alternatives`, mai scelto in automatico); in navigazione il pulsante
+"Deviazione" / "Percorso normale" passa dall'uno all'altro. Un nuovo import completo della cartella OneDrive
+(`import_mappe.py`) li toglie: vanno aggiunti di nuovo con lo script.
+

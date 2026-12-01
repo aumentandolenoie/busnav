@@ -83,6 +83,13 @@ def run(engine):
             # Another line is not touched.
             page.evaluate("pickAcademyRoute(academy.find(r=>r.id===133),false)")
             assert page.evaluate("selectedOfficial.id") == 133 and page.is_hidden('#detourBox')
+            # Detour GPX "(deviazione)" sent by the driver: switch from the official route and back.
+            sw = page.evaluate("""(()=>{const d=academy.find(r=>r.name==='19 | Padova - Bagnoli - Anguillara - Agna (deviazione)');
+              pickAcademyRoute(academy.find(r=>r.id===528),false);const a=routeAlternative();
+              pickAcademyRoute(d,false);const b=routeAlternative();
+              const out=[a?.kind,a?.button,a?.target?.id===d.id,b?.button,b?.target?.id,routeIndicator(d)];
+              pickAcademyRoute(academy.find(r=>r.id===133),false);return out})()""")
+            assert sw == ['gpx', 'Deviazione', True, 'Percorso normale', 528, '19 AGNA'], sw
             # Shift P008 on 25/11: 19:30 to the airport is before the closure, 20:30 back is detoured.
             page.fill('#shiftSearch', 'P008')
             page.press('#shiftSearch', 'Enter')
