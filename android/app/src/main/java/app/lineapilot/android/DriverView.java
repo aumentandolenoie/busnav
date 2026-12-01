@@ -41,7 +41,7 @@ final class DriverView extends FrameLayout {
         ImageButton repeat=iconButton(c,"sound",Color.WHITE,"Ripeti indicazione","nav-repeat",()->s.repeat());top.addView(repeat,new LinearLayout.LayoutParams(dp(48),dp(48)));
         LayoutParams tp=new LayoutParams(-1,-2,Gravity.TOP);tp.setMargins(dp(12),dp(8),dp(12),0);addView(top,tp);
         bottom=card(c,Color.rgb(250,250,252));bottom.setOrientation(LinearLayout.VERTICAL);bottomText=new BoundedScroll(c);
-        LinearLayout info=column(c);LinearLayout header=new LinearLayout(c);header.setOrientation(LinearLayout.HORIZONTAL);header.setGravity(Gravity.CENTER_VERTICAL);header.addView(label(c,"PROSSIMA FERMATA",12,Color.GRAY,true));routeInfo=label(c,"",13,Color.rgb(0,122,255),true);routeInfo.setGravity(Gravity.END);routeInfo.setSingleLine(true);routeInfo.setEllipsize(android.text.TextUtils.TruncateAt.END);routeInfo.setVisibility(View.GONE);LinearLayout.LayoutParams rip=new LinearLayout.LayoutParams(0,-2,1);rip.setMargins(dp(8),0,0,0);header.addView(routeInfo,rip);info.addView(header);stopName=label(c,s.route.stops.length>0?s.route.stops[0]:"Solo percorso GPX",24,Color.BLACK,true);stopName.setMaxLines(2);stopName.setEllipsize(android.text.TextUtils.TruncateAt.END);info.addView(stopName);
+        LinearLayout info=column(c);header=new LinearLayout(c);header.setOrientation(LinearLayout.HORIZONTAL);header.setGravity(Gravity.CENTER_VERTICAL);header.addView(label(c,"PROSSIMA FERMATA",12,Color.GRAY,true));routeInfo=label(c,"",13,Color.rgb(0,122,255),true);routeInfo.setGravity(Gravity.END);routeInfo.setSingleLine(true);routeInfo.setEllipsize(android.text.TextUtils.TruncateAt.END);routeInfo.setVisibility(View.GONE);LinearLayout.LayoutParams rip=new LinearLayout.LayoutParams(0,-2,1);rip.setMargins(dp(8),0,0,0);header.addView(routeInfo,rip);info.addView(header);stopName=label(c,s.route.stops.length>0?s.route.stops[0]:"Solo percorso GPX",24,Color.BLACK,true);stopName.setMaxLines(2);stopName.setEllipsize(android.text.TextUtils.TruncateAt.END);info.addView(stopName);
         stopDistance=label(c,"",19,Color.rgb(0,122,255),true);info.addView(stopDistance);
         roadStatus=label(c,"",13,Color.DKGRAY,true);
         roadStatus.setMaxLines(2);
@@ -103,11 +103,13 @@ final class DriverView extends FrameLayout {
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(44));lp.setMargins(dp(6),0,0,0);
         controls.addView(swap,1,lp);
         // Detour switch and stops list side by side: the list keeps only its symbol.
-        if(stopsButton!=null){stopsButton.setText("☰");stopsButton.setMinWidth(dp(48));}
+        // No room for both in the bottom bar of a narrow phone: the list goes beside
+        // "PROSSIMA FERMATA" as a symbol (same as iOS).
+        if(stopsButton!=null&&stopsButton.getParent()==controls){controls.removeView(stopsButton);stopsButton.setText("☰");stopsButton.setPadding(0,0,0,0);header.addView(stopsButton,new LinearLayout.LayoutParams(dp(48),dp(48)));}
         alternative=a;
     }
     private org.json.JSONObject alternative;
-    private Button stopsButton;private int nextStop;private double lastAlong;
+    private Button stopsButton;private LinearLayout header;private int nextStop;private double lastAlong;
     private void openStops(){
         MainActivity c=(MainActivity)getContext();NativeRoute r=session.route;int n=r.stops.length;
         ScrollView scroll=new ScrollView(c);LinearLayout list=column(c);list.setPadding(0,dp(4),0,dp(8));scroll.addView(list);
