@@ -259,6 +259,9 @@ def main():
     # Back-to-back trips on one GPX (Padova → Noale → Treviso): see build_journeys.py.
     import build_journeys
     build_journeys.main(ROOT / 'turni.json')
+    # Detour GPX sent by the driver: offered in the menu of the trips on their official route.
+    from add_detour_gpx import add_detour_alternatives
+    add_detour_alternatives(ROOT / 'turni.json')
 
 
 if __name__ == '__main__':

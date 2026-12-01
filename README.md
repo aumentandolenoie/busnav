@@ -249,3 +249,13 @@ indicatore di percorso e corsia, corsa singola con le linee recenti, stato delle
 con avvio in basso), **Linee** (mappa sopra, preparazione della corsa sotto), **Altro** (voce, deviazioni, dati,
 versione). In guida il pulsante **Fermate** apre l'elenco di tutte le fermate raggruppate per comune
 (`comuni.json`, confini OSM generati da `scripts/build_comuni.py`); toccando una fermata la mappa la mostra.
+
+## GPX di deviazione inviati dall'autista
+
+`scripts/add_detour_gpx.py <file.gpx> --base <id> --name "<località>" [--also <id> …]` aggiunge un GPX
+come versione "(deviazione)" di un percorso ufficiale: in coda a `official-routes.json` (gli id restano 0..N-1),
+stessa linea, variante e indicatore del percorso ufficiale, originale salvato in `gpx-aggiunti/`. Nei turni compare
+nel menu GPX delle corse di quel percorso (`alternatives`, mai scelto in automatico); in navigazione il pulsante
+"Deviazione" / "Percorso normale" passa dall'uno all'altro. Un nuovo import completo della cartella OneDrive
+(`import_mappe.py`) li toglie: vanno aggiunti di nuovo con lo script.
+

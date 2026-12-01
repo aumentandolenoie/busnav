@@ -130,3 +130,16 @@ test('other GPX for a trip: places of the trip in the same order', () => {
   assert.ok(names(Turni.similar({desc: 'BASSANO-TERMINAL CIT.-PADOVA'}, routes)).some(n => /Bassano - Terminal Cittadella - Padova/.test(n)));
   assert.deepEqual(Turni.similar({desc: 'PADOVA'}, routes), []);
 });
+
+test('detour GPX sent by the driver: offered in the menu of the trips on its official route, never chosen alone', () => {
+  const data = require('../turni.json'), catalog = require('../official-routes.json');
+  const byName = n => catalog.find(r => r.name === n).id;
+  const d19 = byName('19 | Padova - Bagnoli - Anguillara - Agna (deviazione)');
+  const d508 = byName('508 | Agna - Anguillara - Bagnoli - Padova (deviazione)');
+  const legs = Object.values(data.days).flatMap(d => Object.values(d.shifts).flatMap(s => s.legs));
+  const on = id => legs.filter(l => l.route === id || (l.options || []).includes(id));
+  assert.ok(on(528).length && on(528).every(l => l.alternatives?.includes(d19) && l.route === 528));
+  assert.ok(on(549).length && on(549).every(l => l.alternatives?.includes(d508) && l.route === 549));
+  assert.ok(on(545).every(l => l.alternatives?.includes(d508) && !(l.options || []).includes(d508)));
+  assert.ok(!legs.some(l => l.route === d19 || l.route === d508));
+});

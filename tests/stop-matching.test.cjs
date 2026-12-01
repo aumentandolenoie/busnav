@@ -95,7 +95,7 @@ test('the imported folder is the only GPX source and every route keeps its sourc
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync('official-routes.json')).digest('hex'),evidence.originalCatalogSHA256);
  assert.deepEqual(JSON.parse(fs.readFileSync('academy-supplemental-routes.json')),[]);
  assert.equal(evidence.catalog.total,catalog.length);
- assert.ok(Object.values(evidence.routes).every(r=>r.sourcePaths.length===1&&r.sourcePaths[0].startsWith('Mappe Busitalia Veneto/')));
+ assert.ok(Object.values(evidence.routes).every(r=>r.sourcePaths.length===1&&/^(Mappe Busitalia Veneto|GPX aggiunti)\//.test(r.sourcePaths[0])));
 });
 test('official outside-service indicators suppress passenger matching, not GPX navigation',()=>{
  const evidence=JSON.parse(fs.readFileSync('academy-evidence.json'));
