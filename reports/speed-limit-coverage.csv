@@ -57,10 +57,10 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 874,Urbano,15O | Granze - Codalunga via Belzoni,12.04,1.97,16.3,0.18,1.32,0.47
 80,Extraurbano,688 | Monselice - Pozzonovo via SS16,18.15,2.98,16.4,0.0,2.51,0.47
 920,Urbano,22LE | Codalunga - Ist. Severi,3.72,0.61,16.5,0.0,0.0,0.61
-869,Urbano,15J | Ferrovia - Villatora via Belzoni,9.77,1.62,16.6,0.0,1.42,0.2
 842,Urbano,13A | Borgomagno - Altichiero,6.57,1.09,16.7,0.31,0.78,0.0
 762,Urbano,4K | Bragni - Ferrovia via Belvedere,9.53,1.61,16.9,0.0,0.61,1.0
 898,Urbano,19D | Saletto - Capolinea Nord Tram,5.89,0.99,16.9,0.49,0.0,0.51
+869,Urbano,15J | Ferrovia - Villatora via Belzoni,9.77,1.66,17.0,0.0,1.42,0.25
 311,Extraurbano,274 | Monselice - Pernumia - Conselve,12.27,2.12,17.3,0.0,2.12,0.0
 320,Extraurbano,413 | Conselve - Pernumia - Monselice,12.22,2.12,17.3,0.0,2.12,0.0
 572,Extraurbano,291 | Maserà - Bertipaglia - Due Carrare S.S.,9.63,1.68,17.4,0.2,0.03,1.45
@@ -77,7 +77,6 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 628,Extraurbano,594 | Carmignano - Piazzola - Padova [no Presina],33.67,6.23,18.5,1.24,4.16,0.83
 75,Extraurbano,445 | Pozzonovo - Pernumia - Monselice,18.07,3.42,18.9,0.0,2.95,0.47
 692,Extraurbano,263 | Padova - Piazzola - Carmignano - Cittadella,43.84,8.38,19.1,0.0,7.59,0.79
-783,Urbano,6L | Terranegra - Ferrovia,5.1,0.97,19.1,0.0,0.91,0.06
 576,Extraurbano,400 | Due Carrare S.S. - Maserà,6.68,1.29,19.3,0.2,0.09,1.0
 197,Extraurbano,999 | Cervarese - via Sacchette - Bastia (diretta),6.61,1.28,19.4,0.84,0.03,0.41
 948,Urbano,TRAMA | Capolinea Nord Tram - Capolinea Sud Tram,11.51,2.23,19.4,0.1,1.64,0.49
@@ -85,25 +84,26 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 701,Extraurbano,594 | Carmignano - Piazzola - Padova,33.83,6.67,19.7,1.24,4.61,0.82
 847,Urbano,13C | Via Boccaccio - Limena,19.36,3.91,20.2,0.55,2.97,0.39
 756,Urbano,4C | Ferrovia - Cadoneghe via Giotto,8.54,1.73,20.3,0.0,0.24,1.5
+783,Urbano,6L | Terranegra - Ferrovia,5.1,1.04,20.3,0.0,0.97,0.06
 846,Urbano,13B | Limena - Via Boccaccio,19.32,3.99,20.7,0.53,3.12,0.34
 873,Urbano,15N | Ferrovia - Via Messico Rotonda C.so Spagna,10.51,2.21,21.1,0.07,1.55,0.59
-789,Urbano,6M | Ferrovia - Via Boccaccio,5.47,1.16,21.2,0.0,1.09,0.07
 89,Extraurbano,862 | Este - Badia Polesine - Badia Polesine Ist.,26.57,5.72,21.5,0.0,4.58,1.13
-769,Urbano,6A | Terranegra - Lagrange via Cave,11.87,2.56,21.6,0.04,2.45,0.07
 841,Urbano,13 | Querini - Giotto,6.21,1.35,21.7,0.26,1.09,0.0
 85,Extraurbano,107 | Este - Badia Polesine,25.2,5.47,21.7,0.0,4.34,1.13
 703,Extraurbano,776 | Padova - Fiumicello - Borgoricco - Trebaseleghe,35.09,7.65,21.8,1.28,2.2,4.17
 781,Urbano,6H | Via Guardi - Ist. Duca Degli Abruzzi,8.8,1.92,21.8,0.25,1.68,0.0
 633,Extraurbano,910 | Piazzola Sul Brenta - Padova,19.13,4.21,22.0,0.69,3.49,0.04
-773,Urbano,6C | Lagrange - Terranegra via Cave,10.79,2.38,22.0,0.04,2.27,0.07
 86,Extraurbano,326 | Badia Polesine - Badia Polesine Ist. - Este,27.33,6.0,22.0,0.0,4.87,1.13
 953,Navette Concerti,SERA - Stanga - Stadio,6.97,1.54,22.0,0.0,1.54,0.0
 161,Extraurbano,837 | Padova - Castelnuovo - Vo’,30.93,6.85,22.1,1.44,1.62,3.78
+769,Urbano,6A | Terranegra - Lagrange via Cave,11.87,2.62,22.1,0.04,2.51,0.07
 802,Urbano,9B | Ferrovia - Piazza Caduti Della Resistenza,4.62,1.02,22.1,0.19,0.64,0.19
 779,Urbano,"6H | Ferrovia - Ist. Duca Degli Abruzzi - Via Lagrange (via B. Pellegrino, via Cave)",7.67,1.71,22.2,0.23,1.48,0.0
+789,Urbano,6M | Ferrovia - Via Boccaccio,5.47,1.22,22.3,0.0,1.15,0.07
 391,Extraurbano,776 | Padova - Fiumicello - Borgoricco - Trebaseleghe,35.77,8.0,22.4,1.28,2.78,3.93
 617,Extraurbano,289 | Padova - Piazzola Ist. - Carminagno - Cittadella,45.0,10.14,22.5,0.0,10.14,0.0
 776,Urbano,6E | Lagrange - Ferrovia via Cave,6.34,1.42,22.5,0.04,1.38,0.0
+773,Urbano,6C | Lagrange - Terranegra via Cave,10.79,2.44,22.6,0.04,2.33,0.07
 382,Extraurbano,142 | Padova - Fiumicello - Borgoricco,18.94,4.3,22.7,0.0,2.2,2.1
 336,Extraurbano,1185 | Anguillara - Olmo - Pernumia - Monselice - Este,32.64,7.47,22.9,1.88,5.12,0.47
 353,Extraurbano,38 | Agna - Cristo - Arre,8.93,2.05,22.9,0.0,1.9,0.15
@@ -114,15 +114,15 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 412,Extraurbano,260 | Padova - Cavino - Onara - Cittadella P.ta Treviso,45.67,10.73,23.5,3.19,5.09,2.44
 621,Extraurbano,495 | Cittadella - Carmignano - Piazzola Ist. - Padova,45.27,10.7,23.6,1.24,9.42,0.04
 699,Extraurbano,572 | Trebaseleghe - Borgoricco - Fiumicello - Padova,32.88,7.77,23.6,1.28,2.39,4.1
-153,Extraurbano,532 | Vo’ - Castelnuovo - Padova,30.8,7.31,23.7,1.45,1.79,4.06
-771,Urbano,6B | Terranegra - Lagrange via Sorio,11.65,2.77,23.7,0.19,2.33,0.24
+153,Extraurbano,532 | Vo’ - Castelnuovo - Padova,30.8,7.31,23.7,1.45,1.79,4.07
 828,Urbano,11LD | Taggì - Largo Europa,7.79,1.84,23.7,0.22,0.71,0.92
 632,Extraurbano,879 | Piazzola - Terminal Cittadella - Cittadella,25.87,6.15,23.8,0.0,5.36,0.79
 844,Urbano,13A | Via Boccaccio - Altichiero,14.2,3.38,23.8,0.43,2.56,0.39
 172,Extraurbano,804 | Padova - Valbona,44.1,10.56,23.9,2.78,2.56,5.22
 87,Extraurbano,326 | Badia Polesine - Este,25.55,6.1,23.9,0.0,4.96,1.13
-170,Extraurbano,567 | Valbona - Padova,44.0,10.55,24.0,2.26,2.76,5.52
-838,Urbano,12C | Ferrovia - Selvazzano,12.51,3.0,24.0,0.4,1.68,0.92
+170,Extraurbano,567 | Valbona - Padova,44.0,10.55,24.0,2.26,2.76,5.53
+838,Urbano,12C | Ferrovia - Selvazzano,12.51,3.01,24.1,0.4,1.7,0.92
+771,Urbano,6B | Terranegra - Lagrange via Sorio,11.65,2.83,24.2,0.19,2.39,0.24
 859,Urbano,15B | Largo Debussy - Granze,15.98,3.91,24.4,0.18,2.92,0.8
 236,Extraurbano,1302 | A. Da Bassano 35 - Padova,1.58,0.39,24.5,0.0,0.39,0.0
 620,Extraurbano,485 | Terminal Cittadella - Cittadella - Carmignano - Piazzola Ist. - Tremignon - Vaccarino - Padova,47.55,11.65,24.5,1.89,9.59,0.16
@@ -130,14 +130,14 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 625,Extraurbano,529 | Terminal Cittadella - Cittadella - Carmignano - Padova,46.12,11.37,24.6,1.24,9.3,0.82
 903,Urbano,19F | Tavo - Ferrovia,13.31,3.28,24.6,2.21,0.23,0.84
 922,Urbano,22LF | Curiel - Codalunga - Giotto - Ferrovia,3.17,0.78,24.6,0.0,0.23,0.55
-757,Urbano,4D | Cadoneghe - Terranegra,13.59,3.36,24.7,0.0,1.55,1.81
-772,Urbano,6B | Via Boccaccio - Lagrange via Sorio,12.04,2.98,24.7,0.17,2.57,0.24
 901,Urbano,19E | Ferrovia - Tavo (via Tommaseo),12.37,3.06,24.8,2.21,0.0,0.85
 694,Extraurbano,289 | Padova - Piazzola Ist. - Carminagno - Cittadella,45.08,11.28,25.0,0.0,11.28,0.0
 387,Extraurbano,572 | Trebaseleghe - Borgoricco - Fiumicello - Padova,33.56,8.44,25.1,1.28,2.97,4.18
 593,Extraurbano,902 | Lova - Campagna Lupia - Bojon - Celeseo - Vigonovo - Padova,37.28,9.37,25.1,1.4,6.18,1.8
 843,Urbano,13A | Prato Della Valle - Altichiero,8.96,2.25,25.1,0.43,1.83,0.0
+757,Urbano,4D | Cadoneghe - Terranegra,13.59,3.42,25.2,0.0,1.61,1.81
 826,Urbano,11LA | Taggì - Via Giotto,7.56,1.91,25.2,0.29,0.67,0.94
+772,Urbano,6B | Via Boccaccio - Lagrange via Sorio,12.04,3.04,25.3,0.17,2.63,0.24
 940,Urbano,88E | Albignasego - Ferrovia via Ospedale,10.19,2.58,25.3,0.0,1.09,1.49
 867,Urbano,15E | Largo Debussy - Valli,13.87,3.53,25.4,0.0,2.89,0.64
 624,Extraurbano,529 | Cittadella - Carmignano - Padova,44.97,11.49,25.5,1.24,9.42,0.82
@@ -145,10 +145,10 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 312,Extraurbano,275 | Este - Monselice - Pernumia - Conselve,21.23,5.45,25.7,1.05,4.39,0.0
 835,Urbano,12A | Selvazzano - Ferrovia via San Domenico,13.67,3.52,25.7,0.45,2.14,0.93
 760,Urbano,4H | Cadoneghe - Ospedale,11.06,2.87,25.9,0.0,1.1,1.77
-780,Urbano,6H | Ferrovia - Ist. Duca Degli Abruzzi via Cave,6.02,1.57,26.1,0.04,1.53,0.0
 580,Extraurbano,1243 | Due Carrare S.S. - Maserà (diretta),6.6,1.74,26.3,0.82,0.09,0.82
-619,Extraurbano,483 | Terminal Cittadella - Cittadella - Carmignano - Piazzola - Tremignon - Vaccarino - Padova,47.24,12.44,26.3,1.89,9.6,0.95
+619,Extraurbano,483 | Terminal Cittadella - Cittadella - Carmignano - Piazzola - Tremignon - Vaccarino - Padova,47.24,12.41,26.3,1.89,9.58,0.95
 72,Extraurbano,1045 | Montegrotto IV Novembre - Torreglia - Arquà P. - Este,25.68,6.77,26.3,0.81,1.25,4.71
+780,Urbano,6H | Ferrovia - Ist. Duca Degli Abruzzi via Cave,6.02,1.59,26.3,0.04,1.55,0.0
 759,Urbano,4G | Cadoneghe - Pontecorvo,11.78,3.12,26.5,0.0,1.22,1.89
 329,Extraurbano,1045 | Conselve - Pernumia - Monselice - Este,21.53,5.77,26.8,0.96,4.82,0.0
 763,Urbano,4K | Cadoneghe - Ferrovia,9.14,2.45,26.8,0.0,0.62,1.83
@@ -161,9 +161,9 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 782,Urbano,6L | Ospedale - Ferrovia,1.92,0.52,27.1,0.0,0.46,0.06
 476,Extraurbano,1271 | Sossano - Vo’ (diretta),15.06,4.09,27.2,0.0,3.43,0.66
 388,Extraurbano,573 | Trebaseleghe - Borgoricco - S. Michele - Padova,37.28,10.21,27.4,1.48,1.99,6.74
-837,Urbano,12B | Ferrovia - Tencarola,9.69,2.67,27.6,0.23,1.68,0.75
 296,Extraurbano,999 | Agna - Pozzonovo (diretta),19.31,5.36,27.7,0.0,5.36,0.0
 808,Urbano,9LA | Piazza Caduti Della Resistenza - Ferrovia,4.36,1.21,27.7,0.15,0.87,0.19
+837,Urbano,12B | Ferrovia - Tencarola,9.69,2.68,27.7,0.23,1.7,0.75
 0,Extraurbano,23 | Pegolotte Chiesa - Rottanova - Agna,16.43,4.59,27.9,0.55,4.04,0.0
 866,Urbano,15D | Villatora - Largo Debussy,16.32,4.58,28.0,0.0,3.72,0.86
 61,Extraurbano,335 | Bar Gaffo - Torreglia - Este,26.34,7.4,28.1,0.81,1.28,5.32
@@ -187,17 +187,17 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 775,Urbano,"6E | Ist. Duca Degli Abruzzi - Ferrovia (via Cave, C.so Milano)",6.63,1.94,29.2,0.04,1.9,0.0
 786,Urbano,"6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)",6.79,1.99,29.3,0.3,1.69,0.0
 924,Urbano,24A | Capolinea Nord Tram - Mandriola,15.89,4.66,29.3,0.26,2.45,1.95
-774,Urbano,6D | Lagrange - Terranegra via Sorio,10.85,3.19,29.4,0.19,2.72,0.29
 623,Extraurbano,496 | Terminal Cittadella - Cittadella - Carmignano - Villafranca - Padova,51.3,15.21,29.6,1.87,12.51,0.82
 804,Urbano,9B | Via Ippodromo - Piazza Caduti Della Resistenza,11.48,3.43,29.9,0.47,2.15,0.81
+774,Urbano,6D | Lagrange - Terranegra via Sorio,10.85,3.25,30.0,0.19,2.78,0.29
 390,Extraurbano,608 | Borgoricco - S. Michele - Padova,20.3,6.1,30.1,0.2,1.23,4.67
 622,Extraurbano,496 | Cittadella - Carmignano - Villafranca - Padova,50.15,15.14,30.2,1.87,12.44,0.82
 848,Urbano,13G | Limena - Voltabarozzo,18.33,5.53,30.2,0.95,3.1,1.48
 794,Urbano,"7D | Ferrovia - C.so Stati Uniti (via Spagna, Via Ricerca Scientifica, Via Belgio)",12.46,3.77,30.3,0.0,2.65,1.12
-156,Extraurbano,617 | Vo’ - Padova,27.54,8.39,30.4,1.44,2.77,4.17
 335,Extraurbano,1185 | Anguillara - Olmo - Pernumia - Monselice - Este,37.05,11.26,30.4,1.88,7.31,2.07
 419,Extraurbano,1265 | Cittadella - Onara - Arsego - Cavino - Ist. Severi - Padova,47.68,14.48,30.4,3.55,7.25,3.68
 577,Extraurbano,548 | Due Carrare S.S. - Bertipaglia - Padova,21.82,6.64,30.4,0.19,1.82,4.63
+156,Extraurbano,617 | Vo’ - Padova,27.54,8.39,30.5,1.44,2.77,4.17
 171,Extraurbano,802 | Padova - Montemerlo - Valbona,48.39,14.77,30.5,2.75,3.36,8.65
 587,Extraurbano,523 | Bojon - S. Angelo - Celeseo - Vigonovo - Padova,30.08,9.2,30.6,1.4,6.0,1.8
 697,Extraurbano,523 | Bojon - S. Angelo - Celeseo - Vigonovo - Padova,30.46,9.32,30.6,1.4,6.12,1.8
@@ -208,6 +208,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 929,Urbano,25A | Ferrovia - Zona Ind. Nord - Ferrovia,12.14,3.74,30.8,0.0,1.77,1.97
 2,Extraurbano,111 | Cavarzere - Agna - Bagnoli,28.84,8.92,30.9,3.15,5.53,0.24
 21,Extraurbano,999 | Cantarana - Correzzola (diretta),7.34,2.27,30.9,0.0,2.18,0.09
+430,Extraurbano,914 | Padova - Villafranca - Tremigon - Piazzola,22.02,6.8,30.9,1.4,4.22,1.18
 470,Extraurbano,334 | Pilastro - Teonghio - Orgiano - Sossano - Este,34.95,10.79,30.9,0.62,7.23,2.94
 636,Extraurbano,1128 | Piazzola - Istituti - Padova,27.59,8.51,30.9,1.17,6.87,0.46
 707,Extraurbano,1282 | Padova - Noventa Padovana,14.57,4.5,30.9,0.07,3.12,1.31
@@ -218,7 +219,6 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 793,Urbano,7C | Ferrovia - Granze,12.1,3.77,31.1,0.18,2.7,0.88
 955,Navette Concerti,Stadio - Limena,5.63,1.75,31.1,0.0,1.75,0.0
 836,Urbano,12A | Tencarola - Ferrovia,10.3,3.22,31.2,0.27,2.14,0.8
-430,Extraurbano,914 | Padova - Villafranca - Tremigon - Piazzola,22.02,6.9,31.3,1.4,4.31,1.18
 919,Urbano,22LA | Torre - Prato Della Valle,9.96,3.13,31.4,0.11,1.68,1.33
 317,Extraurbano,400 | Este - Monselice - Battaglia - Maserà,32.6,10.28,31.5,2.09,7.18,1.0
 904,Urbano,19H | Saletto - Roncajette,20.94,6.6,31.5,0.91,1.6,4.1
@@ -251,7 +251,6 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 100,Extraurbano,332 | Lendinara - Vighizzolo - Este,29.0,9.79,33.8,0.41,7.69,1.69
 399,Extraurbano,1026 | Ist. Severi - Padova,3.39,1.15,33.8,0.19,0.46,0.5
 730,Colli,1201 | Padova - Parco Pescarini,17.1,5.78,33.8,0.3,4.73,0.75
-829,Urbano,11LE | Taggì - Ist. Marconi via San Micheli,11.08,3.74,33.8,0.37,2.4,0.97
 864,Urbano,15D | Valli - Largo Debussy via Plebiscito (FESTIVO),16.22,5.48,33.8,0.21,4.41,0.86
 424,Extraurbano,623 | Piazzola - Tremignon - Villafranca - Padova,21.42,7.26,33.9,1.34,4.48,1.45
 797,Urbano,"7H | Saonara - Ferrovia (via Vigonovese, via Belzoni)",11.9,4.03,33.9,0.36,1.95,1.73
@@ -263,17 +262,18 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 316,Extraurbano,340 | Agna - Conselve - Pernumia - Este,37.7,12.92,34.3,2.29,7.48,3.15
 384,Extraurbano,366 | Padova - Ist. Severi,3.88,1.33,34.3,0.0,1.0,0.33
 777,Urbano,6F | Lagrange - Ferrovia via Sorio,6.4,2.2,34.3,0.19,1.79,0.22
+829,Urbano,11LE | Taggì - Ist. Marconi via San Micheli,11.08,3.79,34.3,0.37,2.46,0.97
 416,Extraurbano,815 | Padova - Busiago - Villa Del Conte,30.67,10.55,34.4,4.63,2.32,3.6
 64,Extraurbano,418 | Montegrotto - Galzignano - Monselice,25.12,8.64,34.4,0.85,2.31,5.48
 698,Extraurbano,529 | Cittadella - Carmignano - Padova,45.0,15.5,34.4,1.24,13.43,0.82
 323,Extraurbano,858 | Este - Monselice - Pernumia - Via Cristo - Agna,32.57,11.3,34.7,2.38,5.76,3.15
 444,Extraurbano,543 | Villanova - Padova,17.27,5.98,34.7,0.64,3.21,2.13
-830,Urbano,12 | Ferrovia - Caselle,11.56,4.02,34.7,1.6,1.67,0.75
 441,Extraurbano,439 | Padova - Villanova - Murelle,19.27,6.71,34.8,1.53,3.37,1.8
 74,Extraurbano,1049 | Monselice - Arquà P. - Galzignano - Torreglia - Montegrotto,24.78,8.63,34.8,0.85,2.31,5.48
 825,Urbano,11D | Taggì - Via De Lazara,12.7,4.41,34.8,0.53,3.03,0.85
 934,Urbano,88A | Albignasego - Capolinea Sud Tram,2.63,0.92,34.8,0.0,0.0,0.92
 938,Urbano,88C | Circolare Carpanedo via Prato Della Valle,17.48,6.09,34.8,0.0,0.79,5.3
+830,Urbano,12 | Ferrovia - Caselle,11.56,4.03,34.9,1.6,1.68,0.75
 648,Extraurbano,209 | Favarigeo - Borgoricco - Camposampiero,13.68,4.8,35.0,0.38,0.98,3.43
 742,Urbano,Linea Piazze,6.6,2.31,35.0,0.31,1.96,0.04
 787,Urbano,"6LE | Ist. Scalcerle/Natta - Codalunga Liceo (via Cave, via Bronzetti, via Sarpi)",5.33,1.86,35.0,0.3,1.56,0.0
@@ -283,18 +283,19 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 319,Extraurbano,412 | Due Carrare - Conselve - Pernumia - Monselice,22.84,8.07,35.3,0.0,2.97,5.1
 340,Extraurbano,1196 | Este - Schiavonia - Monselice - FS - Pernumia - Conselve,30.61,10.8,35.3,0.46,7.47,2.87
 396,Extraurbano,999 | Padova - S. Andrea (diretta),12.19,4.31,35.3,0.0,2.9,1.41
-426,Extraurbano,630 | Villafranca - Padova,13.03,4.61,35.4,1.25,1.92,1.45
+426,Extraurbano,630 | Villafranca - Padova,13.03,4.62,35.4,1.25,1.92,1.45
 84,Extraurbano,101 | Este - Bresega - Badia Polesine,28.0,9.91,35.4,0.0,8.77,1.13
 823,Urbano,11C | Via De Lazara - Taggì,12.83,4.55,35.5,0.48,3.06,1.01
 581,Extraurbano,1313 | Padova - Due Carrare S.G,19.11,6.8,35.6,0.78,1.99,4.03
 963,Padova Marathon,1386 | Stazione - Stadio,4.21,1.5,35.6,0.59,0.75,0.15
 637,Extraurbano,1251 | Padova - Piazzola Sul Brenta (diretta),20.75,7.4,35.7,0.0,7.4,0.0
 791,Urbano,7A | C.so Stati Uniti - Ferrovia,9.6,3.44,35.8,0.0,1.46,1.98
-736,Colli,T | Padova - Torreglia,23.69,8.51,35.9,0.41,7.34,0.75
 115,Extraurbano,410 | Este - Monselice,8.96,3.23,36.0,1.05,2.18,0.0
+736,Colli,T | Padova - Torreglia,23.69,8.52,36.0,0.41,7.36,0.75
 740,Colli,TL | Luvignano - Torreglia - Padova,25.19,9.06,36.0,0.27,7.8,0.99
 909,Urbano,22A | Mandria via Carnia - Torre,16.67,6.0,36.0,0.12,4.17,1.71
 784,Urbano,"6LD | Ist. Duca Degli Abruzzi - Ferrovia (via Cave, via Bronzetti)",7.08,2.55,36.1,0.3,2.25,0.0
+438,Extraurbano,1391 | Padova - Taggì Zona Industriale,11.78,4.27,36.2,1.37,1.72,1.18
 383,Extraurbano,142 | Padova - Fiumicello - S. Michele - Borgoricco,23.16,8.4,36.3,1.74,2.18,4.48
 281,Extraurbano,115 | Monselice - Pozzonovo - Tribano - Olmo - Bagnoli,17.99,6.56,36.4,1.71,4.84,0.0
 347,Extraurbano,1316 | Due Carrare - Conselve - Pernumia - Este,35.29,12.89,36.5,0.96,6.36,5.58
@@ -304,23 +305,21 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 700,Extraurbano,589 | Noventa Padovana - Padova,14.57,5.38,36.9,0.2,3.45,1.74
 809,Urbano,10A | Caselle - Ferrovia,7.87,2.9,36.9,0.04,2.65,0.22
 88,Extraurbano,327 | Badia Polesine - Bresega - Este,28.26,10.42,36.9,0.0,9.28,1.13
-438,Extraurbano,1391 | Padova - Taggì Zona Industriale,11.78,4.36,37.0,1.37,1.81,1.18
 722,Colli,CEL | Colli Euganei Link,44.49,16.47,37.0,2.03,7.49,6.94
-839,Urbano,12E | Ferrovia - Duca Degli Abruzzi,6.97,2.58,37.0,0.24,1.88,0.46
 159,Extraurbano,830 | Padova - Montemerlo - Vo’,31.97,11.88,37.2,1.39,3.44,7.06
 342,Extraurbano,1291 | Este - Schiavonia - Monselice - Pernumia - Conselve,27.82,10.35,37.2,0.38,7.47,2.5
+839,Urbano,12E | Ferrovia - Duca Degli Abruzzi,6.97,2.59,37.2,0.24,1.9,0.46
+420,Extraurbano,205 | Padova - Camisano,22.73,8.51,37.4,2.02,2.09,4.4
 831,Urbano,12A | Caselle - Ferrovia,12.1,4.53,37.5,1.64,2.14,0.75
 481,Extraurbano,565 | Monteberico - Padova,39.7,14.91,37.6,2.21,7.67,5.03
 805,Urbano,9BA | Ferrovia - Ist. Severi-Curiel via Belzoni,8.94,3.36,37.6,0.29,1.61,1.47
 958,Padova Marathon,1364 | Prato Della Valle - Stadio,7.54,2.83,37.6,0.6,2.02,0.22
 832,Urbano,12A | Lagrange - Ferrovia,7.64,2.88,37.7,0.27,2.14,0.46
-420,Extraurbano,205 | Padova - Camisano,22.73,8.59,37.8,2.02,2.17,4.4
 738,Colli,T | Torreglia - Padova,24.47,9.25,37.8,0.27,7.99,0.99
 157,Extraurbano,635 | Villa Di Teolo - Padova,18.72,7.09,37.9,1.35,1.83,3.91
 162,Extraurbano,909 | Vo’ - Montemerlo - Padova via Prato Della Valle-Ospedale,33.9,12.9,38.0,1.43,3.77,7.7
 561,Extraurbano,999 | Agna - Bagnoli - Conselve (diretta),13.32,5.06,38.0,0.0,0.07,4.99
 758,Urbano,4F | Cadoneghe - Piovese Park,14.89,5.68,38.2,0.42,1.9,3.36
-813,Urbano,10C | Ferrovia - Caselle,7.72,2.95,38.2,0.04,2.69,0.22
 941,Urbano,88E | Carpanedo - Ferrovia,11.02,4.2,38.2,0.11,1.39,2.7
 565,Extraurbano,1026 | Ist. Marconi - Padova,2.96,1.14,38.3,0.0,1.07,0.07
 125,Extraurbano,1045 | Monselice - Este,9.31,3.57,38.4,0.96,2.61,0.0
@@ -332,7 +331,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 308,Extraurbano,33 | Este - Monselice - Pernumia - Anguillara,33.17,12.83,38.7,1.97,5.97,4.89
 1,Extraurbano,23 | Piove Di Sacco - Correzzola - Rottanova - Agna,36.89,14.36,38.9,0.55,9.95,3.86
 440,Extraurbano,297 | Padova - Codiverno,15.38,5.99,38.9,0.17,3.98,1.83
-272,Extraurbano,605 | Villaguattera - Bosco Di Rubano Interna - Padova,16.62,6.47,39.0,2.02,3.76,0.69
+272,Extraurbano,605 | Villaguattera - Bosco Di Rubano Interna - Padova,16.62,6.48,39.0,2.02,3.76,0.7
 324,Extraurbano,999 | Agna - Anguillara (diretta),9.22,3.6,39.0,0.0,3.6,0.0
 560,Extraurbano,999 | Agna - Anguillara (diretta),9.21,3.6,39.0,0.0,3.6,0.0
 65,Extraurbano,506 | Este - Arquà P. - Padova (No Galzignano Case Nuove),41.53,16.21,39.0,0.81,7.89,7.52
@@ -348,18 +347,19 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 735,Colli,T | Abano Previtali - Padova,17.62,6.97,39.6,0.27,5.71,0.99
 608,Extraurbano,589 | Noventa Padovana - Padova,14.15,5.62,39.7,0.2,3.68,1.74
 821,Urbano,11B | Via Giotto - Due Palazzi,7.56,3.0,39.7,0.34,1.81,0.86
-155,Extraurbano,616 | Vo’ - Montemerlo - Padova,31.84,12.68,39.8,1.44,3.63,7.6
+155,Extraurbano,616 | Vo’ - Montemerlo - Padova,31.84,12.68,39.8,1.44,3.63,7.61
+427,Extraurbano,656 | Padova - Villafranca - Piazzola,19.87,7.91,39.8,1.31,5.42,1.18
 93,Extraurbano,312 | Badia Polesine - Badia Polesine Ist. - Castelbaldo - Este,38.03,15.13,39.8,0.0,14.85,0.28
 274,Extraurbano,843 | Padova - Rubano - Villaguattera,15.03,6.0,39.9,1.34,4.33,0.33
 344,Extraurbano,1293 | Conselve - Pernumia - Monselice - Schiavonia - Este,29.0,11.58,39.9,0.29,7.88,3.41
 432,Extraurbano,1026 | Taggì Zona Industriale - Padova,11.31,4.51,39.9,1.41,1.65,1.45
 660,Extraurbano,999 | Camposampiero - Borgoricco (diretta),7.27,2.9,39.9,1.06,1.58,0.26
 90,Extraurbano,104 | Este - Castelbaldo - Badia Polesine,35.91,14.34,39.9,0.0,14.06,0.28
-930,Urbano,42A | Via Ippodromo - Voltabrusegana,15.6,6.23,39.9,2.25,2.87,1.1
-270,Extraurbano,510 | Villaguattera - Rubano - Padova,15.05,6.01,40.0,1.16,4.28,0.57
+270,Extraurbano,510 | Villaguattera - Rubano - Padova,15.05,6.02,40.0,1.16,4.28,0.57
+930,Urbano,42A | Via Ippodromo - Voltabrusegana,15.6,6.24,40.0,2.25,2.88,1.1
 304,Extraurbano,999 | Tribano - Pozzonovo (diretta),5.99,2.4,40.1,0.0,2.4,0.0
+813,Urbano,10C | Ferrovia - Caselle,7.72,3.1,40.1,0.04,2.84,0.22
 442,Extraurbano,497 | Zeminiana - Padova,27.76,11.15,40.2,0.54,5.82,4.8
-427,Extraurbano,656 | Padova - Villafranca - Piazzola,19.87,8.0,40.3,1.31,5.51,1.18
 586,Extraurbano,133 | Padova - Ist. Marconi - Saonara - Celeseo - Bojon,29.3,11.81,40.3,1.94,7.17,2.7
 66,Extraurbano,506 | Este - Arquà P. - Padova (via Galzignano Case Nuove),43.26,17.5,40.4,0.81,9.18,7.51
 333,Extraurbano,1184 | Anguillara - Bagnoli - Pernumia - Monselice,24.08,9.76,40.5,0.92,3.85,4.99
@@ -393,24 +393,24 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 305,Extraurbano,1052 | Este - Pozzonovo,14.26,6.0,42.1,2.76,3.24,0.0
 262,Extraurbano,883 | Padova - Cavino - Villa Del Conte - Cittadella,48.31,20.39,42.2,5.3,9.78,5.31
 931,Urbano,42B | Voltabrusegana - Via Ippodromo,15.12,6.4,42.3,2.0,2.92,1.48
-425,Extraurbano,630 | Piazzola - Villafranca - Padova,19.27,8.18,42.4,1.41,5.36,1.41
 665,Extraurbano,1164 | Bragni - S. Andrea Int. - Bronzola - S. Michele - Camposampiero,16.57,7.03,42.4,0.38,1.16,5.49
 209,Extraurbano,1079 | Liceo Galilei - Creola,11.86,5.04,42.5,1.61,0.8,2.63
+425,Extraurbano,630 | Piazzola - Villafranca - Padova,19.27,8.18,42.5,1.41,5.36,1.41
 489,Extraurbano,708 | Este - Rovigo,35.63,15.15,42.5,0.97,13.99,0.18
 460,Extraurbano,304 | Carbonara - Vo’ - Lozzo - Cinto - Este,23.43,10.01,42.7,2.02,1.55,6.45
 733,Colli,M | Padova - Turri,21.0,8.96,42.7,0.3,7.92,0.75
 315,Extraurbano,295 | Monselice - Pernumia - Bv. Arre - Due Carrare S.G.,28.58,12.23,42.8,0.0,2.99,9.24
 395,Extraurbano,999 | Padova - Ist. Valle (diretta),1.93,0.82,42.8,0.25,0.58,0.0
 415,Extraurbano,514 | Terminal Cittadella - Ist. Girardi - Marsango - Tavo - Arsego - Padova,38.24,16.36,42.8,3.14,9.37,3.86
-152,Extraurbano,502 | Noventa V. - Vo’ - Montemerlo - Padova,43.41,18.61,42.9,1.44,8.66,8.51
+152,Extraurbano,502 | Noventa V. - Vo’ - Montemerlo - Padova,43.41,18.62,42.9,1.44,8.66,8.51
 702,Extraurbano,597 | Piove Di Sacco - S. Angelo - Celeseo - Vigonovo - Padova,28.24,12.12,42.9,1.4,6.52,4.2
 585,Extraurbano,133 | Padova - Ist. Marconi - Saonara - Bojon,28.27,12.16,43.0,1.89,7.61,2.67
 99,Extraurbano,329 | Lendinara - Este,23.65,10.17,43.0,0.41,9.56,0.2
 109,Extraurbano,999 | Cavazzana - Lendinara (diretta),4.07,1.75,43.1,0.0,1.75,0.0
 199,Extraurbano,999 | Liceo Galilei - Padova (diretta),8.74,3.77,43.1,0.44,3.11,0.22
-204,Extraurbano,1026 | Saccolongo - Padova,13.29,5.73,43.1,0.17,2.95,2.61
 484,Extraurbano,319 | Rovigo - Granze - Este,37.98,16.38,43.1,0.97,14.5,0.92
 649,Extraurbano,209 | Noale - Massanzago - Via Favariego - Camposampiero,21.69,9.34,43.1,2.73,1.11,5.5
+204,Extraurbano,1026 | Saccolongo - Padova,13.29,5.74,43.2,0.17,2.95,2.61
 446,Extraurbano,633 | Borgoricco - Zeminiana - Padova,34.19,14.78,43.2,0.65,9.9,4.23
 589,Extraurbano,687 | S. Angelo - Istituti - Piove Di Sacco,7.26,3.14,43.2,0.0,0.57,2.56
 638,Extraurbano,1333 | Piazzola Ist. - Tremignon - Villafranca - Taggì - Limena - Padova,29.49,12.75,43.2,3.42,7.42,1.91
@@ -434,7 +434,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 45,Extraurbano,999 | Ca’ Bianca - Sottomarina,11.86,5.26,44.3,0.0,2.9,2.36
 516,Extraurbano,1344 | Padova - Noale - Treviso,49.71,22.03,44.3,2.01,15.36,4.66
 653,Extraurbano,461 | Camposampiero - Via Favariego - Massanzago - Noale,21.42,9.49,44.3,2.81,1.13,5.54
-422,Extraurbano,521 | Camisano - Padova,21.89,9.71,44.4,2.03,2.34,5.34
+422,Extraurbano,521 | Camisano - Padova,21.89,9.72,44.4,2.03,2.34,5.34
 609,Extraurbano,906 | Noventa Padovana - Ponte Di Brenta - Padova,12.78,5.68,44.4,0.16,3.69,1.83
 912,Urbano,22C | Torre - Giarre,18.55,8.23,44.4,1.3,4.28,2.65
 567,Extraurbano,1206 | Anguillara - Agna (diretta),8.08,3.6,44.5,0.0,3.6,0.0
@@ -449,12 +449,12 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 657,Extraurbano,999 | Borgoricco - Camposampiero (diretta),6.65,2.99,44.9,1.06,1.66,0.26
 273,Extraurbano,821 | Padova - Bosco Di Rubano Interna - Villaguattera,13.18,5.93,45.0,2.13,3.65,0.14
 578,Extraurbano,570 | Bertipaglia - Padova,14.26,6.42,45.0,0.0,1.82,4.59
-734,Colli,M | Turri - Padova,22.21,9.98,45.0,0.45,8.55,0.99
+734,Colli,M | Turri - Padova,22.21,9.99,45.0,0.45,8.55,0.99
 704,Extraurbano,843 | Padova - Rubano - Villaguattera,15.71,7.08,45.1,2.31,3.59,1.19
 55,Extraurbano,"999 | Padova - Ist. Gramsci-Cornaro (via Manzoni, via Crescini, via Fanzago) (diretta)",4.56,2.06,45.2,0.0,1.89,0.17
 681,Extraurbano,831 | Abano Ist - Vo’,20.42,9.24,45.2,1.27,2.55,5.42
 687,Extraurbano,994 | Abano Ist - Caselle-Liceo Galilei,9.31,4.21,45.2,1.37,2.84,0.0
-696,Extraurbano,510 | Villaguattera - Rubano - Padova,15.73,7.1,45.2,2.13,3.54,1.43
+696,Extraurbano,510 | Villaguattera - Rubano - Padova,15.73,7.11,45.2,2.13,3.54,1.43
 294,Extraurbano,783 | Monselice - Pozzonovo - Tribano,11.32,5.13,45.3,1.71,3.41,0.0
 207,Extraurbano,1076 | Liceo Galieli - Montemerlo - Cervarese - Bastia - Vo’,33.55,15.23,45.4,3.06,5.35,6.83
 258,Extraurbano,618 | Cittadella - Villa Del Conte - Padova,42.73,19.41,45.4,5.7,8.99,4.72
@@ -490,6 +490,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 688,Extraurbano,994 | Caselle-Liceo Galilei - Abano Ist,9.68,4.6,47.5,1.74,2.86,0.0
 176,Extraurbano,127 | Padova - Cervarese - Bastia,27.32,13.01,47.6,3.49,5.38,4.14
 405,Extraurbano,515 | Mirano - Padova,29.54,14.06,47.6,3.13,6.57,4.37
+429,Extraurbano,732 | Padova - Camisano - San Pietro In Gu’,36.53,17.43,47.7,3.64,5.19,8.59
 92,Extraurbano,310 | Castelbaldo - Este,30.49,14.53,47.7,0.0,14.24,0.28
 474,Extraurbano,1249 | Pilastro - Noventa V. (diretta),8.37,4.0,47.8,0.0,3.8,0.21
 475,Extraurbano,1252 | Noventa V. - Pilastro (diretta),7.99,3.82,47.8,0.0,3.75,0.07
@@ -501,35 +502,34 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 81,Extraurbano,999 | Pozzonovo - Monselice (diretta),5.8,2.78,47.9,1.75,1.03,0.0
 117,Extraurbano,432 | Este - Casale Di Scodosia - Montagnana,26.72,12.82,48.0,0.0,11.9,0.92
 301,Extraurbano,999 | Pozzonovo - Monselice (diretta),5.8,2.78,48.0,1.75,1.04,0.0
-429,Extraurbano,732 | Padova - Camisano - San Pietro In Gu’,36.53,17.52,48.0,3.64,5.29,8.59
+428,Extraurbano,658 | Padova - Campodoro - Piazzola Ist,25.9,12.43,48.0,5.06,2.31,5.06
 669,Extraurbano,651 | Arsego - Busiago - Marsango - Piazzola,13.64,6.56,48.1,0.28,3.44,2.84
 689,Extraurbano,1064 | Piazzola - Villafranca - Rubano - Abano Ist,33.68,16.21,48.1,2.01,10.12,4.08
 314,Extraurbano,290 | Monselice - Battaglia - Due Carrare,11.73,5.66,48.2,0.84,4.81,0.0
-428,Extraurbano,658 | Padova - Campodoro - Piazzola Ist,25.9,12.52,48.3,5.06,2.4,5.06
 284,Extraurbano,331 | Agna - Este,42.58,20.61,48.4,4.04,13.42,3.15
 225,Extraurbano,649 | Terminal Cittadella - Padova,32.48,15.74,48.5,0.93,12.54,2.27
 469,Extraurbano,322 | Valbona - Lozzo - Cinto - Este,16.01,7.76,48.5,1.08,1.54,5.14
 690,Extraurbano,1065 | Abano Ist - Rubano - Villafranca - Piazzola,33.82,16.42,48.5,1.64,10.93,3.86
 506,Extraurbano,463 | Padova - Noale ACTV,26.2,12.74,48.6,1.55,8.26,2.93
 731,Colli,1298 | Montegrotto - Torreglia - Luvignano,9.26,4.5,48.6,0.17,1.94,2.38
-737,Colli,T | Padova - Torreglia via Mandria,22.78,11.07,48.6,0.64,8.9,1.53
 479,Extraurbano,1345 | Este - Valbona via Chiavicone,10.33,5.03,48.7,0.62,1.73,2.67
-884,Urbano,16G | Piovese Park - Plebiscito,10.13,4.94,48.8,0.66,2.72,1.56
+737,Colli,T | Padova - Torreglia via Mandria,22.78,11.09,48.7,0.64,8.91,1.53
 187,Extraurbano,832 | Padova - Carbonara - Vo’,31.16,15.23,48.9,4.54,4.37,6.32
 414,Extraurbano,267 | Padova - Marsango - Villa Del Conte - S. Giorgio - Cittadella,43.52,21.27,48.9,4.84,11.51,4.91
 327,Extraurbano,999 | Due Carrare - Monselice (diretta),11.71,5.73,49.0,0.94,4.8,0.0
-851,Urbano,14B | Granze - Ferrovia via Riviere,12.05,5.9,49.0,0.44,2.89,2.56
 113,Extraurbano,338 | Montagnana - Casale Di Scodosia - Este,27.22,13.35,49.1,0.0,12.38,0.97
-271,Extraurbano,520 | Camisano - Lissaro - V.le Europa - Padova,24.57,12.07,49.1,1.4,7.52,3.15
+271,Extraurbano,520 | Camisano - Lissaro - V.le Europa - Padova,24.57,12.08,49.1,1.4,7.52,3.15
 278,Extraurbano,16 | Monselice - Pozzonovo - via Cristo - Agna,27.77,13.64,49.1,3.05,7.51,3.08
-739,Colli,T | Torreglia - Padova via Mandria,23.25,11.41,49.1,0.49,9.14,1.77
+739,Colli,T | Torreglia - Padova via Mandria,23.25,11.41,49.1,0.49,9.14,1.78
 229,Extraurbano,661 | Terminal Cittadella - Pieve Di Curtarolo,15.06,7.42,49.3,0.0,5.19,2.23
 261,Extraurbano,816 | Padova - Villa Del Conte,31.05,15.31,49.3,5.7,4.7,4.91
+884,Urbano,16G | Piovese Park - Plebiscito,10.13,5.0,49.3,0.66,2.78,1.56
 189,Extraurbano,835 | Padova - Cervarese - Rovolon - Carbonara - Vo’,40.56,20.04,49.4,4.29,6.63,9.12
 224,Extraurbano,649 | Cittadella - Padova,31.32,15.46,49.4,0.93,12.54,1.99
 515,Extraurbano,1326 | Treviso - Noale - Padova,52.75,26.09,49.5,2.85,18.47,4.77
+851,Urbano,14B | Granze - Ferrovia via Riviere,12.05,5.96,49.5,0.44,2.95,2.56
 331,Extraurbano,1178 | Este - S. Elena - Ospedale Schiavonia - Monselice FS,16.96,8.41,49.6,0.42,5.26,2.74
-421,Extraurbano,516 | San Pietro In Gu’ - Camisano - Padova,35.91,17.83,49.7,3.5,5.15,9.18
+421,Extraurbano,516 | San Pietro In Gu’ - Camisano - Padova,35.91,17.83,49.7,3.5,5.15,9.19
 507,Extraurbano,576 | Noale ACTV - Padova,26.43,13.14,49.7,2.15,7.9,3.1
 662,Extraurbano,999 | Camposampiero - Zeminiana (diretta),9.84,4.89,49.7,4.01,0.0,0.88
 292,Extraurbano,686 | Conselve - Pozzonovo,11.16,5.55,49.8,0.0,5.55,0.0
@@ -547,7 +547,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 853,Urbano,14C | Ferrovia - Ponte San Nicolò via Ospedale,8.62,4.35,50.5,0.42,1.45,2.48
 343,Extraurbano,1292 | Este - Schiavonia - Monselice - Pozzonovo - Conselve,31.98,16.22,50.7,2.1,11.51,2.61
 406,Extraurbano,1026 | Vigonza - Peraga - Padova,11.17,5.67,50.7,0.64,2.89,2.13
-584,Extraurbano,715 | Padova - Z.I. - Piove Di Sacco - Correzzola - Rottanova,56.24,28.52,50.7,2.66,14.82,11.04
+584,Extraurbano,715 | Padova - Z.I. - Piove Di Sacco - Correzzola - Rottanova,56.24,28.5,50.7,2.66,14.82,11.03
 671,Extraurbano,921 | Piazzola Ist. - Busiago - Marsango - Arsego - S. Giorgio Delle Pertiche,16.89,8.56,50.7,0.28,4.01,4.26
 177,Extraurbano,223 | Padova - Cervarese - Carbonara,31.59,16.04,50.8,3.47,6.79,5.78
 182,Extraurbano,528 | Vo’ - Carbonara - Padova,31.13,15.81,50.8,4.53,4.66,6.63
@@ -559,6 +559,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 291,Extraurbano,426 | Conselve - Monselice,16.96,8.66,51.1,1.75,6.91,0.0
 338,Extraurbano,1189 | Monselice FS - Ospedale Schiavonia - S. Elena - Este,17.3,8.84,51.1,0.33,5.78,2.74
 683,Extraurbano,1 | Vo’ - Bastia - Cervarese - Abano Ist,38.39,19.61,51.1,3.99,6.71,8.92
+967,Extraurbano,508 | Agna - Anguillara - Bagnoli - Padova (deviazione),48.3,24.67,51.1,2.8,6.2,15.67
 318,Extraurbano,410 | Due Carrare S.S.- Monselice,11.12,5.69,51.2,0.89,4.8,0.0
 163,Extraurbano,999 | Agugliaro - Vo’ (diretta),4.85,2.49,51.3,0.0,1.83,0.66
 546,Extraurbano,504 | Agna - Anguillara - Olmo - Padova,48.15,24.81,51.5,2.39,8.83,13.58
@@ -568,6 +569,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 158,Extraurbano,829 | Noventa V. - Vo’,11.57,6.0,51.8,0.0,5.04,0.95
 913,Urbano,22E | Giarre - Ferrovia,11.19,5.8,51.8,1.31,3.69,0.8
 655,Extraurbano,716 | Camposampiero - S. Andrea - Reschigliano,14.88,7.73,51.9,2.2,1.02,4.5
+966,Extraurbano,19 | Padova - Bagnoli - Anguillara - Agna (deviazione),49.39,25.61,51.9,3.31,5.95,16.35
 530,Extraurbano,21 | Padova - Olmo - Anguillara - Agna,47.83,24.93,52.1,2.39,8.94,13.59
 663,Extraurbano,999 | Camposampiero Ist. - Noale (diretta),11.56,6.02,52.1,3.7,0.13,2.18
 71,Extraurbano,999 | Montegrotto - Due Carrare (diretta),8.78,4.58,52.1,0.33,2.66,1.59
@@ -583,8 +585,8 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 748,Urbano,3F | Lion - Via Orlandini,13.57,7.14,52.6,1.47,4.0,1.68
 854,Urbano,14D | Ponte San Nicolò - Ferrovia via Ospedale,9.08,4.77,52.6,0.33,1.58,2.87
 77,Extraurbano,627 | Pozzonovo - Padova via Riviere,35.55,18.75,52.7,5.15,8.86,4.75
-721,Colli,ATL | Padova - Torreglia - Luvignano,25.16,13.28,52.8,2.19,9.56,1.54
 459,Extraurbano,303 | Saccolongo - Fossona - Cervarese - Bastia - Rovolon - Vo’ - Este,41.9,22.17,52.9,6.18,5.51,10.48
+721,Colli,ATL | Padova - Torreglia - Luvignano,25.16,13.3,52.9,2.19,9.58,1.54
 280,Extraurbano,36 | Este - Pozzonovo - Conselve - Arre,30.55,16.18,53.0,4.1,8.93,3.15
 341,Extraurbano,1200 | Este - S. Elena - Ospedale Schiavonia - Monselice,15.55,8.24,53.0,0.38,5.25,2.61
 345,Extraurbano,1294 | Conselve - Pozzonovo - Monselice - Schiavonia - Este,32.77,17.35,53.0,2.04,12.71,2.6
@@ -613,32 +615,32 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 746,Urbano,3D | Albignasego - Lion - Ferrovia,13.2,7.08,53.6,1.71,3.14,2.22
 943,Urbano,F0 | Capolinea Sud Tram - Granze,10.69,5.74,53.7,0.18,5.1,0.46
 167,Extraurbano,999 | Vo’ - Noventa V. (diretta),11.26,6.05,53.8,0.0,5.24,0.82
-878,Urbano,16A | Roncajette - Ferrovia,11.78,6.34,53.9,0.45,2.41,3.49
 463,Extraurbano,827 | Este - Vo’,18.91,10.23,54.1,2.04,1.73,6.46
-887,Urbano,16LC | Roncajette - Codalunga,11.92,6.44,54.1,0.44,2.52,3.48
 936,Urbano,88B | Capolinea Sud Tram - Carpanedo,4.17,2.26,54.2,0.0,0.05,2.21
 7,Extraurbano,666 | Agna - Piove Di Sacco,22.23,12.07,54.3,0.67,7.28,4.13
-212,Extraurbano,585 | Cervarese - Montemerlo - Padova,22.9,12.5,54.6,0.88,5.55,6.08
+878,Urbano,16A | Roncajette - Ferrovia,11.78,6.4,54.3,0.45,2.47,3.49
+887,Urbano,16LC | Roncajette - Codalunga,11.92,6.5,54.5,0.44,2.58,3.48
+212,Extraurbano,585 | Cervarese - Montemerlo - Padova,22.9,12.51,54.6,0.88,5.55,6.08
 337,Extraurbano,1189 | Monselice - Ospedale Schiavonia - S. Elena - Este,15.81,8.64,54.6,0.29,5.75,2.6
 42,Extraurbano,999 | Cantarana - Brenta D’Abbà,4.42,2.42,54.6,0.0,2.17,0.24
 612,Extraurbano,1393 | Padova - Ist. Cornaro - Noventa Padovana,17.21,9.39,54.6,0.42,6.39,2.58
-886,Urbano,16LB | Roncajette - Prato Della Valle,9.5,5.19,54.6,0.33,1.37,3.49
 175,Extraurbano,126 | Padova - Bastia,22.36,12.23,54.7,4.45,3.04,4.74
 720,Colli,ATL | Luvignano - Torreglia - Padova,24.97,13.67,54.7,2.15,9.74,1.78
 856,Urbano,14I | Ferrovia - Piovese Park via Ospedale,5.95,3.25,54.7,0.42,1.28,1.55
-213,Extraurbano,1115 | Cervarese - Montemerlo - Istituti - Padova,24.15,13.25,54.8,1.04,5.88,6.32
+213,Extraurbano,1115 | Cervarese - Montemerlo - Istituti - Padova,24.15,13.25,54.8,1.04,5.88,6.33
 466,Extraurbano,999 | Este - Vo’ (diretta),13.48,7.39,54.9,2.04,1.56,3.8
 664,Extraurbano,999 | Zeminiana - Camposampiero (diretta),13.0,7.13,54.9,1.06,5.81,0.26
 666,Extraurbano,1164 | Noale - Massanzago - Camposampiero,11.64,6.39,54.9,4.05,0.13,2.21
+857,Urbano,14J | Ferrovia - Rio via Ospedale,9.05,4.97,54.9,0.42,2.47,2.07
 26,Extraurbano,641 | Agripolis - Padova,11.18,6.15,55.0,1.53,1.57,3.05
-715,Colli,A | Padova - Abano Sacro Cuore via Giarre,16.47,9.06,55.0,2.19,5.33,1.54
 279,Extraurbano,34 | Monselice - Pozzonovo - Conselve - Anguillara,28.38,15.65,55.1,2.63,8.13,4.88
 288,Extraurbano,341 | Tribano - Este via Monselice Mare,18.83,10.38,55.1,2.71,7.67,0.0
 467,Extraurbano,999 | Vo’ - Este (diretta),13.33,7.35,55.1,2.04,1.53,3.79
+715,Colli,A | Padova - Abano Sacro Cuore via Giarre,16.47,9.07,55.1,2.19,5.35,1.54
 494,Extraurbano,1235 | Noventa V. - Cologna V. (diretta),15.72,8.67,55.2,1.05,5.41,2.21
 667,Extraurbano,1164 | Noale - Massanzago - Camposampiero Ist.,11.83,6.53,55.2,4.05,0.13,2.35
+886,Urbano,16LB | Roncajette - Prato Della Valle,9.5,5.24,55.2,0.33,1.43,3.49
 946,Urbano,LIS | Capolinea Sud Tram - Capolinea Pontecorvo,10.55,5.82,55.2,0.61,2.11,3.1
-857,Urbano,14J | Ferrovia - Rio via Ospedale,9.05,5.01,55.3,0.42,2.47,2.11
 174,Extraurbano,119 | Padova - Cervarese - Rovolon - Barbarano,47.81,26.5,55.4,5.68,11.05,9.78
 818,Urbano,10F | Ponte Di Brenta - Duca Degli Abruzzi,11.66,6.46,55.4,0.16,3.98,2.32
 253,Extraurbano,256 | Arsego - Villa Del Conte - Terminal Cittadella,25.8,14.32,55.5,1.35,9.26,3.71
@@ -648,7 +650,6 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 590,Extraurbano,687 | Tombelle - Vigonovo - Istituti - Piove Di Sacco,14.74,8.2,55.6,1.41,3.98,2.81
 495,Extraurbano,1249 | Cologna V. - Noventa V. (diretta),15.66,8.73,55.7,1.05,5.33,2.35
 534,Extraurbano,29 | Maserà - Albignasego - Abano Ist.,14.66,8.17,55.7,1.4,3.48,3.29
-852,Urbano,14B | Ponte San Nicolò - Ferrovia via Riviere,10.26,5.71,55.7,0.44,2.47,2.8
 194,Extraurbano,999 | Abano Ist. - Fossona - Cervarese,18.93,10.57,55.8,2.09,4.09,4.4
 227,Extraurbano,652 | Terminal Cittadella - Campo S. Martino - Piazzola,16.51,9.21,55.8,0.0,6.98,2.23
 409,Extraurbano,41 | Terminal Cittadella - Marsango - Tavo - Arsego,30.27,16.88,55.8,2.53,8.93,5.42
@@ -658,10 +659,10 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 231,Extraurbano,999 | Pieve Di Curtarolo - Terminal Cittadella,14.08,7.88,56.0,0.0,7.06,0.82
 512,Extraurbano,1230 | Padova - Caselle Interna (diretta),15.54,8.69,56.0,0.41,5.56,2.72
 529,Extraurbano,20 | Padova - Bagnoli - Agna,36.77,20.61,56.1,1.47,2.89,16.25
-885,Urbano,16LB | Ponte San Nicolò - Ferrovia,7.82,4.39,56.1,0.33,1.26,2.8
 509,Extraurbano,1026 | Caselle - Padova,15.43,8.67,56.2,0.9,5.07,2.71
 551,Extraurbano,509 | Agna - Bagnoli - Padova via Riviere,36.77,20.66,56.2,1.59,2.64,16.43
 215,Extraurbano,121 | Padova - Cittadella - Bassano,48.58,27.34,56.3,1.27,24.0,2.07
+852,Urbano,14B | Ponte San Nicolò - Ferrovia via Riviere,10.26,5.79,56.5,0.44,2.54,2.8
 289,Extraurbano,414 | Anguillara - Conselve - Monselice,28.81,16.32,56.6,2.67,8.69,4.96
 548,Extraurbano,508 | Agna - Bagnoli - Padova,36.74,20.78,56.6,1.48,2.81,16.5
 203,Extraurbano,999 | Vo’ - Liceo Galilei (diretta),25.38,14.39,56.7,4.58,2.44,7.37
@@ -669,21 +670,22 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 12,Extraurbano,706 | Piove Di Sacco - Rottanova,23.11,13.12,56.8,0.94,8.41,3.77
 465,Extraurbano,999 | Este - Komastu - Vo’ (diretta),16.16,9.17,56.8,2.04,3.33,3.8
 542,Extraurbano,149 | Padova - Olmo - Bagnoli via Riviere,34.03,19.32,56.8,1.59,4.27,13.46
-181,Extraurbano,499 | Bastia - Padova via Riviere,23.61,13.5,57.2,4.55,3.66,5.29
+885,Urbano,16LB | Ponte San Nicolò - Ferrovia,7.82,4.44,56.8,0.33,1.31,2.8
+181,Extraurbano,499 | Bastia - Padova via Riviere,23.61,13.51,57.2,4.55,3.66,5.3
 216,Extraurbano,122 | Padova - Cittadella - Bassano Centro Studi - Bassano,50.57,28.93,57.2,1.27,25.59,2.07
-269,Extraurbano,510 | Mestrino - Bosco Di Rubano - Padova,16.06,9.18,57.2,0.31,8.53,0.35
+269,Extraurbano,510 | Mestrino - Bosco Di Rubano - Padova,16.06,9.19,57.2,0.31,8.53,0.35
 408,Extraurbano,41 | Terminal Cittadella - Ist. Girardi - Marsango - Tavo - Arsego,31.09,17.78,57.2,2.53,9.53,5.72
 111,Extraurbano,300 | Padova - Monselice - Este,33.88,19.42,57.3,5.99,9.09,4.34
-714,Colli,A | Padova - Abano Configliachi via Giarre,17.77,10.19,57.3,2.19,6.46,1.54
 247,Extraurbano,583 | Cervarese - Montegaldella - S. Maria Di Veggiano - Padova,24.64,14.15,57.4,0.98,9.12,4.04
+714,Colli,A | Padova - Abano Configliachi via Giarre,17.77,10.2,57.4,2.19,6.47,1.54
 532,Extraurbano,29 | Albignasego - Abano Ist.,11.58,6.66,57.5,1.4,3.54,1.72
 526,Extraurbano,17 | Padova - Bagnoli - Agna via Riviere,36.9,21.29,57.7,1.59,3.43,16.27
-945,Urbano,LIS | Capolinea Pontecorvo - Capolinea Sud Tram,11.1,6.41,57.7,0.7,1.98,3.72
 122,Extraurbano,614 | Este - Monselice - Padova,33.06,19.13,57.9,6.08,8.7,4.34
 103,Extraurbano,309 | Vighizzolo - Este,10.26,5.95,58.0,0.0,4.46,1.49
 719,Colli,AT | Torreglia - Padova,24.25,14.1,58.1,2.32,10.0,1.78
 855,Urbano,14D | Rio - Ferrovia via Ospedale,8.77,5.09,58.1,0.33,2.56,2.21
 266,Extraurbano,354 | Lissaro - Ist. Via Cave - Padova,19.7,11.46,58.2,0.8,8.42,2.24
+945,Urbano,LIS | Capolinea Pontecorvo - Capolinea Sud Tram,11.1,6.46,58.2,0.7,2.04,3.72
 179,Extraurbano,248 | Padova - Cervarese,21.04,12.27,58.3,2.91,5.32,4.04
 168,Extraurbano,1026 | Ist. Via Cave - Padova,6.1,3.56,58.4,0.3,3.26,0.0
 555,Extraurbano,570 | Cartura - Padova,18.48,10.8,58.4,1.47,1.88,7.44
@@ -703,7 +705,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 18,Extraurbano,219 | Padova - Piove Di Sacco - Cantarana,40.22,23.87,59.4,2.22,10.58,11.07
 417,Extraurbano,999 | Cittadella - Marsango (diretta),13.01,7.74,59.5,0.0,4.8,2.94
 893,Urbano,F0 | Roncajette - Capolinea Nord Tram,15.61,9.29,59.5,0.35,6.44,2.51
-190,Extraurbano,899 | Carbonara - Padova,26.64,15.87,59.6,4.47,4.77,6.62
+190,Extraurbano,899 | Carbonara - Padova,26.64,15.87,59.6,4.47,4.77,6.63
 647,Extraurbano,143 | Camposampiero - Villanova - Zeminiana - Borgoricco,31.49,18.78,59.6,3.49,7.59,7.69
 106,Extraurbano,678 | Este - S. Elena - Solesino - Pisana,16.57,9.93,59.9,0.05,7.94,1.94
 186,Extraurbano,562 | Cervarese - Padova,21.11,12.64,59.9,2.87,5.41,4.35
@@ -724,19 +726,17 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 528,Extraurbano,19 | Padova - Bagnoli - Anguillara - Agna,44.21,26.8,60.6,2.39,8.15,16.26
 222,Extraurbano,538 | Bassano - Cittadella - Padova,47.69,28.96,60.7,1.55,25.13,2.27
 36,Extraurbano,201 | Piove Di Sacco - Ca’ Bianca,27.68,16.83,60.8,1.29,6.82,8.72
-716,Colli,A | Scuola Alberghiera - Padova via Giarre,18.88,11.5,60.9,2.11,7.62,1.78
+716,Colli,A | Scuola Alberghiera - Padova via Giarre,18.88,11.51,60.9,2.11,7.62,1.78
 747,Urbano,3D | San Giacomo - Ferrovia,9.43,5.74,60.9,0.9,3.18,1.67
 205,Extraurbano,1039 | Padova - Rovolon - Carbonara,30.72,18.76,61.1,4.74,4.43,9.59
 210,Extraurbano,1080 | Cervarese - Creola - Liceo Galilei,17.02,10.41,61.1,4.06,2.82,3.52
 192,Extraurbano,903 | Barbarano - Rovolon - Padova,42.56,26.06,61.2,6.37,9.03,10.66
 20,Extraurbano,580 | Cantarana - Pontelongo - Padova,39.39,24.09,61.2,2.09,10.8,11.19
-876,Urbano,16A | Piovese Park - Ferrovia,6.76,4.14,61.2,0.44,2.13,1.57
-877,Urbano,16A | Rio - Ferrovia,9.98,6.1,61.2,0.45,3.52,2.14
 879,Urbano,16B | Ferrovia - Rio,9.84,6.02,61.2,0.53,3.42,2.07
 944,Urbano,88B | Capolinea Sud Tram - Mandriola - Carpanedo,9.54,5.85,61.3,0.0,0.43,5.43
 709,Colli,A | Garibaldi Eremitani - Abano Municipio,13.4,8.23,61.4,2.13,4.56,1.54
 888,Urbano,16LD | Ferrovia - Piovese Park,6.74,4.14,61.4,0.53,2.09,1.51
-221,Extraurbano,538 | Bassano - Centro Studi - Cittadella - Padova,49.86,30.69,61.5,1.53,26.89,2.27
+221,Extraurbano,538 | Bassano - Centro Studi - Cittadella - Padova,49.86,30.65,61.5,1.53,26.86,2.26
 350,Extraurbano,12 | Padova - Ronchi - Candiana - Agna,44.94,27.66,61.5,1.28,23.55,2.83
 9,Extraurbano,687 | Cavarzere - Piove Di Sacco Ist. - Piove Di Sacco,24.9,15.32,61.5,2.89,8.66,3.77
 223,Extraurbano,538 | Bassano - Terminal Cittadella - Padova,49.16,30.3,61.6,1.55,26.48,2.27
@@ -744,11 +744,13 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 497,Extraurbano,1306 | Este - Noventa V. - Agugliaro via Riviera Berica,21.56,13.27,61.6,0.62,9.84,2.81
 708,Colli,A | Abano Configliachi - Padova via Giarre,16.99,10.46,61.6,2.13,6.56,1.77
 712,Colli,A | Padova - Abano - Monteortone via Giarre,20.7,12.75,61.6,2.19,9.02,1.54
+877,Urbano,16A | Rio - Ferrovia,9.98,6.16,61.7,0.45,3.58,2.14
 146,Extraurbano,999 | Monselice - Abano Giarre (diretta),17.95,11.11,61.9,1.77,6.46,2.88
-582,Extraurbano,544 | Rottanova - Piove Di Sacco - Z.I. - Padova,50.45,31.23,61.9,3.67,16.62,10.95
+582,Extraurbano,544 | Rottanova - Piove Di Sacco - Z.I. - Padova,50.45,31.22,61.9,3.67,16.62,10.93
 40,Extraurbano,664 | Ca’ Bianca - Vallonga - Piove Di Sacco,28.22,17.5,62.0,1.29,7.47,8.73
 68,Extraurbano,999 | Este - Montegrotto (diretta),21.42,13.27,62.0,2.28,9.4,1.59
 727,Colli,1061 | Montegrotto - Monteortone - Mandria - Padova,27.02,16.75,62.0,0.66,14.31,1.78
+876,Urbano,16A | Piovese Park - Ferrovia,6.76,4.2,62.0,0.44,2.18,1.57
 249,Extraurbano,807 | Padova - Veggiano,15.42,9.62,62.4,0.98,8.05,0.6
 411,Extraurbano,256 | Marsango - Villa Del Conte - S. Giorgio B. - Terminal Cittadella - Cittadella,18.27,11.41,62.4,0.28,10.46,0.67
 361,Extraurbano,499 | Casalserugo Alì - Padova via Riviere,10.94,6.84,62.5,0.9,4.28,1.66
@@ -760,7 +762,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 482,Extraurbano,269 | Este - Noventa V. - Cologna V. via Dossi Chiesa,37.71,23.75,63.0,2.32,16.8,4.63
 817,Urbano,10D | Sarmeola - Ponte Di Brenta,12.91,8.18,63.3,0.11,6.6,1.47
 110,Extraurbano,999 | Lendinara - Cavazzana (diretta),3.7,2.35,63.4,0.0,2.35,0.0
-276,Extraurbano,1026 | Mestrino - Padova,11.93,7.56,63.4,0.3,6.91,0.35
+276,Extraurbano,1026 | Mestrino - Padova,11.93,7.57,63.4,0.3,6.91,0.35
 713,Colli,A | Padova - Abano - Monteortone via Giarre (transita per Parcheggio Fidia),21.74,13.78,63.4,3.23,9.01,1.54
 600,Extraurbano,999 | Piove Di Sacco - S. Angelo (diretta),6.8,4.34,63.8,3.37,0.4,0.57
 710,Colli,A | Monteortone - Abano - Padova via Giarre,20.18,12.89,63.9,2.11,9.01,1.78
@@ -802,6 +804,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 496,Extraurbano,1249 | Este - Noventa Vicentina (diretta),14.84,9.87,66.5,0.62,6.65,2.59
 745,Urbano,3B | Ferrovia - San Giacomo,9.45,6.29,66.5,0.9,3.72,1.67
 558,Extraurbano,994 | Abano Girare - Abano Ist.,6.75,4.49,66.6,1.13,2.63,0.73
+130,Extraurbano,593 | Venezia - Z.I. - Padova,46.8,31.34,67.0,0.54,28.57,2.23
 195,Extraurbano,999 | Barbarano - Vo’ (diretta),16.94,11.34,67.0,1.34,8.59,1.41
 360,Extraurbano,362 | Bovolenta - Casalserugo - Bertipaglia - Ist. Gramsci - Padova,23.62,15.83,67.0,1.19,7.47,7.18
 51,Extraurbano,911 | Piove Di Sacco Ist. - Padova,19.71,13.22,67.1,2.1,4.93,6.2
@@ -829,12 +832,11 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 310,Extraurbano,272 | Agna - Candiana - Bovolenta Centro - Conselve,31.04,21.67,69.8,0.41,19.16,2.1
 554,Extraurbano,547 | Bagnoli - Padova via Riviere,29.04,20.26,69.8,1.59,2.68,15.98
 10,Extraurbano,703 | Padova - Piove Di Sacco - Candiana - Rottanova,54.95,38.42,69.9,3.16,23.78,11.47
-583,Extraurbano,593 | Piove Di Sacco - Z.I. - Via Uruguay - Padova,23.98,16.77,69.9,2.84,5.89,8.04
+583,Extraurbano,593 | Piove Di Sacco - Z.I. - Via Uruguay - Padova,23.98,16.75,69.9,2.84,5.89,8.02
 359,Extraurbano,360 | Agna - Ist. Gramsci - Padova,43.11,30.16,70.0,1.0,26.07,3.09
 553,Extraurbano,546 | Bagnoli - Padova via Ospedale,29.01,20.35,70.1,1.47,2.82,16.05
 579,Extraurbano,1212 | Padova - Casalserugo - Bertipaglia via Tangenziale (diretta),20.19,14.21,70.4,1.6,10.44,2.17
 645,Extraurbano,813 | Padova - Vicenza,36.37,25.59,70.4,4.94,18.41,2.24
-130,Extraurbano,593 | Venezia - Z.I. - Padova,46.8,33.0,70.5,0.54,30.23,2.23
 50,Extraurbano,911 | Piove Di Sacco - Padova,18.73,13.22,70.5,2.1,4.5,6.62
 522,Extraurbano,1288 | Montegrotto FS - Padova,20.59,14.51,70.5,3.62,9.78,1.11
 57,Extraurbano,1026 | Sottomarina - Padova,50.12,35.44,70.7,2.28,26.24,6.92
@@ -864,7 +866,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 675,Extraurbano,1204 | Piazzola Ist. - Busiago - Marsango - Arsego - S. Giorgio P. - S. Giorgio B. - Cittadella,36.4,26.92,74.0,1.85,17.01,8.07
 544,Extraurbano,362 | Bagnoli - Maserà - Ist. Gramsci - Padova,31.36,23.24,74.1,1.84,3.99,17.42
 25,Extraurbano,519 | Piove Istituti - Brugine - Agripolis - Padova,28.93,21.48,74.2,3.14,6.1,12.24
-643,Extraurbano,539 | Grisignano - Padova,17.64,13.11,74.3,1.8,9.03,2.28
+643,Extraurbano,539 | Grisignano - Padova,17.64,13.11,74.4,1.8,9.03,2.28
 523,Extraurbano,1288 | Padova - Jesolo,76.55,57.01,74.5,3.6,52.64,0.77
 672,Extraurbano,999 | Arsego - Piazzola (diretta),10.65,7.94,74.5,0.0,5.32,2.61
 98,Extraurbano,999 | Este - Megliadino San Vitale (diretta),17.5,13.05,74.5,0.0,12.76,0.28
