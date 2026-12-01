@@ -57,6 +57,12 @@ def run(engine):
             assert page.get_attribute('.ui-tab[data-view=oggi]', 'aria-current') == 'page'
             assert page.is_visible('#view-oggi') and not page.is_visible('#view-turno')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            # The day opens the picker on Oggi itself and drives the shift search.
+            assert page.locator('.ui-day select option').count() == page.locator('#shiftDay option').count()
+            day = page.locator('#shiftDay option').nth(1).get_attribute('value')
+            page.select_option('.ui-day select', day)
+            assert page.input_value('#shiftDay') == day and page.is_visible('#view-oggi')
+            page.select_option('.ui-day select', page.locator('#shiftDay option').first.get_attribute('value'))
             page.fill('.ui-shift-form input', 'P034')
             page.click('.ui-shift-form button')
             page.wait_for_selector('#uiHome .ui-code', timeout=20000)
@@ -92,6 +98,8 @@ def run(engine):
             # iPhone app: the native map is above the page, the web map must not appear too.
             page.evaluate("document.body.classList.add('native-preview')")
             assert not page.is_visible('.map-wrap')
+            pad = page.evaluate("parseFloat(getComputedStyle(document.querySelector('.sidebar-scroll')).paddingTop)/innerHeight")
+            assert 0.4 < pad < 0.48, pad   # free space under the native map, the page keeps its size
             page.evaluate("document.body.classList.remove('native-preview')")
             # Turno fields inside their box (no overlap of number and day).
             page.click('.ui-tab[data-view=turno]')

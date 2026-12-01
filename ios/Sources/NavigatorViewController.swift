@@ -7,6 +7,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
     private var webView: WKWebView!
     let routePreview = RoutePreviewView()
     private var previewHeight: NSLayoutConstraint!
+    private var previewVisible = false
     private let navigation = NativeNavigation()
     private var drive: DriveViewController?
     private var lastLocation: CLLocation?
@@ -35,13 +36,15 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         view.addSubview(webView)
         // The map of the route is the top of the "Linee" section (the page sends
         // previewLayout); in the other sections the page uses the whole screen.
-        previewHeight = routePreview.heightAnchor.constraint(equalToConstant:0)
+        // The map lies over the top of the page (the page leaves the space free in "Linee",
+        // ui.css): the page never changes size, so nothing jumps while the map appears.
+        previewHeight = routePreview.heightAnchor.constraint(equalTo:view.safeAreaLayoutGuide.heightAnchor,multiplier:0.42)
         NSLayoutConstraint.activate([
             routePreview.topAnchor.constraint(equalTo:view.safeAreaLayoutGuide.topAnchor),
             routePreview.leadingAnchor.constraint(equalTo:view.safeAreaLayoutGuide.leadingAnchor),
             routePreview.trailingAnchor.constraint(equalTo:view.safeAreaLayoutGuide.trailingAnchor),
             previewHeight,
-            webView.topAnchor.constraint(equalTo: routePreview.bottomAnchor),
+            webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
             // Down to the screen edge: the page pads its tab bar by the home indicator
             // (env(safe-area-inset-bottom)), so the bar reaches the bottom like an iOS tab bar.
             webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
@@ -49,6 +52,8 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             webView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
         ])
         routePreview.isHidden = true
+        routePreview.alpha = 0
+        view.bringSubviewToFront(routePreview)
         view.backgroundColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red:0.04,green:0.06,blue:0.09,alpha:1) : UIColor(red:0.953,green:0.957,blue:0.965,alpha:1) }
         navigation.onLocation = { [weak self] fix in self?.deliverLocation(fix) }
         navigation.onArrived = { [weak self] in self?.deliverArrival() }
@@ -65,14 +70,13 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
     }
 
     private func setPreviewVisible(_ visible: Bool) {
-        previewHeight.isActive = false
-        previewHeight = visible
-            ? routePreview.heightAnchor.constraint(equalTo:view.safeAreaLayoutGuide.heightAnchor,multiplier:0.42)
-            : routePreview.heightAnchor.constraint(equalToConstant:0)
-        previewHeight.isActive = true
+        guard visible != previewVisible else { return }
+        previewVisible = visible
         if visible { routePreview.isHidden = false; routePreview.refit() }
-        UIView.animate(withDuration:0.22, animations:{ self.view.layoutIfNeeded() }) { _ in
-            self.routePreview.isHidden = !visible
+        UIView.animate(withDuration:0.16, delay:0, options:[.beginFromCurrentState,.curveEaseOut], animations:{
+            self.routePreview.alpha = visible ? 1 : 0
+        }) { _ in
+            if !self.previewVisible { self.routePreview.isHidden = true }
         }
     }
 

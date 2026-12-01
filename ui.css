@@ -222,3 +222,27 @@ body.ui-tabs.navigating .map-wrap{display:grid!important}
 body.ui-tabs.native-preview:not(.navigating) .map-wrap,body.ui-tabs.native-preview.ui-map:not(.navigating) .map-wrap{display:none!important}
 /* Linee: buttons after the steps (with the map above there is no room for a floating bar) */
 #view-linee .wizard-buttons{position:static}
+
+/* --- Beta: buttons of the sections only pressable, no colour or opacity change, no frame --- */
+body.ui-tabs .ui-views button,body.ui-tabs .ui-tabbar button,.ui-day{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body.ui-tabs .ui-views button:active,body.ui-tabs .ui-views button:focus,body.ui-tabs .ui-views button:focus-visible,
+body.ui-tabs .ui-tabbar button:active,body.ui-tabs .ui-tabbar button:focus-visible{opacity:1;outline:none}
+.ui-link,.ui-link:hover:not(:disabled),.ui-link:active,.ui-back,.ui-back:hover:not(:disabled),.ui-back:active{background:none!important;border:0;box-shadow:none}
+.ui-detour-row,.ui-detour-row:hover:not(:disabled),.ui-detour-row:active,.ui-detour-row:focus{background:var(--ui-card)!important;color:var(--ui-text);border:0}
+.ui-search,.ui-search:hover:not(:disabled),.ui-search:active{background:var(--ui-soft)!important;color:var(--ui-faint)}
+.ui-chip,.ui-chip:hover:not(:disabled),.ui-chip:active{background:var(--ui-soft)!important;color:var(--ui-text)}
+.ui-row,.ui-row:hover:not(:disabled),.ui-row:active{background:none!important;color:var(--ui-text)}
+.ui-primary,.ui-primary:hover:not(:disabled),.ui-primary:active{background:var(--ui-blue)!important;color:#fff;filter:none}
+.ui-sim,.ui-sim:hover:not(:disabled),.ui-sim:active{background:var(--ui-card)!important}
+.ui-tabbar .ui-tab:active{background:none!important}
+/* Day of the shift on Oggi: text, the native picker opens on tap */
+.ui-day{position:relative;display:inline-flex;align-items:center;min-height:44px;margin-top:2px;color:var(--ui-blue);font-size:14px;font-weight:600;cursor:pointer}
+.ui-day select{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-appearance:none;appearance:none;border:0;font-size:16px;cursor:pointer}
+/* Turno: the day and number fields without the focus frame */
+#view-turno .shift-field input:focus,#view-turno .shift-field select:focus,.ui-shift-form input:focus{outline:none;border-color:var(--ui-line);box-shadow:none}
+/* Changing section: the new one fades in instead of jumping */
+@media (prefers-reduced-motion:no-preference){.ui-view:not([hidden]){animation:uiFade .16s ease-out}}
+@keyframes uiFade{from{opacity:0}to{opacity:1}}
+/* iPhone app, "Linee": the native map lies over the top of the page, which keeps its size;
+   the page leaves that space free (42% of the safe area, like the map). */
+body.ui-tabs.native-preview.ui-map .sidebar-scroll{padding-top:calc((100vh - env(safe-area-inset-bottom,0px)) * .42 + 12px)}

@@ -179,7 +179,15 @@ function renderShiftCard(home){
   form.addEventListener('submit',e=>{e.preventDefault();input.blur();$('shiftSearch').value=input.value;searchShift().then(renderHome)});
   card.append(form);
   const day=$('shiftDay'),opt=day?.selectedOptions?.[0];
-  if(opt)card.append(button('Giorno: '+opt.textContent+' ›','ui-link',()=>{show('turno');setTimeout(()=>day.focus(),50)}));
+  if(opt){
+   // The day opens the iPhone picker right here (a transparent select over the text).
+   const pick=el('label','ui-day');
+   const text=el('span','','Giorno: '+opt.textContent+' ›');
+   const sel=el('select');sel.setAttribute('aria-label','Giorno del turno');
+   for(const o of day.options)sel.add(new Option(o.textContent,o.value,false,o.value===day.value));
+   sel.addEventListener('change',()=>{day.value=sel.value;day.dispatchEvent(new Event('change'));text.textContent='Giorno: '+(day.selectedOptions[0]?.textContent||'')+' ›';sel.blur()});
+   pick.append(text,sel);card.append(pick);
+  }
   const hint=$('shiftHint')?.textContent;if(hint)card.append(el('p','ui-hint',hint));
   const saved=typeof savedShiftRun==='function'?savedShiftRun():null;
   if(saved){
