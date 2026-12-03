@@ -1,0 +1,27 @@
+{
+  "number": 683,
+  "date": "2026-12-02",
+  "title": "Chiusura svincolo uscita Padova Est",
+  "lines": ["E015-V"],
+  "replaces": [],
+  "relation": "Nuova comunicazione: non annulla, sostituisce o proroga comunicazioni precedenti",
+  "summary": "Chiusura dello svincolo di uscita dall'A4 (direzione Milano) verso la stazione autostradale Padova Est, per manutenzione.",
+  "windowsText": "Dalle 21:30 del 4 dicembre alle 5:30 del 5 dicembre 2026",
+  "windows": [
+    {"from": "2026-12-04T21:30", "to": "2026-12-05T05:30"}
+  ],
+  "detours": [
+    {
+      "base": 132,
+      "direction": "Da Aeroporto Marco Polo per Padova",
+      "text": "In autostrada uscire alla stazione di Padova Z.I. - Bologna (A13) e al successivo svincolo Padova Zona Industriale. Corso Stati Uniti, tangenziale Corso Argentina, uscita 16 (Peroni) per poi riprendere il normale percorso di linea in via Venezia.",
+      "cut": {"from": 880, "to": 1080},
+      "closed": [918, 966],
+      "via": [
+        {"street": "Corso Stati Uniti", "near": [45.3912, 11.9461]},
+        {"street": "Corso Argentina", "near": [45.4045, 11.9322]},
+        {"street": "Viale dell'Industria", "near": [45.4108, 11.9250]}
+      ]
+    }
+  ]
+}
