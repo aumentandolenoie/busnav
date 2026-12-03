@@ -1,1 +1,171 @@
-[]
+[
+ {
+  "id": 683132,
+  "base": 132,
+  "name": "1026 | Aeroporto Marco Polo - Padova",
+  "streets": [
+   "A4",
+   "E 70",
+   "Autostrada Serenissima",
+   "A13",
+   "Autostrada Bologna-Padova",
+   "A13",
+   "Uscita Padova zona industriale",
+   "Corso Stati Uniti",
+   "Corso Argentina",
+   "Viale dell'Industria",
+   "Via San Marco"
+  ],
+  "order": [
+   {
+    "street": "Corso Stati Uniti",
+    "found": true
+   },
+   {
+    "street": "Corso Argentina",
+    "found": true
+   },
+   {
+    "street": "Viale dell'Industria",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 711,
+  "instructions": [
+   "Guida verso ovest su A4/E 70/Autostrada Serenissima.",
+   "Prendi l'uscita A13 Padova Bologna per A13 verso Bologna/Padova zona industriale/ interporto.",
+   "Prendi l'uscita Padova Zona Industriale verso Padova zona industriale.",
+   "Mantieni la sinistra per prendere Corso Stati Uniti verso Padova Centro,Zona industriale.",
+   "Mantieni la destra per rimanere su Corso Stati Uniti.",
+   "Entra nella rotonda e prendi la 2a uscita per Corso Stati Uniti.",
+   "Esci dalla rotatoria verso Corso Stati Uniti.",
+   "Entra nella rotonda e prendi la 2a uscita per Corso Stati Uniti.",
+   "Esci dalla rotatoria verso Corso Stati Uniti.",
+   "Prendi l'uscita verso Corso Argentina.",
+   "Prendi l'uscita 16 verso Viale dell'Industria.",
+   "Mantieni la destra su Viale dell'Industria.",
+   "Svolta a sinistra per rimanere su Viale dell'Industria.",
+   "Entra nella rotonda e prendi la 1a uscita per Viale dell'Industria.",
+   "Esci dalla rotatoria verso Viale dell'Industria.",
+   "Entra nella rotonda e prendi la 2a uscita per Viale dell'Industria.",
+   "Esci dalla rotatoria verso Viale dell'Industria.",
+   "Mantieni la destra su Via San Marco.",
+   "Entra nella rotonda e prendi la 4a uscita per Via San Marco.",
+   "Esci dalla rotatoria verso Via San Marco.",
+   "Mantieni la sinistra per rimanere su Via San Marco.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 37593,
+  "rejoinAtM": 42358,
+  "baseLengthM": 45615,
+  "routedFrom": 12,
+  "routedTo": 319,
+  "detourLengthM": 51430,
+  "roundaboutsBySign": [
+   [
+    43462,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+   ],
+   [
+    44457,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+   ],
+   [
+    47178,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+   ],
+   [
+    47323,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+   ]
+  ],
+  "guidance": "partial 99.86%",
+  "turns": [
+   [
+    37509,
+    "Prendi l'uscita A13 Padova Bologna per A13 verso Bologna/Padova zona industriale/ interporto."
+   ],
+   [
+    41858,
+    "Prendi l'uscita Padova Zona Industriale verso Padova zona industriale."
+   ],
+   [
+    42574,
+    "Mantieni la sinistra per prendere Corso Stati Uniti verso Padova Centro,Zona industriale."
+   ],
+   [
+    42725,
+    "Mantieni la destra per rimanere su Corso Stati Uniti."
+   ],
+   [
+    43462,
+    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+   ],
+   [
+    44457,
+    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+   ],
+   [
+    44747,
+    "Prendi l'uscita verso Corso Argentina."
+   ],
+   [
+    46272,
+    "Prendi l'uscita 16 verso Viale dell'Industria."
+   ],
+   [
+    46505,
+    "Mantieni la destra su Viale dell'Industria."
+   ],
+   [
+    46572,
+    "Svolta a sinistra per rimanere su Viale dell'Industria."
+   ],
+   [
+    47178,
+    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+   ],
+   [
+    47323,
+    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+   ],
+   [
+    48130,
+    "Mantieni la destra su Via San Marco."
+   ],
+   [
+    48685,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    49338,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    49884,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    50301,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    50695,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    50993,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    51355,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ }
+]
