@@ -1,0 +1,62 @@
+name: OSM lookup (per preparare le deviazioni)
+# On demand: prints the OSM roads, motorway exits and links in an area, to place the via
+# points of a detour (deviazioni-src/*.json) on the right streets.
+on:
+  workflow_dispatch:
+    inputs:
+      bbox:
+        description: 'min_lon,min_lat,max_lon,max_lat'
+        required: true
+        default: '11.88,45.37,11.99,45.44'
+      names:
+        description: 'nomi di strade separati da | (anche parziali)'
+        required: false
+        default: 'Stati Uniti|Argentina|Venezia'
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && python3 -m pip install --quiet osmium
+      - name: Week of the OSM data
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: osm
+        with:
+          path: build/osm
+          key: osm-italy-admins-${{ steps.week.outputs.week }}
+      - name: OSM data
+        run: |
+          mkdir -p build/osm
+          if [ ! -s build/osm/italy.osm.pbf ]; then
+            curl -fL --retry 3 --speed-limit 1500000 --speed-time 120 https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf -o build/osm/italy.osm.pbf \
+             || curl -fL --retry 3 https://download.openstreetmap.fr/extracts/europe/italy/nord_est-latest.osm.pbf -o build/osm/italy.osm.pbf
+          fi
+          osmium extract --bbox "${{ inputs.bbox }}" --strategy complete_ways build/osm/italy.osm.pbf -o area.osm.pbf --overwrite
+      - name: Roads, exits and links
+        env:
+          NAMES: ${{ inputs.names }}
+        run: |
+          python3 - <<'EOF'
+          import os, re, osmium
+          pat = re.compile(os.environ.get('NAMES') or '^$', re.I)
+          class H(osmium.SimpleHandler):
+              def node(self, n):
+                  t = dict(n.tags)
+                  if t.get('highway') in ('motorway_junction', 'toll_booth') or t.get('barrier') == 'toll_booth':
+                      print('NODE', t.get('highway') or t.get('barrier'), t.get('ref', ''), t.get('name', ''), t.get('exit_to', ''), round(n.location.lat, 6), round(n.location.lon, 6))
+              def way(self, w):
+                  t = dict(w.tags); hw = t.get('highway', '')
+                  if not hw:
+                      return
+                  name = t.get('name', '')
+                  if (name and pat.search(name)) or hw in ('motorway', 'motorway_link', 'trunk_link') or t.get('ref', '') in ('A4', 'A13', 'A57'):
+                      pts = [(round(nd.location.lat, 5), round(nd.location.lon, 5)) for nd in w.nodes if nd.location.valid()]
+                      if pts:
+                          print('WAY', w.id, hw, t.get('ref', ''), name, t.get('destination', ''), t.get('oneway', ''), pts[0], pts[len(pts) // 2], pts[-1], len(pts))
+          H().apply_file('area.osm.pbf', locations=True)
+          EOF
