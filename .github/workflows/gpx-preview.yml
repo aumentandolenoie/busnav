@@ -22,9 +22,9 @@ jobs:
           python3 - <<'PY'
           import io, json, math, os, sys, urllib.request
           from PIL import Image, ImageDraw
-          sys.path.insert(0, 'scripts')
-          from import_mappe import points_of
-          pts = points_of(open(os.environ['GPX'], 'rb').read())
+          import re
+          raw = open(os.environ['GPX']).read()
+          pts = [[float(a), float(b)] for a, b in re.findall(r'<trkpt[^>]*lat="([-\d.]+)"[^>]*lon="([-\d.]+)"', raw)]
           cat = json.load(open('official-routes.json'))
           refs = [cat[int(x)] for x in os.environ['REFS'].split(',') if x.strip()]
           if os.environ['BBOX']:
