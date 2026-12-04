@@ -1,23 +1,23 @@
 {
   "before": null,
   "after": {
-    "routes": 968,
-    "maneuvers": 24318,
+    "routes": 970,
+    "maneuvers": 24426,
     "roundaboutExitHistogram": {
-      "1": 4236,
-      "2": 6795,
-      "3": 1997,
+      "1": 4256,
+      "2": 6825,
+      "3": 2007,
       "4": 380,
-      "5": 33,
+      "5": 34,
       "6": 5,
       "9": 5
     },
-    "roundaboutsWithoutVerifiedNumber": 331,
-    "verifiedNumberChecks": 13654,
+    "roundaboutsWithoutVerifiedNumber": 332,
+    "verifiedNumberChecks": 13719,
     "recovery": {
-      "recovered": 607,
+      "recovered": 608,
       "arm-deviation": 116,
-      "local-trace-rejected": 144,
+      "local-trace-rejected": 145,
       "circle-deviation": 44,
       "incomplete-circle": 12,
       "insufficient-arm-context": 8,

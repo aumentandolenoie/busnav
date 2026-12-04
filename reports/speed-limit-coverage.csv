@@ -455,6 +455,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 681,Extraurbano,831 | Abano Ist - Vo’,20.42,9.24,45.2,1.27,2.55,5.42
 687,Extraurbano,994 | Abano Ist - Caselle-Liceo Galilei,9.31,4.21,45.2,1.37,2.84,0.0
 696,Extraurbano,510 | Villaguattera - Rubano - Padova,15.73,7.11,45.2,2.13,3.54,1.43
+968,Extraurbano,21 | Padova - Olmo - Anguillara - S. Siro - Agna (deviazione),52.94,23.91,45.2,3.31,7.01,13.59
 294,Extraurbano,783 | Monselice - Pozzonovo - Tribano,11.32,5.13,45.3,1.71,3.41,0.0
 207,Extraurbano,1076 | Liceo Galieli - Montemerlo - Cervarese - Bastia - Vo’,33.55,15.23,45.4,3.06,5.35,6.83
 258,Extraurbano,618 | Cittadella - Villa Del Conte - Padova,42.73,19.41,45.4,5.7,8.99,4.72
@@ -562,6 +563,7 @@ gpx,categoria,percorso,km,km_con_limite,percentuale,km_cartello,km_mappato,km_le
 967,Extraurbano,508 | Agna - Anguillara - Bagnoli - Padova (deviazione),48.3,24.67,51.1,2.8,6.2,15.67
 318,Extraurbano,410 | Due Carrare S.S.- Monselice,11.12,5.69,51.2,0.89,4.8,0.0
 163,Extraurbano,999 | Agugliaro - Vo’ (diretta),4.85,2.49,51.3,0.0,1.83,0.66
+969,Extraurbano,503 | Agna - San Siro - Anguillara - Bagnoli - Padova (deviazione),49.48,25.4,51.3,3.31,6.16,15.92
 546,Extraurbano,504 | Agna - Anguillara - Olmo - Padova,48.15,24.81,51.5,2.39,8.83,13.58
 531,Extraurbano,28 | Abano Ist. - Albignasego,11.67,6.02,51.6,0.88,3.43,1.71
 78,Extraurbano,683 | Padova - Pozzonovo,36.2,18.66,51.6,5.03,8.82,4.81

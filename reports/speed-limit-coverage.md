@@ -1,15 +1,15 @@
 # Copertura dei limiti di velocità
 
-Fonte: OpenStreetMap (estratto Geofabrik Nord-Est), abbinato ai GPX Academy. Policy dati: {3: 968}.
+Fonte: OpenStreetMap (estratto Geofabrik Nord-Est), abbinato ai GPX Academy. Policy dati: {3: 970}.
 
 | Misura | Valore |
 | --- | ---: |
-| Percorsi GPX | 968 |
-| Distanza totale | 19,915 km |
-| Distanza con limite | 9,765 km (49.0%) |
-| di cui cartello | 1,248 km |
-| di cui mappato | 5,735 km |
-| di cui legale | 2,782 km |
+| Percorsi GPX | 970 |
+| Distanza totale | 20,018 km |
+| Distanza con limite | 9,814 km (49.0%) |
+| di cui cartello | 1,255 km |
+| di cui mappato | 5,748 km |
+| di cui legale | 2,811 km |
 
 ## Percorsi per copertura
 
@@ -17,8 +17,8 @@ Fonte: OpenStreetMap (estratto Geofabrik Nord-Est), abbinato ai GPX Academy. Pol
 | --- | ---: |
 | nessun limite | 7 |
 | meno del 25% | 125 |
-| 25-50% | 408 |
-| 50-75% | 331 |
+| 25-50% | 409 |
+| 50-75% | 332 |
 | 75-90% | 72 |
 | almeno 90% | 25 |
 
@@ -28,12 +28,12 @@ Fonte: OpenStreetMap (estratto Geofabrik Nord-Est), abbinato ai GPX Academy. Pol
 | ---: | ---: |
 | 10 | 18 |
 | 20 | 0 |
-| 30 | 565 |
-| 40 | 115 |
-| 50 | 5,975 |
+| 30 | 567 |
+| 40 | 116 |
+| 50 | 6,003 |
 | 60 | 388 |
-| 70 | 1,230 |
-| 80 | 1,280 |
+| 70 | 1,239 |
+| 80 | 1,289 |
 | 90 | 39 |
 | 100 | 155 |
 
