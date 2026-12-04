@@ -1,0 +1,72 @@
+name: Anteprima GPX proposto
+# On demand: PNG of a proposed GPX (blue) over official routes (grey/orange) with
+# OpenStreetMap tiles, to show a new route before it goes in the app.
+on:
+  workflow_dispatch:
+    inputs:
+      gpx: {description: 'percorso del GPX nel ramo', required: true}
+      refs: {description: 'id dei GPX ufficiali di confronto, separati da virgola', required: false, default: ''}
+      bbox: {description: 'south,west,north,east (vuoto = tutto il percorso)', required: false, default: ''}
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet pillow
+      - name: Render
+        env: {GPX: '${{ inputs.gpx }}', REFS: '${{ inputs.refs }}', BBOX: '${{ inputs.bbox }}'}
+        run: |
+          python3 - <<'PY'
+          import io, json, math, os, sys, urllib.request
+          from PIL import Image, ImageDraw
+          sys.path.insert(0, 'scripts')
+          from import_mappe import points_of
+          pts = points_of(open(os.environ['GPX'], 'rb').read())
+          cat = json.load(open('official-routes.json'))
+          refs = [cat[int(x)] for x in os.environ['REFS'].split(',') if x.strip()]
+          if os.environ['BBOX']:
+              s, w, n, e = map(float, os.environ['BBOX'].split(','))
+          else:
+              s, n = min(p[0] for p in pts) - .004, max(p[0] for p in pts) + .004
+              w, e = min(p[1] for p in pts) - .004, max(p[1] for p in pts) + .004
+          z = 14
+          while z > 10 and ((e - w) * 2 ** z / 360 > 14):
+              z -= 1
+          def xy(lat, lon):
+              return (lon + 180) / 360 * 2 ** z * 256, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * 2 ** z * 256
+          x0, y0 = xy(n, w); x1, y1 = xy(s, e)
+          tx0, ty0, tx1, ty1 = int(x0 // 256), int(y0 // 256), int(x1 // 256), int(y1 // 256)
+          img = Image.new('RGB', ((tx1 - tx0 + 1) * 256, (ty1 - ty0 + 1) * 256), 'white')
+          for tx in range(tx0, tx1 + 1):
+              for ty in range(ty0, ty1 + 1):
+                  req = urllib.request.Request(f'https://tile.openstreetmap.org/{z}/{tx}/{ty}.png', headers={'User-Agent': 'LineaPilot GPX preview (github.com/aumentandolenoie/busnav)'})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      img.paste(Image.open(io.BytesIO(r.read())).convert('RGB'), ((tx - tx0) * 256, (ty - ty0) * 256))
+          d = ImageDraw.Draw(img, 'RGBA')
+          def line(p, color, width):
+              d.line([(xy(*q)[0] - tx0 * 256, xy(*q)[1] - ty0 * 256) for q in p], fill=color, width=width, joint='curve')
+          colors = [(120, 120, 120, 150), (255, 140, 0, 170), (150, 60, 200, 150)]
+          for i, r in enumerate(refs):
+              line(r['points'], colors[i % 3], 9)
+          line(pts, (25, 90, 230, 235), 4)
+          # arrows every ~1.5 km to show the direction
+          def m(a, b):
+              return math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])))
+          acc = 0
+          for i in range(1, len(pts)):
+              acc += m(pts[i - 1], pts[i])
+              if acc > 1500:
+                  acc = 0
+                  (ax, ay), (bx, by) = xy(*pts[i - 1]), xy(*pts[i])
+                  ang = math.atan2(by - ay, bx - ax); cx, cy = bx - tx0 * 256, by - ty0 * 256
+                  d.polygon([(cx + 11 * math.cos(ang), cy + 11 * math.sin(ang)), (cx + 8 * math.cos(ang + 2.5), cy + 8 * math.sin(ang + 2.5)), (cx + 8 * math.cos(ang - 2.5), cy + 8 * math.sin(ang - 2.5))], fill=(25, 90, 230, 255))
+          img = img.crop((int(x0 - tx0 * 256), int(y0 - ty0 * 256), int(x1 - tx0 * 256), int(y1 - ty0 * 256)))
+          legend = 'blu: proposta  ' + '  '.join(f"{['grigio','arancio','viola'][i % 3]}: {r['name']}" for i, r in enumerate(refs))
+          d = ImageDraw.Draw(img); d.rectangle([0, 0, img.width, 16], fill='white'); d.text((4, 2), legend, fill='black')
+          img.save('preview.png'); print(img.size, 'zoom', z)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: preview, path: preview.png}
