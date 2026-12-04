@@ -70,7 +70,8 @@
  }
  /** Other GPX a driver may pick for a trip: every route whose name has the places of the
      trip in the same order ("PADOVA - NOALE" → "Padova - Noale ACTV", "Padova - Noale -
-     Treviso", …). Abbreviations count as the start of a word ("PIOVE S." → Piove di Sacco,
+     Treviso", …), or a GPX that starts before the first place and has all the others in
+     order. Abbreviations count as the start of a word ("PIOVE S." → Piove di Sacco,
      "IST." → Istituti). Best matches first; at most `limit`. */
  function words(text){
   return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -88,10 +89,16 @@
    const name=words(r.name);
    const at=t=>name.findIndex(w=>w.startsWith(t));
    const a=at(first);
-   if(a<0)continue;
+   let b=a<0?-1:name.findIndex((w,i)=>i>a&&w.startsWith(last));
+   if(b<0){
+    // A GPX that starts earlier on the same road (MASERA' - OLMO - … - AGNA on "Padova -
+    // Olmo - … - Agna"): every other place of the trip in order, the last one included.
+    if(want.length<3)continue;
+    let pos=-1,found=0;
+    for(const p of want.slice(1)){const k=name.findIndex((w,i)=>i>pos&&w.startsWith(p[0]));if(k<0){found=-1;break}pos=k;found++}
+    if(found!==want.length-1)continue;
+   }
    // last place after the first one (same direction); a round trip "Padova - Padova" needs it twice
-   const b=name.findIndex((w,i)=>i>a&&w.startsWith(last));
-   if(b<0)continue;
    let score=0,missing=0;
    for(const p of want)for(const t of p)if(name.some(w=>w.startsWith(t)))score++;else missing++;
    // middle places of the trip not on the route make it a weaker match, extra places too

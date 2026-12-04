@@ -112,6 +112,23 @@ def run(engine):
                 page.evaluate("endShift();showWizardStep(0);shiftRun=null;localStorage.removeItem('lineapilot-shift-run')")
                 open_shift(page, base, 'P034')
             print('whole GPX chosen for the first trip: one journey')
+            # P023 saturday: Padova → Maserà (GPX to choose), Maserà → Olmo → Anguillara → S. Siro →
+            # Agna (no GPX of its own). The company GPX "21 | Padova - Olmo - Anguillara - S. Siro -
+            # Agna (deviazione)" can be chosen for the second trip alone, or for the first so the
+            # two are driven as one.
+            page.evaluate("endShift();showWizardStep(0);shiftRun=null;localStorage.removeItem('lineapilot-shift-run')")
+            open_shift(page, base, 'P023')
+            res = page.evaluate("""(()=>{const s=currentShift()||shiftShown;const g=academy.find(r=>r.name==='21 | Padova - Olmo - Anguillara - S. Siro - Agna (deviazione)');
+              const a=s.legs.findIndex(l=>l.dep==='14:00'),b=s.legs.findIndex(l=>l.dep==='14:30');
+              const selA=document.querySelector('#shiftResult select[aria-label="GPX della corsa delle 14:00"]'),selB=document.querySelector('#shiftResult select[aria-label="GPX della corsa delle 14:30"]');
+              const inB=!!selB&&[...selB.options].some(o=>+o.value===g.id),inA=!!selA&&[...selA.options].some(o=>+o.value===g.id);
+              shiftChoices[Turni.legKey(s.legs[a])]=g.id;saveShiftChoices();renderShift();
+              const j=shiftJourney(a,s),jb=shiftJourney(b,s);
+              const text=document.getElementById('shiftResult').innerText;
+              delete shiftChoices[Turni.legKey(s.legs[a])];saveShiftChoices();renderShift();
+              return {inA,inB,route:j&&j.route.id===g.id,b:j&&j.b===b,part1:jb&&jb.part===1,split:j?Math.round(j.split):null,text:/Prosegue senza fermarsi con la corsa successiva/.test(text)}})()""")
+            print('P023 Maserà:', res)
+            assert res['inA'] and res['inB'] and res['route'] and res['b'] and res['part1'] and res['text'] and 4000 < res['split'] < 20000, res
             assert not errors, errors
             browser.close()
     finally:

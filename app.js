@@ -2180,12 +2180,14 @@ function renderShift(){
     body.append(shiftEl('small','shift-source','Scegli il GPX della corsa delle '+shift.legs[i+1].dep+': le due corse proseguiranno sullo stesso percorso'));
    const detourBox=shiftDetourBox(leg,shift,()=>renderShift());
    if(detourBox)body.append(detourBox);
-   if(states[i]==='missing')body.append(shiftEl('small','shift-missing','Nessun GPX trovato per questa corsa: la guidi senza navigazione'));
-   else if(!(plan.market&&!plan.marketOff)){
+   const pickable=shiftPickable(i,shift);
+   if(states[i]==='missing')body.append(shiftEl('small','shift-missing',pickable?'Nessun GPX trovato in automatico: puoi sceglierne uno qui sotto, altrimenti la guidi senza navigazione':'Nessun GPX trovato per questa corsa: la guidi senza navigazione'));
+   if(!(states[i]==='missing'&&!pickable)&&!(plan.market&&!plan.marketOff)){
     const label=shiftEl('label','shift-choice');
     const select=document.createElement('select');select.setAttribute('aria-label','GPX della corsa delle '+leg.dep);
     const ids=[...new Set([leg.route,...(leg.options||[]),...(leg.alternatives||[]),Turni.routeFor(leg,shiftChoices)].filter(Number.isInteger))];
     if(states[i]==='needs-choice')select.add(asOption('','Scegli il GPX ('+ids.length+' simili)…'));
+    if(states[i]==='missing')select.add(asOption('','Scegli un GPX…'));
     for(const id of ids){const r=academy.find(x=>x.id===id);if(r)select.add(asOption(String(id),r.name+' · GPX '+id))}
     // Any other GPX with the places of the trip in its name, to choose by hand.
     const more=Turni.similar(leg,academy).filter(id=>!ids.includes(id));
@@ -2193,6 +2195,24 @@ function renderShift(){
      const group=document.createElement('optgroup');
      group.label='Altri GPX con '+Turni.places(leg.desc).map(p=>shiftTitle(p.join(' '))).join(', ')+' ('+more.length+')';
      for(const id of more){const r=academy.find(x=>x.id===id);if(r)group.append(asOption(String(id),r.name+' · GPX '+id))}
+     select.append(group);
+    }
+    // GPX of the next trip that also start where this one starts: chosen here, the two
+    // trips are driven as one (Padova → Maserà, then Maserà → … → Agna on one GPX).
+    const listed=new Set([...ids,...more]);
+    const onward=shiftOnward(i,shift).filter(id=>!listed.has(id));onward.forEach(id=>listed.add(id));
+    if(onward.length){
+     const group=document.createElement('optgroup');
+     group.label='Proseguono con la corsa delle '+shift.legs[i+1].dep+' ('+onward.length+')';
+     for(const id of onward){const r=academy.find(x=>x.id===id);if(r)group.append(asOption(String(id),r.name+' · GPX '+id))}
+     select.append(group);
+    }
+    // Every GPX of the line, for anything the lists above miss.
+    const sameLine=shiftLineRoutes(leg).filter(id=>!listed.has(id));
+    if(sameLine.length){
+     const group=document.createElement('optgroup');
+     group.label='Tutti i GPX della linea '+shiftLineNumber(leg)+' ('+sameLine.length+')';
+     for(const id of sameLine){const r=academy.find(x=>x.id===id);if(r)group.append(asOption(String(id),r.name+' · GPX '+id))}
      select.append(group);
     }
     select.value=plan.normal!==null?String(plan.normal):'';
@@ -2786,6 +2806,56 @@ function shiftJourney(index,shift=currentShift()){
  if(j?.pick?.length)return journeyAt(j.part===0?index:index-1,shift,j.part);
  return journeyAt(index,shift,0)||journeyAt(index-1,shift,1);
 }
+// "E062" → "62": the line of the GPX catalog.
+function shiftLineNumber(leg){const m=/(\d+)/.exec(String(leg?.line||''));return m?String(+m[1]):''}
+function shiftLineRoutes(leg){
+ const n=shiftLineNumber(leg);if(!n||!academy?.length)return [];
+ return academy.filter(r=>String(r.line)===n).sort((a,b)=>a.name.localeCompare(b.name,'it')).map(r=>r.id);
+}
+// Where a place of the shift ("MASERA'") lies along a GPX: the start or end of the catalog
+// GPX that begin or end there ("Due Carrare S.S. - Maserà"), when one is on that GPX (<= 60 m).
+const placeAlongCache=new Map();
+function placeAlong(token,route){
+ if(!token||!route)return null;
+ const key=token+'|'+route.id;
+ if(placeAlongCache.has(key))return placeAlongCache.get(key);
+ const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts);
+ let best=null;
+ for(const r of academy){
+  const pl=Turni.places(String(r.name).replace(/^[^|]*\|\s*/,''));
+  if(pl.length<2)continue;
+  const ends=[];
+  if(pl[0][0].startsWith(token))ends.push(r.points[0]);
+  if(pl.at(-1)[0].startsWith(token))ends.push(r.points.at(-1));
+  for(const [lat,lng] of ends){
+   const hit=nearestOnShape({lat,lng},pts,dists);
+   if(hit.d<=60&&(!best||hit.d<best.d))best=hit;
+  }
+ }
+ const out=best?best.along:null;
+ placeAlongCache.set(key,out);
+ return out;
+}
+// GPX listed for the next trip (its own, detours, similar) that start where this trip
+// starts and pass where the next trip starts, back to back in the shift: chosen for this
+// trip, the two are driven as one.
+function shiftOnward(i,shift){
+ const legs=shift?.legs||[],a=legs[i],b=legs[i+1];
+ if(a?.kind!=='service'||b?.kind!=='service')return [];
+ const gap=Turni.minutes(b.dep)-Turni.minutes(a.arr);
+ if(!(gap>=0&&gap<=30))return [];
+ const from=Turni.places(a.desc)[0]?.[0],at=Turni.places(b.desc)[0]?.[0];
+ const cand=[...new Set([b.route,...(b.options||[]),...(b.alternatives||[]),...Turni.similar(b,academy)].filter(Number.isInteger))];
+ return cand.filter(id=>{
+  const r=academy.find(x=>x.id===id);if(!r)return false;
+  const s=placeAlong(from,r),m=placeAlong(at,r);
+  return s!==null&&s<=400&&m!==null&&m>s+1000;
+ });
+}
+function shiftPickable(i,shift){
+ const leg=shift.legs[i];
+ return Turni.similar(leg,academy).length+shiftOnward(i,shift).length+shiftLineRoutes(leg).length>0;
+}
 function journeyAt(ai,shift,part){
  const legs=shift?.legs||[],a=legs[ai],b=legs[ai+1];
  if(a?.kind!=='service'||b?.kind!=='service')return null;
@@ -2802,11 +2872,23 @@ function journeyAt(ai,shift,part){
  const gap=Turni.minutes(b.dep)-Turni.minutes(a.arr);
  if(!(gap>=0&&gap<=30))return null;
  const route=academy.find(r=>r.id===ra),own=academy.find(r=>r.id===(rb??b.route??b.options?.[0]));
- if(!route||!own||own.id===route.id)return null;
+ if(!route||own?.id===route.id)return null;
  const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts),total=dists.at(-1);
  const ll=([lat,lng])=>({lat,lng});
- if(metres(ll(route.points.at(-1)),ll(own.points.at(-1)))>300)return null;
- const start=nearestOnShape(ll(own.points[0]),pts,dists);
+ let from;
+ if(own){
+  if(metres(ll(route.points.at(-1)),ll(own.points.at(-1)))>300)return null;
+  from=own.points[0];
+ }else{
+  // The next trip has no GPX: the chosen one must carry its destination in the name, and
+  // the change of trip is where the place the next trip starts from lies on it.
+  const dest=Turni.places(b.desc).at(-1)?.[0],at=placeAlong(Turni.places(b.desc)[0]?.[0],route);
+  if(!dest||at===null||!Turni.places(route.name).flat().some(w=>w.startsWith(dest)))return null;
+  from=null;
+  if(!(at>=total*.15&&at<=total-500))return null;
+  return {route,split:at,part,pause:gap,a:ai,b:ai+1};
+ }
+ const start=nearestOnShape(ll(from),pts,dists);
  if(!(start.d<=60&&start.along>=total*.15&&start.along<=total-500))return null;
  return {route,split:start.along,part,pause:gap,a:ai,b:ai+1};
 }

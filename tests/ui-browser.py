@@ -84,7 +84,8 @@ def run(engine):
             sel = page.locator('#shiftResult select[aria-label="GPX della corsa delle 05:30"]')
             assert sel.input_value() != ''
             other = sel.locator('optgroup option', has_text='Padova - Noale - Treviso').first
-            assert 'Altri GPX con Padova, Noale' in sel.locator('optgroup').get_attribute('label')
+            assert 'Altri GPX con Padova, Noale' in sel.locator('optgroup').first.get_attribute('label')
+            assert sel.locator('optgroup[label^="Tutti i GPX della linea"]').count() == 1
             value = other.get_attribute('value')
             sel.select_option(value)
             page.wait_for_timeout(200)
