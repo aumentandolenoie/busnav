@@ -92,3 +92,17 @@ test('newer copy wins', () => {
   assert.equal(D.newer(null, data), data);
   assert.equal(D.newer(data, { version: 2 }), data);
 });
+
+test('a notice without an end date stays valid until it is hidden, with its own label', () => {
+  const data = { version: 1, updatedAt: 'x', routes: [{ id: 9001645, base: 645, communication: 9001, leaveAtM: 34000, baseLengthM: 36000 }],
+    communications: [{ number: 9001, label: 'Avviso del 5/12', date: '2026-12-05', status: 'valida', windows: [{ from: '2026-12-05T00:00', to: null }] }] };
+  const c = data.communications[0];
+  assert.equal(D.label(c), 'Avviso del 5/12');
+  assert.equal(D.label({ number: 683 }), 'Com. n.683');
+  assert.equal(D.state(c, new Date(2026, 11, 4, 12)), 'programmata');
+  assert.equal(D.state(c, new Date(2027, 5, 1, 12)), 'in-corso');
+  const f = D.forTrip(data, 645, new Date(2027, 1, 3, 7, 0), new Date(2027, 1, 3, 8, 10));
+  assert.ok(f && f.route.id === 9001645 && f.window.open);
+  assert.match(D.windowText(f.window), /fino a nuovo avviso$/);
+  assert.equal(D.list(data, new Date(2027, 5, 1)).length, 1);
+});

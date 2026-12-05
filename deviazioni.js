@@ -14,9 +14,14 @@
   const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(text||''));
   return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null;
  }
+ // A window without an end ("to": null) lasts until a later update hides it ("fino a nuovo avviso").
+ const OPEN_END=new Date(2100,0,1);
  function windows(comm){
-  return (comm?.windows||[]).map(w=>({from:parse(w.from),to:parse(w.to)})).filter(w=>w.from&&w.to&&w.to>w.from);
+  return (comm?.windows||[]).map(w=>{const open=w.to==null;return {from:parse(w.from),to:open?OPEN_END:parse(w.to),open}})
+   .filter(w=>w.from&&w.to&&w.to>w.from);
  }
+ /** 'Com. n.683', or the label of a notice without a number ("Avviso del 5/12"). */
+ function label(comm){return comm?.label||('Com. n.'+comm?.number)}
  function usable(comm){return !!comm&&!INACTIVE.has(comm.status)}
  function communication(data,number){return (data?.communications||[]).find(c=>+c.number===+number)||null}
  /** When the bus reaches the point where the detour leaves the official GPX, for a
@@ -100,6 +105,6 @@
   const p=n=>String(n).padStart(2,'0');
   return p(date.getDate())+'/'+p(date.getMonth()+1)+' '+p(date.getHours())+':'+p(date.getMinutes());
  }
- function windowText(w){return w?fmt(w.from)+' → '+fmt(w.to):''}
- return {parse,windows,usable,communication,reachAt,forTrip,forNow,legTimes,state,list,newer,windowText,MARGIN_MIN};
+ function windowText(w){return w?fmt(w.from)+' → '+(w.open?'fino a nuovo avviso':fmt(w.to)):''}
+ return {label,parse,windows,usable,communication,reachAt,forTrip,forNow,legTimes,state,list,newer,windowText,MARGIN_MIN};
 });

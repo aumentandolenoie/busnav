@@ -92,7 +92,9 @@ def snap_via(via, ways, prev_point, next_point):
     """Closest node of the named street to the approximate point, on a carriageway
     that can be driven in the direction of travel (dual carriageways are two one-way
     ways: the wrong one would force a U-turn), and the street direction there."""
-    travel = bearing(prev_point, next_point)
+    # An explicit heading (degrees) forces the side of a roundabout to pass, e.g. to go
+    # all around a narrow one as the communication says.
+    travel = float(via['heading']) if via.get('heading') is not None else bearing(prev_point, next_point)
     best = None
     for way in ways.get(norm(via['street']), []):
         line = way['points']
@@ -221,7 +223,9 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
             if not streets or streets[-1] != name:
                 streets.append(name)
     order, pos = [], 0
-    for v in detour['via']:
+    # "check": false: a point that only forces the path (another node of the same street,
+    # e.g. the far side of a roundabout), not a new street to find in the list.
+    for v in [v for v in detour['via'] if v.get('check', True)]:
         hit = next((i for i in range(pos, len(streets)) if norm(streets[i]) == norm(v['street'])), None)
         order.append({'street': v['street'], 'found': hit is not None})
         if hit is not None:
@@ -356,7 +360,9 @@ def main():
     # Expired communications (all windows over, or replaced by one that is over) stay in
     # deviazioni-src as history but are not published: the app must not show them.
     now = datetime.now(ZoneInfo('Europe/Rome')).replace(tzinfo=None)
-    last_end = {int(x['number']): max((datetime.fromisoformat(w['to']) for w in x.get('windows', [])), default=None) for x in sources}
+    # A window with "to": null has no end yet ("fino a nuovo avviso"): never expires by itself.
+    last_end = {int(x['number']): None if any(w.get('to') is None for w in x.get('windows', []))
+                else max((datetime.fromisoformat(w['to']) for w in x.get('windows', [])), default=None) for x in sources}
 
     def expired(number):
         st = status.get(number)
@@ -383,7 +389,7 @@ def main():
                         preview(route, base, base[d['closed'][0]:d['closed'][1] + 1], REPORTS / f"{route['id']}.png")
                     except Exception as error:  # the map picture is only a check aid
                         print('Anteprima non creata:', error, flush=True)
-        communications.append({k: s[k] for k in ('number', 'date', 'title', 'lines', 'summary', 'windowsText', 'windows',
+        communications.append({k: s[k] for k in ('number', 'label', 'date', 'title', 'lines', 'summary', 'windowsText', 'windows',
                                                   'replaces', 'relation', 'windowsNote', 'extends') if k in s}
                               | st | {'detours': detours})
     data = {'version': 1, 'updatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),

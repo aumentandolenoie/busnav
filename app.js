@@ -2546,7 +2546,7 @@ offerShiftResume();
 // trip from the times in the shift, for a manual trip from now. A communication cancelled
 // or replaced by a later one is never used. The normal route stays one tap away.
 function detourCached(){try{return JSON.parse(localStorage.getItem('lineapilot-deviazioni')||'null')}catch{return null}}
-function detourTitle(found){const c=found?.communication;return c?'Deviazione temporanea · Com. n.'+c.number+(c.title?' · '+c.title:''):'Deviazione temporanea'}
+function detourTitle(found){const c=found?.communication;return c?'Deviazione temporanea · '+Deviazioni.label(c)+(c.title?' · '+c.title:''):'Deviazione temporanea'}
 function detourDate(iso){return String(iso||'').split('-').reverse().join('/')}
 // deviazioni.json route → object shaped like an official GPX (same line, own id).
 function detourRoute(route,base){
@@ -2597,7 +2597,7 @@ function renderDetourBox(base,detour){
  if(!detour)return;
  const c=detour.communication;
  box.append(shiftEl('strong','',detour.off?'Percorso normale al posto della deviazione temporanea':(detour.preview?'Anteprima · ':'')+detourTitle(detour)));
- box.append(shiftEl('small','',['Com. n.'+c.number+' del '+detourDate(c.date),detour.route._detour.direction,'valida '+Deviazioni.windowText(detour.window)].filter(Boolean).join(' · ')));
+ box.append(shiftEl('small','',[Deviazioni.label(c)+(c.label?'':' del '+detourDate(c.date)),detour.route._detour.direction,'valida '+Deviazioni.windowText(detour.window)].filter(Boolean).join(' · ')));
  if(!detour.off&&detour.route._detour.text)box.append(shiftEl('p','',detour.route._detour.text));
  if(!detour.off&&!detour.route._detour.guidance)box.append(shiftEl('small','detour-warn','Istruzioni vocali non disponibili sulla deviazione: segui la linea blu'));
  if(detour.preview){
@@ -2641,7 +2641,7 @@ function renderDetourList(){
  for(const item of items){
   const c=item.communication,row=shiftEl('details','detour-item '+item.state);
   const sum=document.createElement('summary');
-  sum.append(shiftEl('span','chip',label[item.state]||item.state),shiftEl('strong','','Com. n.'+c.number+' · '+(c.title||'')),shiftEl('small','',(c.lines||[]).join(', ')+(item.next?' · '+Deviazioni.windowText(item.next):'')));
+  sum.append(shiftEl('span','chip',label[item.state]||item.state),shiftEl('strong','',Deviazioni.label(c)+' · '+(c.title||'')),shiftEl('small','',(c.lines||[]).join(', ')+(item.next?' · '+Deviazioni.windowText(item.next):'')));
   row.append(sum);
   if(c.replacedBy)row.append(shiftEl('p','','Annullata e sostituita dalla Com. n.'+c.replacedBy+': non viene più usata.'));
   if(c.relation)row.append(shiftEl('p','',c.relation+'.'));
@@ -2740,7 +2740,7 @@ function routeAlternative(){
    const comm=Deviazioni.communication(deviazioniData,det.communication),onDetour=!!route._detour;
    return {kind:'detour',onDetour,promptAt:det.leaveAtM,det,comm,
     button:onDetour?'Percorso normale':'Deviazione',
-    title:'Deviazione Com. n.'+comm.number,
+    title:'Deviazione '+Deviazioni.label(comm),
     question:onDetour?'Tra poco inizia la deviazione. Continui sulla deviazione o passi al percorso normale?':'Tra poco c’è il punto della deviazione. Resti sul percorso normale o passi alla deviazione?',
     stay:onDetour?'Continua sulla deviazione':'Resta sul normale',change:onDetour?'Passa al percorso normale':'Passa alla deviazione'};
   }
