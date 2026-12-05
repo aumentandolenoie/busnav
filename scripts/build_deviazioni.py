@@ -249,7 +249,10 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     problems = [f"strada non usata: {o['street']}" for o in order if not o['found']]
     if uturns:
         problems.append('inversione a U nel percorso calcolato')
-    if clearance < CLOSED_CLEARANCE_M:
+    # A short closed stretch whose detour rejoins right at its end (a side street at the
+    # junction) can set a smaller "clearanceM" of its own.
+    need = float(detour.get('clearanceM', CLOSED_CLEARANCE_M))
+    if clearance < need:
         problems.append(f'passa a {clearance:.0f} m dal tratto chiuso')
     if problems:
         raise SystemExit(f"{source['number']}/{base['id']}: " + '; '.join(problems))

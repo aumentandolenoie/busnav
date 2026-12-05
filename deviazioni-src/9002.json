@@ -1,0 +1,64 @@
+{
+  "number": 9002,
+  "label": "Avviso del 5/12",
+  "date": "2026-12-05",
+  "title": "Via Pioga interdetta ai mezzi pesanti (cedimento stradale)",
+  "lines": ["E036 Padova - S. Michele - Borgoricco"],
+  "replaces": [],
+  "relation": "Avviso urgente senza numero: non annulla, sostituisce o proroga comunicazioni precedenti. Senza scadenza: si nasconde quando arriva la riapertura.",
+  "summary": "Via Pioga, tra via Bazzati e via De Gasperi, è interdetta ai mezzi pesanti, autobus compresi, per un cedimento stradale. Fare la vecchia deviazione per via Bazzati.",
+  "windowsText": "Dal 5 dicembre 2026, fino a nuovo avviso",
+  "windows": [
+    {"from": "2026-12-05T00:00", "to": null}
+  ],
+  "detours": [
+    {
+      "base": 381,
+      "direction": "Da Padova per Borgoricco",
+      "text": "Da via Caltana svoltare a destra in via Bazzati e seguirla fino a via Pioga, poi a destra in via Pioga e normale percorso.",
+      "cut": {"from": 707, "to": 772},
+      "closed": [761, 766],
+      "clearanceM": 20,
+      "via": [
+        {"street": "Via Bazzati", "near": [45.50233, 11.93206]},
+        {"street": "Via Bazzati", "near": [45.50549, 11.92298], "check": false}
+      ]
+    },
+    {
+      "base": 392,
+      "direction": "Da Padova per Borgoricco e Trebaseleghe",
+      "text": "Da via Caltana svoltare a destra in via Bazzati e seguirla fino a via Pioga, poi a destra in via Pioga e normale percorso.",
+      "cut": {"from": 589, "to": 643},
+      "closed": [634, 638],
+      "clearanceM": 20,
+      "via": [
+        {"street": "Via Bazzati", "near": [45.50233, 11.93206]},
+        {"street": "Via Bazzati", "near": [45.50549, 11.92298], "check": false}
+      ]
+    },
+    {
+      "base": 388,
+      "direction": "Da Trebaseleghe e Borgoricco per Padova",
+      "text": "In via Pioga svoltare a sinistra in via Bazzati e seguirla fino a via Caltana, poi a sinistra in via Caltana e normale percorso.",
+      "cut": {"from": 742, "to": 791},
+      "closed": [744, 747],
+      "clearanceM": 20,
+      "via": [
+        {"street": "Via Bazzati", "near": [45.50549, 11.92298]},
+        {"street": "Via Bazzati", "near": [45.50233, 11.93206], "check": false}
+      ]
+    },
+    {
+      "base": 390,
+      "direction": "Da Borgoricco per Padova",
+      "text": "In via Pioga svoltare a sinistra in via Bazzati e seguirla fino a via Caltana, poi a sinistra in via Caltana e normale percorso.",
+      "cut": {"from": 215, "to": 286},
+      "closed": [219, 222],
+      "clearanceM": 20,
+      "via": [
+        {"street": "Via Bazzati", "near": [45.50549, 11.92298]},
+        {"street": "Via Bazzati", "near": [45.50233, 11.93206], "check": false}
+      ]
+    }
+  ]
+}
