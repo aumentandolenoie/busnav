@@ -7,8 +7,6 @@
    "Contra' San Pietro",
    "Viale Margherita",
    "Via dello Stadio",
-   "Via Leone Leoni",
-   "Via dello Stadio",
    "Via Ettore Gallo"
   ],
   "order": [
@@ -29,11 +27,11 @@
    "Mantieni la sinistra su Via dello Stadio.",
    "Entra nella rotonda e prendi la 1a uscita per Via dello Stadio.",
    "Esci dalla rotatoria verso Via dello Stadio.",
+   "Entra nella rotonda e prendi la 5a uscita per Via dello Stadio.",
+   "Esci dalla rotatoria verso Via dello Stadio.",
    "Entra nella rotonda e prendi la 2a uscita per Via dello Stadio.",
    "Esci dalla rotatoria verso Via dello Stadio.",
-   "Svolta a destra su Via Leone Leoni.",
-   "Svolta a sinistra su Via dello Stadio.",
-   "Entra nella rotonda e prendi la 4a uscita per Via Ettore Gallo.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Ettore Gallo.",
    "Esci dalla rotatoria verso Via Ettore Gallo.",
    "Svolta a destra per rimanere su Via Ettore Gallo.",
    "Sei arrivato a destinazione."
@@ -42,8 +40,8 @@
   "rejoinAtM": 34649,
   "baseLengthM": 36369,
   "routedFrom": 14,
-  "routedTo": 176,
-  "detourLengthM": 37745,
+  "routedTo": 188,
+  "detourLengthM": 37609,
   "roundaboutsBySign": [
    [
     34576,
@@ -52,12 +50,17 @@
    ],
    [
     34788,
+    "Alla rotonda, prendi la quinta uscita",
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
+   ],
+   [
+    35139,
     "Alla rotonda, prendi la seconda uscita",
     "Alla rotonda, prendi l'uscita per Via dello Stadio"
    ],
    [
-    35395,
-    "Alla rotonda, prendi la quarta uscita",
+    34788,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio",
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ]
   ],
@@ -77,54 +80,50 @@
    ],
    [
     34788,
-    "Alla rotonda, prendi l'uscita per Via dello Stadio"
-   ],
-   [
-    35075,
-    "Svolta a destra su Via Leone Leoni."
-   ],
-   [
-    35333,
-    "Svolta a sinistra su Via dello Stadio."
-   ],
-   [
-    35395,
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ],
    [
-    35550,
+    35139,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
+   ],
+   [
+    35389,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    35414,
     "Svolta a destra per rimanere su Via Ettore Gallo."
    ],
    [
-    36413,
+    36278,
     "Mantieni la destra per imboccare Viale Dieci Giugno."
    ],
    [
-    36603,
+    36467,
     "Svolta a sinistra su Viale Eretenio."
    ],
    [
-    36608,
+    36472,
     "Mantieni la destra su Viale Venezia."
    ],
    [
-    36994,
+    36859,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    37083,
+    36948,
     "Mantieni la destra su Viale Milano."
    ],
    [
-    37216,
+    37081,
     "Mantieni la destra su Viale dell'Ippodromo."
    ],
    [
-    37352,
+    37216,
     "Svolta a sinistra per rimanere su Viale dell'Ippodromo."
    ],
    [
-    37399,
+    37263,
     "Alla rotonda, prendi la seconda uscita"
    ]
   ]
@@ -136,8 +135,6 @@
   "streets": [
    "Via Arzignano",
    "Viale Margherita",
-   "Via dello Stadio",
-   "Via Leone Leoni",
    "Via dello Stadio",
    "Via Ettore Gallo"
   ],
@@ -159,11 +156,11 @@
    "Mantieni la sinistra su Via dello Stadio.",
    "Entra nella rotonda e prendi la 1a uscita per Via dello Stadio.",
    "Esci dalla rotatoria verso Via dello Stadio.",
+   "Entra nella rotonda e prendi la 5a uscita per Via dello Stadio.",
+   "Esci dalla rotatoria verso Via dello Stadio.",
    "Entra nella rotonda e prendi la 2a uscita per Via dello Stadio.",
    "Esci dalla rotatoria verso Via dello Stadio.",
-   "Svolta a destra su Via Leone Leoni.",
-   "Svolta a sinistra su Via dello Stadio.",
-   "Entra nella rotonda e prendi la 4a uscita per Via Ettore Gallo.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Ettore Gallo.",
    "Esci dalla rotatoria verso Via Ettore Gallo.",
    "Svolta a destra per rimanere su Via Ettore Gallo.",
    "Sei arrivato a destinazione."
@@ -172,8 +169,8 @@
   "rejoinAtM": 38044,
   "baseLengthM": 39669,
   "routedFrom": 13,
-  "routedTo": 175,
-  "detourLengthM": 41042,
+  "routedTo": 187,
+  "detourLengthM": 40906,
   "roundaboutsBySign": [
    [
     37968,
@@ -182,12 +179,17 @@
    ],
    [
     38179,
+    "Alla rotonda, prendi la quinta uscita",
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
+   ],
+   [
+    38531,
     "Alla rotonda, prendi la seconda uscita",
     "Alla rotonda, prendi l'uscita per Via dello Stadio"
    ],
    [
-    38786,
-    "Alla rotonda, prendi la quarta uscita",
+    38179,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio",
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ]
   ],
@@ -211,34 +213,30 @@
    ],
    [
     38179,
-    "Alla rotonda, prendi l'uscita per Via dello Stadio"
-   ],
-   [
-    38466,
-    "Svolta a destra su Via Leone Leoni."
-   ],
-   [
-    38724,
-    "Svolta a sinistra su Via dello Stadio."
-   ],
-   [
-    38786,
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ],
    [
-    38942,
+    38531,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
+   ],
+   [
+    38781,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    38806,
     "Svolta a destra per rimanere su Via Ettore Gallo."
    ],
    [
-    39806,
-    "Svolta a sinistra per rimanere su Viale Risorgimento Nazionale."
+    39670,
+    "Svolta a sinistra su Viale Risorgimento Nazionale."
    ],
    [
-    40547,
+    40412,
     "Mantieni la destra su Viale Dieci Giugno."
    ],
    [
-    40991,
+    40856,
     "Svolta a sinistra."
    ]
   ]
