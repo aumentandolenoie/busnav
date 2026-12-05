@@ -1268,7 +1268,9 @@ function syncNativeRoutePreview(){
 function showAcademyRoute(merge=false,shiftTrip=null,shiftStops=null){const chosen=selectedOfficial;if(!chosen){toast('Seleziona un GPX Academy');return}const points=chosen.points.map(([lat,lng])=>({lat,lng}));const dists=shapeMetrics(points);let stops=[],offsets=[],diagnostic='GPX pronto. Per annunciare le fermate scegli una sequenza GTFS Busitalia verificata.';let trip={trip_headsign:chosen.name};let reliable=false;
 if(chosen._evidence?.serviceStatus==='out-of-service'){if(merge&&shiftTrip)return;if(merge){toast('Indicatore FUORI SERVIZIO: nessuna fermata passeggeri');return}diagnostic='Trasferimento FUORI SERVIZIO, confermato dagli indicatori Academy. Navigazione stradale sul GPX.'}
 if(merge){if(!feed){toast('Prima importa il GTFS');return}const academyMatch=shiftTrip?null:academyGtfsMatches.get($('academyGtfsTrip').value);if(academyMatch?.reviewRequired&&!$('confirmStopProposal').checked){toast('Verifica e conferma la proposta di fermate prima di usarla');return}const gt=shiftTrip||academyMatch?.trip||selectedGTFS();if(!gt){toast('Seleziona una corsa GTFS corrispondente');return}const gtfsRoute=feed.routesById.get(gt.route_id);const num=normAcademyCode(gtfsRoute?.route_short_name||'');const officialNum=[...academyRouteCodes(chosen)].join(', ');if(gtfsRoute?._stopAuthority==='supplemental'){$('officialInfo').textContent='Le fermate MOM non sono utilizzate. Importa Busitalia come feed principale; le fermate comuni sono già nel suo GTFS.';toast('Fermate MOM escluse');return}if(!shiftTrip&&!academyMatch&&!gtfsFitsAcademyCode(chosen,gtfsRoute||{})){$('officialInfo').textContent=`Abbinamento bloccato: linea GTFS ${num} diversa dal GPX ${officialNum}. Seleziona la corsa corretta.`;toast('Linea GPX e GTFS non corrispondono');return}
-const candidates=withoutSuspendedStops(chosen,shiftStops||academyMatch?.stops||(feed.timesByTrip.get(gt.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng)));if(candidates.length<2){toast('Nessuna sequenza di fermate disponibile');return}const match=matchStopsStrict(candidates,points,dists);diagnostic=match.message;if(!match.ok){$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast('Abbinamento non affidabile: navigazione fermate non abilitata');return}({stops,offsets}=withTemporaryStops(chosen,candidates,match.offsets,points,dists));trip={...gt,trip_headsign:academyMatch?.legs?.length>1?chosen.name:gt.trip_headsign};reliable=true}
+let candidates=withoutSuspendedStops(chosen,shiftStops||academyMatch?.stops||(feed.timesByTrip.get(gt.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng)));
+// Temporary detour: only the trip's stops right on the detour GPX (the skipped ones are not served).
+if(chosen._detour){const near=candidates.filter(x=>nearestOnShape(x.stop,points,dists).d<=60);if(near.length>=2&&near.length>=candidates.length*.8)candidates=near}if(candidates.length<2){toast('Nessuna sequenza di fermate disponibile');return}const match=matchStopsStrict(candidates,points,dists);diagnostic=match.message;if(!match.ok){$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast('Abbinamento non affidabile: navigazione fermate non abilitata');return}({stops,offsets}=withTemporaryStops(chosen,candidates,match.offsets,points,dists));trip={...gt,trip_headsign:academyMatch?.legs?.length>1?chosen.name:gt.trip_headsign};reliable=true}
 stopNavigation();current={trip,stops,points,dists,offsets,fallback:false,academy:chosen,reliable,stopProposal:merge&&!shiftTrip?academyGtfsMatches.get($('academyGtfsTrip').value):null};nextStopIdx=0;lastSpokenStop=-1;lastSpokenTurn=-1;lastAlong=0;turns=[];roadGuidanceReady=loadRoadGuidance(chosen,dists);if(lineLayer)map.removeLayer(lineLayer);if(stopLayer)map.removeLayer(stopLayer);lineLayer=L.polyline(points,{color:'#0da2a5',weight:6,opacity:.9}).addTo(map);drawWebArrows(null);stopLayer=L.layerGroup();stops.forEach((s,i)=>L.circleMarker([s.stop.lat,s.stop.lng],{radius:6,color:'#fff',weight:2,fillColor:'#2362e7',fillOpacity:1}).bindPopup(`${i+1}. ${escapeHTML(s.stop.stop_name)}`).addTo(stopLayer));stopLayer.addTo(map);fitWebBounds(detourFocusBounds(chosen)||lineLayer.getBounds(),{padding:[55,55]});$('stopCount').textContent=stops.length?stops.length+' fermate':chosen._evidence?.serviceStatus==='out-of-service'?'Fuori servizio':'Fermate non associate';$('navStatus').textContent='GPX Academy caricato';$('nextName').textContent=stops[0]?.stop.stop_name||'GPX senza fermate';$('nextDetail').textContent=chosen._evidence?.serviceStatus==='out-of-service'?'Trasferimento: seguire il GPX ufficiale':merge?'GPS e simulazione disponibili':'Associa prima una corsa GTFS per gli annunci';$('nextDistance').textContent='—';$('demoBtn').disabled=false;$('startNav').disabled=false;renderStops();$('progressLabel').textContent='0 / '+stops.length+' fermate';$('turnHint').textContent='Verifica istruzioni stradali…';const evidence=chosen._evidence;const indicator=evidence?.indicatorRecords?.[0];const shift=evidence?.shiftMatches?.[0];if(indicator)diagnostic+=' Indicatore '+indicator.display+': '+indicator.fixed+' (pag. '+indicator.page+').';if(shift)diagnostic+=' Riscontro nei turni: '+shift.shift+', '+shift.departure+'–'+shift.arrival+', linea '+shift.line+' (pag. '+shift.page+').';if(evidence?.serviceStatus==='conflicting-indicator')diagnostic+=' Codici indicatore discordanti: verifica la corsa prima di confermare le fermate.';$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast(merge?'GPX Academy e fermate GTFS associati':'Tracciato GPX Academy visualizzato');syncNativeRoutePreview();}
 function matchStopsStrict(stops,points,dists){return RouteStops.match(stops,points,dists)}
 $('showOfficial').addEventListener('click',()=>showAcademyRoute(false));$('mergeOfficial').addEventListener('click',()=>showAcademyRoute(true));
@@ -2382,7 +2384,9 @@ function startShiftLeg(index){
  shiftRun.routeId=current?.academy?.id??route.id;saveShiftRun();
  // Stops of this very trip (GTFS, same line and departure): announced like an associated trip.
  const gtfsTrip=leg.kind!=='service'?null:journey?journeyTrip(shift,journey):shiftGtfsTrip(leg,route);
- const stopPick=leg.kind!=='service'?null:shiftStopsFor(current?.academy||route,gtfsTrip);
+ // On a temporary detour, the trip's stops that lie on the detour GPX (same rule as the switch).
+ const onDetour=current?.academy?._detour&&gtfsTrip?stopsAfterSwitch(current.academy,gtfsTrip,[]):null;
+ const stopPick=leg.kind!=='service'?null:onDetour||shiftStopsFor(current?.academy||route,gtfsTrip);
  if(stopPick)showAcademyRoute(true,stopPick.trip,stopPick.stops);
  else if(gtfsTrip)showAcademyRoute(true,gtfsTrip);
  const stopCount=current?.stops?.length||0;
@@ -2834,6 +2838,36 @@ function switchPromptCheck(along,distance){
  // No answer: the current GPX stays.
  switchPromptTimer=setTimeout(hideSwitchPrompt,60000);
 }
+// The GTFS trip to keep after a switch: the one in use, or the shift trip found again
+// (the trip may have started without stops, e.g. on a detour they did not fit).
+function switchTrip(trip,shift,leg){
+ if(trip)return trip;
+ if(!shift||!leg||leg.kind!=='service')return null;
+ const journey=shiftJourney(shiftRun.index,shift);
+ try{return journey?journeyTrip(shift,journey):shiftGtfsTrip(leg,current?.academy)}catch(e){return null}
+}
+// Stops of the same trip on the GPX just chosen. Going onto a detour, the stops on the
+// skipped stretch are not on the new GPX: they are left out (with the suspended ones of the
+// communication) instead of losing every stop; back on the normal route the trip's whole
+// GTFS list fits again. Temporary stops are added again by showAcademyRoute.
+function stopsAfterSwitch(route,trip,prev){
+ if(!feed||!route?.points?.length)return null;
+ const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts);
+ const ok=s=>s?.stop&&Number.isFinite(s.stop.lat)&&Number.isFinite(s.stop.lng);
+ const full=trip?.trip_id?(feed.timesByTrip.get(trip.trip_id)||[]).filter(ok):[];
+ // On a detour GPX a skipped stop can still lie within the matching tolerance of the new
+ // road: there only the stops right on the GPX are kept, so none is announced off route.
+ const detour=!!(route._detour||route._evidence?.detourOf?.length);
+ for(const source of [full,(prev||[]).filter(s=>ok(s)&&!s.temporary)]){
+  const list=withoutSuspendedStops(route,source);
+  if(list.length<2)continue;
+  if(!detour&&matchStopsStrict(list,pts,dists).ok)return {trip,stops:list};
+  const near=list.filter(s=>nearestOnShape(s.stop,pts,dists).d<=60);
+  if(near.length>=2&&near.length>=list.length*.8&&matchStopsStrict(near,pts,dists).ok)return {trip,stops:near};
+ }
+ const pick=trip?shiftStopsFor(route,trip):null;
+ return pick?{trip:pick.trip,stops:pick.stops}:null;
+}
 // Switch to the other GPX and go on from where the bus is (or the simulated bus).
 function switchRouteAlternative(data){
  const alt=routeAlternative();if(!alt||!current)return;
@@ -2843,7 +2877,8 @@ function switchRouteAlternative(data){
  if(!point&&simulation)point=pointAt(current.points,current.dists,simIndex);
  if(!point&&lastNavPoint)point=lastNavPoint;
  const shift=shiftRun&&currentShift(),leg=shift?.legs?.[shiftRun.index];
- const trip=current.stops?.length?current.trip:null;
+ // The trip and its stops before the switch: the new GPX keeps the same trip.
+ const trip=current.trip?.trip_id?current.trip:null,prevStops=current.stops||[];
  // The running navigation is replaced, not ended: no 'stop' to the native screen.
  if(simulation){clearInterval(simulation);simulation=null}
  if(watcher!==null){navigator.geolocation.clearWatch(watcher);watcher=null}
@@ -2862,7 +2897,9 @@ function switchRouteAlternative(data){
   if(leg&&alt.kind==='gpx'){shiftChoices[Turni.legKey(leg)]=alt.target.id;saveShiftChoices()}
  }
  if(shiftRun){shiftRun.routeId=current?.academy?.id;saveShiftRun();shiftAlong=0}
- if(trip&&current)showAcademyRoute(true,trip);
+ const kept=current?.academy?stopsAfterSwitch(current.academy,switchTrip(trip,shift,leg),prevStops):null;
+ if(kept)showAcademyRoute(true,kept.trip,kept.stops);
+ if(shiftRun){shiftRun.stops=current?.stops?.length||0;saveShiftRun()}
  toast(alt.onDetour?'Percorso normale':'Deviazione attiva');
  showWizardStep(2);
  if(demo){resumeSimPoint=point;startDemo()}else startGPS();
