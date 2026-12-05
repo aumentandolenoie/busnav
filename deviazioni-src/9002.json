@@ -18,7 +18,7 @@
       "text": "Da via Caltana svoltare a destra in via Bazzati e seguirla fino a via Pioga, poi a destra in via Pioga e normale percorso.",
       "cut": {"from": 707, "to": 772},
       "closed": [761, 766],
-      "clearanceM": 20,
+      "clearanceM": 10,
       "via": [
         {"street": "Via Bazzati", "near": [45.50233, 11.93206]},
         {"street": "Via Bazzati", "near": [45.50549, 11.92298], "check": false}
@@ -30,7 +30,7 @@
       "text": "Da via Caltana svoltare a destra in via Bazzati e seguirla fino a via Pioga, poi a destra in via Pioga e normale percorso.",
       "cut": {"from": 589, "to": 643},
       "closed": [634, 638],
-      "clearanceM": 20,
+      "clearanceM": 10,
       "via": [
         {"street": "Via Bazzati", "near": [45.50233, 11.93206]},
         {"street": "Via Bazzati", "near": [45.50549, 11.92298], "check": false}
@@ -42,7 +42,7 @@
       "text": "In via Pioga svoltare a sinistra in via Bazzati e seguirla fino a via Caltana, poi a sinistra in via Caltana e normale percorso.",
       "cut": {"from": 742, "to": 791},
       "closed": [744, 747],
-      "clearanceM": 20,
+      "clearanceM": 10,
       "via": [
         {"street": "Via Bazzati", "near": [45.50549, 11.92298]},
         {"street": "Via Bazzati", "near": [45.50233, 11.93206], "check": false}
@@ -54,7 +54,7 @@
       "text": "In via Pioga svoltare a sinistra in via Bazzati e seguirla fino a via Caltana, poi a sinistra in via Caltana e normale percorso.",
       "cut": {"from": 215, "to": 286},
       "closed": [219, 222],
-      "clearanceM": 20,
+      "clearanceM": 10,
       "via": [
         {"street": "Via Bazzati", "near": [45.50549, 11.92298]},
         {"street": "Via Bazzati", "near": [45.50233, 11.93206], "check": false}
