@@ -95,6 +95,11 @@ def snap_via(via, ways, prev_point, next_point):
     # An explicit heading (degrees) forces the side of a roundabout to pass, e.g. to go
     # all around a narrow one as the communication says.
     travel = float(via['heading']) if via.get('heading') is not None else bearing(prev_point, next_point)
+    # "street": null: an exact point with its direction (on a roundabout the ring often has
+    # no name of its own, so the nearest node of the named street is on another carriageway).
+    if via.get('street') is None:
+        return {'lat': via['near'][0], 'lon': via['near'][1], 'type': 'through', 'street': None,
+                'heading': round(travel), 'heading_tolerance': 30, 'radius': 6}
     best = None
     for way in ways.get(norm(via['street']), []):
         line = way['points']
@@ -349,7 +354,7 @@ def main():
     safety = road_safety.index_catalog(json.loads(args.road_safety.read_text())) if args.road_safety else None
     sources = load_sources()
     catalog = road.load_catalog()
-    names = {v['street'] for s in sources for d in s.get('detours', []) for v in d['via']}
+    names = {v['street'] for s in sources for d in s.get('detours', []) for v in d['via'] if v.get('street')}
     ways = street_index(args.pbf, names)
     for name, lines in ways.items():
         print(f'Strada "{name}": {len(lines)} tratti OSM ({sum(1 for w in lines if w["oneway"])} a senso unico)', flush=True)
