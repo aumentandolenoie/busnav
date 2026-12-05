@@ -110,3 +110,12 @@ if let raw = FileManager.default.contents(atPath: "fares/polimetriche-padova.jso
 } else {
     check(false, "ticket data or fixture missing")
 }
+
+let arrowRows: [[Double]] = [[45,11,90,320,300,0],[45,11.001,90,400,300,1],[45,11.002,90,1400,1300,1],[Double.nan,11,0,1,1,1]]
+check(RouteArrows.visible(arrowRows, along: nil).count == 1, "preview arrows")
+check(RouteArrows.visible(arrowRows, along: 200).map { $0[3] } == [400], "arrows of the next fork")
+check(RouteArrows.visible(arrowRows, along: 395).isEmpty, "arrows behind the vehicle")
+check(RouteArrows.visible(arrowRows, along: 700).isEmpty, "no fork ahead")
+let mixedArrows: [[Any]] = [[45, 11, 90, 1, 1, 0], ["x"]]
+check(RouteArrows.parse(mixedArrows).count == 1, "bad arrow rows ignored")
+print("RouteArrows: preview, next fork only, never behind the vehicle passed")

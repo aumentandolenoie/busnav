@@ -32,7 +32,7 @@ final class DriverView extends FrameLayout {
     static final float POSITION_ANCHOR=.75f;
     DriverView(MainActivity c,NavigationSession s,boolean test){
         super(c);session=s;setTag("driver-screen");setBackgroundColor(Color.WHITE);
-        nativeMap=new NativeMap(c,null,test);addView(nativeMap,new LayoutParams(-1,-1));nativeMap.show(s.route.points,s.route.stopCoordinates,s.route.stops);
+        nativeMap=new NativeMap(c,null,test);addView(nativeMap,new LayoutParams(-1,-1));nativeMap.show(s.route.points,s.route.stopCoordinates,s.route.stops);nativeMap.arrows(RouteArrows.visible(s.route.arrows,0));
         nativeMap.onUserGesture=()->following=false;
         top=card(c,Color.rgb(20,57,40));top.setOrientation(LinearLayout.HORIZONTAL);top.setGravity(Gravity.CENTER_VERTICAL);
         symbol=new ImageView(c);symbol.setImageDrawable(new NavigationIcon("forward",Color.WHITE));symbol.setScaleType(ImageView.ScaleType.FIT_CENTER);top.addView(symbol,new LinearLayout.LayoutParams(dp(36),dp(48)));
@@ -225,6 +225,8 @@ final class DriverView extends FrameLayout {
             double[] d=session.tracker.distances;double at=Math.max(0,Math.min(session.tracker.total(),along));
             int i=1;while(i<d.length-1&&d[i]<at)i++;
             nativeMap.split(at>0?i:0,session.tracker.coordinate(at));splitAlong=at;
+            // Arrows of the fork just ahead only, never on the driven part.
+            nativeMap.arrows(RouteArrows.visible(session.route.arrows,at));
         }
         int limit = reliable && lastFix != null && lastFix.hasAccuracy()
                 ? session.route.speedLimit(along,lastFix.getAccuracy(),deviation,shownSpeedLimit) : 0;

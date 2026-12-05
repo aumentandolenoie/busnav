@@ -20,6 +20,8 @@ final class NativeRoute {
     final double[] offsets;final String[] stops;
     /** Comune of each stop (comuni.json in the web layer), for the stops list; null when unknown. */
     final String[] stopTowns;final List<Turn> turns=new ArrayList<>();final String name;
+    /** Direction arrows at forks (route-arrows.js), see {@link RouteArrows}. */
+    final double[][] arrows;
     /** On-board ticket calculator data; null hides the calculator button. Set from
      *  the payload, or from the APK assets by {@link MainActivity#startNavigation}. */
     TicketData tickets;final JSONObject ticketRoute;
@@ -29,6 +31,7 @@ final class NativeRoute {
         if(n>1000||ds==null||ds.length()!=n)throw new IllegalArgumentException("Fermate non valide");
         for(int i=0;i<n;i++){stops[i]=ss.getString(i);offsets[i]=ds.getDouble(i);if(!Double.isFinite(offsets[i])||offsets[i]<0||offsets[i]>tracker.total()+1||(i>0&&offsets[i]<offsets[i-1]))throw new IllegalArgumentException("Ordine fermate non valido");}
         JSONArray tw=raw.optJSONArray("stopTowns");if(tw!=null&&tw.length()==n){stopTowns=new String[n];for(int i=0;i<n;i++)stopTowns[i]=tw.optString(i,"");}else stopTowns=null;
+        arrows=RouteArrows.parse(raw.optJSONArray("arrows"));
         JSONArray sc=raw.optJSONArray("stopCoordinates");stopCoordinates=sc==null?new double[0][2]:coordinates(sc);
         JSONObject c=raw.optJSONObject("coverage");ranges=c==null?new double[0][2]:coordinates(c.optJSONArray("ranges"));
         double end=-1;for(double[] r:ranges){if(!Double.isFinite(r[0])||!Double.isFinite(r[1])||r[0]<0||r[1]<=r[0]||r[0]<end||r[1]>tracker.total()+1)throw new IllegalArgumentException("Copertura non valida");end=r[1];}

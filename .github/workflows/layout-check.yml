@@ -2,7 +2,7 @@ name: iPhone web layout checks
 on:
   workflow_dispatch:
   push:
-    paths: ['style.css', 'index.html', 'app.js', 'tickets.js', 'corsie.js', 'turni.js', 'turni.json', 'deviazioni.js', 'deviazioni.json', 'ui.js', 'ui.css', 'comuni.js', 'fares/**', 'tests/layout-browser.py', 'tests/safari-voice-browser.py', 'tests/shift-browser.py', 'tests/deviazioni-browser.py', 'tests/shift-stops-browser.py', 'tests/journey-browser.py', 'tests/ui-browser.py', 'comuni.json', '.github/workflows/layout-check.yml']
+    paths: ['style.css', 'index.html', 'app.js', 'route-arrows.js', 'tickets.js', 'corsie.js', 'turni.js', 'turni.json', 'deviazioni.js', 'deviazioni.json', 'ui.js', 'ui.css', 'comuni.js', 'fares/**', 'tests/layout-browser.py', 'tests/safari-voice-browser.py', 'tests/shift-browser.py', 'tests/deviazioni-browser.py', 'tests/shift-stops-browser.py', 'tests/journey-browser.py', 'tests/ui-browser.py', 'tests/arrows-browser.py', 'comuni.json', '.github/workflows/layout-check.yml']
 permissions:
   contents: write
 jobs:
@@ -23,6 +23,7 @@ jobs:
       - run: python3 tests/journey-browser.py
       # Tabbed interface: Oggi, Turno, Linee, Altro, Deviazioni, stops list by town.
       - run: python3 tests/ui-browser.py
+      - run: python3 tests/arrows-browser.py
       - name: Save browser screenshots without Actions artifact storage
         if: always()
         env:

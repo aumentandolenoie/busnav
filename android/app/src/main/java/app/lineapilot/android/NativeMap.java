@@ -99,6 +99,14 @@ final class NativeMap extends FrameLayout {
             style.addSource(new GeoJsonSource("gpx", FeatureCollection.fromFeatures(new Feature[0])));
             style.addLayer(new LineLayer("gpx-line", "gpx").withProperties(
                     lineColor("#007aff"), lineWidth(6f), lineCap("round"), lineJoin("round")));
+            // White chevrons at forks (route-arrows.js): lying on the road, turning with the map.
+            style.addImage("route-chevron", routeChevron());
+            style.addSource(new GeoJsonSource("gpx-arrows", FeatureCollection.fromFeatures(new Feature[0])));
+            style.addLayer(new SymbolLayer("gpx-arrow", "gpx-arrows").withProperties(
+                    iconImage("route-chevron"), iconAllowOverlap(true), iconIgnorePlacement(true),
+                    iconRotate(org.maplibre.android.style.expressions.Expression.get("b")),
+                    iconRotationAlignment(Property.ICON_ROTATION_ALIGNMENT_MAP),
+                    iconPitchAlignment(Property.ICON_PITCH_ALIGNMENT_MAP)));
             style.addSource(new GeoJsonSource("stops", FeatureCollection.fromFeatures(new Feature[0])));
             style.addLayer(new CircleLayer("stop-dots", "stops").withProperties(
                     circleColor("#007aff"), circleRadius(5f), circleStrokeColor("#ffffff"), circleStrokeWidth(2f)));
@@ -143,10 +151,13 @@ final class NativeMap extends FrameLayout {
     // Temporary detour: the preview opens zoomed on the detoured stretch.
     private double[][] focus;
     void show(double[][] p,double[][] s,String[] names){show(p,s,names,null);}
-    void show(double[][] p,double[][] s,String[] names,double[][] focus){this.focus=focus!=null&&focus.length>1?focus:null;route=p;stops=s;this.names=names;splitIndex=0;splitPoint=null;drawRoute();pendingFit=true;post(this::fitRoute);}
+    void show(double[][] p,double[][] s,String[] names,double[][] focus){this.focus=focus!=null&&focus.length>1?focus:null;route=p;stops=s;this.names=names;splitIndex=0;splitPoint=null;arrows=new double[0][];drawRoute();pendingFit=true;post(this::fitRoute);}
     /** Driven part up to the vehicle: route points before index, then the vehicle point. */
     private int splitIndex;private double[] splitPoint;
     void split(int index,double[] point){splitIndex=index;splitPoint=point;drawRoute();}
+    /** Direction arrows to draw now (already chosen with {@link RouteArrows#visible}). */
+    private double[][] arrows=new double[0][];
+    void arrows(double[][] list){arrows=list==null?new double[0][]:list;drawRoute();}
     private void drawRoute(){
         if(map==null||map.getStyle()==null)return;Style style=map.getStyle();GeoJsonSource source=style.getSourceAs("gpx"),stopSource=style.getSourceAs("stops");if(source==null||stopSource==null)return;
         List<Point> ps=new ArrayList<>(),done=new ArrayList<>();
@@ -157,6 +168,8 @@ final class NativeMap extends FrameLayout {
         source.setGeoJson(ps.size()>1?FeatureCollection.fromFeatures(new Feature[]{Feature.fromGeometry(LineString.fromLngLats(ps))}):FeatureCollection.fromFeatures(new Feature[0]));
         GeoJsonSource doneSource=style.getSourceAs("gpx-done");
         if(doneSource!=null)doneSource.setGeoJson(done.size()>1?FeatureCollection.fromFeatures(new Feature[]{Feature.fromGeometry(LineString.fromLngLats(done))}):FeatureCollection.fromFeatures(new Feature[0]));
+        GeoJsonSource arrowSource=style.getSourceAs("gpx-arrows");
+        if(arrowSource!=null){List<Feature> marks=new ArrayList<>();for(double[] a:arrows){Feature f=Feature.fromGeometry(Point.fromLngLat(a[1],a[0]));f.addNumberProperty("b",a[2]);marks.add(f);}arrowSource.setGeoJson(FeatureCollection.fromFeatures(marks));}
         List<Feature> features=new ArrayList<>();for(int i=0;i<stops.length;i++){double[] p=stops[i];if(!Double.isFinite(p[0])||!Double.isFinite(p[1]))continue;Feature f=Feature.fromGeometry(Point.fromLngLat(p[1],p[0]));f.addStringProperty("name",i<names.length?names[i]:"Fermata");features.add(f);}stopSource.setGeoJson(FeatureCollection.fromFeatures(features));
     }
     /** Stop from the "Fermate" list on the map (orange dot, camera on it); null removes it. */
@@ -179,6 +192,16 @@ final class NativeMap extends FrameLayout {
         if(heading!=null)heading.setGeoJson(arrow?FeatureCollection.fromFeatures(new Feature[]{here}):none);
         Layer layer=style.getLayer("gps-arrow");
         if(arrow&&layer!=null)layer.setProperties(iconRotate((float)fixBearing));
+    }
+    /** White chevron pointing north (rotated by the map layer), thin dark edge on the blue line. */
+    private Bitmap routeChevron(){
+        int side=dp(18);float u=side/100f;
+        Bitmap bitmap=Bitmap.createBitmap(side,side,Bitmap.Config.ARGB_8888);Canvas canvas=new Canvas(bitmap);
+        Path path=new Path();path.moveTo(18*u,68*u);path.lineTo(50*u,36*u);path.lineTo(82*u,68*u);
+        Paint edge=new Paint(Paint.ANTI_ALIAS_FLAG);edge.setStyle(Paint.Style.STROKE);edge.setStrokeCap(Paint.Cap.ROUND);edge.setStrokeJoin(Paint.Join.ROUND);
+        edge.setStrokeWidth(26*u);edge.setColor(0x59002A6E);canvas.drawPath(path,edge);
+        Paint white=new Paint(edge);white.setStrokeWidth(16*u);white.setColor(Color.WHITE);canvas.drawPath(path,white);
+        return bitmap;
     }
     /** Google Maps-style navigation arrow: blue chevron, white outline, soft shadow. */
     private Bitmap navigationArrow(){

@@ -198,6 +198,32 @@ import MapKit
         let fit = descendants(preview).first { $0.accessibilityIdentifier == "previewCenterGPS" }!
         XCTAssertGreaterThanOrEqual(fit.bounds.width,44); XCTAssertGreaterThanOrEqual(fit.bounds.height,44)
     }
+    func testDirectionArrowsOnlyWhereNeeded() throws {
+        // [lat, lng, bearing, along, fork, kind]: kind 0 preview, 1 driving.
+        let arrows: [[Double]] = [[45.0,11.004,90,320,300,0],[45.0,11.005,90,400,300,1],[45.0,11.006,90,1400,1300,1]]
+        let preview = RoutePreviewView(frame:CGRect(x:0,y:0,width:375,height:280))
+        preview.show(["points":[[45.0,11.0],[45.0,11.02]],"arrows":arrows])
+        let shown = preview.map.overlays.compactMap { $0 as? RouteArrowsOverlay }
+        XCTAssertEqual(shown.count,1); XCTAssertEqual(shown.first?.arrows.count,1)
+        XCTAssertTrue(preview.map.overlays.first is MKPolyline,"the GPX line stays first, the arrows above it")
+        XCTAssertEqual(RouteArrows.visible(arrows,along:200).count,1)
+        XCTAssertEqual(RouteArrows.visible(arrows,along:420).count,0,"never behind the vehicle")
+        XCTAssertEqual(RouteArrows.visible(arrows,along:1200).map { $0[3] },[1400])
+        let payload: [String: Any] = ["name":"Frecce","points":[[45.0,11.0],[45.0,11.02]],"offsets":[],"stops":[],"turns":[],"arrows":arrows]
+        let route = try JSONDecoder().decode(NativeRoute.self,from:JSONSerialization.data(withJSONObject:payload))
+        let drive = DriveViewController(route:route,voiceEnabled:false)
+        drive.loadViewIfNeeded()
+        let map = descendants(drive.view).compactMap { $0 as? MKMapView }.first!
+        XCTAssertTrue(map.overlays.allSatisfy { !($0 is RouteArrowsOverlay) },"fork still far at the start")
+        drive.update(along:100,deviation:2,stop:0,reliable:true)
+        XCTAssertEqual(map.overlays.compactMap { ($0 as? RouteArrowsOverlay)?.arrows.count },[1])
+        drive.update(along:700,deviation:2,stop:0,reliable:true)
+        XCTAssertTrue(map.overlays.allSatisfy { !($0 is RouteArrowsOverlay) },"no fork ahead: no arrows")
+        drive.update(along:1200,deviation:2,stop:0,reliable:true)
+        XCTAssertEqual(map.overlays.compactMap { ($0 as? RouteArrowsOverlay)?.arrows.count },[1])
+        let renderer = RouteArrowsRenderer(overlay:shown[0])
+        UIGraphicsImageRenderer(size:CGSize(width:64,height:64)).image { renderer.draw(shown[0].boundingMapRect,zoomScale:0.05,in:$0.cgContext) }
+    }
     func testDraggingSuspendsCameraUntilPositionButtonIsPressed() throws {
         let data = "{\"name\":\"Test\",\"points\":[[45,11],[45,11.01]],\"offsets\":[],\"stops\":[],\"turns\":[]}".data(using:.utf8)!
         let route = try JSONDecoder().decode(NativeRoute.self,from:data)

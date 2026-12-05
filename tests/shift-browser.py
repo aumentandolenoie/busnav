@@ -73,14 +73,14 @@ def run(engine):
             split = page.evaluate("""(()=>{
               const realL=window.L,realLine=lineLayer;
               const layer=(v,o)=>({v,options:o||{},setLatLngs(x){this.v=x},bringToFront(){this.front=true},addTo(){return this}});
-              window.L={polyline:(v,o)=>layer(v,o)};lineLayer=layer([], {color:'#0da2a5'});
+              window.L={polyline:(v,o)=>layer(v,o),marker:(v,o)=>layer(v,o),divIcon:o=>o,layerGroup:v=>layer(v)};lineLayer=layer([], {color:'#0da2a5'});
               try{
                 doneLayer=null;splitAt=-1;splitWebRoute(2000);
                 const out={doneOpacity:doneLayer.options.opacity,done:doneLayer.v.length,ahead:lineLayer.v.length,front:!!lineLayer.front,n:current.points.length,
                   joined:JSON.stringify(doneLayer.v.at(-1))===JSON.stringify(lineLayer.v[0])};
                 resetRouteSplit();out.reset=doneLayer===null&&lineLayer.v.length===current.points.length;
                 return out;
-              }finally{window.L=realL;lineLayer=realLine;doneLayer=null;splitAt=-1}
+              }finally{clearWebArrows();window.L=realL;lineLayer=realLine;doneLayer=null;splitAt=-1}
             })()""")
             assert split['doneOpacity'] < .3 and split['front'] and split['joined'] and split['reset'], split
             assert split['done'] + split['ahead'] == split['n'] + 2, split

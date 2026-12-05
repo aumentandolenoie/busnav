@@ -363,6 +363,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     /// line passing twice on the same road shows where to go next.
     private var drivenLine: MKPolyline?
     private var aheadLine: MKPolyline?
+    private var arrowsOverlay: RouteArrowsOverlay?
     private var splitAlong = -1.0
     private func drawRoute(split along: Double) {
         let distances = geometry.distances
@@ -378,9 +379,13 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         let newAhead = MKPolyline(coordinates: &ahead, count: ahead.count)
         if let newDriven { map.addOverlay(newDriven, level: .aboveRoads) }
         map.addOverlay(newAhead, level: .aboveRoads)
+        // Arrows of the fork just ahead only, above the line and never on the driven part.
+        let newArrows = RouteArrowsOverlay(RouteArrows.visible(route.arrows ?? [], along: at))
+        if let newArrows { map.addOverlay(newArrows, level: .aboveRoads) }
         if let drivenLine { map.removeOverlay(drivenLine) }
         if let aheadLine { map.removeOverlay(aheadLine) }
-        drivenLine = newDriven; aheadLine = newAhead; splitAlong = at
+        if let arrowsOverlay { map.removeOverlay(arrowsOverlay) }
+        drivenLine = newDriven; aheadLine = newAhead; arrowsOverlay = newArrows; splitAlong = at
     }
 
     func location(_ location: CLLocation) {
@@ -579,6 +584,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         ticketButton.layer.borderWidth = 0
     }
     func mapView(_ mapView:MKMapView,rendererFor overlay:MKOverlay) -> MKOverlayRenderer {
+        if overlay is RouteArrowsOverlay { return RouteArrowsRenderer(overlay:overlay) }
         let renderer = MKPolylineRenderer(overlay:overlay); renderer.lineCap = .round; renderer.lineJoin = .round
         // Part already driven: faint, under the part still to drive.
         if overlay is DrivenPolyline { renderer.strokeColor = UIColor.systemBlue.withAlphaComponent(0.22); renderer.lineWidth = 7 }

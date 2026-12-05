@@ -38,6 +38,8 @@ final class RoutePreviewView: UIView, MKMapViewDelegate, CLLocationManagerDelega
         guard let raw,let points = raw["points"] as? [[Double]],GPXTracker(points:points) != nil else { return }
         var coordinates = points.map { CLLocationCoordinate2D(latitude:$0[0],longitude:$0[1]) }
         let overlay = MKPolyline(coordinates:&coordinates,count:coordinates.count); line = overlay; map.addOverlay(overlay)
+        // Arrows only on the branches used once near a fork, so each shows the way to follow.
+        if let arrows = RouteArrowsOverlay(RouteArrows.visible(RouteArrows.parse(raw["arrows"]), along: nil)) { map.addOverlay(arrows) }
         if let raw = raw["focus"] as? [[Double]], raw.count > 1, raw.allSatisfy({ $0.count == 2 && $0.allSatisfy(\.isFinite) }) {
             var near = raw.map { CLLocationCoordinate2D(latitude:$0[0],longitude:$0[1]) }
             focus = MKPolyline(coordinates:&near,count:near.count)
@@ -82,6 +84,7 @@ final class RoutePreviewView: UIView, MKMapViewDelegate, CLLocationManagerDelega
         waitingForPosition = false; caption.text = "  Posizione GPS non disponibile  "
     }
     func mapView(_ mapView:MKMapView,rendererFor overlay:MKOverlay) -> MKOverlayRenderer {
+        if overlay is RouteArrowsOverlay { return RouteArrowsRenderer(overlay:overlay) }
         let renderer = MKPolylineRenderer(overlay:overlay); renderer.strokeColor = .systemBlue; renderer.lineWidth = 6; renderer.lineCap = .round; renderer.lineJoin = .round; return renderer
     }
 }

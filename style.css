@@ -378,3 +378,5 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .shift-indicator{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0}
 .shift-indicator b{font-size:17px;padding:2px 8px;border-radius:6px;background:#111;color:#ffb000;font-family:ui-monospace,Menlo,monospace;letter-spacing:.5px}
 .shift-indicator span{font-weight:700;color:#007aff}
+/* Direction arrows on the GPX (route-arrows.js): white chevrons like Apple/Google Maps. */
+.route-arrow{background:none;border:0}.route-arrow span{display:block;width:18px;height:18px;transform:rotate(calc(var(--b,0deg) + var(--map-bearing,0deg)))}.route-arrow svg{display:block;width:18px;height:18px;overflow:visible}.route-arrow path{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px rgba(0,40,110,.55))}
