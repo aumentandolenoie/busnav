@@ -7,9 +7,6 @@
    "Contra' San Pietro",
    "Viale Margherita",
    "Via dello Stadio",
-   "Via Giulio Zanecchin",
-   "Viale Martiri delle Foibe",
-   "Via dello Stadio",
    "Via Ettore Gallo"
   ],
   "order": [
@@ -30,13 +27,7 @@
    "Mantieni la sinistra su Via dello Stadio.",
    "Entra nella rotonda e prendi la 1a uscita per Via dello Stadio.",
    "Esci dalla rotatoria verso Via dello Stadio.",
-   "Entra nella rotonda e prendi la 4a uscita per Via Giulio Zanecchin.",
-   "Esci dalla rotatoria verso Via Giulio Zanecchin.",
-   "Entra nella rotonda e prendi la 1a uscita per Viale Martiri delle Foibe.",
-   "Esci dalla rotatoria verso Viale Martiri delle Foibe.",
-   "Svolta a destra per rimanere su Viale Martiri delle Foibe.",
-   "Mantieni la destra su Via dello Stadio.",
-   "Entra nella rotonda e prendi la 4a uscita per Via Ettore Gallo.",
+   "Entra nella rotonda e prendi la 6a uscita per Via Ettore Gallo.",
    "Esci dalla rotatoria verso Via Ettore Gallo.",
    "Svolta a destra per rimanere su Via Ettore Gallo.",
    "Sei arrivato a destinazione."
@@ -45,8 +36,8 @@
   "rejoinAtM": 34649,
   "baseLengthM": 36369,
   "routedFrom": 14,
-  "routedTo": 236,
-  "detourLengthM": 38877,
+  "routedTo": 141,
+  "detourLengthM": 37184,
   "roundaboutsBySign": [
    [
     34576,
@@ -55,17 +46,7 @@
    ],
    [
     34788,
-    "Alla rotonda, prendi la quarta uscita",
-    "Alla rotonda, prendi l'uscita per Via Giulio Zanecchin"
-   ],
-   [
-    35733,
-    "Alla rotonda, prendi la prima uscita",
-    "Alla rotonda, prendi l'uscita per Viale Martiri delle Foibe"
-   ],
-   [
-    34788,
-    "Alla rotonda, prendi l'uscita per Via Giulio Zanecchin",
+    "Alla rotonda, prendi la sesta uscita",
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ]
   ],
@@ -88,55 +69,39 @@
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ],
    [
-    35733,
-    "Alla rotonda, prendi l'uscita per Viale Martiri delle Foibe"
-   ],
-   [
-    36302,
-    "Svolta a destra per rimanere su Viale Martiri delle Foibe."
-   ],
-   [
-    36335,
-    "Mantieni la destra su Via dello Stadio."
-   ],
-   [
-    36527,
-    "Alla rotonda, prendi la quarta uscita"
-   ],
-   [
-    36682,
+    34988,
     "Svolta a destra per rimanere su Via Ettore Gallo."
    ],
    [
-    37545,
+    35852,
     "Mantieni la destra per imboccare Viale Dieci Giugno."
    ],
    [
-    37735,
+    36041,
     "Svolta a sinistra su Viale Eretenio."
    ],
    [
-    37740,
+    36047,
     "Mantieni la destra su Viale Venezia."
    ],
    [
-    38126,
+    36433,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    38215,
+    36522,
     "Mantieni la destra su Viale Milano."
    ],
    [
-    38349,
+    36655,
     "Mantieni la destra su Viale dell'Ippodromo."
    ],
    [
-    38484,
+    36790,
     "Svolta a sinistra per rimanere su Viale dell'Ippodromo."
    ],
    [
-    38531,
+    36837,
     "Alla rotonda, prendi la seconda uscita"
    ]
   ]
@@ -148,9 +113,6 @@
   "streets": [
    "Via Arzignano",
    "Viale Margherita",
-   "Via dello Stadio",
-   "Via Giulio Zanecchin",
-   "Viale Martiri delle Foibe",
    "Via dello Stadio",
    "Via Ettore Gallo"
   ],
@@ -172,13 +134,7 @@
    "Mantieni la sinistra su Via dello Stadio.",
    "Entra nella rotonda e prendi la 1a uscita per Via dello Stadio.",
    "Esci dalla rotatoria verso Via dello Stadio.",
-   "Entra nella rotonda e prendi la 4a uscita per Via Giulio Zanecchin.",
-   "Esci dalla rotatoria verso Via Giulio Zanecchin.",
-   "Entra nella rotonda e prendi la 1a uscita per Viale Martiri delle Foibe.",
-   "Esci dalla rotatoria verso Viale Martiri delle Foibe.",
-   "Svolta a destra per rimanere su Viale Martiri delle Foibe.",
-   "Mantieni la destra su Via dello Stadio.",
-   "Entra nella rotonda e prendi la 4a uscita per Via Ettore Gallo.",
+   "Entra nella rotonda e prendi la 6a uscita per Via Ettore Gallo.",
    "Esci dalla rotatoria verso Via Ettore Gallo.",
    "Svolta a destra per rimanere su Via Ettore Gallo.",
    "Sei arrivato a destinazione."
@@ -187,8 +143,8 @@
   "rejoinAtM": 38044,
   "baseLengthM": 39669,
   "routedFrom": 13,
-  "routedTo": 235,
-  "detourLengthM": 42174,
+  "routedTo": 140,
+  "detourLengthM": 40481,
   "roundaboutsBySign": [
    [
     37968,
@@ -197,17 +153,7 @@
    ],
    [
     38179,
-    "Alla rotonda, prendi la quarta uscita",
-    "Alla rotonda, prendi l'uscita per Via Giulio Zanecchin"
-   ],
-   [
-    39125,
-    "Alla rotonda, prendi la prima uscita",
-    "Alla rotonda, prendi l'uscita per Viale Martiri delle Foibe"
-   ],
-   [
-    38179,
-    "Alla rotonda, prendi l'uscita per Via Giulio Zanecchin",
+    "Alla rotonda, prendi la sesta uscita",
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ]
   ],
@@ -234,35 +180,19 @@
     "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ],
    [
-    39125,
-    "Alla rotonda, prendi l'uscita per Viale Martiri delle Foibe"
-   ],
-   [
-    39693,
-    "Svolta a destra per rimanere su Viale Martiri delle Foibe."
-   ],
-   [
-    39727,
-    "Mantieni la destra su Via dello Stadio."
-   ],
-   [
-    39919,
-    "Alla rotonda, prendi la quarta uscita"
-   ],
-   [
-    40074,
+    38380,
     "Svolta a destra per rimanere su Via Ettore Gallo."
    ],
    [
-    40938,
+    39245,
     "Svolta a sinistra su Viale Risorgimento Nazionale."
    ],
    [
-    41680,
+    39985,
     "Mantieni la destra su Viale Dieci Giugno."
    ],
    [
-    42123,
+    40429,
     "Svolta a sinistra."
    ]
   ]
