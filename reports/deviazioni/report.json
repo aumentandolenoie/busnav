@@ -1,5 +1,417 @@
 [
  {
+  "id": 182381,
+  "base": 381,
+  "name": "141 | Padova - S. Andrea - S. Michele - Borgoricco",
+  "streets": [
+   "Via Caltana",
+   "SP11",
+   "Via Bazzati",
+   "Via Pioga"
+  ],
+  "order": [
+   {
+    "street": "Via Bazzati",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 40,
+  "instructions": [
+   "Guida verso ovest su Via Caltana/SP11.",
+   "Svolta a destra su Via Bazzati.",
+   "Svolta a destra su Via Pioga.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 14324,
+  "rejoinAtM": 16371,
+  "baseLengthM": 22696,
+  "routedFrom": 3,
+  "routedTo": 44,
+  "detourLengthM": 22526,
+  "roundaboutsBySign": [],
+  "guidance": "complete",
+  "turns": [
+   [
+    14320,
+    "Svolta a destra su Via Bazzati."
+   ],
+   [
+    16201,
+    "Svolta a destra su Via Pioga."
+   ],
+   [
+    16901,
+    "Svolta a destra su Via Olmo/SP34dir provinciale delle Centurie."
+   ],
+   [
+    17612,
+    "Svolta a sinistra per rimanere su Via Olmo."
+   ],
+   [
+    17980,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    20505,
+    "Svolta a destra su Via Desman."
+   ],
+   [
+    21482,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 182392,
+  "base": 392,
+  "name": "777 | Padova - S. Andrea - S. Michele - Borgoricco - Trebaseleghe",
+  "streets": [
+   "Via Caltana",
+   "SP11",
+   "Via Bazzati",
+   "Via Pioga"
+  ],
+  "order": [
+   {
+    "street": "Via Bazzati",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 17,
+  "instructions": [
+   "Guida verso ovest su Via Caltana/SP11.",
+   "Svolta a destra su Via Bazzati.",
+   "Svolta a destra su Via Pioga.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 14324,
+  "rejoinAtM": 16371,
+  "baseLengthM": 39561,
+  "routedFrom": 3,
+  "routedTo": 44,
+  "detourLengthM": 39389,
+  "roundaboutsBySign": [],
+  "guidance": "complete",
+  "turns": [
+   [
+    14323,
+    "Svolta a destra su Via Bazzati."
+   ],
+   [
+    16199,
+    "Svolta a destra su Via Pioga."
+   ],
+   [
+    16899,
+    "Svolta a destra su Via Olmo/SP34dir provinciale delle Centurie."
+   ],
+   [
+    17610,
+    "Svolta a sinistra per rimanere su Via Olmo."
+   ],
+   [
+    17978,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    20503,
+    "Svolta a destra su Via Desman."
+   ],
+   [
+    21480,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    22628,
+    "Svolta a sinistra su Via Roma."
+   ],
+   [
+    23343,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    25480,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    26454,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    27976,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    30124,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    33954,
+    "Svolta a sinistra su Via Roma/SR245."
+   ],
+   [
+    34234,
+    "Svolta a destra."
+   ],
+   [
+    34297,
+    "Svolta a sinistra."
+   ],
+   [
+    34338,
+    "Svolta a sinistra su Via Roma/SR245. Continua su SR245."
+   ],
+   [
+    36116,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    38634,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 182388,
+  "base": 388,
+  "name": "573 | Trebaseleghe - Borgoricco - S. Michele - Padova",
+  "streets": [
+   "Via Pioga",
+   "Via Bazzati",
+   "Via Caltana",
+   "SP11"
+  ],
+  "order": [
+   {
+    "street": "Via Bazzati",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 15,
+  "instructions": [
+   "Guida verso sud su Via Pioga.",
+   "Svolta a sinistra su Via Bazzati.",
+   "Svolta a sinistra su Via Caltana/SP11.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 23227,
+  "rejoinAtM": 25275,
+  "baseLengthM": 37282,
+  "routedFrom": 3,
+  "routedTo": 44,
+  "detourLengthM": 37110,
+  "roundaboutsBySign": [],
+  "guidance": "complete",
+  "turns": [
+   [
+    23226,
+    "Svolta a sinistra su Via Bazzati."
+   ],
+   [
+    25103,
+    "Svolta a sinistra su Via Caltana/SP11."
+   ],
+   [
+    25659,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    27483,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    27890,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    29076,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    30370,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    31119,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    31270,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    31807,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    32048,
+    "Mantieni la destra su Via Pontevigodarzere."
+   ],
+   [
+    32161,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    32981,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    33380,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    33673,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    35904,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    35938,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    36402,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    36643,
+    "Svolta a destra su Piazzale della Stazione."
+   ],
+   [
+    36959,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    37049,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ]
+  ]
+ },
+ {
+  "id": 182390,
+  "base": 390,
+  "name": "608 | Borgoricco - S. Michele - Padova",
+  "streets": [
+   "Via Pioga",
+   "Via Bazzati",
+   "Via Caltana",
+   "SP11"
+  ],
+  "order": [
+   {
+    "street": "Via Bazzati",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 30,
+  "instructions": [
+   "Guida verso sud su Via Pioga.",
+   "Svolta a sinistra su Via Bazzati.",
+   "Svolta a sinistra su Via Caltana/SP11.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 6248,
+  "rejoinAtM": 8295,
+  "baseLengthM": 20302,
+  "routedFrom": 3,
+  "routedTo": 44,
+  "detourLengthM": 20133,
+  "roundaboutsBySign": [],
+  "guidance": "complete",
+  "turns": [
+   [
+    6247,
+    "Svolta a sinistra su Via Bazzati."
+   ],
+   [
+    8126,
+    "Svolta a sinistra su Via Caltana/SP11."
+   ],
+   [
+    8681,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10506,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10913,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12099,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13393,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14142,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14293,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14830,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    15071,
+    "Mantieni la destra su Via Pontevigodarzere."
+   ],
+   [
+    15184,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16004,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16403,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16696,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18927,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18961,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    19425,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    19666,
+    "Svolta a destra su Piazzale della Stazione."
+   ],
+   [
+    19982,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    20072,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ]
+  ]
+ },
+ {
   "id": 9001645,
   "base": 645,
   "name": "813 | Padova - Vicenza",
@@ -194,418 +606,6 @@
    [
     40429,
     "Svolta a sinistra."
-   ]
-  ]
- },
- {
-  "id": 9002381,
-  "base": 381,
-  "name": "141 | Padova - S. Andrea - S. Michele - Borgoricco",
-  "streets": [
-   "Via Caltana",
-   "SP11",
-   "Via Bazzati",
-   "Via Pioga"
-  ],
-  "order": [
-   {
-    "street": "Via Bazzati",
-    "found": true
-   }
-  ],
-  "uturns": [],
-  "closedClearanceM": 40,
-  "instructions": [
-   "Guida verso ovest su Via Caltana/SP11.",
-   "Svolta a destra su Via Bazzati.",
-   "Svolta a destra su Via Pioga.",
-   "Sei arrivato a destinazione."
-  ],
-  "leaveAtM": 14324,
-  "rejoinAtM": 16371,
-  "baseLengthM": 22696,
-  "routedFrom": 3,
-  "routedTo": 44,
-  "detourLengthM": 22526,
-  "roundaboutsBySign": [],
-  "guidance": "complete",
-  "turns": [
-   [
-    14320,
-    "Svolta a destra su Via Bazzati."
-   ],
-   [
-    16201,
-    "Svolta a destra su Via Pioga."
-   ],
-   [
-    16901,
-    "Svolta a destra su Via Olmo/SP34dir provinciale delle Centurie."
-   ],
-   [
-    17612,
-    "Svolta a sinistra per rimanere su Via Olmo."
-   ],
-   [
-    17980,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    20505,
-    "Svolta a destra su Via Desman."
-   ],
-   [
-    21482,
-    "Alla rotonda, prendi la seconda uscita"
-   ]
-  ]
- },
- {
-  "id": 9002392,
-  "base": 392,
-  "name": "777 | Padova - S. Andrea - S. Michele - Borgoricco - Trebaseleghe",
-  "streets": [
-   "Via Caltana",
-   "SP11",
-   "Via Bazzati",
-   "Via Pioga"
-  ],
-  "order": [
-   {
-    "street": "Via Bazzati",
-    "found": true
-   }
-  ],
-  "uturns": [],
-  "closedClearanceM": 17,
-  "instructions": [
-   "Guida verso ovest su Via Caltana/SP11.",
-   "Svolta a destra su Via Bazzati.",
-   "Svolta a destra su Via Pioga.",
-   "Sei arrivato a destinazione."
-  ],
-  "leaveAtM": 14324,
-  "rejoinAtM": 16371,
-  "baseLengthM": 39561,
-  "routedFrom": 3,
-  "routedTo": 44,
-  "detourLengthM": 39389,
-  "roundaboutsBySign": [],
-  "guidance": "complete",
-  "turns": [
-   [
-    14323,
-    "Svolta a destra su Via Bazzati."
-   ],
-   [
-    16199,
-    "Svolta a destra su Via Pioga."
-   ],
-   [
-    16899,
-    "Svolta a destra su Via Olmo/SP34dir provinciale delle Centurie."
-   ],
-   [
-    17610,
-    "Svolta a sinistra per rimanere su Via Olmo."
-   ],
-   [
-    17978,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    20503,
-    "Svolta a destra su Via Desman."
-   ],
-   [
-    21480,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    22628,
-    "Svolta a sinistra su Via Roma."
-   ],
-   [
-    23343,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    25480,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    26454,
-    "Alla rotonda, prendi la terza uscita"
-   ],
-   [
-    27976,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    30124,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    33954,
-    "Svolta a sinistra su Via Roma/SR245."
-   ],
-   [
-    34234,
-    "Svolta a destra."
-   ],
-   [
-    34297,
-    "Svolta a sinistra."
-   ],
-   [
-    34338,
-    "Svolta a sinistra su Via Roma/SR245. Continua su SR245."
-   ],
-   [
-    36116,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    38634,
-    "Alla rotonda, prendi la seconda uscita"
-   ]
-  ]
- },
- {
-  "id": 9002388,
-  "base": 388,
-  "name": "573 | Trebaseleghe - Borgoricco - S. Michele - Padova",
-  "streets": [
-   "Via Pioga",
-   "Via Bazzati",
-   "Via Caltana",
-   "SP11"
-  ],
-  "order": [
-   {
-    "street": "Via Bazzati",
-    "found": true
-   }
-  ],
-  "uturns": [],
-  "closedClearanceM": 15,
-  "instructions": [
-   "Guida verso sud su Via Pioga.",
-   "Svolta a sinistra su Via Bazzati.",
-   "Svolta a sinistra su Via Caltana/SP11.",
-   "Sei arrivato a destinazione."
-  ],
-  "leaveAtM": 23227,
-  "rejoinAtM": 25275,
-  "baseLengthM": 37282,
-  "routedFrom": 3,
-  "routedTo": 44,
-  "detourLengthM": 37110,
-  "roundaboutsBySign": [],
-  "guidance": "complete",
-  "turns": [
-   [
-    23226,
-    "Svolta a sinistra su Via Bazzati."
-   ],
-   [
-    25103,
-    "Svolta a sinistra su Via Caltana/SP11."
-   ],
-   [
-    25659,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    27483,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    27890,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    29076,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    30370,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    31119,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    31270,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    31807,
-    "Alla rotonda, prendi la terza uscita"
-   ],
-   [
-    32048,
-    "Mantieni la destra su Via Pontevigodarzere."
-   ],
-   [
-    32161,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    32981,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    33380,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    33673,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    35904,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    35938,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    36402,
-    "Alla rotonda, prendi la terza uscita"
-   ],
-   [
-    36643,
-    "Svolta a destra su Piazzale della Stazione."
-   ],
-   [
-    36959,
-    "Mantieni la destra per rimanere su Piazzale della Stazione."
-   ],
-   [
-    37049,
-    "Alla rotonda, segui il percorso GPX ufficiale"
-   ]
-  ]
- },
- {
-  "id": 9002390,
-  "base": 390,
-  "name": "608 | Borgoricco - S. Michele - Padova",
-  "streets": [
-   "Via Pioga",
-   "Via Bazzati",
-   "Via Caltana",
-   "SP11"
-  ],
-  "order": [
-   {
-    "street": "Via Bazzati",
-    "found": true
-   }
-  ],
-  "uturns": [],
-  "closedClearanceM": 30,
-  "instructions": [
-   "Guida verso sud su Via Pioga.",
-   "Svolta a sinistra su Via Bazzati.",
-   "Svolta a sinistra su Via Caltana/SP11.",
-   "Sei arrivato a destinazione."
-  ],
-  "leaveAtM": 6248,
-  "rejoinAtM": 8295,
-  "baseLengthM": 20302,
-  "routedFrom": 3,
-  "routedTo": 44,
-  "detourLengthM": 20133,
-  "roundaboutsBySign": [],
-  "guidance": "complete",
-  "turns": [
-   [
-    6247,
-    "Svolta a sinistra su Via Bazzati."
-   ],
-   [
-    8126,
-    "Svolta a sinistra su Via Caltana/SP11."
-   ],
-   [
-    8681,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    10506,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    10913,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    12099,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    13393,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    14142,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    14293,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    14830,
-    "Alla rotonda, prendi la terza uscita"
-   ],
-   [
-    15071,
-    "Mantieni la destra su Via Pontevigodarzere."
-   ],
-   [
-    15184,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    16004,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    16403,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    16696,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    18927,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    18961,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    19425,
-    "Alla rotonda, prendi la terza uscita"
-   ],
-   [
-    19666,
-    "Svolta a destra su Piazzale della Stazione."
-   ],
-   [
-    19982,
-    "Mantieni la destra per rimanere su Piazzale della Stazione."
-   ],
-   [
-    20072,
-    "Alla rotonda, segui il percorso GPX ufficiale"
    ]
   ]
  }
