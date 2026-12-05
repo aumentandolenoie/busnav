@@ -1,0 +1,197 @@
+{
+  "number": 182,
+  "label": "Com. n. 182",
+  "date": "2026-12-05",
+  "title": "Chiusura via Pioga a Campodarsego (cedimento stradale)",
+  "lines": [
+    "E036 Padova - S. Michele - Borgoricco - Trebaseleghe"
+  ],
+  "replaces": [
+    9002
+  ],
+  "relation": "Comunicazione ufficiale dell'avviso del 5/12 (via Pioga): lo sostituisce con lo stesso percorso e aggiunge le fermate sospese e la fermata provvisoria. Senza scadenza: fino a nuova comunicazione.",
+  "summary": "Per un cedimento della sede stradale, via Pioga a Campodarsego tra via Bazzati e via De Gasperi è chiusa ai mezzi pesanti, autobus compresi, con effetto immediato e fino a nuova comunicazione. Da Padova: giunti in via Caltana svoltare a destra in via Bazzati, percorrerla tutta fino allo stop e svoltare di nuovo a destra per riprendere il normale percorso. Da Trebaseleghe/Borgoricco: percorso inverso. Fermate sospese: Campodarsego Cimitero e Campodarsego Roncato. Fermata sostitutiva: fermata provvisoria in via Pioga (verso Padova, vicino a via Bazzati).",
+  "windowsText": "Con effetto immediato, fino a nuova comunicazione",
+  "windows": [
+    {
+      "from": "2026-12-05T00:00",
+      "to": null
+    }
+  ],
+  "detours": [
+    {
+      "base": 381,
+      "direction": "Da Padova per Borgoricco",
+      "text": "Giunti in via Caltana svoltare a destra in via Bazzati, percorrerla tutta fino allo stop e svoltare di nuovo a destra in via Pioga per riprendere il normale percorso. Fermate sospese: Campodarsego Cimitero e Roncato.",
+      "cut": {
+        "from": 707,
+        "to": 772
+      },
+      "closed": [
+        761,
+        766
+      ],
+      "clearanceM": 10,
+      "via": [
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50233,
+            11.93206
+          ]
+        },
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50549,
+            11.92298
+          ],
+          "check": false
+        }
+      ],
+      "suspendedStops": [
+        "6531",
+        "8090",
+        "11515",
+        "8741",
+        "CIMITERO Campodarsego",
+        "CAMPODARSEGO RONCATO"
+      ]
+    },
+    {
+      "base": 392,
+      "direction": "Da Padova per Borgoricco e Trebaseleghe",
+      "text": "Giunti in via Caltana svoltare a destra in via Bazzati, percorrerla tutta fino allo stop e svoltare di nuovo a destra in via Pioga per riprendere il normale percorso. Fermate sospese: Campodarsego Cimitero e Roncato.",
+      "cut": {
+        "from": 589,
+        "to": 643
+      },
+      "closed": [
+        634,
+        638
+      ],
+      "clearanceM": 10,
+      "via": [
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50233,
+            11.93206
+          ]
+        },
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50549,
+            11.92298
+          ],
+          "check": false
+        }
+      ],
+      "suspendedStops": [
+        "6531",
+        "8090",
+        "11515",
+        "8741",
+        "CIMITERO Campodarsego",
+        "CAMPODARSEGO RONCATO"
+      ]
+    },
+    {
+      "base": 388,
+      "direction": "Da Trebaseleghe e Borgoricco per Padova",
+      "text": "In via Pioga, dopo la fermata provvisoria, svoltare a sinistra in via Bazzati e percorrerla tutta fino a via Caltana, poi a sinistra e normale percorso. Fermate sospese: Campodarsego Cimitero e Roncato.",
+      "cut": {
+        "from": 742,
+        "to": 791
+      },
+      "closed": [
+        744,
+        747
+      ],
+      "clearanceM": 10,
+      "via": [
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50549,
+            11.92298
+          ]
+        },
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50233,
+            11.93206
+          ],
+          "check": false
+        }
+      ],
+      "suspendedStops": [
+        "6531",
+        "8090",
+        "11515",
+        "8741",
+        "CIMITERO Campodarsego",
+        "CAMPODARSEGO RONCATO"
+      ],
+      "temporaryStops": [
+        {
+          "name": "Fermata provvisoria via Pioga (via Bazzati)",
+          "near": [
+            45.5068,
+            11.91827
+          ]
+        }
+      ]
+    },
+    {
+      "base": 390,
+      "direction": "Da Borgoricco per Padova",
+      "text": "In via Pioga, dopo la fermata provvisoria, svoltare a sinistra in via Bazzati e percorrerla tutta fino a via Caltana, poi a sinistra e normale percorso. Fermate sospese: Campodarsego Cimitero e Roncato.",
+      "cut": {
+        "from": 215,
+        "to": 286
+      },
+      "closed": [
+        219,
+        222
+      ],
+      "clearanceM": 10,
+      "via": [
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50549,
+            11.92298
+          ]
+        },
+        {
+          "street": "Via Bazzati",
+          "near": [
+            45.50233,
+            11.93206
+          ],
+          "check": false
+        }
+      ],
+      "suspendedStops": [
+        "6531",
+        "8090",
+        "11515",
+        "8741",
+        "CIMITERO Campodarsego",
+        "CAMPODARSEGO RONCATO"
+      ],
+      "temporaryStops": [
+        {
+          "name": "Fermata provvisoria via Pioga (via Bazzati)",
+          "near": [
+            45.5068,
+            11.91827
+          ]
+        }
+      ]
+    }
+  ]
+}

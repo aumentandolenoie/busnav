@@ -1268,7 +1268,7 @@ function syncNativeRoutePreview(){
 function showAcademyRoute(merge=false,shiftTrip=null,shiftStops=null){const chosen=selectedOfficial;if(!chosen){toast('Seleziona un GPX Academy');return}const points=chosen.points.map(([lat,lng])=>({lat,lng}));const dists=shapeMetrics(points);let stops=[],offsets=[],diagnostic='GPX pronto. Per annunciare le fermate scegli una sequenza GTFS Busitalia verificata.';let trip={trip_headsign:chosen.name};let reliable=false;
 if(chosen._evidence?.serviceStatus==='out-of-service'){if(merge&&shiftTrip)return;if(merge){toast('Indicatore FUORI SERVIZIO: nessuna fermata passeggeri');return}diagnostic='Trasferimento FUORI SERVIZIO, confermato dagli indicatori Academy. Navigazione stradale sul GPX.'}
 if(merge){if(!feed){toast('Prima importa il GTFS');return}const academyMatch=shiftTrip?null:academyGtfsMatches.get($('academyGtfsTrip').value);if(academyMatch?.reviewRequired&&!$('confirmStopProposal').checked){toast('Verifica e conferma la proposta di fermate prima di usarla');return}const gt=shiftTrip||academyMatch?.trip||selectedGTFS();if(!gt){toast('Seleziona una corsa GTFS corrispondente');return}const gtfsRoute=feed.routesById.get(gt.route_id);const num=normAcademyCode(gtfsRoute?.route_short_name||'');const officialNum=[...academyRouteCodes(chosen)].join(', ');if(gtfsRoute?._stopAuthority==='supplemental'){$('officialInfo').textContent='Le fermate MOM non sono utilizzate. Importa Busitalia come feed principale; le fermate comuni sono già nel suo GTFS.';toast('Fermate MOM escluse');return}if(!shiftTrip&&!academyMatch&&!gtfsFitsAcademyCode(chosen,gtfsRoute||{})){$('officialInfo').textContent=`Abbinamento bloccato: linea GTFS ${num} diversa dal GPX ${officialNum}. Seleziona la corsa corretta.`;toast('Linea GPX e GTFS non corrispondono');return}
-const candidates=shiftStops||academyMatch?.stops||(feed.timesByTrip.get(gt.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng));if(candidates.length<2){toast('Nessuna sequenza di fermate disponibile');return}const match=matchStopsStrict(candidates,points,dists);diagnostic=match.message;if(!match.ok){$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast('Abbinamento non affidabile: navigazione fermate non abilitata');return}stops=candidates;offsets=match.offsets;trip={...gt,trip_headsign:academyMatch?.legs?.length>1?chosen.name:gt.trip_headsign};reliable=true}
+const candidates=withoutSuspendedStops(chosen,shiftStops||academyMatch?.stops||(feed.timesByTrip.get(gt.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng)));if(candidates.length<2){toast('Nessuna sequenza di fermate disponibile');return}const match=matchStopsStrict(candidates,points,dists);diagnostic=match.message;if(!match.ok){$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast('Abbinamento non affidabile: navigazione fermate non abilitata');return}({stops,offsets}=withTemporaryStops(chosen,candidates,match.offsets,points,dists));trip={...gt,trip_headsign:academyMatch?.legs?.length>1?chosen.name:gt.trip_headsign};reliable=true}
 stopNavigation();current={trip,stops,points,dists,offsets,fallback:false,academy:chosen,reliable,stopProposal:merge&&!shiftTrip?academyGtfsMatches.get($('academyGtfsTrip').value):null};nextStopIdx=0;lastSpokenStop=-1;lastSpokenTurn=-1;lastAlong=0;turns=[];roadGuidanceReady=loadRoadGuidance(chosen,dists);if(lineLayer)map.removeLayer(lineLayer);if(stopLayer)map.removeLayer(stopLayer);lineLayer=L.polyline(points,{color:'#0da2a5',weight:6,opacity:.9}).addTo(map);drawWebArrows(null);stopLayer=L.layerGroup();stops.forEach((s,i)=>L.circleMarker([s.stop.lat,s.stop.lng],{radius:6,color:'#fff',weight:2,fillColor:'#2362e7',fillOpacity:1}).bindPopup(`${i+1}. ${escapeHTML(s.stop.stop_name)}`).addTo(stopLayer));stopLayer.addTo(map);fitWebBounds(detourFocusBounds(chosen)||lineLayer.getBounds(),{padding:[55,55]});$('stopCount').textContent=stops.length?stops.length+' fermate':chosen._evidence?.serviceStatus==='out-of-service'?'Fuori servizio':'Fermate non associate';$('navStatus').textContent='GPX Academy caricato';$('nextName').textContent=stops[0]?.stop.stop_name||'GPX senza fermate';$('nextDetail').textContent=chosen._evidence?.serviceStatus==='out-of-service'?'Trasferimento: seguire il GPX ufficiale':merge?'GPS e simulazione disponibili':'Associa prima una corsa GTFS per gli annunci';$('nextDistance').textContent='—';$('demoBtn').disabled=false;$('startNav').disabled=false;renderStops();$('progressLabel').textContent='0 / '+stops.length+' fermate';$('turnHint').textContent='Verifica istruzioni stradali…';const evidence=chosen._evidence;const indicator=evidence?.indicatorRecords?.[0];const shift=evidence?.shiftMatches?.[0];if(indicator)diagnostic+=' Indicatore '+indicator.display+': '+indicator.fixed+' (pag. '+indicator.page+').';if(shift)diagnostic+=' Riscontro nei turni: '+shift.shift+', '+shift.departure+'–'+shift.arrival+', linea '+shift.line+' (pag. '+shift.page+').';if(evidence?.serviceStatus==='conflicting-indicator')diagnostic+=' Codici indicatore discordanti: verifica la corsa prima di confermare le fermate.';$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast(merge?'GPX Academy e fermate GTFS associati':'Tracciato GPX Academy visualizzato');syncNativeRoutePreview();}
 function matchStopsStrict(stops,points,dists){return RouteStops.match(stops,points,dists)}
 $('showOfficial').addEventListener('click',()=>showAcademyRoute(false));$('mergeOfficial').addEventListener('click',()=>showAcademyRoute(true));
@@ -2137,12 +2137,32 @@ function shiftStopRank(v){
  if(v.association==='chain'&&v.legs.length<=2&&v.coverage>=.95)return 4;
  return null;
 }
+// Stops of a detour communication: suspended stops are left out of the trip (they are not
+// on the detour, and must not be announced), temporary ones are added where they lie.
+// Suspended stops are named by GTFS id or by name (a trailing " R" counts as the same stop).
+function detourStopKey(name){return String(name||'').toUpperCase().replace(/\s+R$/,'').replace(/\s+/g,' ').trim()}
+function withoutSuspendedStops(route,stops){
+ const list=route?._detour?.suspendedStops;if(!list?.length||!Array.isArray(stops))return stops;
+ const ids=new Set(list.map(String)),names=new Set(list.map(detourStopKey));
+ return stops.filter(x=>!ids.has(String(x.stop?.stop_id))&&!names.has(detourStopKey(x.stop?.stop_name)));
+}
+function withTemporaryStops(route,stops,offsets,points,dists){
+ const extra=route?._detour?.temporaryStops;if(!extra?.length)return {stops,offsets};
+ const rows=stops.map((s,i)=>({s,at:offsets[i]}));
+ extra.forEach((t,k)=>{
+  const p={lat:+t.near?.[0],lng:+t.near?.[1]};if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))return;
+  const hit=nearestOnShape(p,points,dists);if(hit.d>60)return; // not on this GPX (other direction)
+  rows.push({s:{stop:{stop_id:'provvisoria-'+route._detour.communication+'-'+k,stop_name:t.name,lat:p.lat,lng:p.lng,temporary:true},arrival:'',departure:'',temporary:true},at:hit.along});
+ });
+ rows.sort((a,b)=>a.at-b.at);
+ return {stops:rows.map(r=>r.s),offsets:rows.map(r=>r.at)};
+}
 function shiftStopsFor(route,exactTrip){
  if(!feed||!route||route._evidence?.serviceStatus==='out-of-service')return null;
  const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts);
  const found=[];
  if(exactTrip){
-  const stops=(feed.timesByTrip.get(exactTrip.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng));
+  const stops=withoutSuspendedStops(route,(feed.timesByTrip.get(exactTrip.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng)));
   if(stops.length>=2&&feed.routesById.get(exactTrip.route_id)?._stopAuthority!=='supplemental'){
    const m=matchStopsStrict(stops,pts,dists);
    if(m.ok)found.push({trip:exactTrip,stops,rank:0,error:m.meanError,exact:true});
@@ -2150,7 +2170,7 @@ function shiftStopsFor(route,exactTrip){
  }
  for(const v of shiftStopVariants(route)){
   const rank=shiftStopRank(v);
-  if(rank!==null)found.push({trip:v.trip,stops:v.stops,rank,error:v.averageError||0,association:v.association});
+  if(rank!==null)found.push({trip:v.trip,stops:withoutSuspendedStops(route,v.stops),rank,error:v.averageError||0,association:v.association});
  }
  found.sort((a,b)=>b.stops.length-a.stops.length||a.rank-b.rank||a.error-b.error);
  return found[0]||null;
@@ -2552,7 +2572,8 @@ function detourDate(iso){return String(iso||'').split('-').reverse().join('/')}
 function detourRoute(route,base){
  const key=route.id+'|'+route.communication;
  if(!detourRoutes.has(key))detourRoutes.set(key,{id:route.id,category:route.category,line:route.line,variant:route.variant,name:route.name,filename:route.filename,
-  points:route.points,_evidence:base?._evidence,_detour:{communication:route.communication,base:route.base,guidance:route.guidance||null,direction:route.direction,text:route.text,leaveAtM:route.leaveAtM,rejoinAtM:route.rejoinAtM,baseLengthM:route.baseLengthM}});
+  points:route.points,_evidence:base?._evidence,_detour:{communication:route.communication,base:route.base,guidance:route.guidance||null,direction:route.direction,text:route.text,leaveAtM:route.leaveAtM,rejoinAtM:route.rejoinAtM,baseLengthM:route.baseLengthM,
+   suspendedStops:route.suspendedStops||null,temporaryStops:route.temporaryStops||null}});
  return detourRoutes.get(key);
 }
 function detourFor(base){

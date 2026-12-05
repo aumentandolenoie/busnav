@@ -271,7 +271,9 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     return {**route, 'base': base['id'], 'communication': int(source['number']),
             'direction': detour['direction'], 'text': detour['text'],
             'leaveAtM': info['leaveAtM'], 'rejoinAtM': info['rejoinAtM'], 'baseLengthM': info['baseLengthM'],
-            'guidance': guidance}
+            'guidance': guidance,
+            # Stops of the communication: suspended (GTFS ids or names) and temporary ones.
+            **{k: detour[k] for k in ('suspendedStops', 'temporaryStops') if detour.get(k)}}
 
 
 def sign_roundabouts(guidance, points, routed, maneuvers):

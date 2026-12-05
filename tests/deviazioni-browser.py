@@ -164,6 +164,19 @@ def run(engine):
             assert market and market['kind'] == 'market' and market['target'] == market['route'], market
             assert market['promptAt'] is None or 0 <= market['promptAt'] < market['length'], market
             print('market', market)
+            # Stops of a detour communication: suspended ones left out (by GTFS id or by name,
+            # with or without the trailing " R"), temporary ones added in route order.
+            stops = page.evaluate("""()=>{
+              const pts=[[45.50,11.90],[45.50,11.91],[45.50,11.92]].map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts);
+              const route={_detour:{communication:182,suspendedStops:['8090','CIMITERO Campodarsego'],temporaryStops:[{name:'Fermata provvisoria',near:[45.50005,11.915]},{name:'Altra direzione',near:[45.52,11.915]}]}};
+              const mk=(id,name,lng)=>({stop:{stop_id:id,stop_name:name,lat:45.5,lng}});
+              const list=withoutSuspendedStops(route,[mk('1','A',11.901),mk('6531','CIMITERO Campodarsego R',11.905),mk('8090','X',11.906),mk('2','B',11.919)]);
+              const out=withTemporaryStops(route,list,[80,1490],pts,dists);
+              return {names:out.stops.map(s=>s.stop.stop_name),offsets:out.offsets.map(Math.round),plain:withoutSuspendedStops({},list).length};
+            }""")
+            assert stops['names'] == ['A', 'Fermata provvisoria', 'B'], stops
+            assert stops['offsets'][0] < stops['offsets'][1] < stops['offsets'][2], stops
+            assert stops['plain'] == 2, stops
             assert not errors, errors
             browser.close()
     finally:
