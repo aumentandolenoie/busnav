@@ -20,7 +20,7 @@
       "closed": [1224, 1236],
       "via": [
         {"street": "Via dello Stadio", "near": [45.5437, 11.5556]},
-        {"street": null, "near": [45.541420, 11.559228], "heading": 337, "check": false},
+        {"street": null, "near": [45.541452, 11.558812], "heading": 215, "check": false},
         {"street": "Via Ettore Gallo", "near": [45.54110, 11.55740]}
       ]
     },
@@ -32,7 +32,7 @@
       "closed": [1390, 1403],
       "via": [
         {"street": "Via dello Stadio", "near": [45.5437, 11.5556]},
-        {"street": null, "near": [45.541420, 11.559228], "heading": 337, "check": false},
+        {"street": null, "near": [45.541452, 11.558812], "heading": 215, "check": false},
         {"street": "Via Ettore Gallo", "near": [45.54110, 11.55740]}
       ]
     }

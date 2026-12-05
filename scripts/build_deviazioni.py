@@ -99,7 +99,7 @@ def snap_via(via, ways, prev_point, next_point):
     # no name of its own, so the nearest node of the named street is on another carriageway).
     if via.get('street') is None:
         return {'lat': via['near'][0], 'lon': via['near'][1], 'type': 'through', 'street': None,
-                'heading': round(travel), 'heading_tolerance': 30, 'radius': 6}
+                'heading': round(travel), 'heading_tolerance': 30, 'radius': 3}
     best = None
     for way in ways.get(norm(via['street']), []):
         line = way['points']
