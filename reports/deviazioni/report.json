@@ -1,170 +1,245 @@
 [
  {
-  "id": 683132,
-  "base": 132,
-  "name": "1026 | Aeroporto Marco Polo - Padova",
+  "id": 9001645,
+  "base": 645,
+  "name": "813 | Padova - Vicenza",
   "streets": [
-   "A4",
-   "E 70",
-   "Autostrada Serenissima",
-   "A13",
-   "Autostrada Bologna-Padova",
-   "A13",
-   "Uscita Padova zona industriale",
-   "Corso Stati Uniti",
-   "Corso Argentina",
-   "Viale dell'Industria",
-   "Via San Marco"
+   "Contra' San Pietro",
+   "Viale Margherita",
+   "Via dello Stadio",
+   "Via Leone Leoni",
+   "Via dello Stadio",
+   "Via Ettore Gallo"
   ],
   "order": [
    {
-    "street": "Corso Stati Uniti",
+    "street": "Via dello Stadio",
     "found": true
    },
    {
-    "street": "Corso Argentina",
-    "found": true
-   },
-   {
-    "street": "Viale dell'Industria",
+    "street": "Via Ettore Gallo",
     "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 711,
+  "closedClearanceM": 126,
   "instructions": [
-   "Guida verso ovest su A4/E 70/Autostrada Serenissima.",
-   "Prendi l'uscita A13 Padova Bologna per A13 verso Bologna/Padova zona industriale/ interporto.",
-   "Prendi l'uscita Padova Zona Industriale verso Padova zona industriale.",
-   "Mantieni la sinistra per prendere Corso Stati Uniti verso Padova Centro,Zona industriale.",
-   "Mantieni la destra per rimanere su Corso Stati Uniti.",
-   "Entra nella rotonda e prendi la 2a uscita per Corso Stati Uniti.",
-   "Esci dalla rotatoria verso Corso Stati Uniti.",
-   "Entra nella rotonda e prendi la 2a uscita per Corso Stati Uniti.",
-   "Esci dalla rotatoria verso Corso Stati Uniti.",
-   "Prendi l'uscita verso Corso Argentina.",
-   "Prendi l'uscita 16 verso Viale dell'Industria.",
-   "Mantieni la destra su Viale dell'Industria.",
-   "Svolta a sinistra per rimanere su Viale dell'Industria.",
-   "Entra nella rotonda e prendi la 1a uscita per Viale dell'Industria.",
-   "Esci dalla rotatoria verso Viale dell'Industria.",
-   "Entra nella rotonda e prendi la 2a uscita per Viale dell'Industria.",
-   "Esci dalla rotatoria verso Viale dell'Industria.",
-   "Mantieni la destra su Via San Marco.",
-   "Entra nella rotonda e prendi la 4a uscita per Via San Marco.",
-   "Esci dalla rotatoria verso Via San Marco.",
-   "Mantieni la sinistra per rimanere su Via San Marco.",
+   "Guida verso sud-est su Contra' San Pietro.",
+   "Svolta a destra su Viale Margherita.",
+   "Mantieni la sinistra su Via dello Stadio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via dello Stadio.",
+   "Esci dalla rotatoria verso Via dello Stadio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via dello Stadio.",
+   "Esci dalla rotatoria verso Via dello Stadio.",
+   "Svolta a destra su Via Leone Leoni.",
+   "Svolta a sinistra su Via dello Stadio.",
+   "Entra nella rotonda e prendi la 4a uscita per Via Ettore Gallo.",
+   "Esci dalla rotatoria verso Via Ettore Gallo.",
+   "Svolta a destra per rimanere su Via Ettore Gallo.",
    "Sei arrivato a destinazione."
   ],
-  "leaveAtM": 37593,
-  "rejoinAtM": 42358,
-  "baseLengthM": 45615,
-  "routedFrom": 12,
-  "routedTo": 319,
-  "detourLengthM": 51430,
+  "leaveAtM": 34120,
+  "rejoinAtM": 34649,
+  "baseLengthM": 36369,
+  "routedFrom": 14,
+  "routedTo": 176,
+  "detourLengthM": 37745,
   "roundaboutsBySign": [
    [
-    43462,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
-   ],
-   [
-    44457,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
-   ],
-   [
-    47178,
+    34576,
     "Alla rotonda, prendi la prima uscita",
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
    ],
    [
-    47323,
+    34788,
     "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
+   ],
+   [
+    35395,
+    "Alla rotonda, prendi la quarta uscita",
+    "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ]
   ],
-  "guidance": "partial 99.86%",
+  "guidance": "complete",
   "turns": [
    [
-    37509,
-    "Prendi l'uscita A13 Padova Bologna per A13 verso Bologna/Padova zona industriale/ interporto."
+    33942,
+    "Svolta a destra su Viale Margherita."
    ],
    [
-    41858,
-    "Prendi l'uscita Padova Zona Industriale verso Padova zona industriale."
+    34123,
+    "Mantieni la sinistra su Via dello Stadio."
    ],
    [
-    42574,
-    "Mantieni la sinistra per prendere Corso Stati Uniti verso Padova Centro,Zona industriale."
+    34576,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
    ],
    [
-    42725,
-    "Mantieni la destra per rimanere su Corso Stati Uniti."
+    34788,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
    ],
    [
-    43462,
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+    35075,
+    "Svolta a destra su Via Leone Leoni."
    ],
    [
-    44457,
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+    35333,
+    "Svolta a sinistra su Via dello Stadio."
    ],
    [
-    44747,
-    "Prendi l'uscita verso Corso Argentina."
+    35395,
+    "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
    ],
    [
-    46272,
-    "Prendi l'uscita 16 verso Viale dell'Industria."
+    35550,
+    "Svolta a destra per rimanere su Via Ettore Gallo."
    ],
    [
-    46505,
-    "Mantieni la destra su Viale dell'Industria."
+    36413,
+    "Mantieni la destra per imboccare Viale Dieci Giugno."
    ],
    [
-    46572,
-    "Svolta a sinistra per rimanere su Viale dell'Industria."
+    36603,
+    "Svolta a sinistra su Viale Eretenio."
    ],
    [
-    47178,
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+    36608,
+    "Mantieni la destra su Viale Venezia."
    ],
    [
-    47323,
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
-   ],
-   [
-    48130,
-    "Mantieni la destra su Via San Marco."
-   ],
-   [
-    48685,
+    36994,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    49338,
+    37083,
+    "Mantieni la destra su Viale Milano."
+   ],
+   [
+    37216,
+    "Mantieni la destra su Viale dell'Ippodromo."
+   ],
+   [
+    37352,
+    "Svolta a sinistra per rimanere su Viale dell'Ippodromo."
+   ],
+   [
+    37399,
     "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 9001480,
+  "base": 480,
+  "name": "434 | Padova - Monteberico",
+  "streets": [
+   "Via Arzignano",
+   "Viale Margherita",
+   "Via dello Stadio",
+   "Via Leone Leoni",
+   "Via dello Stadio",
+   "Via Ettore Gallo"
+  ],
+  "order": [
+   {
+    "street": "Via dello Stadio",
+    "found": true
+   },
+   {
+    "street": "Via Ettore Gallo",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 126,
+  "instructions": [
+   "Guida verso nord-ovest su Via Arzignano.",
+   "Svolta a sinistra su Viale Margherita.",
+   "Mantieni la sinistra su Via dello Stadio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via dello Stadio.",
+   "Esci dalla rotatoria verso Via dello Stadio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via dello Stadio.",
+   "Esci dalla rotatoria verso Via dello Stadio.",
+   "Svolta a destra su Via Leone Leoni.",
+   "Svolta a sinistra su Via dello Stadio.",
+   "Entra nella rotonda e prendi la 4a uscita per Via Ettore Gallo.",
+   "Esci dalla rotatoria verso Via Ettore Gallo.",
+   "Svolta a destra per rimanere su Via Ettore Gallo.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 37514,
+  "rejoinAtM": 38044,
+  "baseLengthM": 39669,
+  "routedFrom": 13,
+  "routedTo": 175,
+  "detourLengthM": 41042,
+  "roundaboutsBySign": [
+   [
+    37968,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
    ],
    [
-    49884,
-    "Alla rotonda, prendi la seconda uscita"
+    38179,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
    ],
    [
-    50301,
-    "Alla rotonda, prendi la seconda uscita"
+    38786,
+    "Alla rotonda, prendi la quarta uscita",
+    "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
+   ]
+  ],
+  "guidance": "partial 99.81%",
+  "turns": [
+   [
+    37340,
+    "Mantieni la sinistra su Via Arzignano."
    ],
    [
-    50695,
-    "Alla rotonda, prendi la prima uscita"
+    37380,
+    "Svolta a sinistra su Viale Margherita."
    ],
    [
-    50993,
-    "Alla rotonda, prendi la quarta uscita"
+    37515,
+    "Mantieni la sinistra su Via dello Stadio."
    ],
    [
-    51355,
-    "Alla rotonda, prendi la prima uscita"
+    37968,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
+   ],
+   [
+    38179,
+    "Alla rotonda, prendi l'uscita per Via dello Stadio"
+   ],
+   [
+    38466,
+    "Svolta a destra su Via Leone Leoni."
+   ],
+   [
+    38724,
+    "Svolta a sinistra su Via dello Stadio."
+   ],
+   [
+    38786,
+    "Alla rotonda, prendi l'uscita per Via Ettore Gallo"
+   ],
+   [
+    38942,
+    "Svolta a destra per rimanere su Via Ettore Gallo."
+   ],
+   [
+    39806,
+    "Svolta a sinistra per rimanere su Viale Risorgimento Nazionale."
+   ],
+   [
+    40547,
+    "Mantieni la destra su Viale Dieci Giugno."
+   ],
+   [
+    40991,
+    "Svolta a sinistra."
    ]
   ]
  }
