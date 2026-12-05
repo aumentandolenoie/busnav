@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T11:00:00+01:00",
+  "communications": [
+    {
+      "number": 688,
+      "date": "2026-12-04",
+      "from": "2026-12-09",
+      "title": "Modifica turni invernali extraurbani di Padova 2026/2027",
+      "where": "Portale Movimento e Bacheca Autisti",
+      "modified": {
+        "weekday": ["P004", "P355", "P356", "P358", "P362", "P516", "P520", "P650", "P690", "P691"],
+        "saturday": ["P149", "P220", "P222", "P355", "P356", "P358", "P361", "P621", "P690", "P691"]
+      },
+      "new": {
+        "weekday": ["P346", "P347", "P348", "P575"],
+        "saturday": ["P346", "P348", "P575"]
+      },
+      "suppressed": {
+        "weekday": ["P593", "P682", "P683", "P684"],
+        "saturday": ["P593", "P682", "P683", "P684"]
+      },
+      "trips": [
+        {"days": ["weekday"], "shifts": ["P348"], "text": "Vò - Padova delle 13.50 posticipata alle 14.00"},
+        {"days": ["weekday"], "shifts": ["P358"], "text": "Padova - Zeminiana delle 15.00 posticipata alle 15.05"},
+        {"days": ["weekday"], "shifts": ["P358"], "text": "Zeminiana - Padova delle 16.00 posticipata alle 16.05"},
+        {"days": ["weekday"], "shifts": ["P362"], "text": "Bassano - Cittadella delle 13.50 arriva a Cittadella Consorzio"},
+        {"days": ["weekday"], "shifts": ["P516", "P520"], "text": "Cittadella - Padova delle 13.17 (cambio in linea) transita per via Marostegana"},
+        {"days": ["weekday"], "shifts": ["P650"], "text": "Padova - Cittadella delle 15.30 transita per Piazzola Istituti"},
+        {"days": ["weekday"], "shifts": ["P650"], "text": "Cittadella - Padova delle 17.05 transita per via Marostegana"},
+        {"days": ["weekday"], "shifts": ["P691"], "text": "Abano Ist. - Vò delle 08.05 transita per Fossona e Carbonara"},
+        {"days": ["weekday"], "shifts": ["P691"], "text": "Vò - Abano Ist. delle 12.40 anticipata alle 12.35, transita per Carbonara e Fossona"},
+        {"days": ["saturday"], "shifts": ["P149"], "text": "Padova - Anguillara delle 13.20 anticipata alle 13.00"},
+        {"days": ["saturday"], "shifts": ["P220", "P222"], "text": "Padova - Bassano delle 12.25 cambia in linea"},
+        {"days": ["saturday"], "shifts": ["P348"], "text": "Vò - Padova delle 13.50 posticipata alle 14.00"},
+        {"days": ["saturday"], "shifts": ["P361"], "text": "Cittadella - Padova delle 07.40 anticipata alle 07.35, percorso della linea E021"},
+        {"days": ["saturday"], "shifts": ["P621"], "text": "Padova - Zeminiana delle 15.00 posticipata alle 15.05"},
+        {"days": ["saturday"], "shifts": ["P621"], "text": "Zeminiana - Padova delle 16.00 posticipata alle 16.05"}
+      ]
+    }
+  ]
+}

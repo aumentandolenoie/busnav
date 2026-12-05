@@ -141,5 +141,18 @@
   const [best,second]=scored;
   return best.share>=.9&&(!second||best.share-second.share>=.1)?best.id:null;
  }
- return {similar,places,dayFor,code,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
+ /** Notices of turni-variazioni.json (company communications) for a shift on a day type and an
+     ISO date, from the date they apply: [{kind:'suppressed'|'new'|'modified', number, date, from,
+     title, where, trips:[text]}], newest communication first. */
+ function variations(data,day,query,dateISO){
+  const key=code(query),out=[];
+  for(const c of data?.communications||[]){
+   if(!c?.from||!dateISO||String(dateISO)<c.from)continue;
+   const kind=['suppressed','new','modified'].find(k=>(c[k]?.[day]||[]).includes(key));
+   const trips=(c.trips||[]).filter(t=>(t.days||[]).includes(day)&&(t.shifts||[]).includes(key)).map(t=>t.text);
+   if(kind||trips.length)out.push({kind:kind||'modified',number:c.number,date:c.date||'',from:c.from,title:c.title||'',where:c.where||'',trips});
+  }
+  return out.sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.number-a.number);
+ }
+ return {variations,similar,places,dayFor,code,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
 });

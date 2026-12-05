@@ -246,3 +246,7 @@ body.ui-tabs .ui-tabbar button:active,body.ui-tabs .ui-tabbar button:focus-visib
 /* iPhone app, "Linee": the native map lies over the top of the page, which keeps its size;
    the page leaves that space free (42% of the safe area, like the map). */
 body.ui-tabs.native-preview.ui-map .sidebar-scroll{padding-top:calc((100vh - env(safe-area-inset-bottom,0px)) * .42 + 12px)}
+/* Shift changed by a company communication (turni-variazioni.json). */
+#view-turno .shift-notice{display:grid;gap:4px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,149,0,.12);border:1px solid rgba(255,149,0,.4);font-size:13px;line-height:1.35}
+#view-turno .shift-summary .shift-notice strong,#view-turno .shift-summary .shift-notice span,#view-turno .shift-notice li{color:var(--ui-text)}
+#view-turno .shift-notice strong{font-size:13px;font-weight:700}#view-turno .shift-notice ul{margin:2px 0 0;padding-left:18px}

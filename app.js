@@ -192,6 +192,10 @@ let academy=[], selectedOfficial=null, feed=null, current=null, watcher=null, si
 let nextStopIdx=0,lastFix=null,lastSpokenStop=-1,lastSpokenTurn=-1,lastProgress=0,lastAlong=0, turns=[];
 // Shift mode state (see "Il mio turno" at the end of this file).
 const TURNI_URL='turni.json';
+// Company communications that change the shifts (modified, new, suppressed from a date).
+// Bundled and also read online, so a new communication needs no app update.
+const VARIAZIONI_URL='turni-variazioni.json',VARIAZIONI_REMOTE='https://raw.githubusercontent.com/aumentandolenoie/busnav/main/turni-variazioni.json';
+let variazioniData=null;
 let turniData=null,turniPromise=null,shiftShown=null,shiftRun=null,shiftSheetState=null,shiftTimer=null,shiftAlong=0,shiftArrivedFor=null;
 const shiftChoices=(()=>{try{return JSON.parse(localStorage.getItem('lineapilot-shift-choices')||'{}')||{}}catch{return {}}})();
 let roadGuidanceLoadId=0,roadGuidanceReady=Promise.resolve();
@@ -2040,6 +2044,23 @@ function loadJSONLocal(url){
   x.onerror=()=>reject(Error('rete'));x.send();
  }));
 }
+function newerVariazioni(a,b){return !a?b:!b?a:String(b.updatedAt||'')>String(a.updatedAt||'')?b:a}
+async function loadVariazioni(){
+ let cached=null;try{cached=JSON.parse(localStorage.getItem('lineapilot-turni-variazioni')||'null')}catch{}
+ try{variazioniData=newerVariazioni(await loadJSONLocal(VARIAZIONI_URL),cached)}catch(e){variazioniData=cached}
+ try{
+  const response=await fetch(VARIAZIONI_REMOTE+'?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const remote=await response.json();
+  if(Array.isArray(remote?.communications)&&newerVariazioni(variazioniData,remote)===remote&&remote.updatedAt!==variazioniData?.updatedAt){
+   variazioniData=remote;try{localStorage.setItem('lineapilot-turni-variazioni',JSON.stringify(remote))}catch{}
+  }
+ }catch(e){console.info('Variazioni turni online non raggiungibili',e.message)}
+ if(shiftShown)renderShift();
+}
+const variazioniReady=loadVariazioni();
+function shiftNotices(day,query,dateISO){return Turni.variations?.(variazioniData,day,query,dateISO)||[]}
+function italianDate(iso){const d=isoDate(iso);return d.getDate()+' '+['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][d.getMonth()]}
 function loadTurni(){
  if(turniData)return Promise.resolve(turniData);
  if(!turniPromise)turniPromise=loadJSONLocal(TURNI_URL).then(d=>{if(!d?.days)throw Error('formato non valido');turniData=d;return d})
@@ -2166,6 +2187,14 @@ function renderShift(){
  const ev=w=>shift.events?.find(e=>e.what.startsWith(w))?.time;
  if(ev('Pre turno'))card.append(shiftEl('span','','Presa servizio '+ev('Pre turno')+(ev('Post turno')?' · fine '+ev('Post turno'):'')+(shift.depot?' · deposito '+shiftTitle(shift.depot):'')));
  card.append(shiftEl('small','',day.label+(day.validFrom?' · turni validi dal '+day.validFrom:'')));
+ // Changed by a company communication from this date: the app still has the previous version.
+ for(const n of shiftNotices(shift.day,shift.code,shift.date)){
+  const box=shiftEl('div','shift-notice');
+  box.append(shiftEl('strong','',(n.kind==='suppressed'?'Turno soppresso':n.kind==='new'?'Turno nuovo':'Turno modificato')+' dal '+italianDate(n.from)+' · comunicazione n. '+n.number));
+  box.append(shiftEl('span','',n.kind==='suppressed'?'Non è più in servizio da questa data.':'Nell’app c’è ancora la versione precedente: controlla orari e corse su '+(n.where||'Portale Movimento')+'.'));
+  if(n.trips.length){const ul=shiftEl('ul','');n.trips.forEach(t=>ul.append(shiftEl('li','',t)));box.append(ul)}
+  card.append(box);
+ }
  const date=shiftDateOf(shift),states=shift.legs.map(l=>Turni.legState(l,shiftChoices,date));
  const chips=shiftEl('div','shift-chips');
  const count=k=>states.filter(s=>s===k).length;
@@ -2292,9 +2321,15 @@ async function searchShift(){
  const query=$('shiftSearch').value;
  if(!query.trim()){shiftShown=null;renderShift();$('shiftHint').textContent='Scrivi il numero del turno, es. P085.';return}
  const data=await loadTurni();if(!data)return;
- const date=$('shiftDay').value,day=Turni.dayFor(isoDate(date)),shift=Turni.find(data,day,query);
+ await variazioniReady;
+ const date=$('shiftDay').value,day=Turni.dayFor(isoDate(date)),notice=shiftNotices(day,query,date)[0];
+ // A shift suppressed by a communication is not offered from its date on.
+ const shift=notice?.kind==='suppressed'?null:Turni.find(data,day,query);
  shiftShown=shift?{...shift,date,legs:shift.legs.map(l=>({...l}))}:null;
- if(!shift){const near=Turni.suggest(data,day,query);$('shiftHint').textContent='Turno '+Turni.code(query)+' non trovato nei turni '+data.days[day]?.label.toLowerCase()+(near.length?'. Forse: '+near.join(', '):'')+'.'}
+ const com=n=>' dal '+italianDate(n.from)+' (comunicazione n. '+n.number+')';
+ if(notice?.kind==='suppressed')$('shiftHint').textContent='Il turno '+Turni.code(query)+' è soppresso'+com(notice)+'.';
+ else if(!shift&&notice?.kind==='new')$('shiftHint').textContent='Il turno '+Turni.code(query)+' è nuovo'+com(notice)+' e non è ancora nell’app: consultalo su '+(notice.where||'Portale Movimento')+'.'+(notice.trips.length?' Variazioni indicate: '+notice.trips.join('; ')+'.':'');
+ else if(!shift){const near=Turni.suggest(data,day,query);$('shiftHint').textContent='Turno '+Turni.code(query)+' non trovato nei turni '+data.days[day]?.label.toLowerCase()+(near.length?'. Forse: '+near.join(', '):'')+'.'}
  else $('shiftHint').textContent='';
  renderShift();
 }

@@ -143,3 +143,21 @@ test('detour GPX sent by the driver: offered in the menu of the trips on its off
   assert.ok(on(545).every(l => l.alternatives?.includes(d508) && !(l.options || []).includes(d508)));
   assert.ok(!legs.some(l => l.route === d19 || l.route === d508));
 });
+
+test('communication n. 688: from 9 December shifts are flagged modified, new or suppressed',()=>{
+ const data=JSON.parse(require('fs').readFileSync('turni-variazioni.json'));
+ assert.deepEqual(Turni.variations(data,'weekday','P593','2026-12-08'),[],'not before it applies');
+ const gone=Turni.variations(data,'weekday','593','2026-12-09');
+ assert.equal(gone[0].kind,'suppressed');assert.equal(gone[0].number,688);
+ const p358=Turni.variations(data,'weekday','P358','2026-12-10')[0];
+ assert.equal(p358.kind,'modified');assert.equal(p358.trips.length,2);
+ assert.match(p358.trips[0],/Zeminiana.*15\.05/);
+ const sat=Turni.variations(data,'saturday','P358','2026-12-12')[0];
+ assert.equal(sat.kind,'modified');assert.equal(sat.trips.length,0,'the Zeminiana trips change in P621 on Saturday');
+ const p348=Turni.variations(data,'saturday','P348','2026-12-12')[0];
+ assert.equal(p348.kind,'new');assert.match(p348.trips[0],/14\.00/);
+ assert.equal(Turni.variations(data,'saturday','P347','2026-12-12').length,0,'P347 is new on weekdays only');
+ assert.equal(Turni.variations(data,'holiday','P004','2026-12-13').length,0);
+ assert.equal(Turni.variations(data,'weekday','P085','2026-12-10').length,0);
+ assert.deepEqual(Turni.variations(null,'weekday','P593','2026-12-10'),[]);
+});
