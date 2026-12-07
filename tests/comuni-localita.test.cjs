@@ -27,3 +27,12 @@ test('groups, labels and the places a line passes through',()=>{
  assert.equal(Comuni.towns(data,stops)[2],'Tencarola · Selvazzano Dentro');
  assert.equal(Comuni.towns(data,stops)[0],'Padova');
 });
+test('a stop named after a frazione of its comune goes there',()=>{
+ assert.deepEqual(Comuni.placeOf(data,45.371,11.80,'M. Grappa 8 Tencarola'),{town:'Tencarola',comune:'Selvazzano Dentro'});
+ assert.deepEqual(Comuni.placeOf(data,45.371,11.80,'Padova 94'),{town:'Selvazzano Dentro',comune:'Selvazzano Dentro'},'a street named after another town is not a hint');
+});
+test('a city is not split by stop names; a lone stop between two of the same place joins them',()=>{
+ assert.deepEqual(Comuni.placeOf(data,45.41,11.87,'ARCELLA Chiesa'),{town:'Padova',comune:'Padova'});
+ const stops=[[45.3725,11.826],[45.371,11.80],[45.3723,11.827]].map(([lat,lng],i)=>({name:'S'+i,lat,lng}));
+ assert.deepEqual(Comuni.groups(data,stops).map(g=>[g.town,g.stops.map(s=>s.index)]),[['Tencarola',[0,1,2]]]);
+});

@@ -30,13 +30,19 @@
  // Localities (OSM place nodes, comuni.json "l"): a stop belongs to a frazione when it is
  // close to that frazione's centre and closer to it than to the comune's own centre.
  // A city keeps its quarters together ("Padova"), so only villages and hamlets count there.
- const REACH={village:1200,hamlet:700,suburb:1000,quarter:800,neighbourhood:500};
+ const REACH={village:1200,hamlet:500,suburb:1000,quarter:800,neighbourhood:500};
  const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  function metres(lat1,lng1,lat2,lng2){const k=Math.cos(lat1*Math.PI/180);return Math.hypot((lat2-lat1)*110540,(lng2-lng1)*111320*k)}
- function placeOf(data,lat,lng){
+ function placeOf(data,lat,lng,name){
   const c=comuneAt(data,lat,lng);if(!c)return null;
   const list=Array.isArray(c.l)?c.l:[],own=fold(c.n);
-  const city=list.some(p=>p.k==='city');
+  // The stop's own name wins when it names a locality of this comune ("M. Grappa 8 Tencarola").
+  const words=' '+fold(name)+' ',city=list.some(p=>p.k==='city');
+  if(words.trim()){
+   const named=list.filter(p=>p.k in REACH&&(!city||p.k==='village'||p.k==='hamlet')&&fold(p.n).length>3&&words.includes(' '+fold(p.n)+' ')&&metres(lat,lng,p.p[0],p.p[1])<=3000)
+    .sort((a,b)=>fold(b.n).length-fold(a.n).length)[0];
+   if(named)return {town:named.n,comune:c.n};
+  }
   const main=list.filter(p=>fold(p.n)===own||own.startsWith(fold(p.n)+' ')&&(p.k==='town'||p.k==='city'));
   const toMain=main.length?Math.min(...main.map(p=>metres(lat,lng,p.p[0],p.p[1]))):Infinity;
   let best=null,bd=Infinity;
@@ -52,7 +58,7 @@
   *  stops: [{name,lat,lng,...}] → [{town,stops:[{...,index}]}]. A stop with no known
   *  town joins the group before it (or after it, at the start of the route). */
  function groups(data,stops){
-  const places=stops.map(s=>placeOf(data,s.lat,s.lng));
+  const places=stops.map(s=>placeOf(data,s.lat,s.lng,s.name));
   for(let i=1;i<places.length;i++)if(!places[i])places[i]=places[i-1];
   for(let i=places.length-2;i>=0;i--)if(!places[i])places[i]=places[i+1];
   const out=[];
@@ -62,6 +68,11 @@
    if(last&&last.town===town&&last.comune===comune)last.stops.push({...s,index});
    else out.push({town,comune,stops:[{...s,index}]});
   });
+  // A single stop between two stops of the same place belongs to it (borders are fuzzy).
+  for(let i=1;i<out.length-1;i++){
+   const a=out[i-1],b=out[i],c=out[i+1];
+   if(b.stops.length===1&&a.town===c.town&&a.comune===c.comune){a.stops.push(...b.stops,...c.stops);out.splice(i,2);i--}
+  }
   return out;
  }
  /** "Tencarola · Selvazzano Dentro", or just "Padova" when the stop is in the comune's centre. */
