@@ -30,7 +30,9 @@ jobs:
         if: steps.osm.outputs.cache-hit != 'true'
         run: |
           mkdir -p build/osm
-          curl -fL --retry 3 --retry-delay 20 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
+          # All the comuni of the GPX are in the North-East: the regional extract is enough.
+          curl -fL --retry 3 --speed-limit 1500000 --speed-time 120 https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf -o build/osm/italy.osm.pbf \
+           || curl -fL --retry 3 https://download.openstreetmap.fr/extracts/europe/italy/nord_est-latest.osm.pbf -o build/osm/italy.osm.pbf
       - name: Boundaries of the comuni
         run: |
           osmium tags-filter build/osm/italy.osm.pbf r/boundary=administrative -o build/boundaries.osm.pbf --overwrite

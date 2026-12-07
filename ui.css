@@ -250,3 +250,6 @@ body.ui-tabs.native-preview.ui-map .sidebar-scroll{padding-top:calc((100vh - env
 #view-turno .shift-notice{display:grid;gap:4px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,149,0,.12);border:1px solid rgba(255,149,0,.4);font-size:13px;line-height:1.35}
 #view-turno .shift-summary .shift-notice strong,#view-turno .shift-summary .shift-notice span,#view-turno .shift-notice li{color:var(--ui-text)}
 #view-turno .shift-notice strong{font-size:13px;font-weight:700}#view-turno .shift-notice ul{margin:2px 0 0;padding-left:18px}
+/* Linee: stops grouped by place (frazione or comune). */
+#view-linee .stop-places{margin:2px 0 10px;font-size:13px;line-height:1.45;color:var(--ui-text)}#view-linee .stop-places span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ui-muted,#64748b)}
+#view-linee .stop-town{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:8px;padding:10px 2px 6px;background:var(--ui-card);border-bottom:1px solid rgba(100,116,139,.18)}#view-linee .stop-town strong{font-size:14px;font-weight:800;color:var(--ui-text)}#view-linee .stop-town small{font-size:11px;color:var(--ui-muted,#64748b)}

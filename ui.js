@@ -21,10 +21,15 @@ const DAYS=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','
 const UI={view:'oggi',back:'oggi',comuni:null,views:{}};
 
 // ---- Comuni (towns) of the stops ---------------------------------------------
-fetch('comuni.json').then(r=>r.ok?r.json():null).then(d=>{UI.comuni=d;renderStopsSheet()}).catch(()=>{});
+fetch('comuni.json').then(r=>r.ok?r.json():null).then(d=>{UI.comuni=d;renderStopsSheet();if(typeof renderStops==='function')renderStops()}).catch(()=>{});
 function stopPoints(route=current){
  return (route?.stops||[]).map((s,i)=>({name:s.stop?.stop_name||'',lat:s.stop?.lat,lng:s.stop?.lng,at:route.offsets?.[i]}));
 }
+/** Stops of a route grouped by place (frazione or comune), or null without the town data. */
+UI.stopGroups=function(route=current){
+ const pts=stopPoints(route);
+ return UI.comuni&&globalThis.Comuni&&pts.length?Comuni.groups(UI.comuni,pts):null;
+};
 UI.stopTowns=function(route=current){
  const pts=stopPoints(route);
  return UI.comuni&&globalThis.Comuni&&pts.length?Comuni.towns(UI.comuni,pts):null;
@@ -366,7 +371,8 @@ function renderStopsSheet(force){
   const passed=g.stops.every(s=>s.index<next);
   const box=el('div','ui-stops-group'+(passed?' passed':''));
   const head=el('div','ui-stops-town');
-  head.append(el('strong','',g.town||'Fermate'),el('small','',passed?g.stops.length+(g.stops.length===1?' fermata passata':' fermate passate'):g.stops.length+(g.stops.length===1?' fermata':' fermate')));
+  const count=passed?g.stops.length+(g.stops.length===1?' fermata passata':' fermate passate'):g.stops.length+(g.stops.length===1?' fermata':' fermate');
+  head.append(el('strong','',g.town||'Fermate'),el('small','',(g.comune&&g.comune!==g.town?'Comune di '+g.comune+' · ':'')+count));
   box.append(head);
   if(passed){
    const more=button('Mostra','ui-stops-more',()=>{box.classList.remove('passed');more.remove()});
