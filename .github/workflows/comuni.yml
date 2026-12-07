@@ -35,7 +35,9 @@ jobs:
         run: |
           osmium tags-filter build/osm/italy.osm.pbf r/boundary=administrative -o build/boundaries.osm.pbf --overwrite
           osmium export build/boundaries.osm.pbf -f geojson -o build/boundaries.geojson --overwrite
-          python3 scripts/build_comuni.py build/boundaries.geojson
+          osmium tags-filter build/osm/italy.osm.pbf n/place=city,town,village,hamlet,suburb,quarter,neighbourhood -o build/places.osm.pbf --overwrite
+          osmium export build/places.osm.pbf -f geojson -o build/places.geojson --overwrite
+          python3 scripts/build_comuni.py build/boundaries.geojson build/places.geojson
       - name: Publish comuni.json
         run: |
           git config user.name 'github-actions[bot]'
