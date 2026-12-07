@@ -1352,8 +1352,10 @@ function renderStops(){globalThis.LineaUI?.stopsChanged?.();if(!current)return;i
  const names=globalThis.Comuni?Comuni.places(groups):[];
  if(names.length>1){const p=document.createElement('p');p.className='stop-places';p.innerHTML='<span>Passa per</span> '+names.map(escapeHTML).join(' · ');frag.append(p)}
  for(const g of groups){
-  if(g.town){const h=document.createElement('div');h.className='stop-town';h.innerHTML=`<strong>${escapeHTML(g.town)}</strong><small>${g.comune&&g.comune!==g.town?'Comune di '+escapeHTML(g.comune)+' · ':''}${g.stops.length} ${g.stops.length===1?'fermata':'fermate'}</small>`;frag.append(h)}
-  for(const {index:i} of g.stops){const s=current.stops[i];const el=document.createElement('div');el.className='stop-row '+(i<nextStopIdx?'done':i===nextStopIdx?'current':'');el.innerHTML=`<div class="stop-num">${i+1}</div><div><strong>${escapeHTML(s.stop.stop_name)}</strong><small>${escapeHTML(s.arrival||'')} · ${escapeHTML(s.stop.stop_id)}</small></div>`;frag.append(el)}
+  const box=document.createElement('div');box.className='stop-group';
+  if(g.town){const h=document.createElement('div');h.className='stop-town';h.innerHTML=`<strong>${escapeHTML(g.town)}</strong><small>${g.comune&&g.comune!==g.town?'Comune di '+escapeHTML(g.comune)+' · ':''}${g.stops.length} ${g.stops.length===1?'fermata':'fermate'}</small>`;box.append(h)}
+  for(const {index:i} of g.stops){const s=current.stops[i];const el=document.createElement('div');el.className='stop-row '+(i<nextStopIdx?'done':i===nextStopIdx?'current':'');el.innerHTML=`<div class="stop-num">${i+1}</div><div><strong>${escapeHTML(s.stop.stop_name)}</strong><small>${escapeHTML(s.arrival||'')} · ${escapeHTML(s.stop.stop_id)}</small></div>`;box.append(el)}
+  frag.append(box);
  }
  $('stopList').replaceChildren(frag);
  // Keep the current stop easy to find without changing the map camera.
