@@ -2,14 +2,14 @@
  "summary": {
   "gtfsStopsOnGpx": 3576,
   "withOsmNameMatch": 678,
-  "stopRouteComparisons": 7348,
+  "stopRouteComparisons": 7363,
   "medianAbsShiftM": 14.0,
-  "p90AbsShiftM": 59.3,
+  "p90AbsShiftM": 59.2,
   "within10m%": 41.9,
   "within20m%": 63.8,
   "within30m%": 76.4,
   "within50m%": 87.8,
-  "over50m": 897,
+  "over50m": 899,
   "reliableFixes": 120
  },
  "source": "OpenStreetMap contributors (ODbL), bus stops; Busitalia GTFS",
@@ -6837,7 +6837,7 @@
     11.8827877044678
    ],
    "shiftM": 30,
-   "routes": 16,
+   "routes": 17,
    "osm": "n1005290214",
    "osmName": "Palù R",
    "byRef": false
@@ -7047,7 +7047,7 @@
     11.8632593154907
    ],
    "shiftM": -78,
-   "routes": 17,
+   "routes": 18,
    "osm": "n1005290183",
    "osmName": "Cartura",
    "byRef": false
