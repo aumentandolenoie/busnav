@@ -162,8 +162,10 @@ import MapKit
         let next = list.tableView(list.tableView,cellForRowAt:IndexPath(row:0,section:1))
         let other = list.tableView(list.tableView,cellForRowAt:IndexPath(row:0,section:2))
         XCTAssertNotNil(next.backgroundConfiguration?.backgroundColor)
-        XCTAssertNotNil(other.backgroundConfiguration)
-        XCTAssertNil(other.backgroundConfiguration?.backgroundColor,"default white row, not transparent")
+        let white = UIBackgroundConfiguration.listGroupedCell().backgroundColor
+        XCTAssertNotNil(white)
+        XCTAssertEqual(other.backgroundConfiguration?.backgroundColor,white,"normal white row, not transparent")
+        XCTAssertNotEqual(next.backgroundConfiguration?.backgroundColor,white)
     }
     func testStopsButtonFitsBesideTheDetourSwitch() throws {
         let payload: [String: Any] = [
