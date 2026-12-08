@@ -21,7 +21,8 @@ const DAYS=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','
 const UI={view:'oggi',back:'oggi',comuni:null,views:{}};
 
 // ---- Comuni (towns) of the stops ---------------------------------------------
-fetch('comuni.json').then(r=>r.ok?r.json():null).then(d=>{UI.comuni=d;renderStopsSheet();if(typeof renderStops==='function')renderStops()}).catch(()=>{});
+// Inside the iPhone/Android app fetch() cannot read bundled files: loadJSONLocal falls back to XHR.
+(typeof loadJSONLocal==='function'?loadJSONLocal('comuni.json'):fetch('comuni.json').then(r=>r.ok?r.json():null)).then(d=>{UI.comuni=d;renderStopsSheet();if(typeof renderStops==='function')renderStops()}).catch(()=>{});
 function stopPoints(route=current){
  return (route?.stops||[]).map((s,i)=>({name:s.stop?.stop_name||'',lat:s.stop?.lat,lng:s.stop?.lng,at:route.offsets?.[i]}));
 }
@@ -358,6 +359,8 @@ function buildStopsSheet(){
 let stopMarker=null;
 function openStopsSheet(){renderStopsSheet(true);$('uiStopsSheet').hidden=false;$('driveStops')?.setAttribute('aria-expanded','true')}
 function closeStopsSheet(){const s=$('uiStopsSheet');if(s)s.hidden=true;$('driveStops')?.setAttribute('aria-expanded','false')}
+// The stops sheet belongs to the drive screen: it closes when the navigation ends.
+new MutationObserver(()=>{if(!document.body.classList.contains('navigating'))closeStopsSheet()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 function renderStopsSheet(force){
  const pts=stopPoints();
  const b=$('driveStops');if(b)b.hidden=pts.length<2;

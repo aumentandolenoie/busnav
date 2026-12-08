@@ -31,7 +31,7 @@ body.ui-tabs.native-preview .sidebar-scroll{padding-top:10px}
  body.ui-tabs .sidebar{overflow:auto}
  body.ui-tabs .ui-tabbar{right:auto;width:410px}
 }
-body.ui-tabs.navigating .ui-tabbar,body.ui-tabs.navigating .ui-stops-sheet:not(.in-drive){display:none}
+body.ui-tabs.navigating .ui-tabbar,body.ui-tabs:not(.navigating) .ui-stops-sheet{display:none}
 
 /* Tab bar */
 .ui-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:repeat(4,1fr);

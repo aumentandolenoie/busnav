@@ -27,6 +27,9 @@ def run(engine):
             page.route('**/*', route)
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
+            # As inside the iPhone/Android app, fetch() cannot read the bundled comuni.json:
+            # the town data must still load (XHR fallback), or the stops are not grouped.
+            page.add_init_script("const f=window.fetch;window.fetch=(u,...a)=>String(u).includes('comuni.json')?Promise.reject(new TypeError('Load failed')):f(u,...a)")
             page.goto(base + '/index.html')
             page.wait_for_function('academy.length>0&&window.RouteArrows', timeout=30000)
             got = page.evaluate("""()=>{
@@ -41,6 +44,7 @@ def run(engine):
             assert got['start'] >= 3, got
             assert got['middle'] == 0 and not got['midLayer'], got
             assert got['back'], got
+            page.wait_for_function('!!window.LineaUI?.comuni?.comuni?.length', timeout=20000)
             assert not errors, errors
             browser.close()
             print(engine, 'ok', got)

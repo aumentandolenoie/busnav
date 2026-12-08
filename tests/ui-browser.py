@@ -129,8 +129,10 @@ def run(engine):
             page.click('.ui-tab[data-view=linee]')
             page.evaluate(STOPS)
             assert page.evaluate("JSON.stringify(LineaUI.stopTowns())") == '["Padova","Padova","Monselice","Este","Montagnana"]'
+            page.evaluate("document.body.classList.add('navigating')")
             page.evaluate("document.getElementById('driveStops').click()")
             page.wait_for_selector('#uiStopsSheet:not([hidden])')
+            assert page.is_visible('#uiStopsSheet'), 'the stops sheet opens during the navigation'
             towns = page.locator('.ui-stops-town strong').all_inner_texts()
             assert towns == ['Padova', 'Monselice', 'Este', 'Montagnana'], towns
             assert '2 fermate passate' in page.inner_text('.ui-stops-group.passed')
@@ -142,6 +144,11 @@ def run(engine):
             page.screenshot(path=str(out / f'{engine}-fermate.png'))
             page.click('.ui-stop:has-text("Este Motta")')
             assert page.is_hidden('#uiStopsSheet') and not page.is_checked('#followToggle')
+            page.evaluate("document.getElementById('driveStops').click()")
+            assert page.is_visible('#uiStopsSheet')
+            page.evaluate("document.body.classList.remove('navigating')")
+            page.wait_for_timeout(100)
+            assert page.is_hidden('#uiStopsSheet'), 'closed when the navigation ends, not shown on the next screen'
             assert not errors, errors
             browser.close()
     finally:
