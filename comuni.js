@@ -89,5 +89,19 @@
   const mid=unique[Math.floor((unique.length-1)/2)];
   return [unique[0],mid,unique[unique.length-1]].join(' → ');
  }
- return {inside,townOf,placeOf,groups,towns,label,places,routeText};
+ /** Every comune of the route in order; a comune with frazioni lists its localities in brackets,
+     in route order, its own name included when it has stops there too:
+     "Padova → Selvazzano Dentro (Brentelle di Sotto, Tencarola) → Abano Terme →
+      Montegrotto Terme (Montegrotto Terme, Turri)". */
+ function summary(list){
+  const parts=[];
+  for(const g of list||[]){
+   if(!g.town)continue;
+   const comune=g.comune||g.town,last=parts[parts.length-1];
+   if(last&&last.comune===comune){if(!last.towns.includes(g.town))last.towns.push(g.town)}
+   else parts.push({comune,towns:[g.town]});
+  }
+  return parts.map(p=>p.towns.length===1&&p.towns[0]===p.comune?p.comune:p.comune+' ('+p.towns.join(', ')+')').join(' → ');
+ }
+ return {inside,townOf,placeOf,groups,towns,label,places,routeText,summary};
 });

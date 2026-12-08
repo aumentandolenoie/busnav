@@ -1349,8 +1349,8 @@ function renderStops(){globalThis.LineaUI?.stopsChanged?.();if(!current)return;i
  // Grouped by place (frazione or comune, from the stop position): "do you go through Abano?"
  // is answered by the list of places on top and by the group headings.
  const groups=globalThis.LineaUI?.stopGroups?.(current)||[{town:'',comune:'',stops:current.stops.map((s,index)=>({index}))}];
- const names=globalThis.Comuni?Comuni.places(groups):[];
- if(names.length>1){const p=document.createElement('p');p.className='stop-places';p.innerHTML='<span>Passa per</span> '+names.map(escapeHTML).join(' · ');frag.append(p)}
+ const route=globalThis.Comuni&&groups.length>1?Comuni.summary(groups):'';
+ if(route){const p=document.createElement('p');p.className='stop-places';p.innerHTML='<span>Passa per</span> '+escapeHTML(route);frag.append(p)}
  for(const g of groups){
   const box=document.createElement('div');box.className='stop-group';
   if(g.town){const h=document.createElement('div');h.className='stop-town';h.innerHTML=`<strong>${escapeHTML(g.town)}</strong><small>${g.comune&&g.comune!==g.town?'Comune di '+escapeHTML(g.comune)+' · ':''}${g.stops.length} ${g.stops.length===1?'fermata':'fermate'}</small>`;box.append(h)}
@@ -1791,6 +1791,7 @@ async function startGPS(simulated=false){
    offsets:current.offsets,
    stops:current.stops.map(s=>s.stop?.stop_name||''),
    stopTowns:globalThis.LineaUI?.stopTowns(current)||null,
+   stopsSummary:globalThis.LineaUI?.stopsSummary?.(current)||'',
    arrows:routeArrows(),
    turns:turns.filter(t=>t.verifiedRoad).map(t=>({at:t.at,side:t.side,kind:t.kind||'turn',text:t.verifiedRoad?t.text:null,verifiedRoad:!!t.verifiedRoad})),
    tickets:nativeTicketPayload(),

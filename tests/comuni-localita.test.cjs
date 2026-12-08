@@ -36,3 +36,10 @@ test('a city is not split by stop names; a lone stop between two of the same pla
  const stops=[[45.3725,11.826],[45.371,11.80],[45.3723,11.827]].map(([lat,lng],i)=>({name:'S'+i,lat,lng}));
  assert.deepEqual(Comuni.groups(data,stops).map(g=>[g.town,g.stops.map(s=>s.index)]),[['Tencarola',[0,1,2]]]);
 });
+test('route summary: comuni in order, frazioni in brackets with the comune itself when it has stops',()=>{
+ const g=[{town:'Padova',comune:'Padova'},{town:'Brentelle di Sotto',comune:'Selvazzano Dentro'},{town:'Tencarola',comune:'Selvazzano Dentro'},
+  {town:'Abano Terme',comune:'Abano Terme'},{town:'Montegrotto Terme',comune:'Montegrotto Terme'},{town:'Turri',comune:'Montegrotto Terme'}];
+ assert.equal(Comuni.summary(g),'Padova → Selvazzano Dentro (Brentelle di Sotto, Tencarola) → Abano Terme → Montegrotto Terme (Montegrotto Terme, Turri)');
+ assert.equal(Comuni.summary([{town:'Vancimuglio',comune:'Grumolo delle Abbadesse'},{town:'',comune:''}]),'Grumolo delle Abbadesse (Vancimuglio)');
+ assert.equal(Comuni.summary([]),'');
+});

@@ -118,6 +118,12 @@ final class DriverView extends FrameLayout {
         MainActivity c=(MainActivity)getContext();NativeRoute r=session.route;int n=r.stops.length;
         ScrollView scroll=new ScrollView(c);LinearLayout list=column(c);list.setPadding(0,dp(4),0,dp(8));scroll.addView(list);
         android.app.AlertDialog[] dialog=new android.app.AlertDialog[1];View[] next=new View[1];
+        // Every comune of the route, frazioni in brackets, wrapped over as many lines as needed.
+        if(r.stopsSummary!=null&&!r.stopsSummary.isEmpty()){
+            TextView route=label(c,r.stopsSummary,14,Color.rgb(100,116,139),true);route.setGravity(Gravity.CENTER_HORIZONTAL);
+            route.setSingleLine(false);route.setMaxLines(Integer.MAX_VALUE);route.setEllipsize(null);route.setPadding(dp(18),dp(6),dp(18),dp(10));route.setTag("stops-summary");
+            list.addView(route,new LinearLayout.LayoutParams(-1,-2));
+        }
         int i=0;
         while(i<n){
             String town=r.stopTowns!=null?r.stopTowns[i]:"";int j=i;while(j<n&&(r.stopTowns!=null?r.stopTowns[j]:"").equals(town))j++;

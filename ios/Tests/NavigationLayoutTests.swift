@@ -158,6 +158,14 @@ import MapKit
         XCTAssertEqual(list.tableView(list.tableView,numberOfRowsInSection:1),1)
         XCTAssertEqual(list.tableView(list.tableView,titleForHeaderInSection:0),"Padova · 2 fermate")
         XCTAssertEqual(list.tableView(list.tableView,titleForHeaderInSection:2),"Montagnana · 1 fermata")
+        // The whole route summary, wrapped, never cut with dots.
+        let long = "Padova → Selvazzano Dentro (Brentelle di Sotto, Tencarola) → Abano Terme → Montegrotto Terme (Montegrotto Terme, Turri)"
+        let summary = StopsListViewController(names:["A","B"],towns:["Padova","Turri · Montegrotto Terme"],offsets:[0,100],progress:0,next:0,summary:long)
+        summary.loadViewIfNeeded(); summary.view.frame = CGRect(x:0,y:0,width:375,height:700); summary.view.layoutIfNeeded()
+        let label = descendants(summary.tableView.tableHeaderView!).compactMap { $0 as? UILabel }.first!
+        XCTAssertEqual(label.text,long); XCTAssertEqual(label.numberOfLines,0)
+        XCTAssertGreaterThanOrEqual(label.bounds.height,label.sizeThatFits(CGSize(width:label.bounds.width,height:.greatestFiniteMagnitude)).height-1,"tall enough for every line")
+        XCTAssertGreaterThan(label.bounds.height,40,"more than one line on a 375 pt screen")
         // Only the next stop is tinted; every other row keeps the normal grouped background.
         let next = list.tableView(list.tableView,cellForRowAt:IndexPath(row:0,section:1))
         let other = list.tableView(list.tableView,cellForRowAt:IndexPath(row:0,section:2))

@@ -507,7 +507,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     @objc private func showStops() {
         guard presentedViewController == nil else { return }
         let list = StopsListViewController(names: route.stops, towns: route.stopTowns, offsets: route.offsets,
-                                           progress: progress, next: nextStop)
+                                           progress: progress, next: nextStop, summary: route.stopsSummary)
         list.onSelect = { [weak self] index in self?.focusStop(index) }
         let nav = UINavigationController(rootViewController: list)
         if let sheet = nav.sheetPresentationController {

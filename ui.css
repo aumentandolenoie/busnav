@@ -159,7 +159,7 @@ body.ui-tabs.navigating .ui-tabbar,body.ui-tabs:not(.navigating) .ui-stops-sheet
 .ui-stops-sheet[hidden]{display:none}
 .ui-stops-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px;border-bottom:1px solid #e5e7eb}
 .ui-stops-head strong{display:block;font-size:20px;font-weight:800}
-.ui-stops-head small{display:block;font-size:13px;color:#475569;margin-top:2px}
+.ui-stops-head small{display:block;font-size:13px;line-height:1.4;color:#475569;margin-top:2px}
 .ui-stops-close{border:0;background:#eef2f7;color:#0f172a;border-radius:999px;padding:8px 14px;font-weight:600;box-shadow:none}
 .ui-stops-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 8px}
 .ui-stops-town{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:8px;padding:10px 16px 6px;background:#f6f8fb;border-bottom:1px solid #eef0f4}

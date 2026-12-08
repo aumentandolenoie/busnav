@@ -31,6 +31,8 @@ UI.stopGroups=function(route=current){
  const pts=stopPoints(route);
  return UI.comuni&&globalThis.Comuni&&pts.length?Comuni.groups(UI.comuni,pts):null;
 };
+/** "Padova → Selvazzano Dentro (Brentelle di Sotto, Tencarola) → …" for the stops lists. */
+UI.stopsSummary=function(route=current){const g=UI.stopGroups(route);return g&&globalThis.Comuni?Comuni.summary(g):''};
 UI.stopTowns=function(route=current){
  const pts=stopPoints(route);
  return UI.comuni&&globalThis.Comuni&&pts.length?Comuni.towns(UI.comuni,pts):null;
@@ -367,7 +369,7 @@ function renderStopsSheet(force){
  const sheet=$('uiStopsSheet');if(!sheet||(sheet.hidden&&!force))return;
  const body=$('uiStopsBody');body.replaceChildren();
  const groups=UI.comuni&&globalThis.Comuni?Comuni.groups(UI.comuni,pts):[{town:'',stops:pts.map((s,index)=>({...s,index}))}];
- $('uiStopsRoute').textContent=(globalThis.Comuni?Comuni.routeText(groups):'')||current?.academy?.name||'';
+ $('uiStopsRoute').textContent=(globalThis.Comuni?Comuni.summary(groups):'')||current?.academy?.name||'';
  const along=typeof lastAlong==='number'?lastAlong:0,next=typeof nextStopIdx==='number'?nextStopIdx:0;
  let scrollTo=null;
  for(const g of groups){

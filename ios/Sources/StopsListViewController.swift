@@ -14,8 +14,10 @@ final class StopsListViewController: UITableViewController {
     private var opened = Set<Int>()
     var onSelect: ((Int) -> Void)?
 
-    init(names: [String], towns: [String]?, offsets: [Double], progress: Double, next: Int) {
+    private let summary: String
+    init(names: [String], towns: [String]?, offsets: [Double], progress: Double, next: Int, summary: String? = nil) {
         self.names = names; self.offsets = offsets; self.progress = progress; self.nextIndex = next
+        self.summary = summary ?? ""
         var groups: [Group] = []
         for index in names.indices {
             let town = towns.flatMap { $0.indices.contains(index) ? $0[index] : nil } ?? ""
@@ -38,20 +40,36 @@ final class StopsListViewController: UITableViewController {
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "stop")
         tableView.accessibilityIdentifier = "stopsList"
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Chiudi", style: .done, target: self, action: #selector(close))
+        // Every comune of the route, frazioni in brackets: the whole text, on as many lines as needed.
         let towns = groups.map(\.town).filter { !$0.isEmpty }
         let unique = towns.enumerated().filter { towns.firstIndex(of: $0.element) == $0.offset }.map(\.element)
-        if unique.count > 1 {
+        let text = summary.isEmpty ? (unique.count > 1 ? unique.joined(separator: " → ") : "") : summary
+        if !text.isEmpty {
             let label = UILabel()
-            label.text = unique.count <= 3 ? unique.joined(separator: " → ")
-                : [unique[0], unique[(unique.count - 1) / 2], unique[unique.count - 1]].joined(separator: " → ")
-            label.font = .systemFont(ofSize: 13, weight: .medium); label.textColor = .secondaryLabel
-            label.textAlignment = .center; label.frame = CGRect(x: 0, y: 0, width: 300, height: 28)
-            tableView.tableHeaderView = label
+            label.text = text; label.numberOfLines = 0; label.lineBreakMode = .byWordWrapping
+            label.font = .systemFont(ofSize: 14, weight: .medium); label.textColor = .secondaryLabel
+            label.textAlignment = .center; label.accessibilityIdentifier = "stopsSummary"
+            let box = UIView(); box.addSubview(label)
+            summaryLabel = label
+            tableView.tableHeaderView = box
         }
         let foot = UILabel(); foot.text = "Tocca una fermata per vederla sulla mappa"
         foot.font = .systemFont(ofSize: 12); foot.textColor = .secondaryLabel; foot.textAlignment = .center
         foot.frame = CGRect(x: 0, y: 0, width: 300, height: 36)
         tableView.tableFooterView = foot
+    }
+
+    private var summaryLabel: UILabel?
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard let label = summaryLabel, let box = tableView.tableHeaderView else { return }
+        let width = tableView.bounds.width, inner = max(100, width - 40)
+        let text = ceil(label.sizeThatFits(CGSize(width: inner, height: .greatestFiniteMagnitude)).height)
+        if abs(box.frame.height - (text + 16)) > 0.5 || abs(box.frame.width - width) > 0.5 {
+            label.frame = CGRect(x: 20, y: 6, width: inner, height: text)
+            box.frame = CGRect(x: 0, y: 0, width: width, height: text + 16)
+            tableView.tableHeaderView = box
+        }
     }
 
     override func viewDidAppear(_ animated: Bool) {

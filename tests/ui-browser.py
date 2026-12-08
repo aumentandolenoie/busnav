@@ -139,7 +139,7 @@ def run(engine):
             assert page.locator('.ui-stops-group.passed .ui-stop').first.is_hidden()
             nxt = page.inner_text('.ui-stop.next')
             assert 'Monselice Autostazione' in nxt and '16 km' in nxt and 'prossima' in nxt.lower(), nxt
-            assert 'Padova → Monselice → Montagnana' == page.inner_text('#uiStopsRoute'), page.inner_text('#uiStopsRoute')
+            assert 'Padova → Monselice → Este → Montagnana' == page.inner_text('#uiStopsRoute'), page.inner_text('#uiStopsRoute')
             big_enough(page, '#uiStopsSheet')
             page.screenshot(path=str(out / f'{engine}-fermate.png'))
             page.click('.ui-stop:has-text("Este Motta")')
