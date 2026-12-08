@@ -75,7 +75,10 @@ final class StopsListViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "stop", for: indexPath)
         var content = UIListContentConfiguration.valueCell()
-        cell.backgroundColor = nil; cell.accessoryView = nil
+        // Rows are reused: reset the white grouped background every time. A plain nil
+        // background left a reused row transparent, i.e. grey like the table behind it.
+        var background = UIBackgroundConfiguration.listGroupedCell()
+        cell.backgroundConfiguration = background; cell.accessoryView = nil
         if passed(indexPath.section) {
             let n = groups[indexPath.section].stops.count
             content.text = n == 1 ? "1 fermata passata" : "\(n) fermate passate"
@@ -99,7 +102,12 @@ final class StopsListViewController: UITableViewController {
             content.secondaryTextProperties.color = .systemBlue
             content.secondaryTextProperties.font = .monospacedDigitSystemFont(ofSize: 15, weight: .semibold)
         }
-        if index == nextIndex { cell.backgroundColor = UIColor.systemBlue.withAlphaComponent(0.12) }
+        if index == nextIndex {
+            background.backgroundColor = UIColor { traits in
+                traits.userInterfaceStyle == .dark ? UIColor(red: 0.11, green: 0.18, blue: 0.3, alpha: 1) : UIColor(red: 0.87, green: 0.92, blue: 0.99, alpha: 1)
+            }
+            cell.backgroundConfiguration = background
+        }
         cell.contentConfiguration = content
         cell.accessibilityIdentifier = "stop-\(index)"
         return cell

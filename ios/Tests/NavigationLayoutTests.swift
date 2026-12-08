@@ -158,6 +158,12 @@ import MapKit
         XCTAssertEqual(list.tableView(list.tableView,numberOfRowsInSection:1),1)
         XCTAssertEqual(list.tableView(list.tableView,titleForHeaderInSection:0),"Padova · 2 fermate")
         XCTAssertEqual(list.tableView(list.tableView,titleForHeaderInSection:2),"Montagnana · 1 fermata")
+        // Only the next stop is tinted; every other row keeps the normal grouped background.
+        let next = list.tableView(list.tableView,cellForRowAt:IndexPath(row:0,section:1))
+        let other = list.tableView(list.tableView,cellForRowAt:IndexPath(row:0,section:2))
+        XCTAssertNotNil(next.backgroundConfiguration?.backgroundColor)
+        XCTAssertNotNil(other.backgroundConfiguration)
+        XCTAssertNil(other.backgroundConfiguration?.backgroundColor,"default white row, not transparent")
     }
     func testStopsButtonFitsBesideTheDetourSwitch() throws {
         let payload: [String: Any] = [
