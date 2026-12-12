@@ -675,21 +675,21 @@
    }
   ],
   "uturns": [],
-  "closedClearanceM": 147,
+  "closedClearanceM": 141,
   "instructions": [
    "Guida verso sud-est su Via Roma.",
-   "Mantieni la destra su Via dei Colli.",
+   "Svolta a destra su Via dei Colli.",
    "Svolta a sinistra per rimanere su Via dei Colli.",
    "Svolta a destra su Via Catajo/SP63.",
    "Entra nella rotonda e prendi la 2a uscita.",
    "Sei arrivato a destinazione."
   ],
-  "leaveAtM": 18105,
+  "leaveAtM": 18112,
   "rejoinAtM": 20252,
   "baseLengthM": 20996,
-  "routedFrom": 19,
-  "routedTo": 46,
-  "detourLengthM": 19979,
+  "routedFrom": 20,
+  "routedTo": 45,
+  "detourLengthM": 19986,
   "roundaboutsBySign": [],
   "guidance": "complete",
   "turns": [
@@ -698,23 +698,23 @@
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    18091,
-    "Mantieni la destra su Via dei Colli."
+    18111,
+    "Svolta a destra su Via dei Colli."
    ],
    [
-    18132,
+    18138,
     "Svolta a sinistra per rimanere su Via dei Colli."
    ],
    [
-    19233,
+    19239,
     "Svolta a destra su Via Catajo/SP63."
    ],
    [
-    19350,
+    19356,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    19816,
+    19822,
     "Mantieni la destra su Via Scagliole."
    ]
   ]
