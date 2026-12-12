@@ -2799,6 +2799,11 @@ function routeAlternative(){
  if(gpx){
   const key=route.id+'>'+gpx.target.id;
   if(!divergenceCache.has(key))divergenceCache.set(key,divergenceAlong(route.points,gpx.target.points));
+  // A GPX "(nuovo percorso)": permanent route change of a communication, the official GPX is the old route.
+  if(isNewRouteGpx(gpx.onDetour?route:gpx.target))return {kind:'gpx',newRoute:true,onDetour:gpx.onDetour,promptAt:divergenceCache.get(key),target:gpx.target,
+   button:gpx.onDetour?'Percorso precedente':'Nuovo percorso',title:'Nuovo percorso',
+   question:gpx.onDetour?'Tra poco inizia il nuovo percorso. Continui sul nuovo percorso o passi a quello precedente?':'Tra poco c’è il punto del nuovo percorso. Resti sul percorso precedente o passi al nuovo?',
+   stay:gpx.onDetour?'Continua sul nuovo percorso':'Resta sul precedente',change:gpx.onDetour?'Passa al percorso precedente':'Passa al nuovo percorso'};
   return {kind:'gpx',onDetour:gpx.onDetour,promptAt:divergenceCache.get(key),target:gpx.target,
    button:gpx.onDetour?'Percorso normale':'Deviazione',title:'Deviazione',
    question:gpx.onDetour?'Tra poco inizia la deviazione. Continui sulla deviazione o passi al percorso normale?':'Tra poco c’è il punto della deviazione. Resti sul percorso normale o passi alla deviazione?',
@@ -2806,6 +2811,7 @@ function routeAlternative(){
  }
  return null;
 }
+function isNewRouteGpx(route){return /\(nuovo percorso\)$/.test(route?.name||'')}
 // A GPX "(deviazione)" sent by the driver (scripts/add_detour_gpx.py) and the official route
 // it stands for: on one, the switch goes to the other. Back from the detour to the route the
 // shift trip uses, when it is one of them.
@@ -2826,7 +2832,7 @@ function nativeAlternative(){
  const alt=routeAlternative();if(!alt)return null;
  const ask=Number.isFinite(alt.promptAt)&&alt.promptAt>300;
  return {button:alt.button,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,promptAt:ask?alt.promptAt:null,
-  voice:alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'};
+  voice:alt.newRoute?(alt.onDetour?'Tra poco inizia il nuovo percorso. Scegli sullo schermo se continuare.':'Tra poco c’è il punto del nuovo percorso. Scegli sullo schermo il percorso.'):alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'};
 }
 function refreshRouteSwitch(){
  const button=$('driveSwitch');if(!button)return;

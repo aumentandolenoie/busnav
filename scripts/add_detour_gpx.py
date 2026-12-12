@@ -59,6 +59,7 @@ def main():
     ap.add_argument('--base', type=int, required=True, help='id of the official route it replaces')
     ap.add_argument('--name', required=True, help='places, e.g. "Padova - Bagnoli - Anguillara - Agna"')
     ap.add_argument('--also', type=int, nargs='*', default=[], help='other routes whose trips may use it')
+    ap.add_argument('--label', default='deviazione', help='suffix in brackets, e.g. "nuovo percorso" for a permanent route change')
     args = ap.parse_args()
     catalog = json.loads((ROOT / 'official-routes.json').read_text())
     evidence = json.loads((ROOT / 'academy-evidence.json').read_text())
@@ -69,9 +70,11 @@ def main():
         print('already in the catalog:', args.gpx.name)
         return
     rid = len(catalog)
-    name = f"{base['variant']} | {args.name} (deviazione)"
+    prefix = f"{base['variant']} | " if base['variant'] else ''
+    name = f"{prefix}{args.name} ({args.label})"
+    filename = (f"{base['variant']} _ " if base['variant'] else '') + f"{args.name} ({args.label})"
     catalog.append({'id': rid, 'category': base['category'], 'line': base['line'], 'variant': base['variant'],
-                    'name': name, 'filename': f"{base['variant']} _ {args.name} (deviazione)", 'points': points})
+                    'name': name, 'filename': filename, 'points': points})
     base_ev = evidence['routes'].get(str(args.base), {})
     evidence['routes'][str(rid)] = {
         'sourcePaths': ['GPX aggiunti/' + args.gpx.name],

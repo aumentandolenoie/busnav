@@ -31,7 +31,7 @@ test('the GPX catalog matches the counts of the imported folder and has unique i
  // From the OneDrive folder, or a detour GPX sent by the driver (scripts/add_detour_gpx.py, after the folder).
  assert.ok(routes.every(r=>Array.isArray(r.points)&&r.points.length>=2&&/^(Mappe Busitalia Veneto|GPX aggiunti)\//.test(evidence[String(r.id)]?.sourcePaths?.[0]||'')));
  const added=routes.filter(r=>evidence[String(r.id)].sourcePaths[0].startsWith('GPX aggiunti/'));
- assert.ok(added.every(r=>/ \(deviazione\)$/.test(r.name)&&evidence[String(r.id)].detourOf.every(id=>routes[id]&&!routes[id].name.endsWith('(deviazione)'))));
+ assert.ok(added.every(r=>/ \((deviazione|nuovo percorso)\)$/.test(r.name)&&evidence[String(r.id)].detourOf.every(id=>routes[id]&&!/\((deviazione|nuovo percorso)\)$/.test(routes[id].name))));
  assert.ok(Math.min(...added.map(r=>r.id))>Math.max(...routes.filter(r=>!added.includes(r)).map(r=>r.id)));
 });
 test('GPX interpolation never returns the start after journey end',()=>{
