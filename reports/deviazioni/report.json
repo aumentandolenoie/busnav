@@ -412,6 +412,249 @@
   ]
  },
  {
+  "id": 698734,
+  "base": 734,
+  "name": "M | Turri - Padova",
+  "streets": [
+   "Via Neroniana",
+   "Piazzale della Stazione",
+   "Via Marza",
+   "Via Roma",
+   "Corso delle Terme",
+   "SS250",
+   "Corso delle Terme",
+   "SS250",
+   "Corso delle Terme",
+   "SS250"
+  ],
+  "order": [
+   {
+    "street": "Via Marza",
+    "found": true
+   },
+   {
+    "street": "Via Roma",
+    "found": true
+   },
+   {
+    "street": "Corso delle Terme",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 194,
+  "instructions": [
+   "Guida verso nord-est su Via Neroniana.",
+   "Mantieni la sinistra su Piazzale della Stazione.",
+   "Mantieni la destra su Via Marza.",
+   "Entra nella rotonda e prendi la 3a uscita per Via Marza.",
+   "Esci dalla rotatoria verso Via Marza.",
+   "Entra nella rotonda e prendi la 3a uscita per Via Roma.",
+   "Esci dalla rotatoria verso Via Roma.",
+   "Entra nella rotonda e prendi la 1a uscita per Corso delle Terme/SS250.",
+   "Esci dalla rotatoria verso Corso delle Terme/SS250.",
+   "Svolta a sinistra per rimanere su Corso delle Terme/SS250.",
+   "Entra nella rotonda e prendi la 2a uscita per Corso delle Terme/SS250.",
+   "Esci dalla rotatoria verso Corso delle Terme/SS250.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 2846,
+  "rejoinAtM": 4293,
+  "baseLengthM": 22206,
+  "routedFrom": 52,
+  "routedTo": 97,
+  "detourLengthM": 21833,
+  "roundaboutsBySign": [
+   [
+    2396,
+    "Alla rotonda, prendi la terza uscita",
+    "Alla rotonda, prendi l'uscita per Via Marza"
+   ],
+   [
+    3229,
+    "Alla rotonda, prendi la terza uscita",
+    "Alla rotonda, prendi l'uscita per Via Roma"
+   ],
+   [
+    3908,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Corso delle Terme, SS250"
+   ],
+   [
+    4678,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Corso delle Terme, SS250"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    3229,
+    "Alla rotonda, prendi l'uscita per Via Roma"
+   ],
+   [
+    3908,
+    "Alla rotonda, prendi l'uscita per Corso delle Terme, SS250"
+   ],
+   [
+    4675,
+    "Svolta a sinistra per rimanere su Corso delle Terme/SS250."
+   ],
+   [
+    4678,
+    "Alla rotonda, prendi l'uscita per Corso delle Terme, SS250"
+   ],
+   [
+    5223,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5825,
+    "Svolta a destra su Via Flavio Busonera."
+   ],
+   [
+    5888,
+    "Svolta a sinistra su Via Alessandro Volta."
+   ],
+   [
+    6098,
+    "Svolta a destra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    6444,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6617,
+    "Svolta a sinistra su Via Antonio Pacinotti."
+   ],
+   [
+    6769,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    7069,
+    "Svolta a sinistra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    7074,
+    "Svolta a destra su Via Primo Maggio."
+   ],
+   [
+    7309,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    7954,
+    "Svolta a destra su Viale delle Terme."
+   ],
+   [
+    8220,
+    "Svolta a destra su Rotatoria tra Viale delle Terme, via Quattro Novembre, Via G.Prati."
+   ],
+   [
+    8225,
+    "Svolta a sinistra per rimanere su Rotatoria tra Viale delle Terme, via Quattro Novembre, Via G.Prati."
+   ],
+   [
+    8231,
+    "Mantieni la destra su Viale delle Terme."
+   ],
+   [
+    8848,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9586,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10092,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12370,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12859,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13295,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13838,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14178,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    14882,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15063,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    16393,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    17542,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18063,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    18133,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18186,
+    "Mantieni la destra su Barriera Saracinesca."
+   ],
+   [
+    19618,
+    "Svolta a destra su Via Beato Luca Belludi."
+   ],
+   [
+    19738,
+    "Mantieni la sinistra su Riviera del Businello."
+   ],
+   [
+    20118,
+    "Mantieni la sinistra per imboccare Piazzetta Giovanni Palatucci."
+   ],
+   [
+    21016,
+    "Svolta a destra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    21387,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    21465,
+    "Svolta a sinistra su Via Diego Valeri."
+   ],
+   [
+    21706,
+    "Mantieni la destra su Via Ugo Foscolo."
+   ],
+   [
+    21729,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
   "id": 9001645,
   "base": 645,
   "name": "813 | Padova - Vicenza",
