@@ -1,0 +1,28 @@
+{
+  "number": 698,
+  "date": "2026-12-11",
+  "title": "Manifestazione «Festa di Natale» a Montegrotto Terme",
+  "lines": ["M Padova - Montegrotto Turri"],
+  "replaces": [],
+  "relation": "Nuova comunicazione per un evento a termine: non annulla, sostituisce o proroga comunicazioni precedenti",
+  "summary": "Domenica 13 dicembre, dalle 7 alle 20, alcune vie di Montegrotto sono interdette al traffico per la manifestazione. Da Montegrotto-Turri per Padova: giunti in piazzale della Stazione proseguire diritti in via Marza, percorrerla tutta fino alla rotatoria di via Roma, svoltare a sinistra (terza uscita) per via Roma e alla successiva rotatoria a destra per corso delle Terme, quindi riprendere il normale percorso. Fermate sospese: Roma Duomo e Roma Municipio; fermate sostitutive: Piazza Mercato e Terme Euganee.",
+  "windowsText": "Domenica 13 dicembre 2026, dalle 7.00 alle 20.00",
+  "windows": [
+    {"from": "2026-12-13T07:00", "to": "2026-12-13T20:00"}
+  ],
+  "detours": [
+    {
+      "base": 734,
+      "direction": "Da Montegrotto-Turri per Padova",
+      "text": "Giunti in piazzale della Stazione proseguire diritti in via Marza, percorrerla tutta fino alla rotatoria di via Roma, svoltare a sinistra (terza uscita) per via Roma e alla successiva rotatoria a destra per corso delle Terme, quindi normale percorso. Fermate sospese: Roma Duomo e Roma Municipio.",
+      "cut": {"from": 108, "to": 302},
+      "closed": [200, 244],
+      "via": [
+        {"street": "Via Marza", "near": [45.329542, 11.797343]},
+        {"street": "Via Roma", "near": [45.33247, 11.79688]},
+        {"street": "Corso delle Terme", "near": [45.34124, 11.78277]}
+      ],
+      "suspendedStops": ["Roma Duomo", "Roma Municipio"]
+    }
+  ]
+}
