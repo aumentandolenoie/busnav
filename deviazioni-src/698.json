@@ -70,6 +70,16 @@
       ],
       "via": [
         {
+          "street": null,
+          "near": [
+            45.33131,
+            11.7842
+          ],
+          "heading": 253,
+          "check": false,
+          "note": "fine di via Roma: a destra sul tratto di via dei Colli a doppio senso, poi subito a sinistra (non la corsia diagonale)"
+        },
+        {
           "street": "Via dei Colli",
           "near": [
             45.3284,
