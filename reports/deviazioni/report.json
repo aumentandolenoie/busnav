@@ -655,6 +655,71 @@
   ]
  },
  {
+  "id": 698733,
+  "base": 733,
+  "name": "M | Padova - Turri",
+  "streets": [
+   "Via Roma",
+   "Via dei Colli",
+   "Via Catajo",
+   "SP63"
+  ],
+  "order": [
+   {
+    "street": "Via dei Colli",
+    "found": true
+   },
+   {
+    "street": "Via Catajo",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 147,
+  "instructions": [
+   "Guida verso sud-est su Via Roma.",
+   "Mantieni la destra su Via dei Colli.",
+   "Svolta a sinistra per rimanere su Via dei Colli.",
+   "Svolta a destra su Via Catajo/SP63.",
+   "Entra nella rotonda e prendi la 2a uscita.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 18105,
+  "rejoinAtM": 20252,
+  "baseLengthM": 20996,
+  "routedFrom": 19,
+  "routedTo": 46,
+  "detourLengthM": 19979,
+  "roundaboutsBySign": [],
+  "guidance": "complete",
+  "turns": [
+   [
+    17843,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18091,
+    "Mantieni la destra su Via dei Colli."
+   ],
+   [
+    18132,
+    "Svolta a sinistra per rimanere su Via dei Colli."
+   ],
+   [
+    19233,
+    "Svolta a destra su Via Catajo/SP63."
+   ],
+   [
+    19350,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    19816,
+    "Mantieni la destra su Via Scagliole."
+   ]
+  ]
+ },
+ {
   "id": 9001645,
   "base": 645,
   "name": "813 | Padova - Vicenza",
