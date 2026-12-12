@@ -7,7 +7,7 @@
   ],
   "replaces": [],
   "relation": "Nuova comunicazione per un evento a termine: non annulla, sostituisce o proroga comunicazioni precedenti",
-  "summary": "Domenica 13 dicembre, dalle 7 alle 20, alcune vie di Montegrotto sono interdette al traffico per la manifestazione. Da Montegrotto-Turri per Padova: giunti in piazzale della Stazione proseguire diritti in via Marza, percorrerla tutta fino alla rotatoria di via Roma, svoltare a sinistra (terza uscita) per via Roma e alla successiva rotatoria a destra per corso delle Terme, quindi riprendere il normale percorso. Fermate sospese: Roma Duomo e Roma Municipio; fermate sostitutive: Piazza Mercato e Terme Euganee.",
+  "summary": "Domenica 13 dicembre, dalle 7 alle 20, alcune vie di Montegrotto sono interdette al traffico per la manifestazione. Da Montegrotto-Turri per Padova: giunti in piazzale della Stazione proseguire diritti in via Marza, percorrerla tutta fino alla rotatoria di via Roma, svoltare a sinistra (terza uscita) per via Roma e alla successiva rotatoria a destra per corso delle Terme, quindi riprendere il normale percorso. Da Padova per Montegrotto-Turri: giunti in piazza Monumento dei Caduti svoltare a destra e subito a sinistra per via dei Colli, percorrerla tutta fino allo stop, svoltare a destra per via Cataio e riprendere il normale percorso. Fermate sospese: Roma Duomo e Roma Municipio; fermate sostitutive: Piazza Mercato e Terme Euganee.",
   "windowsText": "Domenica 13 dicembre 2026, dalle 7.00 alle 20.00",
   "windows": [
     {
@@ -48,6 +48,46 @@
           "near": [
             45.34124,
             11.78277
+          ]
+        }
+      ],
+      "suspendedStops": [
+        "Roma Duomo",
+        "Roma Municipio"
+      ]
+    },
+    {
+      "base": 733,
+      "direction": "Da Padova per Montegrotto-Turri",
+      "text": "Giunti in piazza Monumento dei Caduti svoltare a destra e subito a sinistra per via dei Colli, percorrerla tutta fino allo stop, svoltare a destra per via Cataio e riprendere il normale percorso. Fermate sospese: Roma Duomo e Roma Municipio.",
+      "cut": {
+        "from": 892,
+        "to": 1040
+      },
+      "closed": [
+        910,
+        1016
+      ],
+      "via": [
+        {
+          "street": "Via dei Colli",
+          "near": [
+            45.3284,
+            11.78417
+          ]
+        },
+        {
+          "street": "Via dei Colli",
+          "near": [
+            45.32435,
+            11.78539
+          ]
+        },
+        {
+          "street": "Via Catajo",
+          "near": [
+            45.32147,
+            11.78654
           ]
         }
       ],
