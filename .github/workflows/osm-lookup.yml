@@ -9,7 +9,7 @@ on:
         required: true
         default: '11.88,45.37,11.99,45.44'
       names:
-        description: 'nomi di strade separati da | (anche parziali)'
+        description: 'nomi di strade separati da | (anche parziali); * = tutte le strade, anche senza nome, con tutti i punti'
         required: false
         default: 'Stati Uniti|Argentina|Venezia'
 permissions:
@@ -43,7 +43,8 @@ jobs:
         run: |
           python3 - <<'EOF'
           import os, re, osmium
-          pat = re.compile(os.environ.get('NAMES') or '^$', re.I)
+          ALL = os.environ.get('NAMES') == '*'
+          pat = re.compile('' if ALL else (os.environ.get('NAMES') or '^$'), re.I)
           class H(osmium.SimpleHandler):
               def node(self, n):
                   t = dict(n.tags)
@@ -54,6 +55,10 @@ jobs:
                   if not hw:
                       return
                   name = t.get('name', '')
+                  if ALL:
+                      pts = [(round(nd.location.lat, 6), round(nd.location.lon, 6)) for nd in w.nodes if nd.location.valid()]
+                      print('FULL', w.id, hw, t.get('ref', ''), repr(name), t.get('oneway', ''), t.get('junction', ''), pts)
+                      return
                   if (name and pat.search(name)) or hw in ('motorway', 'motorway_link', 'trunk_link') or t.get('ref', '') in ('A4', 'A13', 'A57'):
                       pts = [(round(nd.location.lat, 5), round(nd.location.lon, 5)) for nd in w.nodes if nd.location.valid()]
                       if pts:
