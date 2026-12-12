@@ -1,24 +1,24 @@
 {
   "before": null,
   "after": {
-    "routes": 970,
-    "maneuvers": 24426,
+    "routes": 980,
+    "maneuvers": 24968,
     "roundaboutExitHistogram": {
-      "1": 4256,
-      "2": 6825,
-      "3": 2007,
-      "4": 380,
+      "1": 4337,
+      "2": 6946,
+      "3": 2051,
+      "4": 366,
       "5": 34,
       "6": 5,
       "9": 5
     },
-    "roundaboutsWithoutVerifiedNumber": 332,
-    "verifiedNumberChecks": 13719,
+    "roundaboutsWithoutVerifiedNumber": 340,
+    "verifiedNumberChecks": 13958,
     "recovery": {
-      "recovered": 608,
+      "recovered": 614,
       "arm-deviation": 116,
-      "local-trace-rejected": 145,
-      "circle-deviation": 44,
+      "local-trace-rejected": 155,
+      "circle-deviation": 42,
       "incomplete-circle": 12,
       "insufficient-arm-context": 8,
       "different-local-exit-counts": 3,
@@ -538,7 +538,7 @@
         "id": "13",
         "at": 930,
         "recovered": true,
-        "exit": 2,
+        "exit": 1,
         "reason": null,
         "methods": [
           "verified-arms",
@@ -558,7 +558,7 @@
       },
       {
         "id": "420",
-        "at": 3021.004291209049,
+        "at": 3021,
         "recovered": true,
         "exit": 1,
         "reason": null,
@@ -788,10 +788,13 @@
       {
         "id": "5",
         "at": 15282,
-        "recovered": false,
-        "exit": null,
-        "reason": "circle-deviation",
-        "methods": []
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
       },
       {
         "id": "5",
@@ -1208,7 +1211,7 @@
       },
       {
         "id": "851",
-        "at": 2242.837934220708,
+        "at": 2243.0,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
