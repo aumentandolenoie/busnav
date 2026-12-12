@@ -59,7 +59,7 @@
     {
       "base": 733,
       "direction": "Da Padova per Montegrotto-Turri",
-      "text": "Giunti in piazza Monumento dei Caduti svoltare a destra e subito a sinistra per via dei Colli, percorrerla tutta fino allo stop, svoltare a destra per via Cataio e riprendere il normale percorso. Fermate sospese: Roma Duomo e Roma Municipio.",
+      "text": "Giunti in piazza Monumento dei Caduti svoltare a destra e subito a sinistra per via dei Colli, percorrerla tutta fino allo stop, svoltare a destra per via Cataio e riprendere il normale percorso. Fermate sospese: Roma Duomo e Roma Municipio; la deviazione non passa da Cataio 18 (si svolta a destra prima).",
       "cut": {
         "from": 892,
         "to": 1040
@@ -96,7 +96,8 @@
       ],
       "suspendedStops": [
         "Roma Duomo",
-        "Roma Municipio"
+        "Roma Municipio",
+        "9072"
       ]
     }
   ]
