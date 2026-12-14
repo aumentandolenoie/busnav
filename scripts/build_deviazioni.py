@@ -265,7 +265,11 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
         order.append({'street': v['street'], 'found': hit is not None})
         if hit is not None:
             pos = hit + 1
-    uturns = [m.get('instruction') for m in maneuvers if m.get('type') in (12, 13)]
+    # "uturnOk": streets where the router's U-turn is only how OSM draws a plain turn
+    # (the entry of a square on the other carriageway): those are not counted.
+    ok = [norm(x) for x in detour.get('uturnOk', [])]
+    uturns = [m.get('instruction') for m in maneuvers if m.get('type') in (12, 13)
+              and not any(x and x in norm(m.get('instruction') or '') for x in ok)]
     closed_pts = pts[closed[0]:closed[1] + 1]
     detour_pts = routed[info['routedFrom']:info['routedTo'] + 1]
     clearance = min(min(road.distance(p, q) for q in closed_pts) for p in detour_pts)
@@ -281,6 +285,8 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     report.append(row)
     print(json.dumps(row, ensure_ascii=False, indent=1), flush=True)
     problems = [f"strada non usata: {o['street']}" for o in order if not o['found']]
+    # "avoidStreets": streets a wrong path would take (a loop to turn round, a way back)
+    problems += [f'passa da {x}' for x in detour.get('avoidStreets', []) if any(norm(x) == norm(y) for y in streets)]
     if uturns:
         problems.append('inversione a U nel percorso calcolato')
     # A short closed stretch whose detour rejoins right at its end (a side street at the
