@@ -106,3 +106,31 @@ test('a notice without an end date stays valid until it is hidden, with its own 
   assert.match(D.windowText(f.window), /fino a nuovo avviso$/);
   assert.equal(D.list(data, new Date(2027, 5, 1)).length, 1);
 });
+
+test('two communications on the same GPX: each checked at its own point, GPX with both', () => {
+  const two = {
+    version: 1, updatedAt: '2026-12-14T17:00:00+00:00',
+    communications: [
+      { number: 704, status: 'valida', windows: [{ from: '2026-12-15T08:30', to: '2026-12-17T14:00' }] },
+      { number: 9001, label: 'Avviso del 5/12', status: 'valida', windows: [{ from: '2026-12-05T00:00', to: null }] },
+    ],
+    routes: [
+      // Padova → Vicenza, 40 km: piazza Garibaldi in the first km, viale Margherita at 38 km.
+      { id: 9001645, base: 645, communication: 9001, leaveAtM: 38000, rejoinAtM: 39000, baseLengthM: 40000, offsetM: 300, points: [] },
+      { id: 704645, base: 645, communication: 704, leaveAtM: 500, rejoinAtM: 2000, baseLengthM: 40000, offsetM: 200, points: [] },
+      { id: 900006452, base: 645, combined: true, parts: [{ route: 704645, communication: 704 }, { route: 9001645, communication: 9001 }], points: [] },
+    ],
+  };
+  const t = (d, hm) => new Date(2026, 11, d, ...hm.split(':').map(Number));
+  const both = D.allForTrip(two, 645, t(16, '10:00'), t(16, '11:10'));
+  assert.deepEqual(both.map(f => f.communication.number), [704, 9001]);   // in order along the route
+  assert.equal(D.routeWith(two, 645, both).id, 900006452);
+  assert.equal(D.routeWith(two, 645, both.slice(1)).id, 9001645);
+  assert.equal(D.routeWith(two, 645, []), null);
+  // leaving Padova at 13:58 on the 17th: piazza Garibaldi still closed (±5 min), viale Margherita too
+  assert.equal(D.allForTrip(two, 645, t(17, '13:58'), t(17, '15:08')).length, 2);
+  // from 14:10 only viale Margherita
+  assert.deepEqual(D.allForTrip(two, 645, t(17, '14:10'), t(17, '15:20')).map(f => f.communication.number), [9001]);
+  // the GPX with both is never picked as a detour of its own
+  assert.equal(D.forTrip(two, 645, t(18, '10:00'), t(18, '11:10')).route.id, 9001645);
+});

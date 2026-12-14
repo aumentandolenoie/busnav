@@ -1,0 +1,10114 @@
+{
+ "number": 704,
+ "date": "2026-12-14",
+ "title": "Concerto in piazza Garibaldi a Padova",
+ "lines": [
+  "U06",
+  "U10",
+  "Padova - Vicenza",
+  "Padova - Villaguattera",
+  "Padova - Teolo - Vo’",
+  "Padova - Teolo - Vo’ - Valbona",
+  "Padova - Bastia - Barbarano",
+  "Padova - Bresseo - Montemerlo - Fossona",
+  "Padova - Veggiano - Montegaldella - Cervarese"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione per un evento a termine: non annulla, sostituisce o proroga comunicazioni precedenti; sulla linea Padova - Vicenza si somma alla chiusura di viale Margherita (avviso del 5/12), ancora in vigore",
+ "summary": "Per allestimento e disallestimento del concerto di Sven Väth (mercoledì 16 dicembre) piazza Garibaldi è chiusa al traffico dalle 8.30 di martedì 15 alle 14.00 di giovedì 17 dicembre. Dalla stazione FS: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Da porta Savonarola: percorso inverso. Fermate sospese extraurbane: Padova C. Milano, Padova C. Milano R., Padova Teatro Verdi/Dante, E. Filiberto fr.36, E. Filiberto 35. Fermate sospese urbane: C. Milano 122, C. Milano fr.122, C. Milano 61, C. Milano fr. 67, Emanuele Filiberto 35, Emanuele Filiberto fr. 36. Fermate sostitutive urbane ed extraurbane: tutte le fermate del percorso in deviazione.",
+ "windowsText": "Da martedì 15 dicembre 2026 ore 8.30 a giovedì 17 dicembre 2026 ore 14.00",
+ "windows": [
+  {
+   "from": "2026-12-15T08:30",
+   "to": "2026-12-17T14:00"
+  }
+ ],
+ "detours": [
+  {
+   "base": 150,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 48,
+    "to": 119
+   },
+   "closed": [
+    62,
+    81
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 159,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 51,
+    "to": 103
+   },
+   "closed": [
+    57,
+    75
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 160,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 68,
+    "to": 144
+   },
+   "closed": [
+    81,
+    108
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 161,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 58,
+    "to": 127
+   },
+   "closed": [
+    68,
+    90
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 169,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 61,
+    "to": 144
+   },
+   "closed": [
+    73,
+    100
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 171,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 48,
+    "to": 113
+   },
+   "closed": [
+    57,
+    78
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 172,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 48,
+    "to": 105
+   },
+   "closed": [
+    57,
+    78
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 174,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 48,
+    "to": 115
+   },
+   "closed": [
+    57,
+    79
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 175,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 67,
+    "to": 138
+   },
+   "closed": [
+    77,
+    103
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 176,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 70,
+    "to": 153
+   },
+   "closed": [
+    82,
+    108
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 177,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 57,
+    "to": 114
+   },
+   "closed": [
+    66,
+    86
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 179,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 68,
+    "to": 154
+   },
+   "closed": [
+    80,
+    106
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 187,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 49,
+    "to": 116
+   },
+   "closed": [
+    57,
+    77
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 188,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 56,
+    "to": 112
+   },
+   "closed": [
+    65,
+    85
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 189,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 57,
+    "to": 114
+   },
+   "closed": [
+    66,
+    87
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 193,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 53,
+    "to": 122
+   },
+   "closed": [
+    61,
+    82
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 205,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 48,
+    "to": 114
+   },
+   "closed": [
+    63,
+    84
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 208,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 61,
+    "to": 144
+   },
+   "closed": [
+    73,
+    100
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 211,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 72,
+    "to": 148
+   },
+   "closed": [
+    84,
+    110
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 243,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 52,
+    "to": 121
+   },
+   "closed": [
+    61,
+    83
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 244,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 40,
+    "to": 126
+   },
+   "closed": [
+    51,
+    80
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 245,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 49,
+    "to": 119
+   },
+   "closed": [
+    59,
+    80
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 249,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 38,
+    "to": 112
+   },
+   "closed": [
+    48,
+    79
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 265,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 56,
+    "to": 142
+   },
+   "closed": [
+    73,
+    101
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 268,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 52,
+    "to": 120
+   },
+   "closed": [
+    69,
+    91
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 273,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 55,
+    "to": 134
+   },
+   "closed": [
+    71,
+    101
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 274,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 51,
+    "to": 134
+   },
+   "closed": [
+    67,
+    93
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 275,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 52,
+    "to": 130
+   },
+   "closed": [
+    67,
+    95
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 642,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 67,
+    "to": 147
+   },
+   "closed": [
+    84,
+    114
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 645,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 58,
+    "to": 125
+   },
+   "closed": [
+    73,
+    96
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 704,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 51,
+    "to": 134
+   },
+   "closed": [
+    67,
+    93
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 769,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 337,
+    "to": 440
+   },
+   "closed": [
+    354,
+    405
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 770,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 43,
+    "to": 152
+   },
+   "closed": [
+    61,
+    110
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 771,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 342,
+    "to": 455
+   },
+   "closed": [
+    358,
+    411
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 772,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 354,
+    "to": 459
+   },
+   "closed": [
+    369,
+    416
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 780,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 51,
+    "to": 146
+   },
+   "closed": [
+    67,
+    112
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 812,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 348,
+    "to": 434
+   },
+   "closed": [
+    363,
+    403
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 813,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 48,
+    "to": 144
+   },
+   "closed": [
+    68,
+    109
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 814,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 370,
+    "to": 458
+   },
+   "closed": [
+    386,
+    424
+   ],
+   "via": [
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 151,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1356,
+    "to": 1431
+   },
+   "closed": [
+    1400,
+    1419
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 152,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1363,
+    "to": 1434
+   },
+   "closed": [
+    1388,
+    1420
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 153,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1074,
+    "to": 1131
+   },
+   "closed": [
+    1100,
+    1119
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 154,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 726,
+    "to": 796
+   },
+   "closed": [
+    755,
+    781
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 155,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1031,
+    "to": 1106
+   },
+   "closed": [
+    1053,
+    1094
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 156,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1011,
+    "to": 1074
+   },
+   "closed": [
+    1037,
+    1060
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 157,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 725,
+    "to": 796
+   },
+   "closed": [
+    754,
+    780
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 170,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1502,
+    "to": 1561
+   },
+   "closed": [
+    1529,
+    1547
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 182,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1036,
+    "to": 1106
+   },
+   "closed": [
+    1077,
+    1095
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 183,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1203,
+    "to": 1257
+   },
+   "closed": [
+    1227,
+    1246
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 184,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1320,
+    "to": 1401
+   },
+   "closed": [
+    1362,
+    1387
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 185,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1089,
+    "to": 1173
+   },
+   "closed": [
+    1120,
+    1158
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 186,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1089,
+    "to": 1159
+   },
+   "closed": [
+    1119,
+    1145
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 190,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1118,
+    "to": 1190
+   },
+   "closed": [
+    1148,
+    1176
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 191,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1023,
+    "to": 1081
+   },
+   "closed": [
+    1049,
+    1067
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 192,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1444,
+    "to": 1499
+   },
+   "closed": [
+    1467,
+    1486
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 204,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 562,
+    "to": 630
+   },
+   "closed": [
+    589,
+    616
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 212,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1008,
+    "to": 1094
+   },
+   "closed": [
+    1052,
+    1080
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 246,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 608,
+    "to": 674
+   },
+   "closed": [
+    639,
+    662
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 247,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1005,
+    "to": 1088
+   },
+   "closed": [
+    1044,
+    1074
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 248,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 679,
+    "to": 745
+   },
+   "closed": [
+    710,
+    733
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 250,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 573,
+    "to": 655
+   },
+   "closed": [
+    608,
+    638
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 269,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 634,
+    "to": 721
+   },
+   "closed": [
+    669,
+    705
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 270,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 608,
+    "to": 693
+   },
+   "closed": [
+    639,
+    675
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 271,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1017,
+    "to": 1092
+   },
+   "closed": [
+    1051,
+    1079
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 272,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 728,
+    "to": 806
+   },
+   "closed": [
+    764,
+    793
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 276,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 423,
+    "to": 502
+   },
+   "closed": [
+    458,
+    486
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 643,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 686,
+    "to": 765
+   },
+   "closed": [
+    721,
+    750
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 644,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 1166,
+    "to": 1228
+   },
+   "closed": [
+    1195,
+    1216
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 696,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 619,
+    "to": 706
+   },
+   "closed": [
+    653,
+    688
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "PADOVA V. GIOTTO",
+     "near": [
+      45.4129638671875,
+      11.8776445388794
+     ]
+    },
+    {
+     "name": "PADOVA V. GIOTTO R",
+     "near": [
+      45.4128036499023,
+      11.8780193328857
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI",
+     "near": [
+      45.4142875671387,
+      11.8741331100464
+     ]
+    },
+    {
+     "name": "PADOVA P.LE MAZZINI R",
+     "near": [
+      45.4142684936523,
+      11.8742341995239
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO",
+     "near": [
+      45.413990020752,
+      11.8715744018555
+     ]
+    },
+    {
+     "name": "V. BEATO PELLEGRINO R",
+     "near": [
+      45.4139556884766,
+      11.8716239929199
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 773,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 192,
+    "to": 299
+   },
+   "closed": [
+    240,
+    285
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 774,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 245,
+    "to": 352
+   },
+   "closed": [
+    295,
+    338
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 775,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 216,
+    "to": 320
+   },
+   "closed": [
+    251,
+    301
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 776,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 194,
+    "to": 305
+   },
+   "closed": [
+    237,
+    285
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 777,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 237,
+    "to": 362
+   },
+   "closed": [
+    297,
+    346
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 809,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 248,
+    "to": 354
+   },
+   "closed": [
+    290,
+    337
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 811,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 176,
+    "to": 264
+   },
+   "closed": [
+    209,
+    245
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 815,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 250,
+    "to": 354
+   },
+   "closed": [
+    295,
+    340
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 817,
+   "direction": "Da porta Savonarola verso la stazione",
+   "text": "Da porta Savonarola: via Bezzecca, via Beato Pellegrino, piazza Mazzini, via Giotto, largo Europa, poi normale percorso verso la stazione. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 174,
+    "to": 259
+   },
+   "closed": [
+    208,
+    242
+   ],
+   "via": [
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41095,
+      11.8774
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  },
+  {
+   "base": 790,
+   "direction": "Dalla stazione verso porta Savonarola",
+   "text": "Dalla stazione: deviazione per largo Europa, via Giotto, piazza Mazzini, via Beato Pellegrino, via Bezzecca, poi normale percorso in direzione porta Savonarola. Fermate sospese: corso Milano, Teatro Verdi/Dante, Emanuele Filiberto. Effettuare tutte le fermate del percorso in deviazione.",
+   "cut": {
+    "from": 0,
+    "to": 94
+   },
+   "closed": [
+    20,
+    58
+   ],
+   "via": [
+    {
+     "street": "Via Giotto",
+     "near": [
+      45.414,
+      11.876
+     ]
+    },
+    {
+     "street": "Piazzale Giuseppe Mazzini",
+     "near": [
+      45.41372,
+      11.87371
+     ]
+    },
+    {
+     "street": "Via Beato Pellegrino",
+     "near": [
+      45.4152,
+      11.8693
+     ]
+    },
+    {
+     "street": "Via Bezzecca",
+     "near": [
+      45.418,
+      11.864
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "9996",
+    "8545",
+    "10710",
+    "6407",
+    "7850",
+    "9215",
+    "8492",
+    "9906",
+    "11364",
+    "Padova C. Milano",
+    "Padova C. Milano R.",
+    "Padova Teatro Verdi/Dante",
+    "E. Filiberto fr.36",
+    "E. Filiberto 35",
+    "C. Milano 122",
+    "C. Milano fr.122",
+    "C. Milano 61",
+    "C. Milano fr. 67"
+   ],
+   "stopCandidates": [
+    {
+     "name": "Largo Europa",
+     "near": [
+      45.4112319946289,
+      11.876763343811
+     ]
+    },
+    {
+     "name": "Giotto monumento",
+     "near": [
+      45.4129867553711,
+      11.8775682449341
+     ]
+    },
+    {
+     "name": "Giotto Contarine",
+     "near": [
+      45.412712097168,
+      11.8779888153076
+     ]
+    },
+    {
+     "name": "Giotto 34",
+     "near": [
+      45.4141883850098,
+      11.875584602356
+     ]
+    },
+    {
+     "name": "Giotto 33",
+     "near": [
+      45.4142951965332,
+      11.8752326965332
+     ]
+    },
+    {
+     "name": "Piazza Mazzini 70",
+     "near": [
+      45.4141883850098,
+      11.8741664886475
+     ]
+    },
+    {
+     "name": "Piazza Mazzini (Monumento)",
+     "near": [
+      45.414234161377,
+      11.8740787506104
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 15",
+     "near": [
+      45.4139556884766,
+      11.8715343475342
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 32",
+     "near": [
+      45.4140777587891,
+      11.8713874816895
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 74",
+     "near": [
+      45.4150772094727,
+      11.8695077896118
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 105",
+     "near": [
+      45.4152221679688,
+      11.8691825866699
+     ]
+    },
+    {
+     "name": "Beato Pellegrino 192 (Casa riposo)",
+     "near": [
+      45.416561126709,
+      11.8670778274536
+     ]
+    },
+    {
+     "name": "Beato Pellegrino (Camerini Rossi)",
+     "near": [
+      45.4167060852051,
+      11.8666639328003
+     ]
+    },
+    {
+     "name": "Bezzecca 15",
+     "near": [
+      45.4177513122559,
+      11.8644924163818
+     ]
+    }
+   ],
+   "clearanceM": 50
+  }
+ ]
+}

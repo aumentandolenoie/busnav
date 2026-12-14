@@ -150,6 +150,18 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
                                       stay: alternative["stay"] as? String ?? "Resta",
                                       change: alternative["change"] as? String ?? "Cambia")
             }
+            // Two detours on one trip: one question each; the answer says which one changes.
+            let prompts = (alternative?["prompts"] as? [[String: Any]] ?? []).filter { ($0["promptAt"] as? Double) != nil }
+            navigation.alternativePrompts = prompts.map { (at: $0["promptAt"] as? Double ?? 0, voice: $0["voice"] as? String) }
+            navigation.onAlternativePromptAt = { [weak self, weak screen] i in
+                guard let screen, i < prompts.count else { return }
+                let p = prompts[i]
+                screen.askAlternative(title: p["title"] as? String ?? "Deviazione",
+                                      question: p["question"] as? String ?? "",
+                                      stay: p["stay"] as? String ?? "Resta",
+                                      change: p["change"] as? String ?? "Cambia",
+                                      onChange: { self?.requestRouteSwitch(part: p["part"]) })
+            }
             drive = screen
             UIApplication.shared.isIdleTimerDisabled = true
             presentDrive(screen) { [weak self] in
@@ -321,8 +333,9 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         }.resume()
     }
 
-    private func requestRouteSwitch() {
+    private func requestRouteSwitch(part: Any? = nil) {
         var data: [String: Any] = [:]
+        if let part, !(part is NSNull) { data["part"] = part }
         if let c = lastLocation?.coordinate { data["lat"] = c.latitude; data["lng"] = c.longitude }
         deliver(event: "switchRoute", data: data)
     }

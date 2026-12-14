@@ -7,7 +7,7 @@ import java.util.*;
 
 final class NavigationSession implements LocationListener {
     final MainActivity owner;final NativeRoute route;final GPXTracker tracker;final DriverView screen;
-    final boolean demo;double demoProgress;double altPromptAt=Double.NaN;String altVoice;private boolean altAsked;double demoSpeed=1;boolean detectTerminus;double splitAtM=Double.NaN;boolean splitIsTerminus;private boolean splitDone;private boolean arrivedAnnounced;private double maxAlong; // shift simulation pace: 1x, 2x, 5x, 10x
+    final boolean demo;double demoProgress;double altPromptAt=Double.NaN;String altVoice;private boolean altAsked;org.json.JSONArray altPrompts;private final java.util.Set<Integer> altPromptsAsked=new java.util.HashSet<>();double demoSpeed=1;boolean detectTerminus;double splitAtM=Double.NaN;boolean splitIsTerminus;private boolean splitDone;private boolean arrivedAnnounced;private double maxAlong; // shift simulation pace: 1x, 2x, 5x, 10x
    boolean active=true,voice,turnVoice,matched;int stopIndex;double along;
     private final Set<Integer> spokenCameras = new HashSet<>();
     private double chainedStopAfter = Double.NEGATIVE_INFINITY;
@@ -43,7 +43,9 @@ final class NavigationSession implements LocationListener {
         if(hit==null){matched=false;double distance=tracker.project(point).distance;screen.location(p,false,along);screen.progress(along,stopIndex,false,distance);screen.message(distance>85?"Fuori percorso · segui il GPX ufficiale":"GPS in riallineamento · annunci sospesi");if(distance>85&&SystemClock.elapsedRealtime()-lastOffRoute>45000){if(voice){cues.clear();enqueueCue("offroute",null,left->"Sei fuori dal percorso ufficiale. Controlla la posizione sul GPX.");}lastOffRoute=SystemClock.elapsedRealtime();}return;}
         matched=true;along=hit.along;maxAlong=Math.max(maxAlong,along);
         // Detour ↔ normal GPX: asked once, about 700 m before the point where they part.
-        if(!Double.isNaN(altPromptAt)&&!altAsked&&along>=altPromptAt-700&&along<altPromptAt-60&&hit.distance<60){altAsked=true;final String said=altVoice;if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative();}
+        // Two detours on one trip: one question each, near its own point.
+        if(altPrompts!=null&&altPrompts.length()>0){if(hit.distance<60)for(int i=0;i<altPrompts.length();i++){org.json.JSONObject q=altPrompts.optJSONObject(i);if(q==null||altPromptsAsked.contains(i))continue;double at=q.optDouble("promptAt",Double.NaN);if(Double.isNaN(at)||along<at-700||along>=at-60)continue;altPromptsAsked.add(i);final String said=q.isNull("voice")?null:q.optString("voice",null);if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative(q);break;}}
+        else if(!Double.isNaN(altPromptAt)&&!altAsked&&along>=altPromptAt-700&&along<altPromptAt-60&&hit.distance<60){altAsked=true;final String said=altVoice;if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative();}
         // Back-to-back trips on one GPX: where the next trip begins. With a stop in the shift it is a terminus.
         if(detectTerminus&&!Double.isNaN(splitAtM)&&!splitDone&&along>=splitAtM-30&&hit.distance<60&&maxAlong>=splitAtM-30){
             splitDone=true;
