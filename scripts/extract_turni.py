@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Read the Busitalia shift PDFs ("Turni … EXTRAURBANO") into turni-legs.json.
+"""Read the Busitalia shift PDFs ("Turni … EXTRAURBANO" and the Padova urban ones) into turni-legs.json.
 
-Usage: python3 scripts/extract_turni.py feriale.pdf:weekday[:name shown] sabato.pdf:saturday [festivo.pdf:holiday] [-o turni-src/turni-legs.json]
+Usage: python3 scripts/extract_turni.py feriale.pdf:weekday[:name shown] sabato.pdf:saturday [festivo.pdf:holiday]
+       [urbano-non-scolastico.pdf:weekdayns] [-o turni-src/turni-legs.json]
+
+Urban shifts ("Invernale Scolastico Lu-Ve … GL001M - Urbano PD …") are read the same way;
+only the bus shifts are kept (GL, GN, GP): tram (TN, TL, TD), standby (GD), gatehouse and
+"Qui Bus" blocks are skipped. "weekdayns" is the urban weekday timetable of the days without
+school, chosen by the driver in the app.
 
 Every row of every shift is read by the x position of its words under the
 column headers (Partenza, Arrivo, Percorso, TurnoVettura, Nota, Linea, Tipo).
@@ -14,6 +20,8 @@ import argparse, collections, hashlib, json, pathlib, re, sys
 import pdfplumber
 
 TIME = re.compile(r'^\d{1,2}:\d{2}$')
+URBAN_HEADER = re.compile(r'^(?:Invernale|Estivo)\s')
+URBAN_BUS_SHIFT = re.compile(r'\b(G[LNP]\d{3}[MPS])\b(?:\s*-\s*(.+))?')
 EVENT = re.compile(r'^(\d{1,2})\.(\d{2})$')
 LINE_CODE = re.compile(r'^(?:E\d{3}[0-9A-Z]?(?:-[VZ0-9])?|E\d{3}_\d|U\d{1,3}[A-Z]?|[A-Z]{1,4}\d?)$')
 
@@ -49,6 +57,7 @@ def read(path, day):
     shifts, problems = {}, []
     valid_from = None
     current = None
+    skipping = False
     cols = None
     with pdfplumber.open(path) as pdf:
         for page_no, page in enumerate(pdf.pages, 1):
@@ -60,9 +69,24 @@ def read(path, day):
                 if m:
                     valid_from = valid_from or m.group(1)
                     continue
+                if URBAN_HEADER.match(t) and max(w['size'] for w in ws) >= 11:  # urban PDFs: big title, no Bold font name
+                    u = URBAN_BUS_SHIFT.search(t)
+                    if not u:  # tram, standby, gatehouse, Qui Bus: not a bus shift, skipped whole
+                        current, skipping = None, True
+                        continue
+                    code, skipping = u.group(1), False
+                    if code in shifts:
+                        problems.append(f'{document} p.{page_no}: {code} appears twice')
+                    current = shifts[code] = {'shift': code, 'depot': (u.group(2) or '').strip(), 'header': t[:u.start()].strip(),
+                                              'page': page_no, 'legs': [], 'events': [], 'totals': {}}
+                    continue
+                if skipping:
+                    if re.match(r'^Pag \d+|^\d{2}/\d{2}/\d{4}|^BUSITALIA', t):
+                        continue
+                    continue
                 m = re.match(r'^((?:INV\.?|INVERNALE|EST\.?|ESTIVO)\b.*?)\b(P\d{3})\s*-\s*(.+)$', t)
                 if m and any('Bold' in w['fontname'] for w in ws):
-                    code = m.group(2)
+                    code, skipping = m.group(2), False
                     if code in shifts:
                         problems.append(f'{document} p.{page_no}: {code} appears twice')
                     current = shifts[code] = {'shift': code, 'depot': m.group(3).strip(), 'header': m.group(1).strip(),
@@ -185,9 +209,10 @@ def check(day, shifts):
                 issues.append(f"{code} {l['dep']}: starts before the previous row ends ({legs[i - 1]['arr']})")
             if l['line'] and not LINE_CODE.match(l['line']):
                 issues.append(f"{code} {l['dep']}: line code '{l['line']}'")
-            if l['type'] not in ('-', 'Trasf.', 'Diretta', 'Bis', 'Serv.Stud', 'Bus trans', 'BusTrans', 'TAttesa', 'Disp.', 'A piedi', ''):
+            if l['type'] not in ('-', 'Trasf.', 'Diretta', 'Bis', 'Serv.Stud', 'Bus trans', 'BusTrans', 'TAttesa', 'Disp.', 'A piedi', '',
+                                 'Da dep.', 'A dep.', 'Vuoto'):
                 issues.append(f"{code} {l['dep']}: type '{l['type']}'")
-            if not l['vehicle'] and l['type'] not in ('Disp.', 'TAttesa', 'A piedi', 'Trasf.'):
+            if not l['vehicle'] and l['type'] not in ('Disp.', 'TAttesa', 'A piedi', 'Trasf.', 'BusTrans', 'Bus trans', '-', ''):
                 issues.append(f"{code} {l['dep']}: no vehicle")
             if l['type'] != 'Trasf.' and not l['desc'] and l['type'] not in ('TAttesa', 'Disp.'):
                 issues.append(f"{code} {l['dep']}: trip without description")
@@ -207,7 +232,7 @@ def stop_names(root):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('pdfs', nargs='+', help='file.pdf:weekday|saturday|holiday[:document name]')
+    parser.add_argument('pdfs', nargs='+', help='file.pdf:weekday|saturday|holiday|weekdayns[:document name]')
     parser.add_argument('-o', '--out', type=pathlib.Path, default=pathlib.Path('turni-legs.json'))
     args = parser.parse_args()
     legs, documents, meta, all_problems = [], [], {}, []

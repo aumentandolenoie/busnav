@@ -2096,7 +2096,7 @@ function fillShiftDays(){
  for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);
   select.add(asOption(todayISO(d),(i===0?'Oggi · ':i===1?'Domani · ':'')+names[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' · '+labels[Turni.dayFor(d)]))}
 }
-function shiftTitle(text){return String(text||'').toLocaleLowerCase('it').replace(/(^|[\s.'’(-])(\p{L})/gu,(x,a,b)=>a+b.toLocaleUpperCase('it')).replace(/\s*-\s*/g,' - ')}
+function shiftTitle(text){return Turni.tripText(text).toLocaleLowerCase('it').replace(/(^|[\s.'’(-])(\p{L})/gu,(x,a,b)=>a+b.toLocaleUpperCase('it')).replace(/\s*-\s*/g,' - ')}
 // The bays of the table are those of Padova bus station: shown only for trips leaving from Padova.
 function shiftCorsia(leg,route){return route&&globalThis.Corsie&&/^\s*(PD|PADOVA)\b/i.test(leg.desc)?Corsie.label(route,ticketData):''}
 function shiftEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
@@ -2221,7 +2221,9 @@ function renderShift(){
  card.append(head,shiftEl('span','',info.trips+(info.trips===1?' corsa':' corse')+(info.vehicles.length?' · '+(info.vehicles.length===1?'vettura ':'vetture ')+info.vehicles.join(', '):'')+(info.pause>=20?' · pausa '+Turni.duration(info.pause):'')));
  const ev=w=>shift.events?.find(e=>e.what.startsWith(w))?.time;
  if(ev('Pre turno'))card.append(shiftEl('span','','Presa servizio '+ev('Pre turno')+(ev('Post turno')?' · fine '+ev('Post turno'):'')+(shift.depot?' · deposito '+shiftTitle(shift.depot):'')));
- card.append(shiftEl('small','',day.label+(day.validFrom?' · turni validi dal '+day.validFrom:'')));
+ // Urban (G…) and extraurban shifts come from different documents, each with its date.
+ const docs=day.documents||[],doc=docs.find(d=>/^G/.test(shift.code)===(/URBANO/i.test(d.name)&&!/EXTRAURBANO/i.test(d.name))),valid=doc?.validFrom||day.validFrom;
+ card.append(shiftEl('small','',day.label+(valid?' · turni validi dal '+valid:'')));
  // Changed by a company communication from this date: the app still has the previous version.
  for(const n of shiftNotices(shift.day,shift.code,shift.date)){
   const box=shiftEl('div','shift-notice');
@@ -2354,17 +2356,19 @@ function renderShift(){
 }
 async function searchShift(){
  const query=$('shiftSearch').value;
- if(!query.trim()){shiftShown=null;renderShift();$('shiftHint').textContent='Scrivi il numero del turno, es. P085.';return}
+ if(!query.trim()){shiftShown=null;renderShift();$('shiftHint').textContent='Scrivi il numero del turno, es. P085 o GL016M.';return}
  const data=await loadTurni();if(!data)return;
  await variazioniReady;
  const date=$('shiftDay').value,day=Turni.dayFor(isoDate(date)),notice=shiftNotices(day,query,date)[0];
+ syncShiftSchool();
+ const key=Turni.dayKey(data,day,query,shiftNonSchool());
  // A shift suppressed by a communication is not offered from its date on.
- const shift=notice?.kind==='suppressed'?null:Turni.find(data,day,query);
+ const shift=notice?.kind==='suppressed'?null:Turni.find(data,key,query);
  shiftShown=shift?{...shift,date,legs:shift.legs.map(l=>({...l}))}:null;
  const com=n=>' dal '+italianDate(n.from)+' (comunicazione n. '+n.number+')';
  if(notice?.kind==='suppressed')$('shiftHint').textContent='Il turno '+Turni.code(query)+' è soppresso'+com(notice)+'.';
  else if(!shift&&notice?.kind==='new')$('shiftHint').textContent='Il turno '+Turni.code(query)+' è nuovo'+com(notice)+' e non è ancora nell’app: consultalo su '+(notice.where||'Portale Movimento')+'.'+(notice.trips.length?' Variazioni indicate: '+notice.trips.join('; ')+'.':'');
- else if(!shift){const near=Turni.suggest(data,day,query);$('shiftHint').textContent='Turno '+Turni.code(query)+' non trovato nei turni '+data.days[day]?.label.toLowerCase()+(near.length?'. Forse: '+near.join(', '):'')+'.'}
+ else if(!shift){const near=Turni.suggest(data,key,query);$('shiftHint').textContent='Turno '+Turni.code(query)+' non trovato nei turni '+data.days[key]?.label.toLowerCase()+(near.length?'. Forse: '+near.join(', '):'')+'.'}
  else $('shiftHint').textContent='';
  renderShift();
 }
@@ -2531,7 +2535,7 @@ function openShiftSheet(state){
  links.append(shiftButton('Vedi tutto il turno','shift-link',showShiftList),shiftButton(shiftRun.sim?'Termina simulazione':'Termina turno','shift-link danger',endShift));
  box.append(links);
 }
-function showShiftList(){closeShiftSheet();showWizardStep(0);globalThis.LineaUI?.show('turno');if(shiftRun){setShiftDate(shiftRun.date);$('shiftSearch').value=shiftRun.code}searchShift().then(()=>$('shiftCard').scrollIntoView({block:'start'}))}
+function showShiftList(){closeShiftSheet();showWizardStep(0);globalThis.LineaUI?.show('turno');if(shiftRun){setShiftDate(shiftRun.date);shiftRunSchool(shiftRun);$('shiftSearch').value=shiftRun.code}searchShift().then(()=>$('shiftCard').scrollIntoView({block:'start'}))}
 function endShift(){
  const sim=shiftRun?.sim;if(sim)stopNavigation();shiftRun=null;shiftClock=null;
  if(!sim){saveShiftRun();globalThis.LineaUI?.forgetShift?.()}closeShiftSheet();
@@ -2547,17 +2551,26 @@ function shiftReadyText(){
  return (shiftRun.sim?'Simulazione '+shiftSimSpeed+'x · ':'')+'Turno '+shift.code+' · corsa '+pos+' di '+trips.length+' · partenza '+leg.dep+(plan.market&&!plan.marketOff?' · '+shiftMarketText(plan.market):'')+(current?.academy?._detour?' · '+detourTitle({communication:Deviazioni.communication(deviazioniData,current.academy._detour.communication)}):'');
 }
 fillShiftDays();
+// Urban weekday shifts differ on school and non-school days: the driver picks the calendar
+// (remembered); it is offered only on weekdays and changes only the urban shifts (G…).
+function shiftNonSchool(){return $('shiftSchool')?.value==='nonschool'}
+function setShiftSchool(nonSchool){const s=$('shiftSchool');if(!s)return;s.value=nonSchool?'nonschool':'school';try{localStorage.setItem('lineapilot-shift-school',s.value)}catch{}}
+function syncShiftSchool(){const f=$('shiftSchoolField');if(f)f.hidden=Turni.dayFor(isoDate($('shiftDay').value))!=='weekday'}
+// A shift run of an urban weekday shift brings back the calendar it was found in.
+function shiftRunSchool(run){if(run&&/^G/.test(run.code)&&(run.day==='weekday'||run.day==='weekdayns'))setShiftSchool(run.day==='weekdayns')}
+try{if(localStorage.getItem('lineapilot-shift-school')==='nonschool')$('shiftSchool').value='nonschool'}catch{}
+$('shiftSchool')?.addEventListener('change',()=>{setShiftSchool(shiftNonSchool());searchShift()});
 function setShiftDate(iso){if(![...$('shiftDay').options].some(o=>o.value===iso))$('shiftDay').add(asOption(iso,iso.split('-').reverse().join('/')));$('shiftDay').value=iso}
 $('shiftSearch').addEventListener('input',()=>{clearTimeout(searchShift.t);searchShift.t=setTimeout(searchShift,250)});
 $('shiftSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchShift();e.target.blur()}});
-$('shiftDay').addEventListener('change',searchShift);
+$('shiftDay').addEventListener('change',()=>{syncShiftSchool();searchShift()});
 $('shiftSheetClose').addEventListener('click',closeShiftSheet);
 // A shift started today is restored only on request ("Riprendi"): the search starts empty.
 function restoreShiftRun(){
  try{
   const saved=JSON.parse(localStorage.getItem('lineapilot-shift-run')||'null');
   if(saved?.date!==todayISO()||!saved.code)return false;
-  shiftRun=saved;setShiftDate(saved.date);$('shiftSearch').value=saved.code;
+  shiftRun=saved;setShiftDate(saved.date);shiftRunSchool(saved);$('shiftSearch').value=saved.code;
   Promise.resolve(academyReady).then(()=>searchShift());
   return true;
  }catch{return false}

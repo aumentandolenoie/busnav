@@ -8,11 +8,16 @@ const catalog=JSON.parse(fs.readFileSync('official-routes.json','utf8'));
 const ids=new Set(catalog.map(r=>r.id));
 
 test('shift PDFs read again: every shift and row of feriale and sabato',()=>{
- const docs=Object.fromEntries(data.documents.filter(d=>d.rows).map(d=>[d.day,d]));
+ const docs=Object.fromEntries(data.documents.filter(d=>d.rows&&/EXTRAURBANO/i.test(d.name)).map(d=>[d.day,d]));
  assert.equal(docs.weekday.validFrom,'02/11/2026');assert.equal(docs.holiday.validFrom,'08/11/2026');assert.equal(docs.holiday.shifts,23);assert.equal(docs.holiday.rows,229);assert.equal(docs.weekday.shifts,298);assert.equal(docs.weekday.rows,3505);
  assert.equal(docs.saturday.shifts,254);assert.equal(docs.saturday.rows,2851);
- assert.equal(Object.keys(data.days.weekday.shifts).length,298);
- assert.equal(Object.keys(data.days.saturday.shifts).length,254);
+ const extra=day=>Object.keys(data.days[day].shifts).filter(k=>!k.startsWith('G')).length;
+ assert.equal(extra('weekday'),298);
+ assert.equal(extra('saturday'),254);
+ // urban shifts (bus only): school weekday, non-school weekday, saturday, holiday
+ const urban=Object.fromEntries(data.documents.filter(d=>/URBANO/.test(d.name)&&!/EXTRAURBANO/i.test(d.name)).map(d=>[d.day,d]));
+ assert.deepEqual([urban.weekday.shifts,urban.weekdayns.shifts,urban.saturday.shifts,urban.holiday.shifts],[165,116,127,35]);
+ for(const [day,d] of Object.entries(urban))assert.equal(Object.keys(data.days[day].shifts).filter(k=>k.startsWith('G')).length,d.shifts,day);
  for(const day of ['weekday','saturday'])for(const [code,s] of Object.entries(data.days[day].shifts)){
   assert.ok(s.events.some(e=>e.what==='Pre turno')&&s.events.some(e=>e.what==='Post turno'),code);
   assert.ok(s.legs.length>0,code);
@@ -160,4 +165,26 @@ test('communication n. 688: from 9 December shifts are flagged modified, new or 
  assert.equal(Turni.variations(data,'holiday','P004','2026-12-13').length,0);
  assert.equal(Turni.variations(data,'weekday','P085','2026-12-10').length,0);
  assert.deepEqual(Turni.variations(null,'weekday','P593','2026-12-10'),[]);
+});
+
+test('urban shifts: codes, school / non-school weekday calendar, suggestions',()=>{
+ assert.equal(Turni.code('gl1m'),'GL001M');
+ assert.equal(Turni.code(' GN 60 p '),'GN060P');
+ assert.equal(Turni.code('p85'),'P085');
+ assert.equal(data.days.weekdayns.label,'Feriale non scolastico');
+ // the non-school calendar changes only urban shifts on weekdays
+ assert.equal(Turni.dayKey(data,'weekday','GL016M',true),'weekdayns');
+ assert.equal(Turni.dayKey(data,'weekday','GL016M',false),'weekday');
+ assert.equal(Turni.dayKey(data,'weekday','P085',true),'weekday');
+ assert.equal(Turni.dayKey(data,'saturday','GL016M',true),'saturday');
+ const school=Turni.find(data,'weekday','gl1m'),free=Turni.find(data,Turni.dayKey(data,'weekday','gl1m',true),'gl1m');
+ assert.ok(school&&free);
+ assert.equal(Turni.find(data,'weekdayns','GL016M'),null);   // only on school days
+ assert.notDeepEqual(school.legs,free.legs);
+ assert.ok(Turni.find(data,'holiday','GN060P'));
+ assert.ok(Turni.suggest(data,'weekday','GL16').includes('GL016M'));
+ assert.ok(!Turni.suggest(data,'weekday','16').some(k=>k.startsWith('G')));
+ // urban trips get urban GPX (or Colli: the urban depot also drives lines M, T…)
+ const catalog=Object.fromEntries((require('../official-routes.json').routes||require('../official-routes.json')).map(r=>[r.id,r]));
+ for(const leg of school.legs)for(const id of [leg.route,...(leg.options||[])].filter(Number.isInteger))assert.ok(['Urbano','Colli'].includes(catalog[id].category),leg.desc);
 });

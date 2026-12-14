@@ -19,10 +19,19 @@
   if(d.getDay()===0||fixed.has(md)||d.getTime()===monday.getTime())return 'holiday';
   return d.getDay()===6?'saturday':'weekday';
  }
- /** 'p85', '85', 'P085 ' → 'P085'. */
+ /** 'p85', '85', 'P085 ' → 'P085'; urban 'gl1m', 'GL 16 m' → 'GL001M', 'GL016M'. */
  function code(query){
-  const m=/^\s*([a-z]?)\s*0*(\d{1,4})\s*$/i.exec(String(query||''));
-  return m?(m[1]||'P').toUpperCase()+m[2].padStart(3,'0'):String(query||'').trim().toUpperCase();
+  const text=String(query||'');
+  const u=/^\s*(g[lnp])\s*0*(\d{1,3})\s*([mps])\s*$/i.exec(text);
+  if(u)return (u[1]+u[2].padStart(3,'0')+u[3]).toUpperCase();
+  const m=/^\s*([a-z]?)\s*0*(\d{1,4})\s*$/i.exec(text);
+  return m?(m[1]||'P').toUpperCase()+m[2].padStart(3,'0'):text.trim().toUpperCase();
+ }
+ const urban=key=>/^G[LNP]\d{3}[MPS]$/.test(key);
+ /** Day of turni.json to look in: on a weekday the driver picks school or non-school
+     days, which changes only the urban shifts (codes G…; the extraurban ones are the same). */
+ function dayKey(data,day,query,nonSchool=false){
+  return day==='weekday'&&nonSchool&&data?.days?.weekdayns&&(urban(code(query))||/^\s*g/i.test(String(query||'')))?'weekdayns':day;
  }
  function find(data,day,query){
   const shifts=data?.days?.[day]?.shifts||{},key=code(query);
@@ -30,9 +39,15 @@
  }
  /** Shift codes starting like the query, for suggestions. */
  function suggest(data,day,query,limit=6){
-  const q=String(query||'').trim().toUpperCase().replace(/^P?0*/,'');
-  if(!q)return [];
-  return Object.keys(data?.days?.[day]?.shifts||{}).filter(k=>k.replace(/^P0*/,'').startsWith(q)).slice(0,limit);
+  const keys=Object.keys(data?.days?.[day]?.shifts||{}),raw=String(query||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!raw)return [];
+  if(/^G/.test(raw)){
+   // 'GL16' → GL016M, GL016P…; 'GN1' → GN001…, GN010…, GN100…
+   const m=/^(G[LNP]?)0*(\d*)([MPS]?)$/.exec(raw);if(!m)return [];
+   return keys.filter(k=>k.startsWith(m[1])&&k.slice(2,5).replace(/^0+/,'').startsWith(m[2])&&(!m[3]||k.endsWith(m[3]))).slice(0,limit);
+  }
+  const q=raw.replace(/^P?0*/,'');
+  return keys.filter(k=>!urban(k)&&k.replace(/^P0*/,'').startsWith(q)).slice(0,limit);
  }
  const driven=leg=>DRIVEN.has(leg?.kind);
  function legKey(leg){return [leg.line,leg.desc,leg.dep].join('|')}
@@ -77,8 +92,11 @@
   return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
    .replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
  }
+ // Urban trips start with the trip code ("100101 Ferrovia - Sarmeola", "M1-1 Padova - Turri").
+ const TRIP_CODE=/^\s*(?:\d{5,6}|EX\d{4}|[A-Z]{1,3}\d{0,2}-\d{1,3})\s+/;
+ function tripText(desc){return String(desc||'').replace(TRIP_CODE,'')}
  function places(desc){
-  return String(desc||'').split(/\s+-\s+|\s*-\s*(?=[A-Z])/).map(p=>words(p).filter(w=>w.length>=3)).filter(p=>p.length);
+  return tripText(desc).split(/\s+-\s+|\s*-\s*(?=[A-Z])/).map(p=>words(p).filter(w=>w.length>=3)).filter(p=>p.length);
  }
  function similar(leg,routes,limit=40){
   const want=places(leg?.desc);
@@ -154,5 +172,5 @@
   }
   return out.sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.number-a.number);
  }
- return {variations,similar,places,dayFor,code,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
+ return {variations,similar,places,tripText,dayFor,code,dayKey,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
 });

@@ -1,6 +1,416 @@
 [
  {
   "day": "weekday",
+  "shift": "GL004M",
+  "a": "12:45 U06 060906 Lagrange - Villatora (via Cave)",
+  "b": "14:05 U06 060907 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL009M",
+  "a": "12:20 U05 050108 Ferrovia Catasto-Ospedale G.",
+  "b": "12:40 U05 050109 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL011M",
+  "a": "13:38 U06 060507 Lagrange - Granze (via Sorio)",
+  "b": "14:58 U06 060508 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL015M",
+  "a": "12:28 U06 060706 Lagrange - Granze (via Sorio)",
+  "b": "13:48 U06 060707 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL016M",
+  "a": "07:48 U06 060103 Lagrange - Granze (via Sorio)",
+  "b": "09:08 U06 060104 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL017M",
+  "a": "08:05 U06 060304 Lagrange - Villatora (via Cave)",
+  "b": "09:25 U06 060305 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL019M",
+  "a": "08:23 U06 060503 Lagrange - Granze (via Sorio)",
+  "b": "09:43 U06 060504 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL026M",
+  "a": "13:03 U06 060107 Lagrange - Granze (via Sorio)",
+  "b": "14:23 U06 060108 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL029M",
+  "a": "13:20 U06 060308 Lagrange - Villatora (via Cave)",
+  "b": "14:40 U06 060309 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL031M",
+  "a": "08:40 U06 060803 Lagrange - Villatora (via Cave)",
+  "b": "10:00 U06 060804 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GL034M",
+  "a": "08:58 U06 060204 Lagrange - Granze (via Sorio)",
+  "b": "10:18 U06 060205 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN004M",
+  "a": "10:25 U06 060105 Lagrange - Villatora (via Cave)",
+  "b": "11:45 U06 060106 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN006P",
+  "a": "15:40 U05 050112 Ferrovia Catasto-Ospedale G.",
+  "b": "16:00 U05 050113 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN008P",
+  "a": "16:15 U06 060509 Lagrange - Villatora (via Cave)",
+  "b": "17:35 U06 060510 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN012P",
+  "a": "16:50 U06 060210 Lagrange - Villatora (via Cave)",
+  "b": "18:10 U06 060211 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN014M",
+  "a": "09:50 U06 060704 Lagrange - Villatora (via Cave)",
+  "b": "11:10 U06 060705 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN018M",
+  "a": "10:43 U06 060306 Lagrange - Granze (via Sorio)",
+  "b": "12:03 U06 060307 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN019P",
+  "a": "18:10 U05 050314 Ferrovia Catasto-Ospedale G.",
+  "b": "18:30 U05 050315 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN028M",
+  "a": "10:08 U06 060904 Lagrange - Granze (via Sorio)",
+  "b": "11:28 U06 060905 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN028P",
+  "a": "16:55 U05 050412 Ferrovia Catasto-Ospedale G.",
+  "b": "17:15 U05 050413 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN029P",
+  "a": "14:48 U06 060608 Lagrange - Granze (via Sorio)",
+  "b": "16:08 U06 060609 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN030M",
+  "a": "11:00 U06 060505 Lagrange - Villatora (via Cave)",
+  "b": "12:20 U06 060506 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN032P",
+  "a": "18:35 U06 060312 Lagrange - Villatora (via Cave)",
+  "b": "19:50 U06 060313 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN034M",
+  "a": "11:05 U05 050206 Ferrovia Catasto-Ospedale G.",
+  "b": "11:25 U05 050207 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN038M",
+  "a": "11:30 U05 050306 Ferrovia Catasto-Ospedale G.",
+  "b": "11:50 U05 050307 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN038P",
+  "a": "19:00 U05 050116 Ferrovia Catasto-Ospedale G.",
+  "b": "19:20 U05 050117 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN039P",
+  "a": "17:43 U06 060710 Lagrange - Granze (via Sorio)",
+  "b": "19:03 U06 060711 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN045M",
+  "a": "12:10 U06 060606 Lagrange - Villatora (via Cave)",
+  "b": "13:30 U06 060607 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN047M",
+  "a": "11:35 U06 060206 Lagrange - Villatora (via Cave)",
+  "b": "12:55 U06 060207 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN049M",
+  "a": "07:13 U06 060702 Lagrange - Granze (via Sorio)",
+  "b": "08:33 U06 060703 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN052M",
+  "a": "11:18 U06 060805 Lagrange - Granze (via Sorio)",
+  "b": "12:38 U06 060806 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN062P",
+  "a": "19:10 U06 060811 Lagrange - Villatora (via Cave)",
+  "b": "20:25 U06 060812 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN064P",
+  "a": "13:35 U05 050408 Ferrovia Catasto-Ospedale G.",
+  "b": "13:55 U05 050409 Ospedale - Voltabrusegana",
+  "pause": 5,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN067P",
+  "a": "14:13 U06 060208 Lagrange - Granze (via Sorio)",
+  "b": "15:33 U06 060209 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN068P",
+  "a": "14:30 U06 060408 Lagrange - Villatora (via Cave)",
+  "b": "15:50 U06 060409 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN071M",
+  "a": "07:30 U06 060902 Lagrange - Villatora (via Cave)",
+  "b": "08:50 U06 060903 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN072P",
+  "a": "16:33 U06 060809 Lagrange - Granze (via Sorio)",
+  "b": "17:53 U06 060810 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN076M",
+  "a": "11:53 U06 060406 Lagrange - Granze (via Sorio)",
+  "b": "13:13 U06 060407 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN076P",
+  "a": "19:45 U06 060412 Lagrange - Villatora (via Cave)",
+  "b": "20:45 U06 060413 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN078M",
+  "a": "09:15 U06 060404 Lagrange - Villatora (via Cave)",
+  "b": "10:35 U06 060405 Villatora - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
+  "shift": "GN080M",
+  "a": "09:33 U06 060604 Lagrange - Granze (via Sorio)",
+  "b": "10:53 U06 060605 Granze - Ferrovia",
+  "pause": 10,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekday",
   "shift": "P005",
   "a": "12:10 E060V PADOVA - NOALE",
   "b": "12:56 E060Z NOALE - TREVISO",
@@ -1355,6 +1765,26 @@
   "pause": 5,
   "gpx": [
    "150 466 | Padova - Montemerlo - Vo’ - Noventa V."
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "GN060P",
+  "a": "18:29 U06 060711 Lagrange - Villatora (via Sorio)",
+  "b": "19:40 U06 060712 Villatora - Ferrovia",
+  "pause": 6,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "saturday",
+  "shift": "GN061P",
+  "a": "19:16 U06 060612 Lagrange - Villatora (via Sorio)",
+  "b": "20:26 U06 060613 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
   ]
  },
  {
@@ -2727,6 +3157,46 @@
  },
  {
   "day": "holiday",
+  "shift": "GN006M",
+  "a": "07:45 U06 060104 Villatora - Ferrovia",
+  "b": "08:25 U06 060105 Ferrovia corsia 3 - Granze",
+  "pause": 5,
+  "gpx": [
+   "771 6B | Terranegra - Lagrange via Sorio"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "GN006M",
+  "a": "10:25 U06 060108 Villatora - Ferrovia",
+  "b": "11:05 U06 060109 Ferrovia corsia 3 - Granze",
+  "pause": 5,
+  "gpx": [
+   "771 6B | Terranegra - Lagrange via Sorio"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "GN067P",
+  "a": "18:25 U06 060120 Villatora - Ferrovia",
+  "b": "19:05 U06 060121 Ferrovia corsia 3 - Granze",
+  "pause": 5,
+  "gpx": [
+   "771 6B | Terranegra - Lagrange via Sorio"
+  ]
+ },
+ {
+  "day": "holiday",
+  "shift": "GN068P",
+  "a": "15:45 U06 060116 Villatora - Ferrovia",
+  "b": "16:25 U06 060117 Ferrovia corsia 3 - Granze",
+  "pause": 5,
+  "gpx": [
+   "771 6B | Terranegra - Lagrange via Sorio"
+  ]
+ },
+ {
+  "day": "holiday",
   "shift": "P004",
   "a": "06:30 E005Z PADOVA - PIOVE S.",
   "b": "07:05 E005V PIOVE S. - SOTTOMARINA",
@@ -2905,6 +3375,256 @@
   "pause": 0,
   "gpx": [
    "57 1026 | Sottomarina - Padova"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GL001M",
+  "a": "08:10 U06 060303 Lagrange - Villatora (via Sorio)",
+  "b": "09:20 U06 060304 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GL007M",
+  "a": "13:24 U06 060507 Lagrange - Granze (via Cave)",
+  "b": "14:34 U06 060508 Granze -Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GL012M",
+  "a": "10:10 U06 060105 Lagrange - Villatora (via Sorio)",
+  "b": "11:20 U06 060106 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN001M",
+  "a": "10:30 U06 060305 Lagrange - Granze (via Cave)",
+  "b": "11:43 U06 060306 Granze - Ferrovia",
+  "pause": 8,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN002M",
+  "a": "08:50 U06 060703 Lagrange - Villatora (via Sorio)",
+  "b": "10:00 U06 060704 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN002M",
+  "a": "10:47 U05 050304 Ferrovia Catasto-Ospedale G.",
+  "b": "11:12 U05 050305 Ospedale - Voltabrusegana",
+  "pause": 10,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN003M",
+  "a": "11:10 U06 060705 Lagrange - Granze (via Cave)",
+  "b": "12:22 U06 060706 Granze - Ferrovia",
+  "pause": 7,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN009M",
+  "a": "09:35 U05 050104 Ferrovia Catasto-Ospedale G.",
+  "b": "10:00 U05 050105 Ospedale - Voltabrusegana",
+  "pause": 10,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN009P",
+  "a": "13:00 U06 060307 Lagrange - Villatora (via Sorio)",
+  "b": "14:10 U06 060308 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN019P",
+  "a": "17:19 U06 060111 Lagrange - Granze (via Cave)",
+  "b": "18:29 U06 060112 Granze - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN021M",
+  "a": "10:50 U06 060505 Lagrange - Villatora (via Sorio)",
+  "b": "12:00 U06 060506 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN031M",
+  "a": "11:30 U06 060206 Lagrange - Villatora (via Sorio)",
+  "b": "12:40 U06 060207 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN034M",
+  "a": "12:13 U06 060606 Lagrange - Villatora (via Sorio)",
+  "b": "13:23 U06 060607 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN060P",
+  "a": "18:29 U06 060711 Lagrange - Villatora (via Sorio)",
+  "b": "19:40 U06 060712 Villatora - Ferrovia",
+  "pause": 6,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN062P",
+  "a": "16:08 U06 060709 Lagrange - Villatora (via Sorio)",
+  "b": "17:18 U06 060710 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN063P",
+  "a": "13:51 U05 050208 Ferrovia Catasto-Ospedale G.",
+  "b": "14:16 U05 050209 Ospedale - Voltabrusegana",
+  "pause": 10,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN069P",
+  "a": "19:16 U06 060612 Lagrange - Villatora (via Sorio)",
+  "b": "20:26 U06 060613 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN070P",
+  "a": "14:34 U06 060608 Lagrange - Villatora (via Sorio)",
+  "b": "15:44 U06 060609 Villatora -Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN070P",
+  "a": "17:31 U05 050212 Ferrovia Catasto-Ospedale G.",
+  "b": "17:56 U05 050213 Ospedale - Voltabrusegana",
+  "pause": 10,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN072M",
+  "a": "10:11 U05 050204 Ferrovia Catasto-Ospedale G.",
+  "b": "10:36 U05 050205 Ospedale - Voltabrusegana",
+  "pause": 10,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN073M",
+  "a": "08:30 U06 060503 Lagrange - Granze (via Cave)",
+  "b": "09:40 U06 060504 Granze - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN078M",
+  "a": "12:37 U06 060107 Lagrange - Granze (via Cave)",
+  "b": "13:47 U06 060108 Granze - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN079P",
+  "a": "16:32 U06 060210 Lagrange - Granze (via Cave)",
+  "b": "17:42 U06 060211 Granze - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN083P",
+  "a": "17:42 U06 060311 Lagrange - Villatora (via Sorio)",
+  "b": "18:52 U06 060312 Villatora - Ferrovia",
+  "pause": 5,
+  "gpx": [
+   "786 6LD | Lagrange - Ferrovia (via Cave, via Bronzetti, via Sarpi)"
+  ]
+ },
+ {
+  "day": "weekdayns",
+  "shift": "GN083P",
+  "a": "19:57 U05 050314 Ferrovia Catasto-Ospedale G.",
+  "b": "20:22 U05 050315 Ospedale - Voltabrusegana",
+  "pause": 10,
+  "gpx": [
+   "765 5B | Ferrovia - Voltabrusegana"
   ]
  }
 ]

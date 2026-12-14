@@ -12,7 +12,7 @@ resolves it with the GTFS timetable of that departure).
 import argparse, collections, difflib, json, pathlib, re, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DAY_LABEL = {'weekday': 'Feriale', 'saturday': 'Sabato', 'holiday': 'Festivo'}
+DAY_LABEL = {'weekday': 'Feriale', 'saturday': 'Sabato', 'holiday': 'Festivo', 'weekdayns': 'Feriale non scolastico'}
 ABBR = [(r'\bPIOVE (?:DI )?S\.?(?=\s|$|-)', 'PIOVE DI SACCO'), (r'\bCITT?\.', 'CITTADELLA'), (r'\bVILLA C\.', 'VILLA DEL CONTE'),
         (r'\bBADIA P\.?', 'BADIA POLESINE'), (r'\bCONS\.', 'CONSORZIO'), (r'\bAUTOSTAZ\.?', 'AUTOSTAZIONE'),
         (r'\bOSP\.', 'OSPEDALE'), (r'\bIST\.', 'ISTITUTO'), (r'\bS\.F\.', 'SAN FIDENZIO'),
@@ -26,6 +26,8 @@ def places(text):
     s = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().upper()
     s = re.sub(r'^[^|]*\|', '', s)
     s = re.sub(r'\(.*?\)', '', s)
+    # urban trip codes before the places: "060301 Ferrovia - Granze", "M1-1 Padova - Turri", "EX0901 …", "A1-8 …"
+    s = re.sub(r'^\s*(?:\d{5,6}|EX\d{4}|[A-Z]{1,3}\d{0,2}-\d{1,3}|RI)\s+', '', s)
     for a, b in ABBR:
         s = re.sub(a, b, s)
     out = []
@@ -36,13 +38,35 @@ def places(text):
     return out
 
 
+def plain(text):
+    """The trip description as places() reads it, before splitting at the dashes."""
+    s = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().upper()
+    s = re.sub(r'\(.*?\)', '', s)
+    s = re.sub(r'^\s*(?:\d{5,6}|EX\d{4}|[A-Z]{1,3}\d{0,2}-\d{1,3}|RI)\s+', '', s)
+    for a, b in ABBR:
+        s = re.sub(a, b, s)
+    return s
+
+
 def seg_similarity(a, b):
     best = max((difflib.SequenceMatcher(None, x, y).ratio() for x in a for y in b), default=0)
     return best if best > .8 else len(a & b) / max(len(a), len(b))
 
 
-def score(leg_places, route_places):
+def score(leg_places, route_places, raw=''):
     """Same first and last place weigh most; places in between add the rest."""
+    if len(leg_places) == 1 and len(route_places) == 1:
+        return .9 if leg_places[0] == route_places[0] else 0  # "Linea Piazze": same words
+    if len(leg_places) == 1 and len(route_places) >= 2 and raw:
+        # no dash in the trip: GPX places found in order among its words
+        words = [w for w in re.sub(r'[^A-Z ]', ' ', raw).split() if w not in DROP and len(w) > 1]
+        pos = -1
+        for place in route_places:
+            hits = [i for i, w in enumerate(words) if i > pos and any(difflib.SequenceMatcher(None, w, p).ratio() > .85 for p in place)]
+            if not hits:
+                return 0
+            pos = hits[0]
+        return .9 - max(0, len(route_places) - 2) * .02
     if len(leg_places) < 2 or len(route_places) < 2:
         return 0
     ends = (seg_similarity(leg_places[0], route_places[0]) + seg_similarity(leg_places[-1], route_places[-1])) / 2
@@ -108,7 +132,9 @@ def leg_kind(leg):
     desc, kind = leg['description'].strip(), (leg['type'] or '').strip()
     if kind.startswith('Trasf') or kind == 'A piedi' or 'Post turno' in kind or not desc or 'DEPOSITO' in desc.upper():
         return 'transfer'
-    if kind == 'Diretta':
+    if kind.startswith(('Da dep', 'A dep')):
+        return 'transfer'
+    if kind in ('Diretta', 'Vuoto'):
         return 'empty'
     if kind in ('Disp.', 'TAttesa'):
         return 'standby'
@@ -146,6 +172,10 @@ def main():
     status = {str(k): v['serviceStatus'] for k, v in evidence['routes'].items()}
     by_line = collections.defaultdict(list)
     for r in catalog:
+        # GPX added by hand for a detour or a new route (scripts/add_detour_gpx.py) are offered
+        # as alternatives of their base GPX at the end, never matched on their own.
+        if evidence['routes'].get(str(r['id']), {}).get('detourOf'):
+            continue
         by_line[(r['category'], r['line'])].append(r)
     route_places = {r['id']: places(r['name']) for r in catalog}
 
@@ -158,7 +188,8 @@ def main():
         elif line in ('EM', 'EA'):
             pool = [r for (cat, _), rs in by_line.items() if cat == 'Colli' for r in rs]
         elif re.fullmatch(r'U\d+[A-Z]?', line):
-            pool = by_line[('Urbano', str(int(re.sub(r'\D', '', line))))]
+            n = str(int(re.sub(r'\D', '', line)))
+            pool = [r for (cat, l), rs in by_line.items() if cat == 'Urbano' and (l == n or l.startswith(n + ' ')) for r in rs]
         else:
             pool = []
         out_of_service = lambda r: status[str(r['id'])] == 'out-of-service'
@@ -211,7 +242,8 @@ def main():
                 'vehicle': leg['vehicleDuty'], 'type': leg['type'].strip()}
         if kind in ('service', 'empty'):
             wanted = places(item['desc'])
-            ranked = sorted(((score(wanted, route_places[r['id']]), r['id']) for r in candidates(line, kind)), reverse=True)
+            raw = plain(item['desc'])
+            ranked = sorted(((score(wanted, route_places[r['id']], raw), r['id']) for r in candidates(line, kind)), reverse=True)
             best = ranked[0][0] if ranked else 0
             second = ranked[1][0] if len(ranked) > 1 else 0
             if best >= .9 and best - second >= .04:
@@ -252,6 +284,7 @@ def main():
 
     out = {'version': 1, 'documents': documents,
            'days': {d: {'label': DAY_LABEL[d], 'validFrom': next((x['validFrom'] for x in documents if x['day'] == d), None),
+                        'documents': [{'name': x['name'], 'validFrom': x['validFrom']} for x in documents if x['day'] == d],
                         'shifts': dict(sorted(shifts[d].items()))} for d in DAY_LABEL if d in shifts},
            'stats': dict(stats)}
     (ROOT / 'turni.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

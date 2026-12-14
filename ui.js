@@ -176,11 +176,11 @@ function clickIn(selector){const b=document.querySelector('#shiftResult '+select
 function renderShiftCard(home){
  const card=el('article','ui-card ui-shift');
  const shift=shiftShown;
- const kicker=el('div','ui-kicker','Il mio turno'+(shift?' · '+shortDate(shift.date):''));
+ const kicker=el('div','ui-kicker','Il mio turno'+(shift?' · '+shortDate(shift.date)+(shift.day==='weekdayns'?' · non scolastico':/^G/.test(shift.code)&&shift.day==='weekday'?' · scolastico':''):''));
  card.append(kicker);
  if(!shift){
   const form=el('form','ui-shift-form');
-  const input=el('input');input.type='search';input.placeholder='Es. P085';input.autocomplete='off';input.setAttribute('autocapitalize','characters');input.spellcheck=false;input.enterKeyHint='search';input.setAttribute('aria-label','Numero turno');
+  const input=el('input');input.type='search';input.placeholder='Es. P085 o GL016M';input.autocomplete='off';input.setAttribute('autocapitalize','characters');input.spellcheck=false;input.enterKeyHint='search';input.setAttribute('aria-label','Numero turno');
   input.value=$('shiftSearch').value||'';
   const go=el('button','ui-primary small','Cerca');go.type='submit';
   form.append(input,go);
@@ -194,6 +194,16 @@ function renderShiftCard(home){
    const sel=el('select');sel.setAttribute('aria-label','Giorno del turno');
    for(const o of day.options)sel.add(new Option(o.textContent,o.value,false,o.value===day.value));
    sel.addEventListener('change',()=>{day.value=sel.value;day.dispatchEvent(new Event('change'));text.textContent='Giorno: '+(day.selectedOptions[0]?.textContent||'')+' ›';sel.blur()});
+   pick.append(text,sel);card.append(pick);
+  }
+  // Weekdays: urban shifts follow the school or the non-school calendar (picked by the driver).
+  const school=$('shiftSchool');
+  if(school&&opt&&typeof Turni!=='undefined'&&Turni.dayFor(isoDate(day.value))==='weekday'){
+   const pick=el('label','ui-day');
+   const text=el('span','','Urbani: '+(school.selectedOptions[0]?.textContent||'')+' ›');
+   const sel=el('select');sel.setAttribute('aria-label','Calendario dei turni urbani');
+   for(const o of school.options)sel.add(new Option(o.textContent,o.value,false,o.value===school.value));
+   sel.addEventListener('change',()=>{school.value=sel.value;school.dispatchEvent(new Event('change'));text.textContent='Urbani: '+(school.selectedOptions[0]?.textContent||'')+' ›';sel.blur()});
    pick.append(text,sel);card.append(pick);
   }
   const hint=$('shiftHint')?.textContent;if(hint)card.append(el('p','ui-hint',hint));
@@ -302,7 +312,7 @@ function renderAltro(){
  const t=$('uiAltroTurni');
  if(t&&typeof turniData!=='undefined'&&turniData){
   const days=Object.values(turniData.days||{});
-  t.querySelector('small').textContent=days.map(x=>x.label).join(', ')+(days[0]?.validFrom?' · validi dal '+days[0].validFrom:'');
+  t.querySelector('small').textContent='Extraurbani e urbani · '+days.map(x=>x.label).join(', ');
  }
 }
 function renderDetours(){
