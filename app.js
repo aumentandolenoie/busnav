@@ -2597,6 +2597,8 @@ offerShiftResume();
 // or replaced by a later one is never used. The normal route stays one tap away.
 function detourCached(){try{return JSON.parse(localStorage.getItem('lineapilot-deviazioni')||'null')}catch{return null}}
 function detourTitle(found){const c=found?.communication;return c?'Deviazione temporanea · '+Deviazioni.label(c)+(c.title?' · '+c.title:''):'Deviazione temporanea'}
+// With two detours on a trip: "Deviazione 1 di 2 · Com. n.704 · Concerto…".
+function detourShortTitle(found){const c=found?.communication;return c?Deviazioni.label(c)+(c.title?' · '+c.title:''):''}
 function detourDate(iso){return String(iso||'').split('-').reverse().join('/')}
 // deviazioni.json route → object shaped like an official GPX (same line, own id).
 function detourRoute(route,base){
@@ -2662,7 +2664,7 @@ function renderDetourBox(base,detour){
  detour.parts.forEach((f,i)=>{
   const c=f.communication,on=!detour.offs.has(+c.number),key=c.number+'|'+base.id;
   const head=n>1?'Deviazione '+(i+1)+' di '+n+' · ':'';
-  box.append(shiftEl('strong','',on?(detour.preview?'Anteprima · ':'')+head+detourTitle(f):head+'Percorso normale al posto della deviazione temporanea'+(n>1?' · '+Deviazioni.label(c):'')));
+  box.append(shiftEl('strong','',on?(detour.preview?'Anteprima · ':'')+(n>1?head+detourShortTitle(f):detourTitle(f)):head+'Percorso normale al posto della deviazione temporanea'+(n>1?' · '+Deviazioni.label(c):'')));
   box.append(shiftEl('small','',[Deviazioni.label(c)+(c.label?'':' del '+detourDate(c.date)),f.route.direction,'valida '+Deviazioni.windowText(f.window)].filter(Boolean).join(' · ')));
   if(on&&f.route.text)box.append(shiftEl('p','',f.route.text));
   if(!detour.preview&&!detour.shift)box.append(shiftButton(on?'Usa il percorso normale':'Usa la deviazione','shift-market-toggle',()=>{
@@ -2703,7 +2705,7 @@ function shiftDetourBox(leg,shift,rerender){
  const box=shiftEl('div','shift-market detour'+(found.off?' off':''));
  found.parts.forEach((f,i)=>{
   const comm=+f.communication.number,on=!found.offs.has(comm),head=n>1?'Deviazione '+(i+1)+' di '+n+' · ':'';
-  box.append(shiftEl('strong','',on?head+detourTitle(f):head+'Percorso normale al posto della deviazione temporanea'+(n>1?' · '+Deviazioni.label(f.communication):'')));
+  box.append(shiftEl('strong','',on?(n>1?head+detourShortTitle(f):detourTitle(f)):head+'Percorso normale al posto della deviazione temporanea'+(n>1?' · '+Deviazioni.label(f.communication):'')));
   box.append(shiftEl('small','',(f.route.direction?f.route.direction+' · ':'')+'valida '+Deviazioni.windowText(f.window)));
   box.append(shiftButton(on?'Usa il percorso normale':'Usa la deviazione','shift-market-toggle',()=>{setShiftDetourOff(leg,comm,on,found.parts);rerender()}));
  });
