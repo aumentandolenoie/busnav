@@ -130,7 +130,8 @@ def valhalla_route(endpoint, locations, ignore_restrictions=False):
     body = {'locations': locations, 'costing': 'bus', 'roundabout_exits': True,
             # a turn the communication orders that OSM forbids (closed square: buses turn
             # where cars may not); one-way streets still hold
-            **({'costing_options': {'bus': {'ignore_restrictions': True}}} if ignore_restrictions else {}),
+            # (and access limits: a stretch closed to traffic but open to buses during the event)
+            **({'costing_options': {'bus': {'ignore_restrictions': True, 'ignore_access': True}}} if ignore_restrictions else {}),
             'directions_options': {'language': 'it-IT', 'units': 'kilometers'}}
     req = urllib.request.Request(endpoint.rstrip('/') + '/route', json.dumps(body).encode(),
                                  {'Content-Type': 'application/json'}, method='POST')
