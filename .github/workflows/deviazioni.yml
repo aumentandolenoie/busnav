@@ -35,7 +35,9 @@ jobs:
         if: steps.osm.outputs.cache-hit != 'true'
         run: |
           mkdir -p build/osm
-          curl -fL --retry 3 --retry-delay 20 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
+          # Geofabrik can be very slow: give up on it after 2 minutes under 3 MB/s and use a mirror.
+          curl -fL --retry 2 --speed-limit 3000000 --speed-time 120 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf \
+           || curl -fL --retry 3 --retry-delay 20 https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
           docker run --rm --entrypoint /bin/bash -v "$PWD/build/osm:/custom_files" ghcr.io/valhalla/valhalla-scripted:latest -ec '
             valhalla_build_config --mjolnir-admin /custom_files/admins.sqlite > /custom_files/admin-config.json
             valhalla_build_admins --config /custom_files/admin-config.json /custom_files/italy.osm.pbf
