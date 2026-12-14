@@ -8512,9 +8512,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -8528,14 +8526,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 139,
+  "closedClearanceM": 106,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -8552,19 +8546,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 36979,
-  "rejoinAtM": 38333,
+  "rejoinAtM": 38302,
   "baseLengthM": 39119,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 40105,
+  "routedTo": 193,
+  "detourLengthM": 40249,
   "roundaboutsBySign": [
    [
     36980,
@@ -8587,12 +8578,12 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    38716,
+    38717,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.66%",
+  "guidance": "complete",
   "turns": [
    [
     36980,
@@ -8619,28 +8610,40 @@
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    38716,
+    38717,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    39658,
+    39068,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    39275,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    39332,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    39431,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    39802,
     "Svolta a destra su Via Trieste."
    ],
    [
-    39736,
+    39880,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    39977,
+    40120,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    40000,
+    40143,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    40066,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -8657,9 +8660,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -8673,14 +8674,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 126,
+  "closedClearanceM": 93,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -8697,19 +8694,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 41267,
-  "rejoinAtM": 42621,
+  "rejoinAtM": 42589,
   "baseLengthM": 43407,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 44394,
+  "routedTo": 193,
+  "detourLengthM": 44539,
   "roundaboutsBySign": [
    [
     41269,
@@ -8732,12 +8726,12 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    43005,
+    43006,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.83%",
+  "guidance": "complete",
   "turns": [
    [
     41269,
@@ -8764,28 +8758,40 @@
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    43005,
+    43006,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    43946,
+    43357,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    43564,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    43621,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    43720,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    44091,
     "Svolta a destra su Via Trieste."
    ],
    [
-    44024,
+    44169,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    44264,
+    44408,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    44288,
+    44433,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    44355,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -8802,9 +8808,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -8818,14 +8822,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 139,
+  "closedClearanceM": 106,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -8842,19 +8842,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 28661,
-  "rejoinAtM": 30015,
+  "rejoinAtM": 29983,
   "baseLengthM": 30802,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 31789,
+  "routedTo": 193,
+  "detourLengthM": 31933,
   "roundaboutsBySign": [
    [
     28664,
@@ -8872,7 +8869,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    29449,
+    29448,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
@@ -8882,7 +8879,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.38%",
+  "guidance": "complete",
   "turns": [
    [
     28664,
@@ -8897,7 +8894,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    29449,
+    29448,
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
@@ -8913,24 +8910,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    31341,
+    30752,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    30959,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    31016,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    31115,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    31485,
     "Svolta a destra su Via Trieste."
    ],
    [
-    31419,
+    31564,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    31660,
+    31804,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    31683,
+    31827,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    31749,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -8947,9 +8956,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -8963,14 +8970,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 86,
+  "closedClearanceM": 53,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -8987,19 +8990,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 15956,
-  "rejoinAtM": 17310,
+  "rejoinAtM": 17278,
   "baseLengthM": 18095,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 19082,
+  "routedTo": 193,
+  "detourLengthM": 19227,
   "roundaboutsBySign": [
    [
     15958,
@@ -9012,7 +9012,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    16699,
+    16698,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
@@ -9027,7 +9027,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.04%",
+  "guidance": "complete",
   "turns": [
    [
     15958,
@@ -9038,7 +9038,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    16699,
+    16698,
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
@@ -9058,24 +9058,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    18636,
+    18047,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    18253,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18311,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    18409,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    18780,
     "Svolta a destra su Via Trieste."
    ],
    [
-    18714,
+    18858,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    18955,
+    19099,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    18977,
+    19121,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    19044,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -9092,9 +9104,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -9108,14 +9118,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 137,
+  "closedClearanceM": 104,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -9132,19 +9138,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 29694,
-  "rejoinAtM": 31048,
+  "rejoinAtM": 31016,
   "baseLengthM": 31837,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 32824,
+  "routedTo": 193,
+  "detourLengthM": 32968,
   "roundaboutsBySign": [
    [
     29696,
@@ -9152,12 +9155,12 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    30350,
+    30351,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    30436,
+    30437,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
@@ -9172,18 +9175,18 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.77%",
+  "guidance": "complete",
   "turns": [
    [
     29696,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    30350,
+    30351,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    30436,
+    30437,
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
@@ -9203,24 +9206,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    32374,
+    31785,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    31992,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    32049,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    32148,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    32518,
     "Svolta a destra su Via Trieste."
    ],
    [
-    32452,
+    32596,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    32695,
+    32839,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    32718,
+    32862,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    32785,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -9237,9 +9252,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -9253,14 +9266,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 96,
+  "closedClearanceM": 63,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -9277,19 +9286,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 25401,
-  "rejoinAtM": 26755,
+  "rejoinAtM": 26723,
   "baseLengthM": 27542,
   "routedFrom": 7,
-  "routedTo": 167,
-  "detourLengthM": 28530,
+  "routedTo": 197,
+  "detourLengthM": 28674,
   "roundaboutsBySign": [
    [
     25405,
@@ -9317,7 +9323,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.54%",
+  "guidance": "complete",
   "turns": [
    [
     25405,
@@ -9336,11 +9342,11 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    26946,
+    26945,
     "Svolta a sinistra."
    ],
    [
-    26953,
+    26952,
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
@@ -9348,24 +9354,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    28083,
+    27493,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    27700,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    27758,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    27856,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    28227,
     "Svolta a destra su Via Trieste."
    ],
    [
-    28161,
+    28305,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    28402,
+    28546,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    28424,
+    28568,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    28491,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -9382,9 +9400,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -9398,14 +9414,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 115,
+  "closedClearanceM": 82,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -9422,19 +9434,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 16582,
-  "rejoinAtM": 17936,
+  "rejoinAtM": 17904,
   "baseLengthM": 18722,
   "routedFrom": 2,
-  "routedTo": 162,
-  "detourLengthM": 19709,
+  "routedTo": 192,
+  "detourLengthM": 19853,
   "roundaboutsBySign": [
    [
     16584,
@@ -9462,7 +9471,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.62%",
+  "guidance": "complete",
   "turns": [
    [
     16584,
@@ -9493,24 +9502,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    19261,
+    18672,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    18879,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18936,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    19035,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    19405,
     "Svolta a destra su Via Trieste."
    ],
    [
-    19339,
+    19484,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    19580,
+    19724,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    19603,
+    19747,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    19670,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -9527,9 +9548,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -9543,14 +9562,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 139,
+  "closedClearanceM": 106,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -9567,27 +9582,24 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 41859,
-  "rejoinAtM": 43213,
+  "rejoinAtM": 43181,
   "baseLengthM": 43999,
   "routedFrom": 5,
-  "routedTo": 165,
-  "detourLengthM": 44985,
+  "routedTo": 195,
+  "detourLengthM": 45130,
   "roundaboutsBySign": [
    [
-    41861,
+    41860,
     "Alla rotonda, segui il percorso GPX ufficiale",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    42515,
+    42514,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
@@ -9607,14 +9619,14 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.59%",
+  "guidance": "complete",
   "turns": [
    [
-    41861,
+    41860,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    42515,
+    42514,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
@@ -9638,24 +9650,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    44538,
+    43949,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    44156,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    44213,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    44312,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    44682,
     "Svolta a destra su Via Trieste."
    ],
    [
-    44616,
+    44760,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    44857,
+    45002,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    44880,
+    45025,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    44947,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -9672,9 +9696,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -9688,14 +9710,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 139,
+  "closedClearanceM": 106,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -9712,19 +9730,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 28984,
-  "rejoinAtM": 30340,
+  "rejoinAtM": 30308,
   "baseLengthM": 31126,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 32115,
+  "routedTo": 193,
+  "detourLengthM": 32260,
   "roundaboutsBySign": [
    [
     28983,
@@ -9737,7 +9752,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    29730,
+    29731,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
@@ -9752,7 +9767,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.59%",
+  "guidance": "complete",
   "turns": [
    [
     28983,
@@ -9763,7 +9778,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    29730,
+    29731,
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
@@ -9783,24 +9798,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    31668,
+    31079,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    31286,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    31343,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    31441,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    31812,
     "Svolta a destra su Via Trieste."
    ],
    [
-    31746,
+    31890,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    31987,
+    32132,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    32010,
+    32154,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    32077,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -9817,9 +9844,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -9833,14 +9858,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 139,
+  "closedClearanceM": 106,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -9857,19 +9878,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 34252,
-  "rejoinAtM": 35606,
+  "rejoinAtM": 35574,
   "baseLengthM": 36392,
   "routedFrom": 7,
-  "routedTo": 167,
-  "detourLengthM": 37378,
+  "routedTo": 197,
+  "detourLengthM": 37522,
   "roundaboutsBySign": [
    [
     34253,
@@ -9892,12 +9910,12 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    35989,
+    35990,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.49%",
+  "guidance": "complete",
   "turns": [
    [
     34253,
@@ -9924,28 +9942,40 @@
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    35989,
+    35990,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    36930,
+    36341,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    36548,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    36605,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    36704,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    37075,
     "Svolta a destra su Via Trieste."
    ],
    [
-    37008,
+    37153,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    37249,
+    37394,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    37272,
+    37417,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    37339,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -9962,9 +9992,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -9978,14 +10006,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 86,
+  "closedClearanceM": 53,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -10002,19 +10026,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 25482,
-  "rejoinAtM": 26836,
+  "rejoinAtM": 26805,
   "baseLengthM": 27622,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 28609,
+  "routedTo": 193,
+  "detourLengthM": 28753,
   "roundaboutsBySign": [
    [
     25484,
@@ -10032,7 +10053,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    26268,
+    26269,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
@@ -10042,7 +10063,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.53%",
+  "guidance": "complete",
   "turns": [
    [
     25484,
@@ -10057,7 +10078,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    26268,
+    26269,
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
@@ -10073,24 +10094,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    28162,
+    27573,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    27780,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    27837,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    27935,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    28306,
     "Svolta a destra su Via Trieste."
    ],
    [
-    28240,
+    28384,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    28480,
+    28624,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    28503,
+    28647,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    28570,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -10107,9 +10140,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -10123,14 +10154,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 114,
+  "closedClearanceM": 81,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -10147,19 +10174,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 20216,
-  "rejoinAtM": 21570,
+  "rejoinAtM": 21538,
   "baseLengthM": 22358,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 23344,
+  "routedTo": 193,
+  "detourLengthM": 23488,
   "roundaboutsBySign": [
    [
     20218,
@@ -10172,7 +10196,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    20959,
+    20958,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
@@ -10187,7 +10211,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.58%",
+  "guidance": "complete",
   "turns": [
    [
     20218,
@@ -10198,7 +10222,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    20959,
+    20958,
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
@@ -10218,24 +10242,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    22896,
+    22307,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    22513,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    22571,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    22669,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    23040,
     "Svolta a destra su Via Trieste."
    ],
    [
-    22974,
+    23118,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    23215,
+    23359,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    23238,
+    23382,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    23305,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -10252,9 +10288,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -10268,14 +10302,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 85,
+  "closedClearanceM": 52,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -10292,19 +10322,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 18970,
-  "rejoinAtM": 20323,
+  "rejoinAtM": 20292,
   "baseLengthM": 21110,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 22097,
+  "routedTo": 193,
+  "detourLengthM": 22242,
   "roundaboutsBySign": [
    [
     18972,
@@ -10332,7 +10359,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.36%",
+  "guidance": "complete",
   "turns": [
    [
     18972,
@@ -10363,24 +10390,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    21650,
+    21061,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    21267,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    21325,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    21423,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    21794,
     "Svolta a destra su Via Trieste."
    ],
    [
-    21728,
+    21872,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    21969,
+    22113,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    21991,
+    22135,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    22058,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -10397,9 +10436,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -10413,14 +10450,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 85,
+  "closedClearanceM": 52,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -10437,27 +10470,24 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 24504,
-  "rejoinAtM": 25858,
+  "rejoinAtM": 25826,
   "baseLengthM": 26644,
   "routedFrom": 4,
-  "routedTo": 164,
-  "detourLengthM": 27631,
+  "routedTo": 194,
+  "detourLengthM": 27775,
   "roundaboutsBySign": [
    [
-    24505,
+    24506,
     "Alla rotonda, segui il percorso GPX ufficiale",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    25159,
+    25160,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
@@ -10472,19 +10502,19 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    26242,
+    26243,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.64%",
+  "guidance": "complete",
   "turns": [
    [
-    24505,
+    24506,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    25159,
+    25160,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
@@ -10504,28 +10534,40 @@
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    26242,
+    26243,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    27184,
+    26594,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    26801,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    26858,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    26957,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    27328,
     "Svolta a destra su Via Trieste."
    ],
    [
-    27262,
+    27406,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    27503,
+    27647,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    27526,
+    27670,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    27592,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -10542,8 +10584,6 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Via Giacomo Matteotti",
-   "Largo Europa",
    "Corso Giuseppe Garibaldi"
   ],
   "order": [
@@ -10558,14 +10598,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 121,
+  "closedClearanceM": 119,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -10581,20 +10617,17 @@
    "Mantieni la sinistra su Piazzale Giuseppe Mazzini.",
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
-   "Svolta a destra su Via Giacomo Matteotti.",
-   "Entra nella rotonda e prendi la 2a uscita per Via Giacomo Matteotti.",
-   "Esci dalla rotatoria verso Via Giacomo Matteotti.",
-   "Mantieni la sinistra per imboccare Largo Europa.",
-   "Svolta a destra per rimanere su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
+   "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 28988,
-  "rejoinAtM": 30369,
+  "rejoinAtM": 30333,
   "baseLengthM": 31173,
   "routedFrom": 2,
-  "routedTo": 201,
-  "detourLengthM": 32251,
+  "routedTo": 190,
+  "detourLengthM": 32260,
   "roundaboutsBySign": [
    [
     28990,
@@ -10620,11 +10653,6 @@
     30727,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
-   ],
-   [
-    31285,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
    ]
   ],
   "guidance": "complete",
@@ -10663,30 +10691,30 @@
    ],
    [
     31285,
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
+    "Alla rotonda, prendi la seconda uscita"
    ],
    [
     31342,
     "Mantieni la destra per imboccare Largo Europa."
    ],
    [
-    31442,
+    31441,
     "Svolta a sinistra su Corso Giuseppe Garibaldi."
    ],
    [
-    31804,
+    31812,
     "Svolta a destra su Via Trieste."
    ],
    [
-    31882,
+    31890,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    32122,
+    32131,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    32145,
+    32154,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -10704,9 +10732,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -10720,14 +10746,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 139,
+  "closedClearanceM": 106,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -10744,19 +10766,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 40418,
-  "rejoinAtM": 41772,
+  "rejoinAtM": 41740,
   "baseLengthM": 42558,
   "routedFrom": 6,
-  "routedTo": 166,
-  "detourLengthM": 43545,
+  "routedTo": 196,
+  "detourLengthM": 43689,
   "roundaboutsBySign": [
    [
     40420,
@@ -10774,7 +10793,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    41204,
+    41205,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
@@ -10784,7 +10803,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.9%",
+  "guidance": "complete",
   "turns": [
    [
     40420,
@@ -10799,15 +10818,15 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    41204,
+    41205,
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    41960,
+    41961,
     "Svolta a sinistra."
    ],
    [
-    41967,
+    41968,
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
@@ -10815,19 +10834,35 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    43098,
+    42509,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    42715,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    42773,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    42871,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    43242,
     "Svolta a destra su Via Trieste."
    ],
    [
-    43176,
+    43320,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    43416,
+    43561,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    43439,
+    43583,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -10845,9 +10880,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -10861,14 +10894,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 115,
+  "closedClearanceM": 82,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -10885,19 +10914,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 11153,
-  "rejoinAtM": 12507,
+  "rejoinAtM": 12475,
   "baseLengthM": 13293,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 14280,
+  "routedTo": 193,
+  "detourLengthM": 14424,
   "roundaboutsBySign": [
    [
     11155,
@@ -10915,7 +10941,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    11940,
+    11939,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
@@ -10925,7 +10951,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.53%",
+  "guidance": "complete",
   "turns": [
    [
     11155,
@@ -10940,7 +10966,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    11940,
+    11939,
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
@@ -10956,24 +10982,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    13833,
+    13243,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    13450,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13508,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    13606,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    13977,
     "Svolta a destra su Via Trieste."
    ],
    [
-    13911,
+    14055,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    14152,
+    14296,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    14175,
+    14319,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    14242,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -10990,9 +11028,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -11006,14 +11042,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 85,
+  "closedClearanceM": 52,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -11030,19 +11062,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 20764,
-  "rejoinAtM": 22118,
+  "rejoinAtM": 22086,
   "baseLengthM": 22904,
   "routedFrom": 3,
-  "routedTo": 163,
-  "detourLengthM": 23891,
+  "routedTo": 193,
+  "detourLengthM": 24036,
   "roundaboutsBySign": [
    [
     20766,
@@ -11055,7 +11084,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    21506,
+    21507,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
@@ -11065,12 +11094,12 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    22504,
+    22503,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.46%",
+  "guidance": "complete",
   "turns": [
    [
     20766,
@@ -11081,7 +11110,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    21506,
+    21507,
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
@@ -11097,28 +11126,40 @@
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    22504,
+    22503,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    23444,
+    22855,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    23062,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    23119,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    23218,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    23588,
     "Svolta a destra su Via Trieste."
    ],
    [
-    23522,
+    23666,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    23763,
+    23908,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    23786,
+    23930,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    23853,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -11135,9 +11176,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -11151,14 +11190,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 78,
+  "closedClearanceM": 45,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -11174,22 +11209,19 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 17922,
-  "rejoinAtM": 19290,
+  "rejoinAtM": 19258,
   "baseLengthM": 20076,
   "routedFrom": 8,
-  "routedTo": 163,
-  "detourLengthM": 21025,
+  "routedTo": 193,
+  "detourLengthM": 21169,
   "roundaboutsBySign": [
    [
-    17922,
+    17923,
     "Alla rotonda, segui il percorso GPX ufficiale",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
@@ -11199,7 +11231,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    18640,
+    18639,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
@@ -11214,14 +11246,14 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.06%",
+  "guidance": "complete",
   "turns": [
    [
     17876,
-    "Mantieni la sinistra per rimanere su Via Vicenza."
+    "Mantieni la sinistra per imboccare Via Vicenza."
    ],
    [
-    17922,
+    17923,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
@@ -11229,7 +11261,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    18640,
+    18639,
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
@@ -11249,24 +11281,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    20577,
+    19988,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    20195,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    20252,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    20350,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    20721,
     "Svolta a destra su Via Trieste."
    ],
    [
-    20655,
+    20799,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    20897,
+    21041,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    20920,
+    21064,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    20987,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -11283,9 +11327,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -11299,14 +11341,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 77,
+  "closedClearanceM": 44,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -11322,19 +11360,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 22479,
-  "rejoinAtM": 23848,
+  "rejoinAtM": 23816,
   "baseLengthM": 24635,
   "routedFrom": 5,
-  "routedTo": 160,
-  "detourLengthM": 25588,
+  "routedTo": 190,
+  "detourLengthM": 25732,
   "roundaboutsBySign": [
    [
     22479,
@@ -11362,7 +11397,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.28%",
+  "guidance": "complete",
   "turns": [
    [
     22434,
@@ -11397,24 +11432,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    25140,
+    24551,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    24758,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    24815,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    24913,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    25284,
     "Svolta a destra su Via Trieste."
    ],
    [
-    25218,
+    25362,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    25459,
+    25603,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    25481,
+    25626,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    25548,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -11431,9 +11478,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -11447,14 +11492,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 95,
+  "closedClearanceM": 62,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -11470,19 +11511,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 19846,
-  "rejoinAtM": 21213,
+  "rejoinAtM": 21181,
   "baseLengthM": 21999,
   "routedFrom": 8,
-  "routedTo": 163,
-  "detourLengthM": 22948,
+  "routedTo": 193,
+  "detourLengthM": 23092,
   "roundaboutsBySign": [
    [
     19846,
@@ -11500,17 +11538,17 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    20608,
+    20607,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    21560,
+    21559,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.82%",
+  "guidance": "complete",
   "turns": [
    [
     19800,
@@ -11529,7 +11567,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    20608,
+    20607,
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
@@ -11541,23 +11579,39 @@
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    21560,
+    21559,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    22501,
+    21911,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    22118,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    22175,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    22274,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    22644,
     "Svolta a destra su Via Trieste."
    ],
    [
-    22579,
+    22723,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    22820,
+    22964,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    22843,
+    22987,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -11575,9 +11629,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -11591,14 +11643,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 91,
+  "closedClearanceM": 58,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -11614,19 +11662,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 13162,
-  "rejoinAtM": 14528,
+  "rejoinAtM": 14496,
   "baseLengthM": 15311,
   "routedFrom": 5,
-  "routedTo": 160,
-  "detourLengthM": 16263,
+  "routedTo": 190,
+  "detourLengthM": 16407,
   "roundaboutsBySign": [
    [
     13161,
@@ -11654,7 +11699,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.57%",
+  "guidance": "complete",
   "turns": [
    [
     13116,
@@ -11689,19 +11734,35 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    15819,
+    15229,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    15436,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15494,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    15592,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    15963,
     "Svolta a destra su Via Trieste."
    ],
    [
-    15896,
+    16039,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    16138,
+    16282,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    16160,
+    16304,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -11719,9 +11780,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -11735,14 +11794,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 84,
+  "closedClearanceM": 52,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -11758,19 +11813,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 13905,
-  "rejoinAtM": 15274,
+  "rejoinAtM": 15242,
   "baseLengthM": 16058,
   "routedFrom": 5,
-  "routedTo": 160,
-  "detourLengthM": 17011,
+  "routedTo": 190,
+  "detourLengthM": 17155,
   "roundaboutsBySign": [
    [
     13905,
@@ -11798,7 +11850,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.68%",
+  "guidance": "complete",
   "turns": [
    [
     13860,
@@ -11833,19 +11885,35 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    16566,
+    15977,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    16184,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16241,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    16340,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    16711,
     "Svolta a destra su Via Trieste."
    ],
    [
-    16641,
+    16786,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    16884,
+    17029,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    16909,
+    17054,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -11863,9 +11931,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -11879,14 +11945,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 111,
+  "closedClearanceM": 79,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -11902,19 +11964,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 12890,
-  "rejoinAtM": 14258,
+  "rejoinAtM": 14227,
   "baseLengthM": 15046,
   "routedFrom": 7,
-  "routedTo": 162,
-  "detourLengthM": 15999,
+  "routedTo": 192,
+  "detourLengthM": 16143,
   "roundaboutsBySign": [
    [
     12890,
@@ -11937,12 +11996,12 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    14610,
+    14609,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.14%",
+  "guidance": "complete",
   "turns": [
    [
     12845,
@@ -11965,36 +12024,48 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    14414,
+    14413,
     "Svolta a sinistra."
    ],
    [
-    14421,
+    14420,
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    14610,
+    14609,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    15550,
+    14961,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    15168,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15225,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    15324,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    15694,
     "Svolta a destra su Via Trieste."
    ],
    [
-    15629,
+    15773,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    15871,
+    16015,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    15894,
+    16038,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    15961,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -12011,9 +12082,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -12027,14 +12096,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 75,
+  "closedClearanceM": 42,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -12050,19 +12115,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 22419,
-  "rejoinAtM": 23787,
+  "rejoinAtM": 23756,
   "baseLengthM": 24574,
   "routedFrom": 5,
-  "routedTo": 160,
-  "detourLengthM": 25527,
+  "routedTo": 190,
+  "detourLengthM": 25671,
   "roundaboutsBySign": [
    [
     22419,
@@ -12090,7 +12152,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.28%",
+  "guidance": "complete",
   "turns": [
    [
     22374,
@@ -12117,7 +12179,7 @@
     "Svolta a sinistra."
    ],
    [
-    23950,
+    23949,
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
@@ -12125,24 +12187,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    25080,
+    24490,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    24697,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    24755,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    24853,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    25224,
     "Svolta a destra su Via Trieste."
    ],
    [
-    25158,
+    25302,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    25399,
+    25543,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    25421,
+    25565,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    25488,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -12159,9 +12233,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -12175,14 +12247,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 79,
+  "closedClearanceM": 46,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -12198,19 +12266,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 14467,
-  "rejoinAtM": 15836,
+  "rejoinAtM": 15804,
   "baseLengthM": 16622,
   "routedFrom": 8,
-  "routedTo": 163,
-  "detourLengthM": 17575,
+  "routedTo": 193,
+  "detourLengthM": 17719,
   "roundaboutsBySign": [
    [
     14467,
@@ -12228,7 +12293,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    15234,
+    15235,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
@@ -12238,7 +12303,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.28%",
+  "guidance": "complete",
   "turns": [
    [
     14422,
@@ -12257,7 +12322,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    15234,
+    15235,
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
@@ -12273,24 +12338,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    17127,
+    16539,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    16746,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16803,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    16901,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    17270,
     "Svolta a destra su Via Trieste."
    ],
    [
-    17206,
+    17350,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    17447,
+    17591,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    17470,
+    17614,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    17537,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -12307,9 +12384,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -12323,14 +12398,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 88,
+  "closedClearanceM": 55,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -12346,19 +12417,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 9778,
-  "rejoinAtM": 11146,
+  "rejoinAtM": 11114,
   "baseLengthM": 11930,
   "routedFrom": 7,
-  "routedTo": 162,
-  "detourLengthM": 12883,
+  "routedTo": 192,
+  "detourLengthM": 13027,
   "roundaboutsBySign": [
    [
     9778,
@@ -12366,7 +12434,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    10415,
+    10414,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
@@ -12381,12 +12449,12 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    11498,
+    11497,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.65%",
+  "guidance": "complete",
   "turns": [
    [
     9733,
@@ -12397,7 +12465,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    10415,
+    10414,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
@@ -12417,23 +12485,39 @@
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    11498,
+    11497,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    12438,
+    11849,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    12056,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12113,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    12212,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    12582,
     "Svolta a destra su Via Trieste."
    ],
    [
-    12513,
+    12658,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    12754,
+    12899,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    12777,
+    12922,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -12451,9 +12535,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -12467,14 +12549,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 81,
+  "closedClearanceM": 48,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -12490,19 +12568,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 15481,
-  "rejoinAtM": 16850,
+  "rejoinAtM": 16818,
   "baseLengthM": 17635,
   "routedFrom": 8,
-  "routedTo": 163,
-  "detourLengthM": 18587,
+  "routedTo": 193,
+  "detourLengthM": 18731,
   "roundaboutsBySign": [
    [
     15481,
@@ -12510,7 +12585,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    16117,
+    16118,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
@@ -12530,7 +12605,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.01%",
+  "guidance": "complete",
   "turns": [
    [
     15436,
@@ -12541,7 +12616,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    16117,
+    16118,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
@@ -12565,24 +12640,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    18141,
+    17552,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    17759,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    17816,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    17915,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    18285,
     "Svolta a destra su Via Trieste."
    ],
    [
-    18216,
+    18361,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    18460,
+    18604,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    18482,
+    18627,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    18549,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -12599,9 +12686,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -12615,14 +12700,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 135,
+  "closedClearanceM": 103,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -12638,22 +12719,19 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 33576,
-  "rejoinAtM": 34945,
+  "rejoinAtM": 34913,
   "baseLengthM": 35739,
   "routedFrom": 8,
-  "routedTo": 163,
-  "detourLengthM": 36692,
+  "routedTo": 193,
+  "detourLengthM": 36836,
   "roundaboutsBySign": [
    [
-    33575,
+    33576,
     "Alla rotonda, segui il percorso GPX ufficiale",
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
@@ -12663,7 +12741,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    34298,
+    34299,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
@@ -12678,14 +12756,14 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.54%",
+  "guidance": "complete",
   "turns": [
    [
     33531,
     "Mantieni la sinistra per imboccare Via Vicenza."
    ],
    [
-    33575,
+    33576,
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
@@ -12693,7 +12771,7 @@
     "Alla rotonda, prendi l'uscita per Via Pilade Bronzetti"
    ],
    [
-    34298,
+    34299,
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
@@ -12713,19 +12791,35 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    36236,
+    35647,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    35854,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    35911,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    36010,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    36380,
     "Svolta a destra su Via Trieste."
    ],
    [
-    36314,
+    36458,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    36564,
+    36709,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    36587,
+    36732,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -12743,9 +12837,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -12759,14 +12851,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 113,
+  "closedClearanceM": 80,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -12782,19 +12870,16 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
-   "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Fai un'inversione di marcia a sinistraper rimanere su Largo Europa.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 13573,
-  "rejoinAtM": 14941,
+  "rejoinAtM": 14910,
   "baseLengthM": 15730,
   "routedFrom": 4,
-  "routedTo": 159,
-  "detourLengthM": 16683,
+  "routedTo": 189,
+  "detourLengthM": 16827,
   "roundaboutsBySign": [
    [
     13573,
@@ -12812,7 +12897,7 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    14341,
+    14340,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
@@ -12822,11 +12907,11 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 99.18%",
+  "guidance": "complete",
   "turns": [
    [
     13528,
-    "Mantieni la sinistra per rimanere su Via Vicenza."
+    "Mantieni la sinistra per imboccare Via Vicenza."
    ],
    [
     13573,
@@ -12841,15 +12926,15 @@
     "Alla rotonda, prendi l'uscita per Piazzale di Porta Trento"
    ],
    [
-    14341,
+    14340,
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    15097,
+    15096,
     "Svolta a sinistra."
    ],
    [
-    15104,
+    15103,
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
@@ -12857,24 +12942,36 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    16234,
+    15644,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    15851,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15908,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    16007,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    16378,
     "Svolta a destra su Via Trieste."
    ],
    [
-    16312,
+    16456,
     "Svolta a sinistra su Via Diego Valeri."
    ],
    [
-    16555,
+    16699,
     "Mantieni la destra su Via Ugo Foscolo."
    ],
    [
-    16577,
+    16721,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    16644,
-    "Alla rotonda, prendi la seconda uscita"
    ]
   ]
  },
@@ -12891,8 +12988,6 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Via Giacomo Matteotti",
-   "Largo Europa",
    "Corso Giuseppe Garibaldi"
   ],
   "order": [
@@ -12907,14 +13002,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 86,
+  "closedClearanceM": 68,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -12929,22 +13020,21 @@
    "Mantieni la sinistra su Piazzale Giuseppe Mazzini.",
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
-   "Svolta a destra su Via Giacomo Matteotti.",
-   "Entra nella rotonda e prendi la 2a uscita per Via Giacomo Matteotti.",
-   "Esci dalla rotatoria verso Via Giacomo Matteotti.",
-   "Mantieni la sinistra per imboccare Largo Europa.",
-   "Svolta a destra per rimanere su Largo Europa.",
-   "Svolta a sinistra.",
+   "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 4186,
-  "rejoinAtM": 5540,
+  "rejoinAtM": 5523,
   "baseLengthM": 10789,
   "routedFrom": 6,
-  "routedTo": 199,
-  "detourLengthM": 11866,
+  "routedTo": 191,
+  "detourLengthM": 11881,
   "roundaboutsBySign": [
    [
     4186,
@@ -12970,14 +13060,9 @@
     5900,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
-   ],
-   [
-    6459,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
    ]
   ],
-  "guidance": "partial 98.27%",
+  "guidance": "partial 98.79%",
   "turns": [
    [
     4140,
@@ -13017,58 +13102,58 @@
    ],
    [
     6459,
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
+    "Alla rotonda, prendi la seconda uscita"
    ],
    [
     6516,
     "Mantieni la destra per imboccare Largo Europa."
    ],
    [
-    6610,
+    6615,
     "Svolta a sinistra su Corso Giuseppe Garibaldi."
    ],
    [
-    7302,
+    7317,
     "Svolta a destra su Piazzale della Stazione."
    ],
    [
-    7424,
+    7439,
     "Mantieni la destra per rimanere su Piazzale della Stazione."
    ],
    [
-    7514,
+    7529,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    7551,
+    7566,
     "Alla rotonda, prendi la terza uscita"
    ],
    [
-    7744,
+    7759,
     "Svolta a destra su Via Gaspare Gozzi."
    ],
    [
-    8262,
+    8277,
     "Svolta a sinistra su Via Giambattista Morgagni."
    ],
    [
-    8752,
+    8768,
     "Mantieni la destra su Via Gabriele Falloppio."
    ],
    [
-    9142,
+    9157,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    9458,
+    9473,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    10012,
+    10027,
     "Svolta a sinistra su Via Egidio Forcellini."
    ],
    [
-    10572,
+    10587,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -13086,8 +13171,6 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Via Giacomo Matteotti",
-   "Largo Europa",
    "Corso Giuseppe Garibaldi"
   ],
   "order": [
@@ -13102,14 +13185,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 84,
+  "closedClearanceM": 67,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -13125,22 +13204,21 @@
    "Mantieni la sinistra su Piazzale Giuseppe Mazzini.",
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
-   "Svolta a destra su Via Giacomo Matteotti.",
-   "Entra nella rotonda e prendi la 2a uscita per Via Giacomo Matteotti.",
-   "Esci dalla rotatoria verso Via Giacomo Matteotti.",
-   "Mantieni la sinistra per imboccare Largo Europa.",
-   "Svolta a destra per rimanere su Largo Europa.",
-   "Svolta a sinistra.",
+   "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 4255,
-  "rejoinAtM": 5596,
+  "rejoinAtM": 5579,
   "baseLengthM": 10846,
   "routedFrom": 3,
-  "routedTo": 201,
-  "detourLengthM": 11962,
+  "routedTo": 193,
+  "detourLengthM": 11978,
   "roundaboutsBySign": [
    [
     4253,
@@ -13166,14 +13244,9 @@
     5998,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
-   ],
-   [
-    6557,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
    ]
   ],
-  "guidance": "partial 98.96%",
+  "guidance": "partial 98.29%",
   "turns": [
    [
     4253,
@@ -13209,58 +13282,58 @@
    ],
    [
     6557,
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
+    "Alla rotonda, prendi la seconda uscita"
    ],
    [
     6614,
     "Mantieni la destra per imboccare Largo Europa."
    ],
    [
-    6708,
+    6712,
     "Svolta a sinistra su Corso Giuseppe Garibaldi."
    ],
    [
-    7399,
+    7414,
     "Svolta a destra su Piazzale della Stazione."
    ],
    [
-    7521,
+    7536,
     "Mantieni la destra per rimanere su Piazzale della Stazione."
    ],
    [
-    7611,
+    7626,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    7648,
+    7663,
     "Alla rotonda, prendi la terza uscita"
    ],
    [
-    7840,
+    7857,
     "Svolta a destra su Via Gaspare Gozzi."
    ],
    [
-    8358,
+    8375,
     "Svolta a sinistra su Via Giambattista Morgagni."
    ],
    [
-    8846,
+    8862,
     "Mantieni la destra su Via Gabriele Falloppio."
    ],
    [
-    9238,
+    9255,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    9554,
+    9571,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    10108,
+    10125,
     "Svolta a sinistra su Via Egidio Forcellini."
    ],
    [
-    10667,
+    10684,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
@@ -13278,9 +13351,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -13294,14 +13365,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 297,
+  "closedClearanceM": 82,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -13317,20 +13384,19 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Svolta a destra.",
-   "Svolta a destra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 4475,
-  "rejoinAtM": 6024,
+  "rejoinAtM": 5811,
   "baseLengthM": 6628,
   "routedFrom": 8,
-  "routedTo": 158,
-  "detourLengthM": 7217,
+  "routedTo": 193,
+  "detourLengthM": 7724,
   "roundaboutsBySign": [
    [
     4468,
@@ -13358,7 +13424,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 96.6%",
+  "guidance": "partial 98.45%",
   "turns": [
    [
     4429,
@@ -13393,7 +13459,23 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    7102,
+    6544,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    6751,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6808,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    6907,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    7609,
     "Svolta a destra su Piazzale della Stazione."
    ]
   ]
@@ -13411,9 +13493,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -13427,14 +13507,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 295,
+  "closedClearanceM": 80,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -13450,20 +13526,19 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Svolta a destra.",
-   "Svolta a destra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 4186,
-  "rejoinAtM": 5735,
+  "rejoinAtM": 5521,
   "baseLengthM": 6338,
   "routedFrom": 8,
-  "routedTo": 158,
-  "detourLengthM": 6924,
+  "routedTo": 193,
+  "detourLengthM": 7431,
   "roundaboutsBySign": [
    [
     4186,
@@ -13486,12 +13561,12 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    5900,
+    5899,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 96.6%",
+  "guidance": "partial 97.25%",
   "turns": [
    [
     4140,
@@ -13514,19 +13589,35 @@
     "Alla rotonda, prendi l'uscita per Via Beato Pellegrino"
    ],
    [
-    5704,
+    5703,
     "Svolta a sinistra."
    ],
    [
-    5711,
+    5710,
     "Mantieni la sinistra su Piazzale Giuseppe Mazzini."
    ],
    [
-    5900,
+    5899,
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    6809,
+    6251,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    6458,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6515,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    6614,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    7316,
     "Svolta a destra su Piazzale della Stazione."
    ]
   ]
@@ -13544,8 +13635,6 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Via Giacomo Matteotti",
-   "Largo Europa",
    "Corso Giuseppe Garibaldi"
   ],
   "order": [
@@ -13560,14 +13649,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 82,
+  "closedClearanceM": 64,
   "instructions": [
    "Guida verso nord su Via Volturno.",
    "Svolta a sinistra per rimanere su Via Volturno.",
@@ -13583,22 +13668,21 @@
    "Mantieni la sinistra su Piazzale Giuseppe Mazzini.",
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
-   "Svolta a destra su Via Giacomo Matteotti.",
-   "Entra nella rotonda e prendi la 2a uscita per Via Giacomo Matteotti.",
-   "Esci dalla rotatoria verso Via Giacomo Matteotti.",
-   "Mantieni la sinistra per imboccare Largo Europa.",
-   "Svolta a destra per rimanere su Largo Europa.",
-   "Svolta a sinistra.",
+   "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 4255,
-  "rejoinAtM": 5596,
+  "rejoinAtM": 5579,
   "baseLengthM": 6397,
   "routedFrom": 2,
-  "routedTo": 200,
-  "detourLengthM": 7512,
+  "routedTo": 192,
+  "detourLengthM": 7531,
   "roundaboutsBySign": [
    [
     4255,
@@ -13624,14 +13708,9 @@
     5999,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Via Giotto"
-   ],
-   [
-    6558,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
    ]
   ],
-  "guidance": "partial 97.9%",
+  "guidance": "partial 97.91%",
   "turns": [
    [
     4255,
@@ -13667,18 +13746,18 @@
    ],
    [
     6558,
-    "Alla rotonda, prendi l'uscita per Via Giacomo Matteotti"
+    "Alla rotonda, prendi la seconda uscita"
    ],
    [
     6615,
     "Mantieni la destra per imboccare Largo Europa."
    ],
    [
-    6709,
+    6713,
     "Svolta a sinistra su Corso Giuseppe Garibaldi."
    ],
    [
-    7396,
+    7415,
     "Svolta a destra su Piazzale della Stazione."
    ]
   ]
@@ -13696,9 +13775,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -13712,14 +13789,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 298,
+  "closedClearanceM": 83,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -13735,20 +13808,19 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Svolta a destra.",
-   "Svolta a destra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 5713,
-  "rejoinAtM": 7262,
+  "rejoinAtM": 7048,
   "baseLengthM": 7866,
   "routedFrom": 5,
-  "routedTo": 155,
-  "detourLengthM": 8453,
+  "routedTo": 190,
+  "detourLengthM": 8961,
   "roundaboutsBySign": [
    [
     5712,
@@ -13776,7 +13848,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 96.86%",
+  "guidance": "partial 98.43%",
   "turns": [
    [
     5667,
@@ -13811,7 +13883,23 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    8338,
+    7780,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    7987,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8045,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    8143,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    8846,
     "Svolta a destra su Piazzale della Stazione."
    ]
   ]
@@ -13829,9 +13917,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -13845,14 +13931,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 297,
+  "closedClearanceM": 82,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -13868,20 +13950,19 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Svolta a destra.",
-   "Svolta a destra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 4564,
-  "rejoinAtM": 6113,
+  "rejoinAtM": 5900,
   "baseLengthM": 6716,
   "routedFrom": 8,
-  "routedTo": 158,
-  "detourLengthM": 7305,
+  "routedTo": 193,
+  "detourLengthM": 7812,
   "roundaboutsBySign": [
    [
     4558,
@@ -13909,7 +13990,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 96.99%",
+  "guidance": "partial 97.38%",
   "turns": [
    [
     4518,
@@ -13944,7 +14025,23 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    7191,
+    6633,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    6840,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6897,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    6995,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    7698,
     "Svolta a destra su Piazzale della Stazione."
    ]
   ]
@@ -13962,9 +14059,6 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa",
    "Corso Giuseppe Garibaldi"
   ],
   "order": [
@@ -13979,14 +14073,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 227,
+  "closedClearanceM": 63,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -14002,21 +14092,20 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Svolta a destra.",
-   "Svolta a destra.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra su Corso Giuseppe Garibaldi.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 5713,
-  "rejoinAtM": 7212,
+  "rejoinAtM": 7048,
   "baseLengthM": 14060,
   "routedFrom": 8,
-  "routedTo": 160,
-  "detourLengthM": 14741,
+  "routedTo": 193,
+  "detourLengthM": 15153,
   "roundaboutsBySign": [
    [
     5714,
@@ -14044,7 +14133,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 98.3%",
+  "guidance": "partial 99.06%",
   "turns": [
    [
     5667,
@@ -14079,55 +14168,71 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    8431,
+    7778,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    7985,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8042,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    8141,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    8843,
     "Svolta a destra su Piazzale della Stazione."
    ],
    [
-    8553,
+    8965,
     "Mantieni la destra per rimanere su Piazzale della Stazione."
    ],
    [
-    8643,
+    9055,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    8680,
+    9092,
     "Alla rotonda, prendi la terza uscita"
    ],
    [
-    9165,
+    9576,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    9555,
+    9966,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    9958,
+    10370,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    10381,
+    10793,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    11016,
+    11428,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    12321,
+    12733,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    13570,
+    13983,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    14030,
+    14443,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    14700,
+    15112,
     "Svolta a destra per rimanere su Via San Marco."
    ]
   ]
@@ -14145,9 +14250,7 @@
    "Piazzale Giuseppe Mazzini",
    "Rotonda Lina Merlin",
    "Via Giotto",
-   "Largo Europa",
-   "Corso Giuseppe Garibaldi",
-   "Largo Europa"
+   "Corso Giuseppe Garibaldi"
   ],
   "order": [
    {
@@ -14161,14 +14264,10 @@
    {
     "street": "Piazzale Giuseppe Mazzini",
     "found": true
-   },
-   {
-    "street": "Largo Europa",
-    "found": true
    }
   ],
   "uturns": [],
-  "closedClearanceM": 289,
+  "closedClearanceM": 74,
   "instructions": [
    "Guida verso est su Via Vicenza.",
    "Entra in Piazzale di Porta Savonarola e prendi la 1a uscita per Via Pilade Bronzetti.",
@@ -14184,20 +14283,19 @@
    "Entra in Rotonda Lina Merlin e prendi la 1a uscita per Via Giotto.",
    "Esci dalla rotatoria verso Via Giotto.",
    "Continua.",
+   "Sei arrivato a destinazione.",
+   "Guida verso nord su Corso Giuseppe Garibaldi.",
    "Svolta a destra.",
-   "Svolta a sinistra su Largo Europa.",
-   "Svolta a destra su Corso Giuseppe Garibaldi.",
-   "Fai un'inversione di marcia a sinistra verso Largo Europa.",
-   "Svolta a destra.",
-   "Svolta a destra.",
+   "Svolta a sinistra.",
+   "Svolta a sinistra.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 4564,
-  "rejoinAtM": 6112,
+  "rejoinAtM": 5899,
   "baseLengthM": 12911,
   "routedFrom": 8,
-  "routedTo": 158,
-  "detourLengthM": 13497,
+  "routedTo": 193,
+  "detourLengthM": 14004,
   "roundaboutsBySign": [
    [
     4564,
@@ -14225,7 +14323,7 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ]
   ],
-  "guidance": "partial 98.18%",
+  "guidance": "partial 99.04%",
   "turns": [
    [
     4518,
@@ -14260,55 +14358,71 @@
     "Alla rotonda, prendi l'uscita per Via Giotto"
    ],
    [
-    7187,
+    6630,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    6837,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6893,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    6992,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    7694,
     "Svolta a destra su Piazzale della Stazione."
    ],
    [
-    7310,
+    7817,
     "Mantieni la destra per rimanere su Piazzale della Stazione."
    ],
    [
-    7399,
+    7906,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    7437,
+    7943,
     "Alla rotonda, prendi la terza uscita"
    ],
    [
-    7923,
+    8430,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    8312,
+    8819,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    8714,
+    9221,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    9137,
+    9645,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    9772,
+    10280,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    11077,
+    11584,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    12326,
+    12833,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    12787,
+    13293,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    13456,
+    13963,
     "Svolta a destra per rimanere su Via San Marco."
    ]
   ]
