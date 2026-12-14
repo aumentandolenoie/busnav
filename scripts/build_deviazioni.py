@@ -126,8 +126,11 @@ def snap_via(via, ways, prev_point, next_point):
             'heading': round(heading), 'heading_tolerance': 45, 'radius': 10}
 
 
-def valhalla_route(endpoint, locations):
+def valhalla_route(endpoint, locations, ignore_restrictions=False):
     body = {'locations': locations, 'costing': 'bus', 'roundabout_exits': True,
+            # a turn the communication orders that OSM forbids (closed square: buses turn
+            # where cars may not); one-way streets still hold
+            **({'costing_options': {'bus': {'ignore_restrictions': True}}} if ignore_restrictions else {}),
             'directions_options': {'language': 'it-IT', 'units': 'kilometers'}}
     req = urllib.request.Request(endpoint.rstrip('/') + '/route', json.dumps(body).encode(),
                                  {'Content-Type': 'application/json'}, method='POST')
@@ -243,7 +246,7 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     end = {'lat': pts[b][0], 'lon': pts[b][1], 'type': 'break'}
     anchors = [pts[a]] + [v['near'] for v in detour['via']] + [pts[b]]
     vias = [snap_via(v, ways, anchors[i], anchors[i + 2]) for i, v in enumerate(detour['via'])]
-    routed, maneuvers = valhalla_route(endpoint, [start, *vias, end])
+    routed, maneuvers = valhalla_route(endpoint, [start, *vias, end], bool(detour.get('ignoreTurnRestrictions')))
     # Base cut [a, b] only: splice works on the official points around it.
     sub = pts[a:b + 1]
     points_sub, info = splice(sub, routed, [closed[0] - a, closed[1] - a])
