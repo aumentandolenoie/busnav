@@ -147,6 +147,34 @@ def valhalla_route(endpoint, locations, ignore_restrictions=False):
     return shape, maneuvers
 
 
+def route_with_fixed(endpoint, locations, ignore_restrictions=False):
+    """Valhalla between the locations; a via {"fixed": [[lat, lng], ...]} is a stretch of road
+    given point by point (OSM nodes), for a manoeuvre the router will not make on the OSM
+    data (largo Europa: in from the roundabout of via Matteotti, out onto corso Garibaldi
+    northbound, which buses do while piazza Garibaldi is closed)."""
+    shape, maneuvers, group = [], [], []
+    def run(locs):
+        nonlocal shape
+        part, man = valhalla_route(endpoint, locs, ignore_restrictions)
+        offset = len(shape) - (1 if shape else 0)
+        maneuvers.extend({**m, 'begin_shape_index': m['begin_shape_index'] + offset} for m in man)
+        shape += part[1:] if shape else part
+    for loc in locations:
+        if 'fixed' not in loc:
+            group.append(loc)
+            continue
+        f = [[round(x, 6), round(y, 6)] for x, y in loc['fixed']]
+        arrive = {'lat': f[0][0], 'lon': f[0][1], 'type': 'break'}
+        if loc.get('arriveHeading') is not None:
+            arrive.update(heading=loc['arriveHeading'], heading_tolerance=40)
+        run(group + [arrive])
+        shape += f[1:]
+        group = [{'lat': f[-1][0], 'lon': f[-1][1], 'type': 'break',
+                  'heading': round(bearing(f[-2], f[-1])), 'heading_tolerance': 30}]
+    run(group)
+    return shape, maneuvers
+
+
 def splice(base, routed, closed):
     """Official points before the detour + routed detour + official points after it."""
     before, after = base[:closed[0] + 1], base[closed[1]:]
@@ -231,8 +259,17 @@ def stops_beside(candidates, path, max_m=30):
                 best = (d, vx * (q[1] - ay) - vy * (q[0] - ax), along + t * seg)
             along += seg
         if best and best[0] <= max_m and best[1] < 0:
-            out.append((best[2], {'name': c['name'], 'near': c['near']}))
-    return [s for _, s in sorted(out, key=lambda x: x[0])]
+            out.append((best[2], best[0], {'name': c['name'], 'near': c['near']}))
+    # Two stops of the two sides a few metres apart (positions in the data are approximate):
+    # the one further to the right.
+    kept = []
+    for along, side, stop in sorted(out, key=lambda x: x[0]):
+        if kept and along - kept[-1][0] < 40:
+            if side > kept[-1][1]:
+                kept[-1] = (along, side, stop)
+            continue
+        kept.append((along, side, stop))
+    return [s for _, _, s in kept]
 
 
 def build_detour(source, detour, catalog, endpoint, ways, safety, report):
@@ -248,9 +285,9 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     # lane the other way) the end would otherwise be matched on the wrong one.
     end = {'lat': pts[b][0], 'lon': pts[b][1], 'type': 'break',
            'heading': round(bearing(pts[max(b - 3, 0)], pts[b])), 'heading_tolerance': 45}
-    anchors = [pts[a]] + [v['near'] for v in detour['via']] + [pts[b]]
-    vias = [snap_via(v, ways, anchors[i], anchors[i + 2]) for i, v in enumerate(detour['via'])]
-    routed, maneuvers = valhalla_route(endpoint, [start, *vias, end], bool(detour.get('ignoreTurnRestrictions')))
+    anchors = [pts[a]] + [v['near'] if 'fixed' not in v else v['fixed'][0] for v in detour['via']] + [pts[b]]
+    vias = [v if 'fixed' in v else snap_via(v, ways, anchors[i], anchors[i + 2]) for i, v in enumerate(detour['via'])]
+    routed, maneuvers = route_with_fixed(endpoint, [start, *vias, end], bool(detour.get('ignoreTurnRestrictions')))
     # Base cut [a, b] only: splice works on the official points around it.
     sub = pts[a:b + 1]
     points_sub, info = splice(sub, routed, [closed[0] - a, closed[1] - a])
@@ -267,7 +304,7 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     order, pos = [], 0
     # "check": false: a point that only forces the path (another node of the same street,
     # e.g. the far side of a roundabout), not a new street to find in the list.
-    for v in [v for v in detour['via'] if v.get('check', True)]:
+    for v in [v for v in detour['via'] if v.get('check', True) and 'fixed' not in v]:
         hit = next((i for i in range(pos, len(streets)) if norm(streets[i]) == norm(v['street'])), None)
         order.append({'street': v['street'], 'found': hit is not None})
         if hit is not None:
