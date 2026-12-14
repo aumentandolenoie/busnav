@@ -243,7 +243,10 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
         raise SystemExit(f"{source['number']}/{base['id']}: indici cut/closed non coerenti")
     start = {'lat': pts[a][0], 'lon': pts[a][1], 'type': 'break',
              'heading': round(bearing(pts[a], pts[min(a + 3, len(pts) - 1)])), 'heading_tolerance': 45}
-    end = {'lat': pts[b][0], 'lon': pts[b][1], 'type': 'break'}
+    # The direction of the official GPX at the end too: next to a parallel carriageway (a bus
+    # lane the other way) the end would otherwise be matched on the wrong one.
+    end = {'lat': pts[b][0], 'lon': pts[b][1], 'type': 'break',
+           'heading': round(bearing(pts[max(b - 3, 0)], pts[b])), 'heading_tolerance': 45}
     anchors = [pts[a]] + [v['near'] for v in detour['via']] + [pts[b]]
     vias = [snap_via(v, ways, anchors[i], anchors[i + 2]) for i, v in enumerate(detour['via'])]
     routed, maneuvers = valhalla_route(endpoint, [start, *vias, end], bool(detour.get('ignoreTurnRestrictions')))
