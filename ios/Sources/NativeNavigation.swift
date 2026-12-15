@@ -214,6 +214,10 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     var alternativeVoice: String?
     var onAlternativePrompt: (() -> Void)?
     private var alternativeAsked = false
+    /// Two detours on one trip: one question each, near its own point (index in the list).
+    var alternativePrompts: [(at: Double, voice: String?)] = []
+    var onAlternativePromptAt: ((Int) -> Void)?
+    private var alternativePromptsAsked = Set<Int>()
     private var maxAlong = 0.0
     private var arrivedAnnounced = false
     private var lastOffRouteAlert = Date.distantPast
@@ -255,7 +259,7 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     func start(route: NativeRoute, voiceEnabled: Bool, turnsEnabled: Bool, simulated: Bool = false, simulationSpeed: Double = 1, simulationStart: Double = 0) {
         stop()
         isSimulating = simulated
-        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false; splitDone = false
+        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false; alternativePromptsAsked = []; splitDone = false
         self.route = route
         self.voiceEnabled = voiceEnabled
         self.turnsEnabled = turnsEnabled
@@ -423,7 +427,13 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
         onStatus?("GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
         along = hit.along
         maxAlong = max(maxAlong, along)
-        if let at = alternativePromptAt, !alternativeAsked, along >= at - 700, along < at - 60, hit.distance < 60 {
+        if !alternativePrompts.isEmpty {
+            if let i = alternativePrompts.indices.first(where: { !alternativePromptsAsked.contains($0) && along >= alternativePrompts[$0].at - 700 && along < alternativePrompts[$0].at - 60 }), hit.distance < 60 {
+                alternativePromptsAsked.insert(i)
+                if voiceEnabled, let text = alternativePrompts[i].voice { _ = enqueueCue("alternative") { _ in text } }
+                onAlternativePromptAt?(i)
+            }
+        } else if let at = alternativePromptAt, !alternativeAsked, along >= at - 700, along < at - 60, hit.distance < 60 {
             alternativeAsked = true
             if voiceEnabled, let text = alternativeVoice { _ = enqueueCue("alternative") { _ in text } }
             onAlternativePrompt?()

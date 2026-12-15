@@ -165,11 +165,14 @@ final class DriverView extends FrameLayout {
         status.setText("Fermata sulla mappa · tocca la posizione per tornare al bus");
     }
     /** Near the point where detour and normal GPX part: which one to follow (no answer: stays). */
-    void askAlternative(){
-        org.json.JSONObject a=alternative;if(a==null||!isAttachedToWindow())return;
+    void askAlternative(){askAlternative(null);}
+    /** One of the questions of a trip with two detours (q), or the only one (null). */
+    void askAlternative(org.json.JSONObject q){
+        org.json.JSONObject a=q!=null?q:alternative;if(a==null||!isAttachedToWindow())return;
+        final Object part=q!=null&&q.has("part")&&!q.isNull("part")?q.opt("part"):null;
         MainActivity c=(MainActivity)getContext();
         android.app.AlertDialog d=new android.app.AlertDialog.Builder(c).setTitle(a.optString("title","Deviazione")).setMessage(a.optString("question",""))
-            .setNegativeButton(a.optString("stay","Resta"),null).setPositiveButton(a.optString("change","Cambia"),(x,w)->c.requestRouteSwitch()).create();
+            .setNegativeButton(a.optString("stay","Resta"),null).setPositiveButton(a.optString("change","Cambia"),(x,w)->c.requestRouteSwitch(part)).create();
         d.show();
         try{performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);}catch(RuntimeException ignored){}
         postDelayed(()->{if(d.isShowing())d.dismiss();},60000);

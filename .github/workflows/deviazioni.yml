@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Tools
@@ -35,7 +35,9 @@ jobs:
         if: steps.osm.outputs.cache-hit != 'true'
         run: |
           mkdir -p build/osm
-          curl -fL --retry 3 --retry-delay 20 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
+          # Geofabrik can be very slow: give up on it after 2 minutes under 3 MB/s and use a mirror.
+          curl -fL --retry 2 --speed-limit 3000000 --speed-time 120 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf \
+           || curl -fL --retry 3 --retry-delay 20 https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
           docker run --rm --entrypoint /bin/bash -v "$PWD/build/osm:/custom_files" ghcr.io/valhalla/valhalla-scripted:latest -ec '
             valhalla_build_config --mjolnir-admin /custom_files/admins.sqlite > /custom_files/admin-config.json
             valhalla_build_admins --config /custom_files/admin-config.json /custom_files/italy.osm.pbf
@@ -74,16 +76,17 @@ jobs:
           python3 scripts/road_safety.py build/valhalla/area.osm.pbf build/road-safety.json
           python3 scripts/build_deviazioni.py --endpoint http://127.0.0.1:8002 \
             --pbf build/valhalla/area.osm.pbf --road-safety build/road-safety.json
+      # On main the app data; on another branch (a trial run) the same files on that branch,
+      # to look at the previews before merging.
       - name: Publish deviazioni.json
-        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add deviazioni.json reports/deviazioni
           git diff --cached --quiet && exit 0
           git commit -m 'Publish temporary detours (deviazioni.json)'
-          git pull --rebase --autostash origin main
-          git push origin HEAD:main
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

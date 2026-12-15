@@ -77,6 +77,10 @@ def street_index(pbf, names):
                 return
             labels = {norm(w.tags.get(k)) for k in ('name', 'alt_name', 'official_name', 'old_name') if w.tags.get(k)}
             oneway = w.tags.get('oneway')
+            # one-way for cars but open to buses both ways (contraflow bus lane): two-way here
+            if any(w.tags.get(k) == 'no' for k in ('oneway:bus', 'oneway:psv')) or w.tags.get('busway') == 'opposite_lane' \
+                    or w.tags.get('busway:left') == 'opposite_lane' or w.tags.get('busway:right') == 'opposite_lane':
+                oneway = 'no'
             sense = -1 if oneway == '-1' else 1 if oneway in ('yes', 'true', '1') or w.tags.get('junction') in ('roundabout', 'circular') \
                 or (w.tags.get('highway') in ('motorway', 'motorway_link') and oneway != 'no') else 0
             for label in labels & wanted:
@@ -122,8 +126,12 @@ def snap_via(via, ways, prev_point, next_point):
             'heading': round(heading), 'heading_tolerance': 45, 'radius': 10}
 
 
-def valhalla_route(endpoint, locations):
+def valhalla_route(endpoint, locations, ignore_restrictions=False):
     body = {'locations': locations, 'costing': 'bus', 'roundabout_exits': True,
+            # a turn the communication orders that OSM forbids (closed square: buses turn
+            # where cars may not); one-way streets still hold
+            # (and access limits: a stretch closed to traffic but open to buses during the event)
+            **({'costing_options': {'bus': {'ignore_restrictions': True, 'ignore_access': True}}} if ignore_restrictions else {}),
             'directions_options': {'language': 'it-IT', 'units': 'kilometers'}}
     req = urllib.request.Request(endpoint.rstrip('/') + '/route', json.dumps(body).encode(),
                                  {'Content-Type': 'application/json'}, method='POST')
@@ -136,6 +144,34 @@ def valhalla_route(endpoint, locations):
         shape += pts[1:] if shape else pts
         for m in leg['maneuvers']:
             maneuvers.append({**m, 'begin_shape_index': m['begin_shape_index'] + offset})
+    return shape, maneuvers
+
+
+def route_with_fixed(endpoint, locations, ignore_restrictions=False):
+    """Valhalla between the locations; a via {"fixed": [[lat, lng], ...]} is a stretch of road
+    given point by point (OSM nodes), for a manoeuvre the router will not make on the OSM
+    data (largo Europa: in from the roundabout of via Matteotti, out onto corso Garibaldi
+    northbound, which buses do while piazza Garibaldi is closed)."""
+    shape, maneuvers, group = [], [], []
+    def run(locs):
+        nonlocal shape
+        part, man = valhalla_route(endpoint, locs, ignore_restrictions)
+        offset = len(shape) - (1 if shape else 0)
+        maneuvers.extend({**m, 'begin_shape_index': m['begin_shape_index'] + offset} for m in man)
+        shape += part[1:] if shape else part
+    for loc in locations:
+        if 'fixed' not in loc:
+            group.append(loc)
+            continue
+        f = [[round(x, 6), round(y, 6)] for x, y in loc['fixed']]
+        arrive = {'lat': f[0][0], 'lon': f[0][1], 'type': 'break'}
+        if loc.get('arriveHeading') is not None:
+            arrive.update(heading=loc['arriveHeading'], heading_tolerance=40)
+        run(group + [arrive])
+        shape += f[1:]
+        group = [{'lat': f[-1][0], 'lon': f[-1][1], 'type': 'break',
+                  'heading': round(bearing(f[-2], f[-1])), 'heading_tolerance': 30}]
+    run(group)
     return shape, maneuvers
 
 
@@ -201,6 +237,41 @@ def guidance_for(route, endpoint, safety):
     return data, attempts
 
 
+def stops_beside(candidates, path, max_m=30):
+    """Stops within max_m of the path, on its right-hand side, in order along it."""
+    k = math.cos(math.radians(path[0][0]))
+    xy = lambda p: (p[1] * 111320 * k, p[0] * 110540)
+    pts = [xy(p) for p in path]
+    out = []
+    for c in candidates:
+        q = xy(c['near'])
+        best = None
+        along = 0.0
+        for i in range(len(pts) - 1):
+            (ax, ay), (bx, by) = pts[i], pts[i + 1]
+            vx, vy = bx - ax, by - ay
+            seg = math.hypot(vx, vy)
+            if seg == 0:
+                continue
+            t = max(0.0, min(1.0, ((q[0] - ax) * vx + (q[1] - ay) * vy) / seg ** 2))
+            d = math.hypot(ax + t * vx - q[0], ay + t * vy - q[1])
+            if best is None or d < best[0]:
+                best = (d, vx * (q[1] - ay) - vy * (q[0] - ax), along + t * seg)
+            along += seg
+        if best and best[0] <= max_m and best[1] < 0:
+            out.append((best[2], best[0], {'name': c['name'], 'near': c['near']}))
+    # Two stops of the two sides a few metres apart (positions in the data are approximate):
+    # the one further to the right.
+    kept = []
+    for along, side, stop in sorted(out, key=lambda x: x[0]):
+        if kept and along - kept[-1][0] < 40:
+            if side > kept[-1][1]:
+                kept[-1] = (along, side, stop)
+            continue
+        kept.append((along, side, stop))
+    return [s for _, _, s in kept]
+
+
 def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     base = next(r for r in catalog if r['id'] == detour['base'])
     pts = base['points']
@@ -210,10 +281,13 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
         raise SystemExit(f"{source['number']}/{base['id']}: indici cut/closed non coerenti")
     start = {'lat': pts[a][0], 'lon': pts[a][1], 'type': 'break',
              'heading': round(bearing(pts[a], pts[min(a + 3, len(pts) - 1)])), 'heading_tolerance': 45}
-    end = {'lat': pts[b][0], 'lon': pts[b][1], 'type': 'break'}
-    anchors = [pts[a]] + [v['near'] for v in detour['via']] + [pts[b]]
-    vias = [snap_via(v, ways, anchors[i], anchors[i + 2]) for i, v in enumerate(detour['via'])]
-    routed, maneuvers = valhalla_route(endpoint, [start, *vias, end])
+    # The direction of the official GPX at the end too: next to a parallel carriageway (a bus
+    # lane the other way) the end would otherwise be matched on the wrong one.
+    end = {'lat': pts[b][0], 'lon': pts[b][1], 'type': 'break',
+           'heading': round(bearing(pts[max(b - 3, 0)], pts[b])), 'heading_tolerance': 45}
+    anchors = [pts[a]] + [v['near'] if 'fixed' not in v else v['fixed'][0] for v in detour['via']] + [pts[b]]
+    vias = [v if 'fixed' in v else snap_via(v, ways, anchors[i], anchors[i + 2]) for i, v in enumerate(detour['via'])]
+    routed, maneuvers = route_with_fixed(endpoint, [start, *vias, end], bool(detour.get('ignoreTurnRestrictions')))
     # Base cut [a, b] only: splice works on the official points around it.
     sub = pts[a:b + 1]
     points_sub, info = splice(sub, routed, [closed[0] - a, closed[1] - a])
@@ -230,15 +304,23 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     order, pos = [], 0
     # "check": false: a point that only forces the path (another node of the same street,
     # e.g. the far side of a roundabout), not a new street to find in the list.
-    for v in [v for v in detour['via'] if v.get('check', True)]:
+    for v in [v for v in detour['via'] if v.get('check', True) and 'fixed' not in v]:
         hit = next((i for i in range(pos, len(streets)) if norm(streets[i]) == norm(v['street'])), None)
         order.append({'street': v['street'], 'found': hit is not None})
         if hit is not None:
             pos = hit + 1
-    uturns = [m.get('instruction') for m in maneuvers if m.get('type') in (12, 13)]
+    # "uturnOk": streets where the router's U-turn is only how OSM draws a plain turn
+    # (the entry of a square on the other carriageway): those are not counted.
+    ok = [norm(x) for x in detour.get('uturnOk', [])]
+    uturns = [m.get('instruction') for m in maneuvers if m.get('type') in (12, 13)
+              and not any(x and x in norm(m.get('instruction') or '') for x in ok)]
     closed_pts = pts[closed[0]:closed[1] + 1]
     detour_pts = routed[info['routedFrom']:info['routedTo'] + 1]
     clearance = min(min(road.distance(p, q) for q in closed_pts) for p in detour_pts)
+    # "Do every stop along the detour": of the stops given (both sides of the street), the
+    # ones right beside the detour on the right-hand side (where the bus stops) are added.
+    if detour.get('stopCandidates'):
+        detour = {**detour, 'temporaryStops': stops_beside(detour['stopCandidates'], detour_pts)}
     rid = int(source['number']) * 1000 + base['id']
     row = {'id': rid, 'base': base['id'], 'name': base['name'], 'streets': streets, 'order': order,
            'uturns': uturns, 'closedClearanceM': round(clearance),
@@ -247,6 +329,8 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     report.append(row)
     print(json.dumps(row, ensure_ascii=False, indent=1), flush=True)
     problems = [f"strada non usata: {o['street']}" for o in order if not o['found']]
+    # "avoidStreets": streets a wrong path would take (a loop to turn round, a way back)
+    problems += [f'passa da {x}' for x in detour.get('avoidStreets', []) if any(norm(x) == norm(y) for y in streets)]
     if uturns:
         problems.append('inversione a U nel percorso calcolato')
     # A short closed stretch whose detour rejoins right at its end (a side street at the
@@ -271,9 +355,66 @@ def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     return {**route, 'base': base['id'], 'communication': int(source['number']),
             'direction': detour['direction'], 'text': detour['text'],
             'leaveAtM': info['leaveAtM'], 'rejoinAtM': info['rejoinAtM'], 'baseLengthM': info['baseLengthM'],
+            # metres the detour adds (or saves): where later points of the official GPX are on it
+            'offsetM': round(road.cumulative(points)[-1] - base_d[-1]),
             'guidance': guidance,
             # Stops of the communication: suspended (GTFS ids or names) and temporary ones.
             **{k: detour[k] for k in ('suspendedStops', 'temporaryStops') if detour.get(k)}}
+
+
+def overlap(a, b):
+    """Two communications in force at the same time (a window with no end runs on)."""
+    far = datetime.max
+    for x in a.get('windows', []):
+        for y in b.get('windows', []):
+            x0, y0 = datetime.fromisoformat(x['from']), datetime.fromisoformat(y['from'])
+            x1 = datetime.fromisoformat(x['to']) if x.get('to') else far
+            y1 = datetime.fromisoformat(y['to']) if y.get('to') else far
+            if x0 < y1 and y0 < x1:
+                return True
+    return False
+
+
+def combine(base, parts, endpoint, safety):
+    """One official GPX with two (or more) detours of different communications in force
+    together (Padova - Vicenza: concert in piazza Garibaldi and viale Margherita): the
+    official points with every detoured stretch replaced, in order along the route."""
+    pts = base['points']
+    pieces, cursor, shift, out_parts = [], 0, 0, []
+    for r in sorted(parts, key=lambda x: x['leaveAtM']):
+        q = r['points']
+        pre = 0
+        while pre < min(len(q), len(pts)) and q[pre] == pts[pre]:
+            pre += 1
+        suf = 0
+        while suf < min(len(q), len(pts)) - pre and q[-1 - suf] == pts[-1 - suf]:
+            suf += 1
+        start, end = pre, len(pts) - suf          # official points [start, end) replaced
+        if start < cursor:
+            return None                            # the detoured stretches overlap
+        pieces += pts[cursor:start] + q[pre:len(q) - suf]
+        cursor = end
+        out_parts.append({'route': r['id'], 'communication': r['communication'], 'direction': r['direction'], 'text': r['text'],
+                          'leaveAtM': r['leaveAtM'] + shift, 'rejoinAtM': r['rejoinAtM'] + r['offsetM'] + shift,
+                          **{k: r[k] for k in ('suspendedStops', 'temporaryStops') if r.get(k)}})
+        shift += r['offsetM']
+    pieces += pts[cursor:]
+    points = [pieces[0]] + [p for a, p in zip(pieces, pieces[1:]) if road.distance(a, p) > 0.5]
+    first = parts[0]
+    rid = 900_000_000 + base['id'] * 10 + len(parts)
+    route = {'id': rid, 'category': first['category'], 'line': first['line'], 'variant': first['variant'],
+             'name': base['name'] + ' Deviazioni', 'filename': base['filename'].rsplit('.', 1)[0] + ' Deviazioni.gpx',
+             'points': points}
+    guidance, attempts = guidance_for(route, endpoint, safety)
+    print(f"Percorso con {len(parts)} deviazioni su {base['id']}: {round(road.cumulative(points)[-1])} m, istruzioni "
+          + ('assenti' if not guidance else ('complete' if guidance['coverage']['complete'] else f"parziali {guidance['coverage']['percent']}%")), flush=True)
+    merged = lambda key: [x for r in parts for x in (r.get(key) or [])]
+    return {**route, 'base': base['id'], 'combined': True, 'parts': out_parts,
+            'direction': ' · '.join(dict.fromkeys(r['direction'] for r in parts)),
+            'text': ' — '.join(r['text'] for r in parts),
+            'leaveAtM': out_parts[0]['leaveAtM'], 'rejoinAtM': out_parts[-1]['rejoinAtM'], 'baseLengthM': first['baseLengthM'],
+            'offsetM': shift, 'guidance': guidance,
+            **{k: merged(k) for k in ('suspendedStops', 'temporaryStops') if merged(k)}}
 
 
 def sign_roundabouts(guidance, points, routed, maneuvers):
@@ -366,7 +507,7 @@ def main():
     status = statuses(sources)
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     REPORTS.mkdir(parents=True, exist_ok=True)
-    report, routes, communications = [], [], []
+    report, routes, communications, errors = [], [], [], []
     # Expired communications (all windows over, or replaced by one that is over) stay in
     # deviazioni-src as history but are not published: the app must not show them.
     now = datetime.now(ZoneInfo('Europe/Rome')).replace(tzinfo=None)
@@ -390,7 +531,16 @@ def main():
         detours = []
         if st['status'] == 'valida':
             for d in s.get('detours', []):
-                route = build_detour(s, d, catalog, args.endpoint, ways, safety, report)
+                # One detour that cannot be built stops the publication, but every other one
+                # is still built and checked, so one run lists all the problems.
+                try:
+                    route = build_detour(s, d, catalog, args.endpoint, ways, safety, report)
+                except SystemExit as error:
+                    errors.append(str(error)); print('ERRORE', error, flush=True)
+                    continue
+                except Exception as error:
+                    errors.append(f"{number}/{d['base']}: {error}"); print('ERRORE', number, d['base'], error, flush=True)
+                    continue
                 routes.append(route)
                 detours.append({'route': route['id'], 'base': d['base'], 'direction': d['direction']})
                 if not args.no_preview:
@@ -402,12 +552,34 @@ def main():
         communications.append({k: s[k] for k in ('number', 'label', 'date', 'title', 'lines', 'summary', 'windowsText', 'windows',
                                                   'replaces', 'relation', 'windowsNote', 'extends') if k in s}
                               | st | {'detours': detours})
+    # Detours of different communications on the same official GPX, in force together:
+    # one more GPX with all of them, so the driver can keep each one or not.
+    by_number = {int(x['number']): x for x in sources}
+    by_base = {}
+    for r in routes:
+        by_base.setdefault(r['base'], {}).setdefault(r['communication'], r)
+    for base_id, per_comm in sorted(by_base.items()):
+        singles = sorted(per_comm.values(), key=lambda r: r['leaveAtM'])
+        if len(singles) < 2:
+            continue
+        if not all(overlap(by_number[a['communication']], by_number[b['communication']])
+                   for i, a in enumerate(singles) for b in singles[i + 1:]):
+            continue
+        base = next(r for r in catalog if r['id'] == base_id)
+        both = combine(base, singles, args.endpoint, safety)
+        if both:
+            routes.append(both)
+        else:
+            print(f'GPX {base_id}: deviazioni sovrapposte, nessun percorso combinato', flush=True)
     data = {'version': 1, 'updatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
             'communications': communications, 'routes': routes}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
     (REPORTS / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n')
     print(f'deviazioni.json: {len(communications)} comunicazioni, {len(routes)} GPX di deviazione '
           f'(prima: {len(previous.get("routes", []))})', flush=True)
+    if errors:
+        print(f'{len(errors)} deviazioni non costruite:', *errors, sep='\n', flush=True)
+        sys.exit(1)
 
 
 if __name__ == '__main__':

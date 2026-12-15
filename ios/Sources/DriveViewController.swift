@@ -535,11 +535,13 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
 
     /// Near the point where detour and normal GPX part: which one to follow.
     /// No answer within a minute: the current GPX stays.
-    func askAlternative(title: String, question: String, stay: String, change: String) {
+    func askAlternative(title: String, question: String, stay: String, change: String, onChange: (() -> Void)? = nil) {
         guard presentedViewController == nil, viewIfLoaded?.window != nil else { return }
         let alert = UIAlertController(title: title, message: question, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: stay, style: .cancel))
-        alert.addAction(UIAlertAction(title: change, style: .default) { [weak self] _ in self?.onSwitchRoute?() })
+        alert.addAction(UIAlertAction(title: change, style: .default) { [weak self] _ in
+            if let onChange { onChange() } else { self?.onSwitchRoute?() }
+        })
         present(alert, animated: true)
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
         DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak alert] in

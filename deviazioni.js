@@ -35,7 +35,7 @@
  function forTrip(data,baseId,start,end){
   if(!(start instanceof Date)||!(end instanceof Date)||!(end>=start))return null;
   for(const route of data?.routes||[]){
-   if(+route.base!==+baseId)continue;
+   if(+route.base!==+baseId||route.combined)continue;
    const comm=communication(data,route.communication);
    if(!usable(comm))continue;
    // The detour applies when the bus gets there while the road is closed (±5 minutes).
@@ -49,12 +49,41 @@
      (minutes), else estimated from the GPX length. */
  function forNow(data,baseId,now=new Date(),tripMinutes=0){
   for(const route of data?.routes||[]){
-   if(+route.base!==+baseId)continue;
+   if(+route.base!==+baseId||route.combined)continue;
    const minutes=tripMinutes>0?tripMinutes:Math.max(20,(route.baseLengthM||0)/1000/BUS_KMH*60);
    const found=forTrip({...data,routes:[route]},baseId,now,new Date(+now+minutes*60000));
    if(found)return found;
   }
   return null;
+ }
+ /** Every detour of an official GPX for a trip (one per communication, in order along the
+     route): two communications can be in force on the same trip (Padova - Vicenza:
+     piazza Garibaldi and viale Margherita). Each is checked at its own point. */
+ function allForTrip(data,baseId,start,end){
+  const out=[],seen=new Set();
+  for(const route of data?.routes||[]){
+   if(+route.base!==+baseId||route.combined||seen.has(+route.communication))continue;
+   const found=forTrip({...data,routes:[route]},baseId,start,end);
+   if(found){seen.add(+route.communication);out.push(found)}
+  }
+  return out.sort((a,b)=>(a.route.leaveAtM||0)-(b.route.leaveAtM||0));
+ }
+ function allForNow(data,baseId,now=new Date(),tripMinutes=0){
+  const out=[],seen=new Set();
+  for(const route of data?.routes||[]){
+   if(+route.base!==+baseId||route.combined||seen.has(+route.communication))continue;
+   const found=forNow({...data,routes:[route]},baseId,now,tripMinutes);
+   if(found){seen.add(+route.communication);out.push(found)}
+  }
+  return out.sort((a,b)=>(a.route.leaveAtM||0)-(b.route.leaveAtM||0));
+ }
+ /** GPX to drive for the detours kept (found objects): none → null (official GPX), one →
+     its GPX, more → the GPX with all of them (built together), else the first one. */
+ function routeWith(data,baseId,kept){
+  if(!kept?.length)return null;
+  if(kept.length===1)return kept[0].route;
+  const ids=kept.map(f=>f.route.id).sort((a,b)=>a-b).join(',');
+  return (data?.routes||[]).find(r=>r.combined&&+r.base===+baseId&&(r.parts||[]).map(p=>p.route).sort((a,b)=>a-b).join(',')===ids)||kept[0].route;
  }
  /** Date and time of a shift row: rows after midnight belong to the next day. */
  function legTimes(day,dep,arr,shiftStart){
@@ -106,5 +135,5 @@
   return p(date.getDate())+'/'+p(date.getMonth()+1)+' '+p(date.getHours())+':'+p(date.getMinutes());
  }
  function windowText(w){return w?fmt(w.from)+' → '+(w.open?'fino a nuovo avviso':fmt(w.to)):''}
- return {label,parse,windows,usable,communication,reachAt,forTrip,forNow,legTimes,state,list,newer,windowText,MARGIN_MIN};
+ return {label,parse,windows,usable,communication,reachAt,forTrip,forNow,allForTrip,allForNow,routeWith,legTimes,state,list,newer,windowText,MARGIN_MIN};
 });

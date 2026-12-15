@@ -1893,7 +1893,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 $('driveRepeat').addEventListener('click',repeatNavigationInstruction);
 $('driveSwitch').addEventListener('click',()=>switchRouteAlternative(null));
-$('driveSwitchChange').addEventListener('click',()=>switchRouteAlternative(null));
+$('driveSwitchChange').addEventListener('click',()=>switchRouteAlternative(switchPromptPart==null?null:{part:switchPromptPart}));
 $('driveSwitchStay').addEventListener('click',hideSwitchPrompt);
 $('driveRecenter').addEventListener('click',recenterOnRealGPS);
 $('driveCompass').addEventListener('click',()=>{driveNorthUp=!driveNorthUp;$('driveCompass').setAttribute('aria-pressed',String(driveNorthUp));$('driveCompass').setAttribute('aria-label',driveNorthUp?'Orienta nella direzione di marcia':'Orienta a nord');applyDriveHeading()});
@@ -2392,11 +2392,11 @@ function startShiftLeg(index){
  const notes=[];
  if(plan.market&&!plan.marketOff)notes.push(shiftMarketText(plan.market)+': GPX '+route.id+' (percorso normale dall’elenco del turno)');
  const detour=journey?null:shiftDetour(leg,shift);
- if(detour&&!detour.off)notes.push(detourTitle(detour)+' (percorso normale dall’elenco del turno)');
+ for(const f of detour?.parts||[])if(!detour.offs.has(+f.communication.number))notes.push(detourTitle(f)+' (percorso normale dall’elenco del turno)');
  closeShiftSheet();
  try{document.activeElement?.blur?.()}catch{}
  // The shift decides the detour from the trip's own times, not from the clock.
- detourContext={found:detour,off:!!detour?.off};
+ detourContext={parts:detour?.parts||[],offs:detour?.offs||new Set()};
  try{pickAcademyRoute(route,false)}finally{detourContext=null}
  shiftRun.routeId=current?.academy?.id??route.id;saveShiftRun();
  // Stops of this very trip (GTFS, same line and departure): announced like an associated trip.
@@ -2548,7 +2548,7 @@ function shiftReadyText(){
  if(!shift||current?.academy?.id!==shiftRun.routeId)return '';
  const leg=shift.legs[shiftRun.index],trips=shift.legs.filter(Turni.driven),pos=trips.indexOf(leg)+1;
  const plan=shiftPlan(leg,shift);
- return (shiftRun.sim?'Simulazione '+shiftSimSpeed+'x · ':'')+'Turno '+shift.code+' · corsa '+pos+' di '+trips.length+' · partenza '+leg.dep+(plan.market&&!plan.marketOff?' · '+shiftMarketText(plan.market):'')+(current?.academy?._detour?' · '+detourTitle({communication:Deviazioni.communication(deviazioniData,current.academy._detour.communication)}):'');
+ return (shiftRun.sim?'Simulazione '+shiftSimSpeed+'x · ':'')+'Turno '+shift.code+' · corsa '+pos+' di '+trips.length+' · partenza '+leg.dep+(plan.market&&!plan.marketOff?' · '+shiftMarketText(plan.market):'')+(current?.academy?._detour?' · '+(current.academy._detour.parts||[{communication:current.academy._detour.communication}]).map(x=>detourTitle({communication:Deviazioni.communication(deviazioniData,x.communication)})).join(' · '):'');
 }
 fillShiftDays();
 // Urban weekday shifts differ on school and non-school days: the driver picks the calendar
@@ -2597,30 +2597,42 @@ offerShiftResume();
 // or replaced by a later one is never used. The normal route stays one tap away.
 function detourCached(){try{return JSON.parse(localStorage.getItem('lineapilot-deviazioni')||'null')}catch{return null}}
 function detourTitle(found){const c=found?.communication;return c?'Deviazione temporanea · '+Deviazioni.label(c)+(c.title?' · '+c.title:''):'Deviazione temporanea'}
+// With two detours on a trip: "Deviazione 1 di 2 · Com. n.704 · Concerto…".
+function detourShortTitle(found){const c=found?.communication;return c?Deviazioni.label(c)+(c.title?' · '+c.title:''):''}
 function detourDate(iso){return String(iso||'').split('-').reverse().join('/')}
 // deviazioni.json route → object shaped like an official GPX (same line, own id).
 function detourRoute(route,base){
  const key=route.id+'|'+route.communication;
  if(!detourRoutes.has(key))detourRoutes.set(key,{id:route.id,category:route.category,line:route.line,variant:route.variant,name:route.name,filename:route.filename,
   points:route.points,_evidence:base?._evidence,_detour:{communication:route.communication,base:route.base,guidance:route.guidance||null,direction:route.direction,text:route.text,leaveAtM:route.leaveAtM,rejoinAtM:route.rejoinAtM,baseLengthM:route.baseLengthM,
-   suspendedStops:route.suspendedStops||null,temporaryStops:route.temporaryStops||null}});
+   suspendedStops:route.suspendedStops||null,temporaryStops:route.temporaryStops||null,
+   // Detours on this GPX (one per communication): a GPX built with two has both, each with
+   // where it leaves and rejoins the official route, in metres along this GPX.
+   parts:route.combined?route.parts.map(x=>({...x})):[{communication:route.communication,direction:route.direction,text:route.text,leaveAtM:route.leaveAtM,rejoinAtM:route.rejoinAtM+(route.offsetM||0)}]}});
  return detourRoutes.get(key);
 }
 function detourFor(base){
  if(!base||!deviazioniData||!globalThis.Deviazioni||base._detour)return null;
  const ctx=detourContext;
  if(ctx)detourPreview=null;
- let found=ctx?ctx.found:null;
  if(detourPreview?.base===base.id){
   // "Vedi deviazione": the detour GPX at any hour, only to look at it or simulate it.
   const route=(deviazioniData.routes||[]).find(r=>r.id===detourPreview.route);
   const comm=route&&Deviazioni.communication(deviazioniData,route.communication);
-  if(route&&Deviazioni.usable(comm)){const w=Deviazioni.windows(comm),now=new Date();found={route,communication:comm,window:w.find(x=>x.to>now)||w.at(-1)||null}}
-  else detourPreview=null;
- }else if(!ctx)found=Deviazioni.forNow(deviazioniData,base.id,new Date(),timetableMinutes(base.id));
- if(!found)return null;
- const key=found.communication.number+'|'+base.id,preview=detourPreview?.base===base.id;
- return {...found,key,preview,off:preview?false:ctx?!!ctx.off:detourManualOff.has(key),shift:!!ctx,route:detourRoute(found.route,base)};
+  if(route&&Deviazioni.usable(comm)){const w=Deviazioni.windows(comm),now=new Date();return detourChoice(base,[{route,communication:comm,window:w.find(x=>x.to>now)||w.at(-1)||null}],new Set(),{preview:true,shift:false})}
+  detourPreview=null;
+ }
+ // Every communication with a detour on this GPX in force for the trip (often one; two on
+ // Padova - Vicenza with piazza Garibaldi and viale Margherita). Each can be left out.
+ const parts=ctx?(ctx.parts||[]):Deviazioni.allForNow(deviazioniData,base.id,new Date(),timetableMinutes(base.id));
+ if(!parts.length)return null;
+ const offs=ctx?new Set(ctx.offs||[]):new Set(parts.filter(f=>detourManualOff.has(f.communication.number+'|'+base.id)).map(f=>+f.communication.number));
+ return detourChoice(base,parts,offs,{preview:false,shift:!!ctx});
+}
+// The GPX for the detours kept: none → official, one → its GPX, two → the GPX with both.
+function detourChoice(base,parts,offs,extra){
+ const kept=parts.filter(f=>!offs.has(+f.communication.number)),raw=Deviazioni.routeWith(deviazioniData,base.id,kept),f0=parts[0];
+ return {...f0,...extra,parts,offs,key:f0.communication.number+'|'+base.id,off:!raw,route:raw?detourRoute(raw,base):null};
 }
 // Points of the detoured stretch (plus a little before and after), to zoom the maps on it.
 // Usual trip duration of an official GPX in the shifts (median), for manual trips.
@@ -2637,7 +2649,9 @@ function timetableMinutes(routeId){
 function detourFocus(route){
  const d=route?._detour;if(!d||!Number.isFinite(d.leaveAtM))return null;
  const pts=route.points,dist=shapeMetrics(pts.map(([lat,lng])=>({lat,lng}))),total=dist.at(-1);
- const from=d.leaveAtM-400,to=total-((d.baseLengthM||total)-(d.rejoinAtM??total))+400;
+ // With two detours on the GPX, the first one (they can be far apart).
+ const first=d.parts?.length>1?d.parts[0]:null;
+ const from=(first?first.leaveAtM:d.leaveAtM)-400,to=first?first.rejoinAtM+400:total-((d.baseLengthM||total)-(d.rejoinAtM??total))+400;
  const out=pts.filter((p,i)=>dist[i]>=from&&dist[i]<=to);
  return out.length>1?out:null;
 }
@@ -2646,10 +2660,18 @@ function renderDetourBox(base,detour){
  const box=$('detourBox');if(!box)return;
  box.replaceChildren();box.hidden=!detour;box.classList.toggle('off',!!detour?.off);
  if(!detour)return;
- const c=detour.communication;
- box.append(shiftEl('strong','',detour.off?'Percorso normale al posto della deviazione temporanea':(detour.preview?'Anteprima · ':'')+detourTitle(detour)));
- box.append(shiftEl('small','',[Deviazioni.label(c)+(c.label?'':' del '+detourDate(c.date)),detour.route._detour.direction,'valida '+Deviazioni.windowText(detour.window)].filter(Boolean).join(' · ')));
- if(!detour.off&&detour.route._detour.text)box.append(shiftEl('p','',detour.route._detour.text));
+ const n=detour.parts.length;
+ detour.parts.forEach((f,i)=>{
+  const c=f.communication,on=!detour.offs.has(+c.number),key=c.number+'|'+base.id;
+  const head=n>1?'Deviazione '+(i+1)+' di '+n+' · ':'';
+  box.append(shiftEl('strong','',on?(detour.preview?'Anteprima · ':'')+(n>1?head+detourShortTitle(f):detourTitle(f)):head+'Percorso normale al posto della deviazione temporanea'+(n>1?' · '+Deviazioni.label(c):'')));
+  box.append(shiftEl('small','',[Deviazioni.label(c)+(c.label?'':' del '+detourDate(c.date)),f.route.direction,'valida '+Deviazioni.windowText(f.window)].filter(Boolean).join(' · ')));
+  if(on&&f.route.text)box.append(shiftEl('p','',f.route.text));
+  if(!detour.preview&&!detour.shift)box.append(shiftButton(on?'Usa il percorso normale':'Usa la deviazione','shift-market-toggle',()=>{
+   if(on)detourManualOff.add(key);else detourManualOff.delete(key);
+   onAcademySelected();
+  }));
+ });
  if(!detour.off&&!detour.route._detour.guidance)box.append(shiftEl('small','detour-warn','Istruzioni vocali non disponibili sulla deviazione: segui la linea blu'));
  if(detour.preview){
   box.classList.add('preview');
@@ -2657,28 +2679,36 @@ function renderDetourBox(base,detour){
   box.append(shiftButton('Torna al percorso normale','shift-market-toggle',()=>{detourPreview=null;onAcademySelected()}));
   return;
  }
- if(detour.shift){box.append(shiftEl('small','','Per cambiare percorso usa l’elenco del turno'));return}
- box.append(shiftButton(detour.off?'Usa la deviazione':'Usa il percorso normale','shift-market-toggle',()=>{
-  if(detour.off)detourManualOff.delete(detour.key);else detourManualOff.add(detour.key);
-  onAcademySelected();
- }));
+ if(detour.shift)box.append(shiftEl('small','','Per cambiare percorso usa l’elenco del turno'));
 }
 // Shift trip: the detour from the trip's own departure and arrival on the shift's date.
 function shiftDetour(leg,shift=shiftShown){
  if(!deviazioniData||!globalThis.Deviazioni||!Turni.driven(leg))return null;
  const base=shiftPlan(leg,shift).route;if(base===null)return null;
  const t=Deviazioni.legTimes(shiftDateOf(shift),leg.dep,leg.arr,shift?.legs?.[0]?.dep);if(!t)return null;
- const found=Deviazioni.forTrip(deviazioniData,base,t.start,t.end);
- return found?{...found,off:shiftChoices[Turni.legKey(leg)+'|detour']==='normal'}:null;
+ const parts=Deviazioni.allForTrip(deviazioniData,base,t.start,t.end);if(!parts.length)return null;
+ // Normal route chosen for one communication ("…|detour|704"), or for all (older "…|detour").
+ const k=Turni.legKey(leg)+'|detour',all=shiftChoices[k]==='normal';
+ const offs=new Set(parts.filter(f=>all||shiftChoices[k+'|'+f.communication.number]==='normal').map(f=>+f.communication.number));
+ return {...parts[0],parts,offs,off:offs.size===parts.length};
+}
+function setShiftDetourOff(leg,comm,off,parts){
+ const k=Turni.legKey(leg)+'|detour';
+ // the older choice for all detours becomes one per communication
+ if(shiftChoices[k]==='normal'){delete shiftChoices[k];for(const f of parts||[])shiftChoices[k+'|'+f.communication.number]='normal'}
+ if(off)shiftChoices[k+'|'+comm]='normal';else delete shiftChoices[k+'|'+comm];
+ saveShiftChoices();
 }
 function shiftDetourBox(leg,shift,rerender){
  const found=shiftDetour(leg,shift);if(!found)return null;
+ const n=found.parts.length;
  const box=shiftEl('div','shift-market detour'+(found.off?' off':''));
- box.append(shiftEl('strong','',found.off?'Percorso normale al posto della deviazione temporanea':detourTitle(found)));
- box.append(shiftEl('small','',(found.route.direction?found.route.direction+' · ':'')+'valida '+Deviazioni.windowText(found.window)));
- box.append(shiftButton(found.off?'Usa la deviazione':'Usa il percorso normale','shift-market-toggle',()=>{
-  const k=Turni.legKey(leg)+'|detour';if(found.off)delete shiftChoices[k];else shiftChoices[k]='normal';saveShiftChoices();rerender();
- }));
+ found.parts.forEach((f,i)=>{
+  const comm=+f.communication.number,on=!found.offs.has(comm),head=n>1?'Deviazione '+(i+1)+' di '+n+' · ':'';
+  box.append(shiftEl('strong','',on?(n>1?head+detourShortTitle(f):detourTitle(f)):head+'Percorso normale al posto della deviazione temporanea'+(n>1?' · '+Deviazioni.label(f.communication):'')));
+  box.append(shiftEl('small','',(f.route.direction?f.route.direction+' · ':'')+'valida '+Deviazioni.windowText(f.window)));
+  box.append(shiftButton(on?'Usa il percorso normale':'Usa la deviazione','shift-market-toggle',()=>{setShiftDetourOff(leg,comm,on,found.parts);rerender()}));
+ });
  return box;
 }
 // List of communications in force, planned or just replaced (step 1).
@@ -2782,19 +2812,49 @@ function divergenceAlong(a,b){
  }
  return null;
 }
+// Detours of the official GPX in use (one per communication in force or planned), in order
+// along the route, each with whether the GPX in use has it and where it starts on this GPX.
+function detourParts(){
+ const route=current?.academy;if(!route||!deviazioniData||!globalThis.Deviazioni)return null;
+ const baseId=route._detour?route._detour.base:route.id,seen=new Set(),parts=[];
+ for(const det of deviazioniData.routes||[]){
+  if(+det.base!==+baseId||det.combined||seen.has(+det.communication))continue;
+  const comm=Deviazioni.communication(deviazioniData,det.communication);
+  if(!['in-corso','programmata'].includes(Deviazioni.state(comm)))continue;
+  seen.add(+det.communication);parts.push({det,comm});
+ }
+ if(!parts.length)return null;
+ parts.sort((a,b)=>a.det.leaveAtM-b.det.leaveAtM);
+ const kept=new Set((route._detour?.parts||[]).map(x=>+x.communication));
+ // On this GPX a later detour starts after the metres added by the earlier ones kept.
+ let shift=0;
+ for(const p of parts){p.on=kept.has(+p.det.communication);p.promptAt=p.det.leaveAtM+shift;if(p.on)shift+=p.det.offsetM||0}
+ return {baseId,parts};
+}
+// Metres along the GPX in use where the bus is (0 before the start).
+function busAlongNow(){
+ const pt=simulation&&current?.points?pointAt(current.points,current.dists,simIndex):lastNavPoint;
+ return pt&&current?.points?nearestOnShape(pt,current.points,current.dists).along:0;
+}
+function detourPrompt(p,i,n){
+ const label=Deviazioni.label(p.comm),head=n>1?'Deviazione '+(i+1)+' di '+n+' · ':'Deviazione ';
+ return {part:+p.det.communication,promptAt:p.promptAt,
+  title:head+label,
+  question:(p.on?'Tra poco inizia la deviazione':'Tra poco c’è il punto della deviazione')+(n>1?' ('+label+(p.comm.title?', '+p.comm.title:'')+')':'')+(p.on?'. Continui sulla deviazione o passi al percorso normale?':'. Resti sul percorso normale o passi alla deviazione?'),
+  stay:p.on?'Continua sulla deviazione':'Resta sul normale',change:p.on?'Passa al percorso normale':'Passa alla deviazione',
+  voice:(n>1?'Deviazione '+(i+1)+' di '+n+'. ':'')+(p.on?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.')};
+}
 function routeAlternative(){
  const route=current?.academy;if(!route)return null;
- const baseId=route._detour?route._detour.base:route.id;
- if(deviazioniData&&globalThis.Deviazioni){
-  const det=(deviazioniData.routes||[]).find(r=>+r.base===+baseId&&['in-corso','programmata'].includes(Deviazioni.state(Deviazioni.communication(deviazioniData,r.communication))));
-  if(det){
-   const comm=Deviazioni.communication(deviazioniData,det.communication),onDetour=!!route._detour;
-   return {kind:'detour',onDetour,promptAt:det.leaveAtM,det,comm,
-    button:onDetour?'Percorso normale':'Deviazione',
-    title:'Deviazione '+Deviazioni.label(comm),
-    question:onDetour?'Tra poco inizia la deviazione. Continui sulla deviazione o passi al percorso normale?':'Tra poco c’è il punto della deviazione. Resti sul percorso normale o passi alla deviazione?',
-    stay:onDetour?'Continua sulla deviazione':'Resta sul normale',change:onDetour?'Passa al percorso normale':'Passa alla deviazione'};
-  }
+ const dp=detourParts();
+ if(dp){
+  const n=dp.parts.length,prompts=dp.parts.map((p,i)=>detourPrompt(p,i,n));
+  // The button switches the next detour ahead of the bus (the last one once all are behind).
+  const along=busAlongNow(),ahead=dp.parts.find(p=>p.promptAt>along+60),next=ahead||dp.parts[n-1];
+  const k=dp.parts.indexOf(next),pr=prompts[k];
+  return {kind:'detour',onDetour:next.on,promptAt:next.promptAt,det:next.det,comm:next.comm,part:pr.part,parts:dp.parts,prompts,
+   button:(next.on?'Percorso normale':'Deviazione')+(n>1?' '+(k+1):''),
+   title:pr.title,question:pr.question,stay:pr.stay,change:pr.change};
  }
  if(!turniData){loadTurni()?.then?.(()=>refreshRouteSwitch()).catch?.(()=>{});return null}
  const market=marketPartner(route.id);
@@ -2844,29 +2904,36 @@ function gpxDetourPartner(route){
 function nativeAlternative(){
  const alt=routeAlternative();if(!alt)return null;
  const ask=Number.isFinite(alt.promptAt)&&alt.promptAt>300;
- return {button:alt.button,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,promptAt:ask?alt.promptAt:null,
-  voice:alt.newRoute?(alt.onDetour?'Tra poco inizia il nuovo percorso. Scegli sullo schermo se continuare.':'Tra poco c’è il punto del nuovo percorso. Scegli sullo schermo il percorso.'):alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'};
+ // Two detours on one trip: one question each, near its own point ("part" goes back with the answer).
+ const prompts=alt.prompts?alt.prompts.filter(p=>Number.isFinite(p.promptAt)&&p.promptAt>300):null;
+ return {button:alt.button,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,promptAt:ask?alt.promptAt:null,prompts,
+  voice:alt.prompts?alt.prompts.find(p=>p.part===alt.part)?.voice:alt.newRoute?(alt.onDetour?'Tra poco inizia il nuovo percorso. Scegli sullo schermo se continuare.':'Tra poco c’è il punto del nuovo percorso. Scegli sullo schermo il percorso.'):alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'};
 }
 function refreshRouteSwitch(){
  const button=$('driveSwitch');if(!button)return;
  const alt=currentAlt=routeAlternative();
  button.hidden=!alt;if(alt){button.textContent='⇄ '+alt.button;button.setAttribute('aria-label','Passa a: '+alt.button)}
- switchPrompted=false;hideSwitchPrompt();
+ switchPrompted=new Set();switchPromptPart=null;hideSwitchPrompt();
 }
 function hideSwitchPrompt(){clearTimeout(switchPromptTimer);const p=$('driveSwitchPrompt');if(p)p.hidden=true}
 // Web navigation: the question about 700 m before the two GPX part, once per trip.
+// With two detours on the trip, one question for each (switchPrompted holds those asked).
+let switchPromptPart=null;
 function switchPromptCheck(along,distance){
- if(switchPrompted||nativeActive||!Number.isFinite(along)||!(distance<60))return;
- const alt=currentAlt;
- if(!alt||!Number.isFinite(alt.promptAt)||alt.promptAt<=300)return;
- if(along<alt.promptAt-700||along>alt.promptAt-60)return;
- switchPrompted=true;
+ if(nativeActive||!Number.isFinite(along)||!(distance<60))return;
+ const alt=currentAlt;if(!alt)return;
+ const prompts=alt.prompts||[{part:null,promptAt:alt.promptAt,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,
+  voice:alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'}];
+ if(!(switchPrompted instanceof Set))switchPrompted=new Set();
+ const q=prompts.find(x=>!switchPrompted.has(x.part)&&Number.isFinite(x.promptAt)&&x.promptAt>300&&along>=x.promptAt-700&&along<=x.promptAt-60);
+ if(!q)return;
+ switchPrompted.add(q.part);switchPromptPart=q.part;
  const p=$('driveSwitchPrompt');if(!p)return;
- $('driveSwitchTitle').textContent=alt.title;$('driveSwitchQuestion').textContent=alt.question;
- $('driveSwitchStay').textContent=alt.stay;$('driveSwitchChange').textContent=alt.change;
+ $('driveSwitchTitle').textContent=q.title;$('driveSwitchQuestion').textContent=q.question;
+ $('driveSwitchStay').textContent=q.stay;$('driveSwitchChange').textContent=q.change;
  p.hidden=false;
  try{navigator.vibrate?.([120,80,120])}catch{}
- if($('voiceToggle').checked&&'speechSynthesis'in window){try{const u=new SpeechSynthesisUtterance(alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.');u.lang='it-IT';speechSynthesis.speak(u)}catch{}}
+ if($('voiceToggle').checked&&'speechSynthesis'in window){try{const u=new SpeechSynthesisUtterance(q.voice);u.lang='it-IT';speechSynthesis.speak(u)}catch{}}
  // No answer: the current GPX stays.
  switchPromptTimer=setTimeout(hideSwitchPrompt,60000);
 }
@@ -2917,13 +2984,18 @@ function switchRouteAlternative(data){
  nativeActive=false;
  if(alt.kind==='detour'){
   const base=academy.find(r=>r.id===(current.academy._detour?.base??current.academy.id));if(!base)return;
-  const toDetour=!alt.onDetour,comm=alt.comm;
-  const w=Deviazioni.windows(comm),now=new Date();
-  detourContext={found:toDetour?{route:alt.det,communication:comm,window:w.find(x=>x.to>now)||w.at(-1)||null}:null,off:false};
+  // The detour asked about (native/web question) or the next one ahead (button) changes;
+  // the others stay as they are.
+  const part=data&&data.part!=null?+data.part:alt.part,now=new Date();
+  const toggled=alt.parts.find(p=>+p.det.communication===part)||alt.parts.find(p=>+p.det.communication===alt.part);
+  const found=alt.parts.map(p=>{const w=Deviazioni.windows(p.comm);return {route:p.det,communication:p.comm,window:w.find(x=>x.to>now)||w.at(-1)||null}});
+  const offs=new Set(alt.parts.filter(p=>p===toggled?p.on:!p.on).map(p=>+p.det.communication));
+  detourContext={parts:found,offs};
   try{pickAcademyRoute(base,false)}finally{detourContext=null}
-  if(leg){const k=Turni.legKey(leg)+'|detour';if(toDetour)delete shiftChoices[k];else shiftChoices[k]='normal';saveShiftChoices()}
+  if(leg)for(const p of alt.parts)setShiftDetourOff(leg,+p.det.communication,offs.has(+p.det.communication),found);
+  alt.onDetour=toggled.on;
  }else{
-  detourContext={found:null,off:false};
+  detourContext={parts:[],offs:new Set()};
   try{pickAcademyRoute(alt.target,false)}finally{detourContext=null}
   if(leg&&alt.kind==='market')toggleShiftMarket(leg,alt.onDetour);
   if(leg&&alt.kind==='gpx'){shiftChoices[Turni.legKey(leg)]=alt.target.id;saveShiftChoices()}
