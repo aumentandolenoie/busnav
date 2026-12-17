@@ -35,6 +35,14 @@
    x.onerror=()=>reject(Error('file non presente nell’app'));x.send();
   }));
  }
+ // The app's own copy as bytes (its SHA-1 must be computed on the bytes, not on re-encoded text).
+ function localBytes(path){
+  return fetch(path).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer()}).catch(()=>new Promise((resolve,reject)=>{
+   const x=new XMLHttpRequest();x.open('GET',path);x.responseType='arraybuffer';
+   x.onload=()=>{if(x.status&&x.status!==200){reject(Error('HTTP '+x.status));return}resolve(x.response)};
+   x.onerror=()=>reject(Error('file non presente nell’app'));x.send();
+  })).then(b=>new Uint8Array(b));
+ }
  function loadBundle(){
   if(!bundle)bundle=localText('data-bundle.json').then(t=>JSON.parse(t)).catch(()=>({files:{},guidance:{},builtAt:null})).then(b=>{
    // A copy downloaded before this app was built is not newer than the app's own one.
@@ -66,9 +74,9 @@
  const writeStored=(path,text)=>idb('readwrite',s=>s.put(text,path));
 
  // ---- integrity: the git blob SHA-1 of the content ----
- async function gitSha(text){
+ async function gitSha(content){
   if(!globalThis.crypto?.subtle)return null;        // not a secure context: size check only
-  const body=new TextEncoder().encode(text),head=new TextEncoder().encode('blob '+body.length+'\0');
+  const body=typeof content==='string'?new TextEncoder().encode(content):content,head=new TextEncoder().encode('blob '+body.length+'\0');
   const all=new Uint8Array(head.length+body.length);all.set(head);all.set(body,head.length);
   const hash=await crypto.subtle.digest('SHA-1',all);
   return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -80,7 +88,7 @@
  async function ownSha(path){
   const b=await loadBundle();
   if(b.files?.[path])return b.files[path];
-  if(!ownShas.has(path))ownShas.set(path,localText(path).then(gitSha).catch(()=>null));
+  if(!ownShas.has(path))ownShas.set(path,localBytes(path).then(gitSha).catch(()=>null));
   return ownShas.get(path);
  }
  /** The device copy when it is the newest, else the app's own. Never throws for the app's copy. */
@@ -109,8 +117,8 @@
  async function download(path,sha,size){
   const r=await fetch(RAW+path+'?sha='+sha+'&t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw Error('HTTP '+r.status);
-  const text=await r.text(),check=await gitSha(text);
-  if(check?check!==sha:(size&&new TextEncoder().encode(text).length!==size))throw Error('contenuto non verificato: '+path);
+  const bytes=new Uint8Array(await r.arrayBuffer()),check=await gitSha(bytes),text=new TextDecoder().decode(bytes);
+  if(check?check!==sha:(size&&bytes.length!==size))throw Error('contenuto non verificato: '+path+(check?' ('+check.slice(0,7)+')':''));
   JSON.parse(text);                                   // never keep a broken file
   await writeStored(path,text);
   index[path]={sha,size:size||null,at:new Date().toISOString()};saveIndex();
