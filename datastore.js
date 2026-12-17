@@ -138,9 +138,11 @@
    const fares=sha.fares?await tree(sha.fares.sha):null;
    if(fares)for(const e of fares.tree||[])sha['fares/'+e.path]=e;
    guidanceTree=sha['road-guidance']?.sha||null;
+   const debug=globalThis.LINEAPILOT_DEBUG_DATA?(...a)=>console.log('[data]',...a):()=>{};
    for(const path of DATASETS){
     const remote=sha[path];if(!remote)continue;
     const own=await ownSha(path),current=index[path]?.sha||own;
+    debug(path,'remote',remote.sha.slice(0,7),'own',String(own).slice(0,7),'kept',String(index[path]?.sha).slice(0,7));
     if(remote.sha===current)continue;
     if(remote.sha===own){delete index[path];saveIndex();changed.push(path);continue}   // back to the app's copy
     try{await download(path,remote.sha,remote.size);changed.push(path)}catch(e){console.info('Dati non aggiornati',path,e.message)}

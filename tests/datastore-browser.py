@@ -62,6 +62,7 @@ def main():
         errors, logs = [], []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: logs.append(m.text))
+        page.add_init_script('window.LINEAPILOT_DEBUG_DATA=true')
 
         # 1. A corrupted download (content not matching the SHA-1) is refused.
         state['raw'] = good[:-2] + b'  '
@@ -74,7 +75,7 @@ def main():
         # 2. The good one is used at once and announced.
         state['raw'] = good
         got = page.evaluate("DataStore.refresh(true)")
-        assert got == ['turni-variazioni.json'], (engine, got, page.evaluate("JSON.stringify(Object.keys(localStorage))"), logs[-5:])
+        assert got == ['turni-variazioni.json'], (engine, got, [l for l in logs if l.startswith('[data]') or 'Dati' in l])
         page.wait_for_function("variazioniData&&variazioniData.note==='pubblicata dopo la build'", timeout=5000)
         assert page.evaluate("DataStore.refresh(true)") == []          # nothing new the second time
 
