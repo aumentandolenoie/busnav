@@ -45,11 +45,11 @@ def main():
 
         def route(request):
             url = request.request.url
-            if url.startswith('https://api.github.com/repos/aumentandolenoie/busnav/git/trees/main'):
+            if url.startswith(base + '/__data/api/main'):
                 state['calls'] += 1
                 return request.fulfill(status=200, content_type='application/json', body=tree(),
                                        headers={'Access-Control-Allow-Origin': '*'})
-            if url.startswith('https://raw.githubusercontent.com/aumentandolenoie/busnav/main/turni-variazioni.json'):
+            if url.startswith(base + '/__data/raw/turni-variazioni.json'):
                 return request.fulfill(status=200, content_type='text/plain', body=state['raw'],
                                        headers={'Access-Control-Allow-Origin': '*'})
             if url.startswith(base):
@@ -62,7 +62,8 @@ def main():
         errors, logs = [], []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: logs.append(m.text))
-        page.add_init_script('window.LINEAPILOT_DEBUG_DATA=true')
+        # GitHub stand-in on the test server (WebKit does not intercept every cross-origin fetch)
+        page.add_init_script(f"window.LINEAPILOT_DEBUG_DATA=true;window.LINEAPILOT_DATA_RAW='{base}/__data/raw/';window.LINEAPILOT_DATA_API='{base}/__data/api/'")
 
         # 1. A corrupted download (content not matching the SHA-1) is refused.
         state['raw'] = good[:-2] + b'  '

@@ -16,8 +16,9 @@
 (function(){
  'use strict';
  const REPO='aumentandolenoie/busnav',BRANCH='main';
- const RAW='https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
- const API='https://api.github.com/repos/'+REPO+'/git/trees/';
+ // (tests point these at a local stand-in)
+ const RAW=globalThis.LINEAPILOT_DATA_RAW||'https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
+ const API=globalThis.LINEAPILOT_DATA_API||'https://api.github.com/repos/'+REPO+'/git/trees/';
  const DATASETS=['turni.json','turni-variazioni.json','deviazioni.json','stop-fixes.json','official-routes.json',
   'academy-supplemental-routes.json','academy-evidence.json','comuni.json','fares/polimetriche-padova.json'];
  const INDEX_KEY='lineapilot-data-index',DB='lineapilot-data',STORE='files';
