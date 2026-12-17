@@ -1312,7 +1312,7 @@ function appendOfficialFeed(base,additional){
 // bus stop of OpenStreetMap (scripts/audit_stop_positions.py: reliable cases only). A stop
 // whose GTFS position changed since the check keeps the GTFS position.
 let stopFixes=null;
-loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear()}}).catch(()=>{}).then(refreshStopFixes);
+loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(typeof renderDetourList==='function')renderDetourList();if(feed){applyStopFixes(feed);shiftStopCache.clear()}}).catch(()=>{}).then(refreshStopFixes);
 // Stops moved by a communication (stop-fixes-src) reach the app without an update, like
 // the detours: the published stop-fixes.json is used when it differs from the bundled one.
 async function refreshStopFixes(){
@@ -2085,7 +2085,7 @@ function loadJSONLocalFile(url){
 }
 function newerVariazioni(a,b){return !a?b:!b?a:String(b.updatedAt||'')>String(a.updatedAt||'')?b:a}
 async function loadVariazioni(){
- if(globalThis.DataStore){try{variazioniData=await loadJSONLocal(VARIAZIONI_URL)}catch(e){variazioniData=null}if(shiftShown)renderShift();return}
+ if(globalThis.DataStore){try{variazioniData=await loadJSONLocal(VARIAZIONI_URL)}catch(e){variazioniData=null}if(shiftShown)renderShift();if(typeof renderDetourList==='function')renderDetourList();return}
  let cached=null;try{cached=JSON.parse(localStorage.getItem('lineapilot-turni-variazioni')||'null')}catch{}
  try{variazioniData=newerVariazioni(await loadJSONLocal(VARIAZIONI_URL),cached)}catch(e){variazioniData=cached}
  try{
@@ -2741,7 +2741,7 @@ function renderDetourList(){
  const box=$('detourList');if(!box||!globalThis.Deviazioni)return;
  const items=Deviazioni.list(deviazioniData,new Date());
  box.replaceChildren();box.hidden=!items.length;
- if(!items.length)return;
+ if(!items.length){renderOtherCommunications(box);globalThis.LineaUI?.refresh();return}
  const head=shiftEl('div','detour-list-head');head.append(shiftEl('strong','','Deviazioni temporanee'));box.append(head);
  const label={'in-corso':'In corso',programmata:'Programmata',conclusa:'Conclusa',sostituita:'Sostituita',annullata:'Annullata'};
  for(const item of items){
@@ -2753,21 +2753,62 @@ function renderDetourList(){
   if(c.relation)row.append(shiftEl('p','',c.relation+'.'));
   if(c.summary)row.append(shiftEl('p','',c.summary));
   if(c.windowsText)row.append(shiftEl('p','','Validità: '+c.windowsText+(c.windowsNote?' ('+c.windowsNote+')':'')));
+  // One block per direction (a communication can cover dozens of GPX: 79 for the n.704),
+  // with the GPX to look at picked from a list.
+  const groups=new Map();
   for(const d of c.detours||[]){
    const r=(deviazioniData.routes||[]).find(x=>x.id===d.route);
-   row.append(shiftEl('p','detour-dir',d.direction+': '+(r?.text||'')));
-   const base=r&&academy.find(x=>x.id===r.base);
-   if(base&&Deviazioni.usable(c)){
-    const actions=shiftEl('div','detour-actions');
-    actions.append(shiftButton('Vedi deviazione','detour-see',()=>showDetourPreview(r,base,false)),
-     shiftButton('Simula deviazione','detour-sim',()=>showDetourPreview(r,base,true)));
-    row.append(actions);
+   const key=d.direction+'|'+(r?.text||'');
+   if(!groups.has(key))groups.set(key,{direction:d.direction,text:r?.text||'',routes:[]});
+   if(r)groups.get(key).routes.push(r);
+  }
+  for(const g of groups.values()){
+   row.append(shiftEl('p','detour-dir',g.direction+': '+g.text));
+   const usable=g.routes.map(r=>({r,base:academy.find(x=>x.id===r.base)})).filter(x=>x.base);
+   if(!usable.length||!Deviazioni.usable(c))continue;
+   const actions=shiftEl('div','detour-actions');
+   let pick=()=>usable[0];
+   if(usable.length>1){
+    const sel=document.createElement('select');sel.className='detour-pick';sel.setAttribute('aria-label','GPX da vedere');
+    usable.sort((a,b)=>a.base.name.localeCompare(b.base.name,'it',{numeric:true}));
+    usable.forEach((x,i)=>sel.add(new Option(x.base.name,String(i))));
+    pick=()=>usable[+sel.value]||usable[0];
+    row.append(shiftEl('small','detour-count',usable.length+' GPX coinvolti'));
+    actions.append(sel);
    }
+   actions.append(shiftButton('Vedi deviazione','detour-see',()=>{const x=pick();showDetourPreview(x.r,x.base,false)}),
+    shiftButton('Simula deviazione','detour-sim',()=>{const x=pick();showDetourPreview(x.r,x.base,true)}));
+   row.append(actions);
   }
   if(Deviazioni.usable(c)&&(c.detours||[]).length)row.append(shiftSpeedPicker());
   box.append(row);
  }
+ renderOtherCommunications(box);
  globalThis.LineaUI?.refresh();
+}
+// The other communications in the app: shift changes and moved stops.
+function renderOtherCommunications(box){
+ const shifts=(variazioniData?.communications||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const stops=Object.entries(stopFixes?.stops||{}).filter(([,f])=>f.communication).map(([id,f])=>({id,...f}));
+ if(!shifts.length&&!stops.length)return;
+ if(box.hidden){box.hidden=false}
+ const head=shiftEl('div','detour-list-head');head.append(shiftEl('strong','','Turni e fermate'));box.append(head);
+ for(const c of shifts){
+  const row=shiftEl('details','detour-item comm-shift'),sum=document.createElement('summary');
+  const n=k=>Object.values(c[k]||{}).reduce((t,x)=>t+(Array.isArray(x)?x.length:Object.keys(x||{}).length),0);
+  sum.append(shiftEl('span','chip','Turni'),shiftEl('strong','','Com. n.'+c.number+' · '+(c.title||'')),shiftEl('small','','dal '+detourDate(c.from||c.date)));
+  row.append(sum);
+  row.append(shiftEl('p','',[n('modified')&&n('modified')+' turni modificati',n('new')&&n('new')+' nuovi',n('suppressed')&&n('suppressed')+' soppressi'].filter(Boolean).join(' · ')||'Variazioni ai turni'));
+  if(c.where)row.append(shiftEl('p','','Dettagli: '+c.where));
+  box.append(row);
+ }
+ for(const f of stops){
+  const row=shiftEl('details','detour-item comm-stop'),sum=document.createElement('summary');
+  sum.append(shiftEl('span','chip','Fermata'),shiftEl('strong','','Com. n.'+f.communication+' · '+f.name),shiftEl('small','','spostata di circa '+Math.abs(f.shiftM)+' m'));
+  row.append(sum);
+  row.append(shiftEl('p','','L’app annuncia la fermata nella nuova posizione.'));
+  box.append(row);
+ }
 }
 // "Vedi deviazione" / "Simula deviazione": the detour GPX outside its hours too.
 function showDetourPreview(route,base,simulate){

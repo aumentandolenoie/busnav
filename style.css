@@ -380,3 +380,8 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .shift-indicator span{font-weight:700;color:#007aff}
 /* Direction arrows on the GPX (route-arrows.js): white chevrons like Apple/Google Maps. */
 .route-arrow{background:none;border:0}.route-arrow span{display:block;width:18px;height:18px;transform:rotate(calc(var(--b,0deg) + var(--map-bearing,0deg)))}.route-arrow svg{display:block;width:18px;height:18px;overflow:visible}.route-arrow path{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px rgba(0,40,110,.55))}
+
+/* Beta v2: communications with many GPX, other communications */
+.detour-pick{grid-column:1/-1;min-height:44px;border-radius:10px;border:1px solid #c9c9c9;padding:0 10px;font-size:15px;background:#fff;color:#111}
+.detour-count{display:block;color:#555;margin:-4px 0 2px}
+.detour-item.comm-shift .chip{background:#e6f1fb;color:#0c447c}.detour-item.comm-stop .chip{background:#eaf3de;color:#27500a}

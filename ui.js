@@ -65,7 +65,7 @@ function buildViews(){
  // Deviazioni: list of the communications, reachable from Oggi and Altro.
  const dev=UI.views.deviazioni;
  const back=button('‹ Indietro','ui-back',()=>show(UI.back||'oggi'));
- dev.append(back,viewHead('Deviazioni'),$('detourList'));
+ dev.append(back,viewHead('Comunicazioni'),$('detourList'));
  const empty=el('p','ui-empty','Nessuna deviazione temporanea in vigore o programmata. Quando arriva una comunicazione, la trovi qui con i giorni e gli orari in cui vale.');empty.id='uiDetourEmpty';
  dev.append(empty);
  buildAltro();
@@ -101,7 +101,7 @@ function buildAltro(){
  }
  guidaCard.classList.add('ui-settings');
  const [tools,toolsCard]=section('Strumenti');
- toolsCard.append(row('Deviazioni','',()=>{UI.back='altro';show('deviazioni')},'uiAltroDetours'));
+ toolsCard.append(row('Comunicazioni','',()=>{UI.back='altro';show('deviazioni')},'uiAltroDetours'));
  const [data,dataCard]=section('Dati');
  const net=document.querySelector('.network-status');if(net)dataCard.append(net);
  dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'));
