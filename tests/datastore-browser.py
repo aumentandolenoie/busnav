@@ -41,7 +41,8 @@ def main():
 
     with sync_playwright() as p:
         browser = getattr(p, engine).launch(**({'channel': channel} if channel and engine == 'chromium' else {}))
-        context = browser.new_context(viewport={'width': 390, 'height': 844})
+        # no service worker: its fetches would bypass the stand-in routes on WebKit
+        context = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
 
         def route(request):
             url = request.request.url
