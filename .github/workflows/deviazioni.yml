@@ -21,21 +21,24 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
           python3 -m pip install osmium pillow scipy
-      - name: Week of the OSM data
-        id: week
-        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
-      # Italy file and its admin boundaries (needed for the driving side, as in the
-      # full road-guidance build), kept in the Actions cache for the week.
-      - uses: actions/cache@v4
-        id: osm
-        with:
-          path: build/osm
-          key: osm-italy-admins-${{ steps.week.outputs.week }}
-      - name: Italy OSM and admin boundaries
-        if: steps.osm.outputs.cache-hit != 'true'
+      # The weekly Veneto map with its Valhalla graph (workflow "Mappa Veneto"): downloaded
+      # from the release in a minute. Without it, the Italy file as before.
+      - name: Veneto map and road graph
+        id: veneto
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p build/osm
-          # Geofabrik can be very slow: give up on it after 2 minutes under 3 MB/s and use a mirror.
+          mkdir -p build/valhalla build/osm
+          if gh release download osm-veneto --dir build/valhalla --pattern 'veneto.osm.pbf' --pattern 'admins.sqlite' --pattern 'valhalla_tiles.tar' --pattern 'valhalla.json' --pattern 'built-at.txt'; then
+            echo "Mappa Veneto del $(cat build/valhalla/built-at.txt)"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Mappa Veneto non pubblicata: uso il file dell'Italia"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Italy OSM and admin boundaries (only without the Veneto map)
+        if: steps.veneto.outputs.ready != 'true'
+        run: |
           curl -fL --retry 2 --speed-limit 3000000 --speed-time 120 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf \
            || curl -fL --retry 3 --retry-delay 20 https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
           docker run --rm --entrypoint /bin/bash -v "$PWD/build/osm:/custom_files" ghcr.io/valhalla/valhalla-scripted:latest -ec '
@@ -44,9 +47,10 @@ jobs:
           '
           sudo chown -R "$(id -u)" build/osm
           python3 scripts/check-road-admins.py build/osm/admins.sqlite
+          cp build/osm/admins.sqlite build/valhalla/admins.sqlite
       - name: OSM extract around the affected GPX
         run: |
-          mkdir -p build/valhalla
+          SRC=build/valhalla/veneto.osm.pbf; test -s "$SRC" || SRC=build/osm/italy.osm.pbf
           BBOX=$(python3 - <<'EOF'
           import json, pathlib
           ids = {d['base'] for p in pathlib.Path('deviazioni-src').glob('*.json') for d in json.loads(p.read_text()).get('detours', [])}
@@ -56,15 +60,22 @@ jobs:
           EOF
           )
           echo "bbox $BBOX"
-          osmium extract --bbox "$BBOX" --strategy complete_ways build/osm/italy.osm.pbf -o build/valhalla/area.osm.pbf
-          cp build/osm/admins.sqlite build/valhalla/admins.sqlite
-          ls -la build/valhalla
-      - name: Valhalla on the extract
+          osmium extract --bbox "$BBOX" --strategy complete_ways "$SRC" -o build/valhalla/area.osm.pbf
+          # with the prebuilt graph Valhalla must not rebuild from this cut
+          if [ -s build/valhalla/valhalla_tiles.tar ]; then mkdir -p build/area && mv build/valhalla/area.osm.pbf build/area/area.osm.pbf; rm -f build/valhalla/veneto.osm.pbf; fi
+          ls -la build/valhalla build/area 2>/dev/null || true
+      - name: Valhalla
         run: |
-          docker run -d --name busnav-valhalla -p 127.0.0.1:8002:8002 \
-            -v "$PWD/build/valhalla:/custom_files" \
-            -e server_threads=2 -e build_elevation=False -e build_time_zones=False \
-            -e build_admins=False ghcr.io/valhalla/valhalla-scripted:latest
+          if [ -s build/valhalla/valhalla_tiles.tar ]; then
+            # prebuilt Veneto graph: no tile build, ready in seconds
+            docker run -d --name busnav-valhalla -p 127.0.0.1:8002:8002 -v "$PWD/build/valhalla:/custom_files" \
+              -e server_threads=2 -e use_tiles_ignore_pbf=True -e force_rebuild=False -e build_elevation=False \
+              -e build_time_zones=False -e build_admins=False ghcr.io/valhalla/valhalla-scripted:latest
+          else
+            docker run -d --name busnav-valhalla -p 127.0.0.1:8002:8002 -v "$PWD/build/valhalla:/custom_files" \
+              -e server_threads=2 -e build_elevation=False -e build_time_zones=False \
+              -e build_admins=False ghcr.io/valhalla/valhalla-scripted:latest
+          fi
           for attempt in $(seq 1 90); do
             curl -sf http://127.0.0.1:8002/status >/dev/null && exit 0
             docker inspect -f '{{.State.Running}}' busnav-valhalla | grep -q true || { docker logs --tail 100 busnav-valhalla; exit 1; }
@@ -73,9 +84,10 @@ jobs:
           docker logs --tail 100 busnav-valhalla; exit 1
       - name: Build detours
         run: |
-          python3 scripts/road_safety.py build/valhalla/area.osm.pbf build/road-safety.json
+          AREA=build/area/area.osm.pbf; test -s "$AREA" || AREA=build/valhalla/area.osm.pbf
+          python3 scripts/road_safety.py "$AREA" build/road-safety.json
           python3 scripts/build_deviazioni.py --endpoint http://127.0.0.1:8002 \
-            --pbf build/valhalla/area.osm.pbf --road-safety build/road-safety.json
+            --pbf "$AREA" --road-safety build/road-safety.json
       # On main the app data; on another branch (a trial run) the same files on that branch,
       # to look at the previews before merging.
       - name: Publish deviazioni.json

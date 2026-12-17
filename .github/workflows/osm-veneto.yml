@@ -1,0 +1,53 @@
+name: Mappa Veneto per le deviazioni (settimanale)
+# Once a week: OpenStreetMap of Veneto (plus a margin) cut from the Italy file, the admin
+# boundaries Valhalla needs for the driving side and the Valhalla road graph already built.
+# Published as the release "osm-veneto": the detour build downloads it in a minute instead
+# of the Italy file (up to an hour when Geofabrik is slow) and starts Valhalla at once.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: osm-veneto
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Italy OSM
+        run: |
+          mkdir -p build/osm
+          curl -fL --retry 2 --speed-limit 3000000 --speed-time 120 https://download.geofabrik.de/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf \
+           || curl -fL --retry 3 --retry-delay 20 https://download.openstreetmap.fr/extracts/europe/italy-latest.osm.pbf -o build/osm/italy.osm.pbf
+      - name: Veneto cut, admin boundaries, Valhalla graph
+        run: |
+          mkdir -p build/veneto
+          # Veneto and the edges of the lines (Ferrara, Trento, Friuli): one bbox.
+          osmium extract --bbox 10.55,44.65,13.15,46.75 --strategy complete_ways build/osm/italy.osm.pbf -o build/veneto/veneto.osm.pbf
+          docker run --rm --entrypoint /bin/bash -v "$PWD/build/osm:/osm" -v "$PWD/build/veneto:/custom_files" ghcr.io/valhalla/valhalla-scripted:latest -ec '
+            valhalla_build_config --mjolnir-admin /custom_files/admins.sqlite > /tmp/admin-config.json
+            valhalla_build_admins --config /tmp/admin-config.json /osm/italy.osm.pbf
+            valhalla_build_config --mjolnir-tile-dir /custom_files/valhalla_tiles --mjolnir-tile-extract /custom_files/valhalla_tiles.tar \
+              --mjolnir-admin /custom_files/admins.sqlite > /custom_files/valhalla.json
+            valhalla_build_tiles -c /custom_files/valhalla.json /custom_files/veneto.osm.pbf
+            valhalla_build_extract -c /custom_files/valhalla.json -v
+          '
+          sudo chown -R "$(id -u)" build/veneto
+          python3 scripts/check-road-admins.py build/veneto/admins.sqlite
+          rm -rf build/veneto/valhalla_tiles
+          ls -la build/veneto
+      - name: Publish release osm-veneto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build/veneto
+          date -u +%Y-%m-%dT%H:%MZ > built-at.txt
+          gh release view osm-veneto >/dev/null 2>&1 || gh release create osm-veneto --prerelease --title "Mappa Veneto per le deviazioni" \
+            --notes "OpenStreetMap (ODbL) del Veneto, confini amministrativi e grafo stradale Valhalla, rifatti ogni settimana. Usati dal calcolo delle deviazioni."
+          gh release upload osm-veneto veneto.osm.pbf admins.sqlite valhalla_tiles.tar valhalla.json built-at.txt --clobber
