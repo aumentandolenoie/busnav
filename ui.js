@@ -112,6 +112,15 @@ function buildAltro(){
  },'uiAltroData'));
  const build=String(window.LINEAPILOT_BUILD_TAG||'');
  const m=/^(ios|android)-(preview|beta)-(\w+)/.exec(build);
+ // What is new in this version (Beta v2): shown to whoever tests it.
+ if(!m||m[2]==='beta'){
+  const news=el('details','ui-news');news.append(el('summary','','Novità della Beta'));
+  for(const t of ['Dati sempre aggiornati senza reinstallare: turni, comunicazioni, fermate, GPX e istruzioni arrivano da soli (Altro › Aggiornamenti dati).',
+                  'Domande e annunci di guida uguali su iPhone, Android e web; a fine deviazione l’app dice che si torna sul percorso normale.',
+                  'Pagina Comunicazioni: deviazioni raggruppate per direzione con l’elenco dei GPX, variazioni turni e fermate spostate.',
+                  'Deviazioni pubblicate in pochi minuti (mappa del Veneto preparata ogni settimana).'])news.append(el('p','',t));
+  dataCard.append(news);
+ }
  dataCard.append(row('Versione app',m?(m[2]==='beta'?'LineaPilot Beta · ':'LineaPilot · ')+m[3].slice(0,7):'Versione web',null,'uiVersion'));
  const upd=el('div','ui-update');for(const node of UI.updateNodes||[])upd.append(node);
  dataCard.append(upd);

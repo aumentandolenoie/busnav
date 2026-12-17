@@ -1,3 +1,23 @@
+# LineaPilot · Beta v2 (ramo `beta`)
+
+App di navigazione per autisti Busitalia Veneto: web app (Vercel), iOS e Android. **Questo ramo è la Beta v2**: la usa solo chi la prova (LineaPilot Beta, app separata su iPhone e Android). L’app dei colleghi resta sul ramo `main`.
+
+## Tornare indietro
+- App ufficiale com’era prima della v2: ramo `backup/pre-v2` (uguale a `main` del 17/12/2026).
+- Beta com’era prima della v2: ramo `backup/pre-v2-beta`.
+- Per annullare la v2: `git push --force origin backup/pre-v2-beta:beta` (la Beta si ricostruisce da sola). `main` non è stato toccato dalla v2.
+
+## Cosa cambia nella v2
+1. **Canale dati unico** (`datastore.js`): turni, variazioni, deviazioni, fermate spostate, catalogo GPX, verifiche, località, polimetriche e istruzioni stradali si aggiornano da soli all’avvio (copia pubblicata su `main`, verificata con lo SHA-1 git e conservata sul telefono). La reinstallazione serve solo quando cambia il codice. Ogni build scrive `data-bundle.json` (SHA-1 dei dati inclusi).
+2. **Piano di guida unico**: domande e annunci di una corsa sono una lista di eventi costruita dalla web app (`navPrompts` in `app.js`) e riprodotta uguale da web, iOS e Android (`promptAt`, `before`, `after`, `voice`, `ask`, `post`). Un evento nuovo non richiede modifiche native.
+3. **Comunicazioni**: pagina unica (deviazioni per direzione con l’elenco dei GPX, variazioni turni, fermate spostate). Le fermate spostate da una comunicazione stanno in `stop-fixes-src/comunicazioni.json` e restano anche dopo il controllo settimanale con OpenStreetMap.
+4. **Deviazioni in pochi minuti**: il workflow settimanale *Mappa Veneto* pubblica la release `osm-veneto` (OSM del Veneto, confini, grafo Valhalla); *Deviazioni temporanee* la scarica e avvia subito Valhalla (circa 3 minuti invece di fino a un’ora).
+5. **Beta per tutti**: iOS (`ios-beta.yml`), Android (`android-beta.yml`, app `app.lineapilot.android.beta`) e web (anteprima Vercel del ramo `beta`).
+
+Test: `node --test tests/*.test.cjs`, più `tests/datastore-browser.py` e `tests/plan-browser.py` (canale dati e piano di guida).
+
+---
+
 > **GPX aggiornati (20 novembre 2026):** il catalogo è stato sostituito dalla cartella OneDrive **Mappe Busitalia Veneto**: **966 GPX** (708 extraurbani, 34 Colli, 208 urbani, 6 Navette Concerti, 10 Padova Marathon). Rispetto al catalogo Academy precedente: 332 tracciati identici, 263 aggiornati, 194 non più presenti. Dettaglio in `reports/gpx-import.json`. Versione precedente conservata nel ramo `backup/pre-nuovi-gpx`.
 
 ## Il mio turno
