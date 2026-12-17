@@ -350,9 +350,8 @@ function ticketDataXHR(){
 }
 function loadTicketData(){
  if(ticketData)return Promise.resolve(ticketData);
- if(!ticketDataPromise&&globalThis.DataStore)ticketDataPromise=DataStore.get(TICKET_DATA_URL).catch(e=>{ticketDataPromise=null;throw e});
- if(!ticketDataPromise)ticketDataPromise=fetch(TICKET_DATA_URL)
-  .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+ if(!ticketDataPromise)ticketDataPromise=(globalThis.DataStore?DataStore.get(TICKET_DATA_URL):fetch(TICKET_DATA_URL)
+  .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}))
   .catch(()=>ticketDataXHR())
   .then(d=>{if(!Array.isArray(d?.lines)||!d.labels)throw Error('formato non valido');ticketData=d;if(typeof refreshReadySummary==='function')refreshReadySummary();return d})
   .catch(e=>{ticketDataPromise=null;console.info('Polimetriche non disponibili',e.message);return null});
@@ -2853,7 +2852,7 @@ function applyDataUpdate(changed){
   if(feed?.stopsById)for(const st of feed.stopsById.values())if(st._fixed&&st._gtfs){st.lat=st._gtfs.lat;st.lng=st._gtfs.lng;st._fixed=false}
   stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear();resetAcademyGtfs()}}).catch(()=>{});
  if(has('comuni.json'))DataStore.get('comuni.json').then(d=>{if(globalThis.LineaUI?.setComuni)LineaUI.setComuni(d)}).catch(()=>{});
- if(has('fares/polimetriche-padova.json'))ticketDataPromise=null;
+ if(has('fares/polimetriche-padova.json')){ticketData=null;ticketDataPromise=null}
  if(changed.some(p=>/official-routes|academy-/.test(p)))notes.push('catalogo GPX');
  if(has('turni.json'))notes.push('turni');
  if(has('deviazioni.json')||has('turni-variazioni.json'))notes.push('comunicazioni');
