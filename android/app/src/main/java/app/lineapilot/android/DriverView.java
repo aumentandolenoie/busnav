@@ -170,9 +170,13 @@ final class DriverView extends FrameLayout {
     void askAlternative(org.json.JSONObject q){
         org.json.JSONObject a=q!=null?q:alternative;if(a==null||!isAttachedToWindow())return;
         final Object part=q!=null&&q.has("part")&&!q.isNull("part")?q.opt("part"):null;
+        // A plan event (web layer, same list as iOS): "post" is its message for the web layer,
+        // "ask": false means spoken only.
+        final org.json.JSONObject post=q!=null?q.optJSONObject("post"):null;
         MainActivity c=(MainActivity)getContext();
+        if(q!=null&&!q.optBoolean("ask",true)){if(post!=null)c.postEvent(post);return;}
         android.app.AlertDialog d=new android.app.AlertDialog.Builder(c).setTitle(a.optString("title","Deviazione")).setMessage(a.optString("question",""))
-            .setNegativeButton(a.optString("stay","Resta"),null).setPositiveButton(a.optString("change","Cambia"),(x,w)->c.requestRouteSwitch(part)).create();
+            .setNegativeButton(a.optString("stay","Resta"),null).setPositiveButton(a.optString("change","Cambia"),(x,w)->{if(post!=null)c.postEvent(post);else c.requestRouteSwitch(part);}).create();
         d.show();
         try{performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);}catch(RuntimeException ignored){}
         postDelayed(()->{if(d.isShowing())d.dismiss();},60000);

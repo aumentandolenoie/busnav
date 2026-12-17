@@ -1911,7 +1911,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 $('driveRepeat').addEventListener('click',repeatNavigationInstruction);
 $('driveSwitch').addEventListener('click',()=>switchRouteAlternative(null));
-$('driveSwitchChange').addEventListener('click',()=>switchRouteAlternative(switchPromptPart==null?null:{part:switchPromptPart}));
+$('driveSwitchChange').addEventListener('click',()=>{if(switchPromptPost){window.lineaPilotNativeReceive?.(switchPromptPost.type,switchPromptPost);return}switchRouteAlternative(switchPromptPart==null?null:{part:switchPromptPart})});
 $('driveSwitchStay').addEventListener('click',hideSwitchPrompt);
 $('driveRecenter').addEventListener('click',recenterOnRealGPS);
 $('driveCompass').addEventListener('click',()=>{driveNorthUp=!driveNorthUp;$('driveCompass').setAttribute('aria-pressed',String(driveNorthUp));$('driveCompass').setAttribute('aria-label',driveNorthUp?'Orienta nella direzione di marcia':'Orienta a nord');applyDriveHeading()});
@@ -2953,13 +2953,33 @@ function gpxDetourPartner(route){
  return target?{onDetour:false,target}:null;
 }
 // Sent with 'start' to iOS/Android: button label and, when reliable, where to ask.
-function nativeAlternative(){
- const alt=routeAlternative();if(!alt)return null;
- const ask=Number.isFinite(alt.promptAt)&&alt.promptAt>300;
- // Two detours on one trip: one question each, near its own point ("part" goes back with the answer).
- const prompts=alt.prompts?alt.prompts.filter(p=>Number.isFinite(p.promptAt)&&p.promptAt>300):null;
- return {button:alt.button,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,promptAt:ask?alt.promptAt:null,prompts,
+// ---- Piano di guida: the events of a trip, the same list for web, iOS and Android ----
+// Each event fires once between promptAt-before and promptAt-after metres along the GPX
+// (defaults 700 and 60), with a fix on it: it speaks "voice", then asks its question
+// (title/question/stay/change; the answer sends "post", else the detour switch of "part")
+// or, with ask:false, is only spoken. A new kind of event needs no change in the native apps.
+function singlePrompt(alt){
+ if(!alt||!Number.isFinite(alt.promptAt)||alt.promptAt<=300)return null;
+ return {part:null,promptAt:alt.promptAt,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,
   voice:alt.prompts?alt.prompts.find(p=>p.part===alt.part)?.voice:alt.newRoute?(alt.onDetour?'Tra poco inizia il nuovo percorso. Scegli sullo schermo se continuare.':'Tra poco c’è il punto del nuovo percorso. Scegli sullo schermo il percorso.'):alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'};
+}
+function planEvents(){
+ const d=current?.academy?._detour,out=[];
+ // End of each detour kept on this GPX: said when the bus is back on the official route.
+ for(const p of d?.parts||[])if(Number.isFinite(p.rejoinAtM))out.push({part:null,promptAt:p.rejoinAtM,before:60,after:-80,ask:false,
+  voice:'Fine della deviazione'+((d.parts.length>1&&globalThis.Deviazioni)?' '+Deviazioni.label(Deviazioni.communication(deviazioniData,p.communication)||{number:p.communication}):'')+': si torna sul percorso normale.'});
+ return out;
+}
+function navPrompts(alt){
+ const asks=alt?.prompts?alt.prompts.filter(p=>Number.isFinite(p.promptAt)&&p.promptAt>300):[singlePrompt(alt)].filter(Boolean);
+ return [...asks,...planEvents()].sort((a,b)=>a.promptAt-b.promptAt);
+}
+function nativeAlternative(){
+ const alt=routeAlternative(),prompts=navPrompts(alt);
+ if(!alt)return prompts.length?{prompts}:null;
+ const one=singlePrompt(alt);
+ return {button:alt.button,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,promptAt:one?one.promptAt:null,prompts,
+  voice:alt.prompts?alt.prompts.find(p=>p.part===alt.part)?.voice:one?.voice};
 }
 function refreshRouteSwitch(){
  const button=$('driveSwitch');if(!button)return;
@@ -2970,16 +2990,21 @@ function refreshRouteSwitch(){
 function hideSwitchPrompt(){clearTimeout(switchPromptTimer);const p=$('driveSwitchPrompt');if(p)p.hidden=true}
 // Web navigation: the question about 700 m before the two GPX part, once per trip.
 // With two detours on the trip, one question for each (switchPrompted holds those asked).
-let switchPromptPart=null;
+let switchPromptPart=null,switchPromptPost=null;
 function switchPromptCheck(along,distance){
  if(nativeActive||!Number.isFinite(along)||!(distance<60))return;
- const alt=currentAlt;if(!alt)return;
- const prompts=alt.prompts||[{part:null,promptAt:alt.promptAt,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,
-  voice:alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'}];
+ const prompts=navPrompts(currentAlt);if(!prompts.length)return;
  if(!(switchPrompted instanceof Set))switchPrompted=new Set();
- const q=prompts.find(x=>!switchPrompted.has(x.part)&&Number.isFinite(x.promptAt)&&x.promptAt>300&&along>=x.promptAt-700&&along<=x.promptAt-60);
+ const key=x=>x.part+'|'+Math.round(x.promptAt)+'|'+(x.ask===false?'say':'ask');
+ const q=prompts.find(x=>!switchPrompted.has(key(x))&&Number.isFinite(x.promptAt)&&along>=x.promptAt-(x.before??700)&&along<x.promptAt-(x.after??60));
  if(!q)return;
- switchPrompted.add(q.part);switchPromptPart=q.part;
+ switchPrompted.add(key(q));
+ if(q.ask===false){
+  if($('voiceToggle').checked&&q.voice)enqueueVoice(q.voice,'normal');
+  if(q.post)window.lineaPilotNativeReceive?.(q.post.type,q.post);
+  return;
+ }
+ switchPromptPart=q.part;switchPromptPost=q.post||null;
  const p=$('driveSwitchPrompt');if(!p)return;
  $('driveSwitchTitle').textContent=q.title;$('driveSwitchQuestion').textContent=q.question;
  $('driveSwitchStay').textContent=q.stay;$('driveSwitchChange').textContent=q.change;

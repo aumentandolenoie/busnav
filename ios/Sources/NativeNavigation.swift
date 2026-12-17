@@ -214,8 +214,12 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     var alternativeVoice: String?
     var onAlternativePrompt: (() -> Void)?
     private var alternativeAsked = false
-    /// Two detours on one trip: one question each, near its own point (index in the list).
-    var alternativePrompts: [(at: Double, voice: String?)] = []
+    /// Events of the navigation plan built by the web layer (the same list for iOS, Android
+    /// and the web app): each fires once, between `at - before` and `at - after` metres along
+    /// the GPX (defaults 700 and 60) with a fix on it, speaking `voice`; the screen then asks
+    /// its question or sends its `post` message (two detours on one trip, and future events,
+    /// need no native change).
+    var alternativePrompts: [(at: Double, voice: String?, before: Double, after: Double)] = []
     var onAlternativePromptAt: ((Int) -> Void)?
     private var alternativePromptsAsked = Set<Int>()
     private var maxAlong = 0.0
@@ -428,7 +432,7 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
         along = hit.along
         maxAlong = max(maxAlong, along)
         if !alternativePrompts.isEmpty {
-            if let i = alternativePrompts.indices.first(where: { !alternativePromptsAsked.contains($0) && along >= alternativePrompts[$0].at - 700 && along < alternativePrompts[$0].at - 60 }), hit.distance < 60 {
+            if let i = alternativePrompts.indices.first(where: { !alternativePromptsAsked.contains($0) && along >= alternativePrompts[$0].at - alternativePrompts[$0].before && along < alternativePrompts[$0].at - alternativePrompts[$0].after }), hit.distance < 60 {
                 alternativePromptsAsked.insert(i)
                 if voiceEnabled, let text = alternativePrompts[i].voice { _ = enqueueCue("alternative") { _ in text } }
                 onAlternativePromptAt?(i)
