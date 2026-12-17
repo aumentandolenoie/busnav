@@ -68,9 +68,9 @@ jobs:
         run: |
           if [ -s build/valhalla/valhalla_tiles.tar ]; then
             # prebuilt Veneto graph: no tile build, ready in seconds
+            # the graph is ready: only the server (no build step of the image)
             docker run -d --name busnav-valhalla -p 127.0.0.1:8002:8002 -v "$PWD/build/valhalla:/custom_files" \
-              -e server_threads=2 -e use_tiles_ignore_pbf=True -e force_rebuild=False -e build_elevation=False \
-              -e build_time_zones=False -e build_admins=False ghcr.io/valhalla/valhalla-scripted:latest
+              --entrypoint valhalla_service ghcr.io/valhalla/valhalla-scripted:latest /custom_files/valhalla.json 2
           else
             docker run -d --name busnav-valhalla -p 127.0.0.1:8002:8002 -v "$PWD/build/valhalla:/custom_files" \
               -e server_threads=2 -e build_elevation=False -e build_time_zones=False \
