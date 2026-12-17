@@ -1,0 +1,18 @@
+{
+ "note": "Fermate spostate da comunicazioni aziendali: valgono sopra le correzioni da OpenStreetMap. Una correzione vale solo finché nel GTFS la fermata è ancora nella posizione 'from' (entro 5 m): quando Busitalia aggiorna il GTFS, smette da sola.",
+ "stops": {
+  "7802": {
+   "name": "BV. FONTANAFREDDA R",
+   "lat": 45.289776,
+   "lng": 11.646998,
+   "from": [
+    45.289528,
+    11.646323
+   ],
+   "shiftM": -60,
+   "communication": 709,
+   "date": "2026-12-16",
+   "text": "Spostata per sicurezza circa 60 m prima nel senso di marcia della E018 Valbona - Padova (da Cinto verso il bivio)."
+  }
+ }
+}

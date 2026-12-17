@@ -1308,7 +1308,20 @@ function appendOfficialFeed(base,additional){
 // bus stop of OpenStreetMap (scripts/audit_stop_positions.py: reliable cases only). A stop
 // whose GTFS position changed since the check keeps the GTFS position.
 let stopFixes=null;
-loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear()}}).catch(()=>{});
+loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear()}}).catch(()=>{}).then(refreshStopFixes);
+// Stops moved by a communication (stop-fixes-src) reach the app without an update, like
+// the detours: the published stop-fixes.json is used when it differs from the bundled one.
+async function refreshStopFixes(){
+ try{
+  const r=await fetch('https://raw.githubusercontent.com/aumentandolenoie/busnav/main/stop-fixes.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)return;
+  const remote=await r.json();
+  if(!remote?.stops||JSON.stringify(remote.stops)===JSON.stringify(stopFixes?.stops))return;
+  if(feed?.stopsById)for(const st of feed.stopsById.values())if(st._fixed&&st._gtfs){st.lat=st._gtfs.lat;st.lng=st._gtfs.lng;st._fixed=false}
+  stopFixes=remote;
+  if(feed){applyStopFixes(feed);shiftStopCache.clear();resetAcademyGtfs()}
+ }catch(e){console.info('Correzioni fermate online non raggiungibili',e.message)}
+}
 function applyStopFixes(f){
  if(!stopFixes?.stops||!f?.stopsById)return 0;
  let n=0;

@@ -240,6 +240,10 @@ def main():
         fixes[sid] = {'name': r0['name'], 'lat': round(r0['osmLat'], 6), 'lng': round(r0['osmLng'], 6),
                       'from': [stops[sid]['lat'], stops[sid]['lng']], 'shiftM': round(sum(deltas) / len(deltas)),
                       'routes': len(rs), 'osm': r0['osm'], 'osmName': r0['osmName'], 'byRef': r0['ref']}
+    # Stops moved by a company communication (stop-fixes-src/comunicazioni.json) win over
+    # OpenStreetMap: kept at every run.
+    manual = ROOT / 'stop-fixes-src' / 'comunicazioni.json'
+    manual = json.loads(manual.read_text()).get('stops', {}) if manual.exists() else {}
     for osm_id, sids in claimed.items():
         if len(sids) > 1:     # two GTFS stops on one OSM pole: not reliable
             for sid in sids:
@@ -265,8 +269,10 @@ def main():
     (out / 'stop-positions.json').write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n')
     (ROOT / 'stop-fixes.json').write_text(json.dumps(
         {'version': 1, 'source': 'OpenStreetMap contributors (ODbL), fermate autobus con lo stesso nome',
-         'stops': {k: {'lat': v['lat'], 'lng': v['lng'], 'from': [round(v['from'][0], 6), round(v['from'][1], 6)],
-                       'shiftM': v['shiftM'], 'name': v['name']} for k, v in sorted(fixes.items())}},
+         'stops': dict(sorted({**{k: {'lat': v['lat'], 'lng': v['lng'], 'from': [round(v['from'][0], 6), round(v['from'][1], 6)],
+                                      'shiftM': v['shiftM'], 'name': v['name']} for k, v in fixes.items()},
+                               **{k: {'lat': v['lat'], 'lng': v['lng'], 'from': v['from'], 'shiftM': v['shiftM'], 'name': v['name'],
+                                      'communication': v['communication']} for k, v in manual.items()}}.items()))},
         ensure_ascii=False, separators=(',', ':')) + '\n')
     lines_md = ['# Posizione delle fermate sul GPX (GTFS Busitalia vs OpenStreetMap)', '',
                 f"Fermate GTFS sui GPX ufficiali: {summary['gtfsStopsOnGpx']}; con fermata OSM dello stesso nome: {stops_compared}.",
