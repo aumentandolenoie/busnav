@@ -277,6 +277,7 @@ async function loadRoadGuidance(chosen,dists){
   let data;
   // A detour GPX carries its own instructions (built with the same validation).
   if(chosen._detour){data=chosen._detour.guidance;if(!data)return}
+  else if(globalThis.DataStore){data=await DataStore.roadGuidance(id)}
   else if(nativeMode){
    data=await new Promise((resolve,reject)=>{
     const xhr=new XMLHttpRequest();xhr.open('GET',url,true);
@@ -349,6 +350,7 @@ function ticketDataXHR(){
 }
 function loadTicketData(){
  if(ticketData)return Promise.resolve(ticketData);
+ if(!ticketDataPromise&&globalThis.DataStore)ticketDataPromise=DataStore.get(TICKET_DATA_URL).catch(e=>{ticketDataPromise=null;throw e});
  if(!ticketDataPromise)ticketDataPromise=fetch(TICKET_DATA_URL)
   .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
   .catch(()=>ticketDataXHR())
@@ -796,6 +798,7 @@ function academyRouteChoices(routes,query){
 }
 // XMLHttpRequest is supported by WKURLSchemeHandler for bundled JSON.
 async function readAcademyJSON(path){
+ if(globalThis.DataStore)return DataStore.get(path);
  if(nativeMode)return new Promise((resolve,reject)=>{
   const xhr=new XMLHttpRequest();xhr.open('GET','./'+path,true);
   xhr.onload=()=>{if(xhr.status!==0&&(xhr.status<200||xhr.status>=300)){reject(Error('Academy HTTP '+xhr.status));return}try{resolve(JSON.parse(xhr.responseText))}catch(e){reject(e)}};
@@ -1313,6 +1316,7 @@ loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(feed){applyStopFixes(fe
 // Stops moved by a communication (stop-fixes-src) reach the app without an update, like
 // the detours: the published stop-fixes.json is used when it differs from the bundled one.
 async function refreshStopFixes(){
+ if(globalThis.DataStore)return;
  try{
   const r=await fetch('https://raw.githubusercontent.com/aumentandolenoie/busnav/main/stop-fixes.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)return;
@@ -2066,7 +2070,13 @@ function shiftSpeedPicker(){
  return box;
 }
 function saveShiftRun(){if(shiftRun?.sim)return;try{if(shiftRun)localStorage.setItem('lineapilot-shift-run',JSON.stringify(shiftRun));else localStorage.removeItem('lineapilot-shift-run')}catch{}}
+// Every data file goes through DataStore (datastore.js): the newest copy kept on the device,
+// else the app's own. loadJSONLocalFile reads only the app's own copy.
 function loadJSONLocal(url){
+ if(globalThis.DataStore&&DataStore.DATASETS.includes(String(url).replace(/^\.\//,'')))return DataStore.get(String(url).replace(/^\.\//,''));
+ return loadJSONLocalFile(url);
+}
+function loadJSONLocalFile(url){
  return fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).catch(()=>new Promise((resolve,reject)=>{
   const x=new XMLHttpRequest();x.open('GET',url);
   x.onload=()=>{try{if(x.status&&x.status!==200)throw Error('HTTP '+x.status);resolve(JSON.parse(x.responseText))}catch(e){reject(e)}};
@@ -2075,6 +2085,7 @@ function loadJSONLocal(url){
 }
 function newerVariazioni(a,b){return !a?b:!b?a:String(b.updatedAt||'')>String(a.updatedAt||'')?b:a}
 async function loadVariazioni(){
+ if(globalThis.DataStore){try{variazioniData=await loadJSONLocal(VARIAZIONI_URL)}catch(e){variazioniData=null}if(shiftShown)renderShift();return}
  let cached=null;try{cached=JSON.parse(localStorage.getItem('lineapilot-turni-variazioni')||'null')}catch{}
  try{variazioniData=newerVariazioni(await loadJSONLocal(VARIAZIONI_URL),cached)}catch(e){variazioniData=cached}
  try{
@@ -2770,6 +2781,7 @@ function showDetourPreview(route,base,simulate){
  ($('detourBox')||$('map')).scrollIntoView({block:'center',behavior:'smooth'});
 }
 async function loadDeviazioni(){
+ if(globalThis.DataStore){try{deviazioniData=await loadJSONLocal(DEVIAZIONI_URL)}catch(e){console.info('Deviazioni non disponibili',e.message)}renderDetourList();return}
  let bundled=null;
  try{bundled=await loadJSONLocal(DEVIAZIONI_URL)}catch(e){console.info('Deviazioni locali non disponibili',e.message)}
  deviazioniData=Deviazioni.newer(bundled,detourCached());
@@ -2788,6 +2800,32 @@ async function loadDeviazioni(){
  }catch(e){console.info('Deviazioni online non raggiungibili',e.message)}
 }
 const deviazioniReady=globalThis.Deviazioni?loadDeviazioni():Promise.resolve();
+// Data published after the app was built (DataStore): applied on the spot where it is safe,
+// the GPX catalog at the next opening (it is the base of every screen).
+function applyDataUpdate(changed){
+ const has=p=>changed.includes(p),notes=[];
+ if(has('deviazioni.json'))DataStore.get('deviazioni.json').then(d=>{deviazioniData=d;detourRoutes.clear();renderDetourList();
+  if(!nativeActive&&!watcher&&!simulation&&selectedOfficial&&$('academyRoute').value)onAcademySelected();if(shiftShown)renderShift()}).catch(()=>{});
+ if(has('turni-variazioni.json'))DataStore.get('turni-variazioni.json').then(d=>{variazioniData=d;if(shiftShown)renderShift()}).catch(()=>{});
+ if(has('turni.json'))DataStore.get('turni.json').then(d=>{if(!d?.days)return;turniData=d;turniPromise=Promise.resolve(d);if(shiftShown&&!shiftRun)searchShift()}).catch(()=>{});
+ if(has('stop-fixes.json'))DataStore.get('stop-fixes.json').then(d=>{
+  if(feed?.stopsById)for(const st of feed.stopsById.values())if(st._fixed&&st._gtfs){st.lat=st._gtfs.lat;st.lng=st._gtfs.lng;st._fixed=false}
+  stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear();resetAcademyGtfs()}}).catch(()=>{});
+ if(has('comuni.json'))DataStore.get('comuni.json').then(d=>{if(globalThis.LineaUI?.setComuni)LineaUI.setComuni(d)}).catch(()=>{});
+ if(has('fares/polimetriche-padova.json'))ticketDataPromise=null;
+ if(changed.some(p=>/official-routes|academy-/.test(p)))notes.push('catalogo GPX');
+ if(has('turni.json'))notes.push('turni');
+ if(has('deviazioni.json')||has('turni-variazioni.json'))notes.push('comunicazioni');
+ if(notes.length)toast('Dati aggiornati: '+notes.join(', ')+(notes.includes('catalogo GPX')?' (il catalogo alla prossima apertura)':''));
+}
+if(globalThis.DataStore){
+ // copies of the old per-file refresh (several MB in localStorage) are no longer used
+ try{localStorage.removeItem('lineapilot-deviazioni');localStorage.removeItem('lineapilot-turni-variazioni')}catch{}
+ DataStore.onChange(applyDataUpdate);
+ // first check a few seconds after start, then on every return to the app (at most every 20 min)
+ setTimeout(()=>DataStore.refresh(),4000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!nativeActive)DataStore.refresh()});
+}
 // Timetable durations for manual trips: only needed while a detour is in force or planned.
 deviazioniReady.then(()=>{if(Deviazioni.list(deviazioniData).some(x=>x.state==='in-corso'||x.state==='programmata'))return loadTurni()}).catch(()=>{});
 setInterval(renderDetourList,5*60000);

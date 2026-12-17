@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p ios/Web
 # Copy originals, never alter the Academy catalog.
-cp index.html app.js route-stops.js route-arrows.js tickets.js corsie.js turni.js turni.json turni-variazioni.json deviazioni.js deviazioni.json comuni.js comuni.json stop-fixes.json ui.js ui.css style.css sw.js manifest.webmanifest icon.svg official-routes.json academy-supplemental-routes.json academy-evidence.json ios/Web/
+cp index.html datastore.js app.js route-stops.js route-arrows.js tickets.js corsie.js turni.js turni.json turni-variazioni.json deviazioni.js deviazioni.json comuni.js comuni.json stop-fixes.json ui.js ui.css style.css sw.js manifest.webmanifest icon.svg official-routes.json academy-supplemental-routes.json academy-evidence.json ios/Web/
 cp apple-touch-icon.png "ios/Web/"
 # On-board ticket calculator data (polimetriche), read by the web layer.
 mkdir -p "ios/Web/fares"
@@ -40,3 +40,6 @@ PY
 
 # Bundle runtime libraries: the route picker starts without a CDN connection.
 bash scripts/bundle-web-libraries.sh ios/Web
+# SHA-1 of the data inside this build: later copies published on GitHub replace them
+# without a new installation (datastore.js).
+python3 scripts/build_data_bundle.py ios/Web

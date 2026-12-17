@@ -105,6 +105,11 @@ function buildAltro(){
  const [data,dataCard]=section('Dati');
  const net=document.querySelector('.network-status');if(net)dataCard.append(net);
  dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'));
+ // Data channel: which files arrived after the app was installed (no reinstall needed).
+ if(typeof DataStore!=='undefined')dataCard.append(row('Aggiornamenti dati','Tocca per controllare adesso',()=>{
+  const d=$('uiAltroData')?.querySelector('small');if(d)d.textContent='Controllo…';
+  DataStore.refresh(true).then(ch=>{renderDataStatus(ch.length?'Scaricati adesso: '+ch.length+' file':'Già tutto aggiornato')});
+ },'uiAltroData'));
  const build=String(window.LINEAPILOT_BUILD_TAG||'');
  const m=/^(ios|android)-(preview|beta)-(\w+)/.exec(build);
  dataCard.append(row('Versione app',m?(m[2]==='beta'?'LineaPilot Beta · ':'LineaPilot · ')+m[3].slice(0,7):'Versione web',null,'uiVersion'));
@@ -306,7 +311,18 @@ function renderHome(){
  r.append(el('span','ui-dot'),el('span','ui-detour-text',text),el('span','ui-chevron','›'));
  home.append(r);
 }
+const DATA_NAMES={'turni.json':'turni','turni-variazioni.json':'variazioni turni','deviazioni.json':'deviazioni','stop-fixes.json':'fermate spostate',
+ 'official-routes.json':'catalogo GPX','academy-supplemental-routes.json':'GPX aggiuntivi','academy-evidence.json':'verifiche GPX','comuni.json':'località',
+ 'fares/polimetriche-padova.json':'biglietteria','road-guidance':'istruzioni stradali'};
+function renderDataStatus(prefix){
+ const d=$('uiAltroData')?.querySelector('small');if(!d||typeof DataStore==='undefined')return;
+ DataStore.status().then(list=>{
+  const fresh=list.filter(x=>x.updated).map(x=>DATA_NAMES[x.path]||x.path);
+  d.textContent=(prefix?prefix+' · ':'')+(fresh.length?'Più recenti dell’app: '+fresh.join(', '):'Tutti i dati sono quelli dell’app');
+ }).catch(()=>{});
+}
 function renderAltro(){
+ renderDataStatus();
  const [text]=detourText();
  const d=$('uiAltroDetours');if(d)d.querySelector('small').textContent=text;
  const t=$('uiAltroTurni');
@@ -420,6 +436,7 @@ $('driveRecenter')?.addEventListener('click',()=>{$('followToggle').checked=true
 buildViews();
 buildStopsSheet();
 $('academyRoute')?.addEventListener('change',()=>{const id=+$('academyRoute').value;UI.picked(academy.find(r=>r.id===id))});
+UI.setComuni=d=>{UI.comuni=d;renderStopsSheet();if(typeof renderStops==='function')renderStops()};
 window.LineaUI=UI;
 restoreRememberedShift();
 show('oggi');
