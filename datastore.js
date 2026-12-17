@@ -107,7 +107,7 @@
   return r.json();
  }
  async function download(path,sha,size){
-  const r=await fetch(RAW+path+'?sha='+sha,{cache:'no-store'});
+  const r=await fetch(RAW+path+'?sha='+sha+'&t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw Error('HTTP '+r.status);
   const text=await r.text(),check=await gitSha(text);
   if(check?check!==sha:(size&&new TextEncoder().encode(text).length!==size))throw Error('contenuto non verificato: '+path);
