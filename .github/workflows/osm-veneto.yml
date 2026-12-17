@@ -5,6 +5,10 @@ name: Mappa Veneto per le deviazioni (settimanale)
 # of the Italy file (up to an hour when Geofabrik is slow) and starts Valhalla at once.
 on:
   workflow_dispatch:
+  # first build (and after changes) from the Beta branch; the weekly run needs this file on main
+  push:
+    branches: [beta]
+    paths: ['.github/workflows/osm-veneto.yml']
   schedule:
     - cron: '23 2 * * 1'
 permissions:
