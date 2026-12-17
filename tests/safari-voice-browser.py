@@ -168,7 +168,8 @@ def main():
                 }""")
                 name = f'{engine}-drive-{w}x{h}'
                 for b in report['buttons']:
-                    assert b['width'] >= 43.9 and b['height'] >= 43.9, (name, 'small button', b)
+                    assert b['width'] >= 43.9 and b['height'] >= 43.9, (name, 'small button', b, errors,
+                        page.evaluate("({drive:!driveView.hidden,full:typeof navigationFullscreen!=='undefined'&&navigationFullscreen,cls:document.body.className,top:driveTop.hidden})"))
                     assert b['hit'], (name, 'covered button', b)
                     assert b['y'] >= top - .5 and b['bottom'] <= h - bottom + .5, (name, 'unsafe button', b)
                 t, bp, tools, arrow = report['top'], report['bottomPanel'], report['tools'], report['arrow']
