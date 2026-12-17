@@ -2845,7 +2845,8 @@ const deviazioniReady=globalThis.Deviazioni?loadDeviazioni():Promise.resolve();
 function applyDataUpdate(changed){
  const has=p=>changed.includes(p),notes=[];
  if(has('deviazioni.json'))DataStore.get('deviazioni.json').then(d=>{deviazioniData=d;detourRoutes.clear();renderDetourList();
-  if(!nativeActive&&!watcher&&!simulation&&selectedOfficial&&$('academyRoute').value)onAcademySelected();if(shiftShown)renderShift()}).catch(()=>{});
+  // never while driving: the new detours apply from the next trip
+  if(!nativeActive&&!watcher&&!simulation&&!navigationFullscreen&&selectedOfficial&&$('academyRoute').value)onAcademySelected();if(shiftShown)renderShift()}).catch(()=>{});
  if(has('turni-variazioni.json'))DataStore.get('turni-variazioni.json').then(d=>{variazioniData=d;if(shiftShown)renderShift()}).catch(()=>{});
  if(has('turni.json'))DataStore.get('turni.json').then(d=>{if(!d?.days)return;turniData=d;turniPromise=Promise.resolve(d);if(shiftShown&&!shiftRun)searchShift()}).catch(()=>{});
  if(has('stop-fixes.json'))DataStore.get('stop-fixes.json').then(d=>{
@@ -2862,8 +2863,9 @@ if(globalThis.DataStore){
  // copies of the old per-file refresh (several MB in localStorage) are no longer used
  try{localStorage.removeItem('lineapilot-deviazioni');localStorage.removeItem('lineapilot-turni-variazioni')}catch{}
  DataStore.onChange(applyDataUpdate);
- // first check a few seconds after start, then on every return to the app (at most every 20 min)
- setTimeout(()=>DataStore.refresh(),4000);
+ // first check a few seconds after start, then on every return to the app (at most every 20 min);
+ // not in automated browser tests, which call DataStore.refresh themselves
+ if(!navigator.webdriver)setTimeout(()=>DataStore.refresh(),4000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!nativeActive)DataStore.refresh()});
 }
 // Timetable durations for manual trips: only needed while a detour is in force or planned.
