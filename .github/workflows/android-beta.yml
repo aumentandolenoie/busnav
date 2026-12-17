@@ -1,0 +1,72 @@
+name: LineaPilot Beta Android (APK, solo test)
+# The Android twin of "LineaPilot Beta" for iOS:
+#  - built only from the "beta" branch,
+#  - application id app.lineapilot.android.beta, name "LineaPilot Beta", orange icon,
+#    so it installs next to the official app,
+#  - published as "android-beta-<sha>" with LineaPilot-Beta.apk: the official app only
+#    looks at "android-preview-*", the Beta only at "android-beta-*".
+on:
+  workflow_dispatch:
+  push:
+    branches: [beta]
+permissions:
+  contents: write
+concurrency:
+  group: android-beta
+  cancel-in-progress: true
+jobs:
+  build-beta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Validated road instructions of the official app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh release list --limit 60 --json tagName,createdAt --jq '[.[]|select(.tagName|startswith("ios-preview-"))]|sort_by(.createdAt)|reverse|.[].tagName' | while read t; do
+            gh release view "$t" --json assets --jq '.assets[].name' | grep -qx navigation-data.zip && { echo "$t"; break; }; done)
+          test -n "$TAG"
+          echo "Road instructions from $TAG"
+          gh release download "$TAG" --pattern navigation-data.zip
+          find road-guidance -maxdepth 1 -name '*.json' -delete
+          unzip -oq navigation-data.zip
+      - name: Regression tests
+        run: node --test tests/*.test.cjs
+      - name: Prepare bundled web assets (Beta channel)
+        env:
+          LINEAPILOT_CHANNEL: beta
+        run: bash scripts/prepare-android.sh
+      - name: Beta identity (application id, name, icon)
+        run: |
+          sed -i "s/applicationId 'app.lineapilot.android'/applicationId 'app.lineapilot.android.beta'/" android/app/build.gradle
+          grep -q "app.lineapilot.android.beta" android/app/build.gradle
+          sed -i 's/android:label="LineaPilot"/android:label="LineaPilot Beta"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'LineaPilot Beta' android/app/src/main/AndroidManifest.xml
+          sed -i -E 's#(<color name="ic_launcher_background">)[^<]*#\1\#FF8C00#' android/app/src/main/res/values/colors.xml
+          grep -q 'FF8C00' android/app/src/main/res/values/colors.xml
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: lineapilot-android-debug-signing-v1
+      - name: Compile APK and native unit tests
+        run: gradle -p android --no-daemon testDebugUnitTest assembleDebug
+      - name: Publish LineaPilot Beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-beta-${GITHUB_SHA:0:12}"
+          cp android/app/build/outputs/apk/debug/app-debug.apk LineaPilot-Beta.apk
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "LineaPilot Beta Android · ${GITHUB_SHA:0:12}" \
+            --notes "Versione Beta per Android, solo per prova. App separata (LineaPilot Beta): si installa accanto a quella ufficiale e riceve solo aggiornamenti Beta."
+          gh release upload "$TAG" LineaPilot-Beta.apk --clobber

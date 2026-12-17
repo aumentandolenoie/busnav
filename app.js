@@ -121,11 +121,12 @@ const RELEASES_URL='https://api.github.com/repos/aumentandolenoie/busnav/release
 let availableUpdate=null,updateCheckManual=false,lastUpdateCheck=0;
 // Re-check on app resume without flooding GitHub API during GPS navigation.
 // Build tag "ios-preview-<sha>" (the app colleagues install), "ios-beta-<sha>"
-// (LineaPilot Beta, a separate app for testing) or "android-preview-<sha>": each build
+// (LineaPilot Beta, a separate app for testing), "android-preview-<sha>" or
+// "android-beta-<sha>" (LineaPilot Beta for Android): each build
 // is offered only newer builds of its own platform and channel.
 function buildChannel(tag=String(window.LINEAPILOT_BUILD_TAG||'')){
  const m=/^(ios|android)-(preview|beta)-/.exec(tag);
- return m?{platform:m[1],channel:m[2],prefix:m[0],asset:m[1]==='android'?'LineaPilot-debug.apk':m[2]==='beta'?'LineaPilot-Beta.ipa':'LineaPilot-unsigned.ipa'}:null;
+ return m?{platform:m[1],channel:m[2],prefix:m[0],asset:m[1]==='android'?(m[2]==='beta'?'LineaPilot-Beta.apk':'LineaPilot-debug.apk'):m[2]==='beta'?'LineaPilot-Beta.ipa':'LineaPilot-unsigned.ipa'}:null;
 }
 function processAppReleases(releases,manual=false){
  const tag=String(window.LINEAPILOT_BUILD_TAG||'');

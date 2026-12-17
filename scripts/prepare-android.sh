@@ -15,7 +15,7 @@ if [ -d road-guidance ]; then
  find road-guidance -maxdepth 1 -type f -name '*.json' -exec cp '{}' "$DEST/road-guidance/" \;
 fi
 if [ -n "${GITHUB_SHA:-}" ]; then
- TAG="android-preview-${GITHUB_SHA:0:12}"
+ TAG="android-${LINEAPILOT_CHANNEL:-preview}-${GITHUB_SHA:0:12}"
  sed -i "1i window.LINEAPILOT_BUILD_TAG='$TAG';" "$DEST/app.js"
 fi
 python3 - <<'PY'
