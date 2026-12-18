@@ -13,6 +13,8 @@ App di navigazione per autisti Busitalia Veneto: web app (Vercel), iOS e Android
 3. **Comunicazioni**: pagina unica (deviazioni per direzione con l’elenco dei GPX, variazioni turni, fermate spostate). Le fermate spostate da una comunicazione stanno in `stop-fixes-src/comunicazioni.json` e restano anche dopo il controllo settimanale con OpenStreetMap.
 4. **Deviazioni in pochi minuti**: il workflow settimanale *Mappa Veneto* pubblica la release `osm-veneto` (OSM del Veneto, confini, grafo Valhalla); *Deviazioni temporanee* la scarica e avvia subito Valhalla (circa 3 minuti invece di fino a un’ora).
 5. **Beta per tutti**: iOS (`ios-beta.yml`), Android (`android-beta.yml`, app `app.lineapilot.android.beta`) e web (anteprima Vercel del ramo `beta`).
+6. **Stesso tracker GPX** su web (`gpx-tracker.js`), iOS e Android, verificato sugli stessi 998 punti GPS (`tests/fixtures/tracker-cases.json`).
+7. **Nuova grafica** (bozze: artifact "LineaPilot v2 - bozze grafiche"): in guida fascia scura con l'indicazione, riga arancione "prossima cosa da fare" (`nextEventText` / `nextEvent`), pulsante deviazione sulla mappa, pannello fermata con orario GTFS e scostamento (`stopTimes`, `StopClock`), Fermate / Ripeti / Biglietti grandi, "Termina corsa" in rosso, tema notte dal tramonto all'alba (`sunBelowHorizon` / `SunClock`). La domanda sulla deviazione è una striscia che sparisce dopo 20 s senza cambiare nulla; la mercatale viene chiesta solo nei giorni di mercato. Oggi con conto alla rovescia e linea del tempo del turno; Comunicazioni con filtri, icone e anteprima della deviazione.
 
 Test: `node --test tests/*.test.cjs`, più `tests/datastore-browser.py` e `tests/plan-browser.py` (canale dati e piano di guida).
 

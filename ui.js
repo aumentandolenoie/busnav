@@ -124,7 +124,11 @@ function buildAltro(){
                   'iPhone: istruzioni e nomi delle fermate lunghi rimpiccioliscono invece di essere tagliati.',
                   'Domanda sulla deviazione in una striscia sotto le indicazioni, che non copre la mappa e sparisce da sola dopo 20 secondi senza cambiare nulla.',
                   'Deviazione mercatale: la domanda arriva solo nei giorni di mercato (il pulsante per passarci resta sempre).',
-                  'Pulsante “Ripeti” con un’icona sua, diversa dall’altoparlante della voce.'])news.append(el('p','',t));
+                  'Pulsante “Ripeti” con un’icona sua, diversa dall’altoparlante della voce.',
+                  'Nuova grafica della guida: fascia scura con l’indicazione, prossima cosa da fare in arancione, pulsante deviazione sulla mappa, Fermate / Ripeti / Biglietti grandi e “Termina corsa” in rosso.',
+                  'Orario della prossima fermata dall’orario GTFS, con “in orario”, ritardo o anticipo misurati al passaggio della fermata precedente.',
+                  'Tema notte automatico dal tramonto all’alba (calcolato nel punto in cui guidi).',
+                  'Oggi: prossima corsa con conto alla rovescia e tutto il turno come linea del tempo. Comunicazioni: filtri, icona per tipo e anteprima della deviazione.'])news.append(el('p','',t));
   dataCard.append(news);
  }
  dataCard.append(row('Versione app',m?(m[2]==='beta'?'LineaPilot Beta · ':'LineaPilot · ')+m[3].slice(0,7):'Versione web',null,'uiVersion'));
