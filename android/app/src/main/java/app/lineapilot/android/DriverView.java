@@ -286,6 +286,13 @@ final class DriverView extends FrameLayout {
         int column=landscape?Math.min(dp(280),Math.max(dp(210),Math.round(width*.38f))):LayoutParams.MATCH_PARENT;
         if(question!=null){LayoutParams qp=(LayoutParams)question.getLayoutParams();qp.width=landscape?column:LayoutParams.MATCH_PARENT;}
         if(swap!=null){swap.setMaxWidth(Math.round((landscape?width-column-dp(36):width*.62f)));}
+        // Narrow panel column in landscape: no attribution line, "Termina corsa" takes the rest
+        // of the row (and shortens its text) instead of being cut at the panel edge.
+        attribution.setVisibility(landscape?GONE:VISIBLE);
+        LinearLayout.LayoutParams ep=(LinearLayout.LayoutParams)end.getLayoutParams();
+        int ew=landscape?0:LinearLayout.LayoutParams.WRAP_CONTENT;float wt=landscape?1:0;
+        if(ep.width!=ew||ep.weight!=wt){ep.width=ew;ep.weight=wt;ep.setMargins(landscape?dp(6):0,0,0,0);end.setLayoutParams(ep);}
+        end.setEllipsize(android.text.TextUtils.TruncateAt.END);
         for(LinearLayout panel:new LinearLayout[]{top,bottom}){
             LayoutParams params=(LayoutParams)panel.getLayoutParams();
             params.width=column;
