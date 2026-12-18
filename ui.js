@@ -121,7 +121,10 @@ function buildAltro(){
                   'Deviazioni pubblicate in pochi minuti (mappa del Veneto preparata ogni settimana).',
                   'In guida, sotto le indicazioni: la prossima cosa da fare entro 3 km (es. “Tra 1,2 km: Fine deviazione”).',
                   'Posizione sul GPX più affidabile all’avvio, anche sulle linee circolari, con lo stesso calcolo su iPhone, Android e web.',
-                  'iPhone: istruzioni e nomi delle fermate lunghi rimpiccioliscono invece di essere tagliati.'])news.append(el('p','',t));
+                  'iPhone: istruzioni e nomi delle fermate lunghi rimpiccioliscono invece di essere tagliati.',
+                  'Domanda sulla deviazione in una striscia sotto le indicazioni, che non copre la mappa e sparisce da sola dopo 20 secondi senza cambiare nulla.',
+                  'Deviazione mercatale: la domanda arriva solo nei giorni di mercato (il pulsante per passarci resta sempre).',
+                  'Pulsante “Ripeti” con un’icona sua, diversa dall’altoparlante della voce.'])news.append(el('p','',t));
   dataCard.append(news);
  }
  dataCard.append(row('Versione app',m?(m[2]==='beta'?'LineaPilot Beta · ':'LineaPilot · ')+m[3].slice(0,7):'Versione web',null,'uiVersion'));

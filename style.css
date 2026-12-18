@@ -364,12 +364,17 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 /* Drive screen: switch between detour and normal GPX */
 .drive-switch{flex:none;height:44px;min-height:44px;margin-left:6px;padding:0 8px;border:0;border-radius:12px;background:none;color:#007aff;font-size:17px;font-weight:600;white-space:nowrap;box-shadow:none}
 .drive-switch[hidden]{display:none}
-.drive-switch-prompt{left:12px;right:12px;top:calc(var(--safe-top) + 150px);display:flex;flex-direction:column;gap:8px;padding:14px;background:#fff;color:#000;border:2px solid #f08a6c;z-index:30}
+/* Detour question: compact, under the instruction panel; it goes by itself after 20 s (bar). */
+.drive-switch-prompt{left:12px;right:12px;top:calc(var(--safe-top) + 150px);display:flex;flex-direction:column;gap:6px;padding:10px 12px 8px;background:#fff;color:#0f172a;border:2px solid #ff8c00;border-radius:18px;z-index:30;max-width:520px}
+.drive-switch-prompt::after{content:"";height:3px;border-radius:2px;background:#ff8c00;transform-origin:left;animation:lp-question 20s linear forwards}
+@keyframes lp-question{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.drive-switch-prompt::after{animation:none}}
 .drive-switch-prompt[hidden]{display:none}
-.drive-switch-prompt strong{color:#8a1f00;font-size:18px}.drive-switch-prompt p{margin:0;font-size:16px;line-height:1.35}
+.drive-switch-prompt strong{color:#a34f00;font-size:15px}.drive-switch-prompt p{margin:0;font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .drive-switch-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.drive-switch-actions button{min-height:52px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid #d1d1d6;background:#f2f2f7;color:#1c1c1e;box-shadow:none}
+.drive-switch-actions button{min-height:48px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid #d1d1d6;background:#f2f2f7;color:#1c1c1e;box-shadow:none}
 .drive-switch-actions #driveSwitchChange{background:#c2410c;border-color:#c2410c;color:#fff}
+.drive-switch-actions button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Indicatore di percorso e corsia: small, next to "Prossima fermata" while driving */
 .drive-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}

@@ -2923,7 +2923,11 @@ function marketPartner(routeId){
  const pick=entries.find(m=>m.weekday===today)||entries[0];
  const onMarket=pick.route===routeId,other=onMarket?pick.normal:pick.route;
  const route=academy.find(r=>r.id===other);
- return route?{route,onMarket,market:pick}:null;
+ // Market day for this trip: in a shift the shift's date (as when the shift picks the GPX),
+ // otherwise today. On another day the market detour is not asked about (the button stays).
+ const date=leg?shiftDateOf(shift):new Date();
+ const marketDay=leg?!!Turni.marketFor(leg,shiftChoices,date):entries.some(m=>m.weekday===today);
+ return route?{route,onMarket,market:pick,marketDay}:null;
 }
 // Where two GPX part (metres along the first), or null when they never do.
 function divergenceAlong(a,b){
@@ -2988,7 +2992,8 @@ function routeAlternative(){
   const key=route.id+'>'+market.route.id;
   if(!divergenceCache.has(key))divergenceCache.set(key,divergenceAlong(route.points,market.route.points));
   const promptAt=divergenceCache.get(key);
-  return {kind:'market',onDetour:market.onMarket,promptAt,target:market.route,
+  // On the normal route on a day without market: no question, only the button.
+  return {kind:'market',onDetour:market.onMarket,promptAt,target:market.route,noAsk:!market.onMarket&&!market.marketDay,
    button:market.onMarket?'Percorso normale':'Deviazione mercatale',
    title:'Deviazione mercatale',
    question:market.onMarket?'Tra poco inizia la deviazione mercatale. Continui sulla deviazione o passi al percorso normale?':'Tra poco c’è il punto della deviazione mercatale. Resti sul percorso normale o passi alla deviazione?',
@@ -3033,7 +3038,7 @@ function gpxDetourPartner(route){
 // (title/question/stay/change; the answer sends "post", else the detour switch of "part")
 // or, with ask:false, is only spoken. A new kind of event needs no change in the native apps.
 function singlePrompt(alt){
- if(!alt||!Number.isFinite(alt.promptAt)||alt.promptAt<=300)return null;
+ if(!alt||alt.noAsk||!Number.isFinite(alt.promptAt)||alt.promptAt<=300)return null;
  return {part:null,promptAt:alt.promptAt,label:alt.title,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,
   voice:alt.prompts?alt.prompts.find(p=>p.part===alt.part)?.voice:alt.newRoute?(alt.onDetour?'Tra poco inizia il nuovo percorso. Scegli sullo schermo se continuare.':'Tra poco c’è il punto del nuovo percorso. Scegli sullo schermo il percorso.'):alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'};
 }
@@ -3071,7 +3076,7 @@ function refreshRouteSwitch(){
 function hideSwitchPrompt(){clearTimeout(switchPromptTimer);const p=$('driveSwitchPrompt');if(p)p.hidden=true}
 // Web navigation: the question about 700 m before the two GPX part, once per trip.
 // With two detours on the trip, one question for each (switchPrompted holds those asked).
-let switchPromptPart=null,switchPromptPost=null;
+let switchPromptPart=null,switchPromptPost=null;const SWITCH_QUESTION_MS=20000;
 function switchPromptCheck(along,distance){
  if(nativeActive||!Number.isFinite(along)||!(distance<60))return;
  const prompts=navPrompts(currentAlt);if(!prompts.length)return;
@@ -3092,8 +3097,8 @@ function switchPromptCheck(along,distance){
  p.hidden=false;
  try{navigator.vibrate?.([120,80,120])}catch{}
  if($('voiceToggle').checked&&'speechSynthesis'in window){try{const u=new SpeechSynthesisUtterance(q.voice);u.lang='it-IT';speechSynthesis.speak(u)}catch{}}
- // No answer: the current GPX stays.
- switchPromptTimer=setTimeout(hideSwitchPrompt,60000);
+ // No answer: the question goes away after 20 s and the current GPX stays (as on iOS/Android).
+ clearTimeout(switchPromptTimer);switchPromptTimer=setTimeout(hideSwitchPrompt,SWITCH_QUESTION_MS);
 }
 // The GTFS trip to keep after a switch: the one in use, or the shift trip found again
 // (the trip may have started without stops, e.g. on a detour they did not fit).

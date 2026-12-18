@@ -159,10 +159,15 @@ def run(engine):
             market = page.evaluate("""(()=>{for(const d of Object.values(turniData.days))for(const sh of Object.values(d.shifts))for(const l of sh.legs)for(const m of l.market||[])
               if(academy.find(r=>r.id===m.normal)&&academy.find(r=>r.id===m.route)&&!(deviazioniData.routes||[]).some(r=>r.base===m.normal)){
                pickAcademyRoute(academy.find(r=>r.id===m.normal),false);const a=routeAlternative();
-               return {normal:m.normal,route:m.route,kind:a?.kind,target:a?.target?.id,promptAt:a?.promptAt,length:current.dists.at(-1)}}
+               const day=[];for(const d2 of Object.values(turniData.days))for(const s2 of Object.values(d2.shifts))for(const l2 of s2.legs)for(const m2 of l2.market||[])if(m2.normal===m.normal)day.push(m2.weekday);
+               return {normal:m.normal,route:m.route,kind:a?.kind,target:a?.target?.id,promptAt:a?.promptAt,length:current.dists.at(-1),
+                noAsk:!!a?.noAsk,marketToday:day.includes(new Date().getDay()),asked:!!singlePrompt(a)}}
               return null})()""")
             assert market and market['kind'] == 'market' and market['target'] == market['route'], market
             assert market['promptAt'] is None or 0 <= market['promptAt'] < market['length'], market
+            # On the normal route the question comes only on a market day; the button stays.
+            assert market['noAsk'] == (not market['marketToday']), market
+            if market['noAsk']: assert not market['asked'], market
             print('market', market)
             # Stops of a detour communication: suspended ones left out (by GTFS id or by name,
             # with or without the trailing " R"), temporary ones added in route order.

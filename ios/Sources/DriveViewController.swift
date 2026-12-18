@@ -97,7 +97,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         turnDistance.font = UIFontMetrics(forTextStyle:.largeTitle).scaledFont(for:.systemFont(ofSize:36,weight:.bold),maximumPointSize:46); turnDistance.adjustsFontForContentSizeCategory = true; turnDistance.textColor = .white
         turnDistance.adjustsFontSizeToFitWidth = true; turnDistance.minimumScaleFactor = 0.5
         turnDistance.text = "Attesa GPS"
-        let repeatButton = UIButton(type:.system); repeatButton.setImage(UIImage(systemName:"speaker.wave.2.fill"),for:.normal); repeatButton.tintColor = .white
+        let repeatButton = UIButton(type:.system); repeatButton.setImage(UIImage(systemName:"arrow.counterclockwise.circle.fill"),for:.normal); repeatButton.tintColor = .white
         repeatButton.accessibilityLabel = "Ripeti indicazione"; repeatButton.accessibilityIdentifier = "repeatCue"; touchTarget(repeatButton); repeatButton.addTarget(self,action:#selector(repeatCue),for:.touchUpInside)
         let text = UIStackView(arrangedSubviews:[turnDistance,instruction]); text.axis = .vertical; text.spacing = 5
         text.setContentCompressionResistancePriority(.defaultLow,for:.horizontal)
@@ -538,19 +538,52 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
 
     /// Near the point where detour and normal GPX part: which one to follow.
     /// No answer within a minute: the current GPX stays.
+    /// Detour question: a compact banner under the instruction panel, not a dialog in the middle
+    /// of the map. With no answer it goes away by itself after 20 s and nothing changes.
+    private var questionBanner: UIView?
+    private var questionChange: (() -> Void)?
+    static let questionSeconds: TimeInterval = 20
     func askAlternative(title: String, question: String, stay: String, change: String, onChange: (() -> Void)? = nil) {
-        guard presentedViewController == nil, viewIfLoaded?.window != nil else { return }
-        let alert = UIAlertController(title: title, message: question, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: stay, style: .cancel))
-        alert.addAction(UIAlertAction(title: change, style: .default) { [weak self] _ in
-            if let onChange { onChange() } else { self?.onSwitchRoute?() }
-        })
-        present(alert, animated: true)
+        guard viewIfLoaded?.window != nil, topPanel != nil else { return }
+        closeQuestion()
+        questionChange = onChange ?? { [weak self] in self?.onSwitchRoute?() }
+        let box = UIView(); box.translatesAutoresizingMaskIntoConstraints = false
+        box.backgroundColor = .systemBackground; box.layer.cornerRadius = 18; box.clipsToBounds = true
+        box.layer.borderWidth = 2; box.layer.borderColor = UIColor.systemOrange.cgColor
+        box.accessibilityIdentifier = "detourQuestion"; box.accessibilityViewIsModal = false
+        let head = UILabel(); head.text = title; head.font = .systemFont(ofSize:15,weight:.heavy); head.textColor = UIColor(red:0.64,green:0.31,blue:0,alpha:1)
+        let text = UILabel(); text.text = question; text.numberOfLines = 2; text.font = .systemFont(ofSize:16,weight:.semibold)
+        text.adjustsFontSizeToFitWidth = true; text.minimumScaleFactor = 0.7
+        func button(_ title: String, filled: Bool, action: Selector) -> UIButton {
+            let b = UIButton(type:.system); b.setTitle(title,for:.normal); b.titleLabel?.font = .systemFont(ofSize:16,weight:.bold)
+            b.titleLabel?.adjustsFontSizeToFitWidth = true; b.titleLabel?.minimumScaleFactor = 0.7
+            b.layer.cornerRadius = 12; b.backgroundColor = filled ? .systemOrange : .secondarySystemBackground
+            b.setTitleColor(filled ? .white : .label,for:.normal); b.addTarget(self,action:action,for:.touchUpInside)
+            b.heightAnchor.constraint(equalToConstant:48).isActive = true
+            return b
+        }
+        let buttons = UIStackView(arrangedSubviews:[button(stay,filled:false,action:#selector(questionStay)),button(change,filled:true,action:#selector(questionChangeTapped))])
+        buttons.spacing = 8; buttons.distribution = .fillEqually
+        let bar = UIProgressView(progressViewStyle:.bar); bar.progressTintColor = .systemOrange; bar.progress = 1
+        let stack = UIStackView(arrangedSubviews:[head,text,buttons,bar]); stack.axis = .vertical; stack.spacing = 8
+        stack.translatesAutoresizingMaskIntoConstraints = false; box.addSubview(stack); view.addSubview(box)
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo:box.topAnchor,constant:12), stack.bottomAnchor.constraint(equalTo:box.bottomAnchor,constant:-8),
+            stack.leadingAnchor.constraint(equalTo:box.leadingAnchor,constant:12), stack.trailingAnchor.constraint(equalTo:box.trailingAnchor,constant:-12),
+            box.topAnchor.constraint(equalTo:topPanel.bottomAnchor,constant:8),
+            box.leadingAnchor.constraint(equalTo:topPanel.leadingAnchor), box.trailingAnchor.constraint(equalTo:topPanel.trailingAnchor)
+        ])
+        questionBanner = box
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak alert] in
-            if let alert, alert.presentingViewController != nil { alert.dismiss(animated: true) }
+        view.layoutIfNeeded()
+        UIView.animate(withDuration:Self.questionSeconds, delay:0, options:[.curveLinear]) { bar.setProgress(0,animated:true) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.questionSeconds) { [weak self, weak box] in
+            if let box, self?.questionBanner === box { self?.closeQuestion() }
         }
     }
+    @objc private func questionStay() { closeQuestion() }
+    @objc private func questionChangeTapped() { let run = questionChange; closeQuestion(); run?() }
+    private func closeQuestion() { questionBanner?.removeFromSuperview(); questionBanner = nil; questionChange = nil }
     @objc private func toggleVoice(_ sender:UIButton) { voice.toggle(); sender.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); onVoiceToggle?(voice) }
     @objc private func finish() { onEnd?(); dismiss(animated:true) }
     @objc private func toggleTicketSheet() {

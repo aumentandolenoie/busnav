@@ -38,7 +38,7 @@ final class DriverView extends FrameLayout {
         symbol=new ImageView(c);symbol.setImageDrawable(new NavigationIcon("forward",Color.WHITE));symbol.setScaleType(ImageView.ScaleType.FIT_CENTER);top.addView(symbol,new LinearLayout.LayoutParams(dp(36),dp(48)));
         topText=new BoundedScroll(c);LinearLayout texts=column(c);distance=label(c,"Attesa GPS",36,Color.WHITE,true);distance.setMaxLines(1);distance.setEllipsize(android.text.TextUtils.TruncateAt.END);instruction=label(c,"Segui il percorso ufficiale",25,Color.WHITE,true);instruction.setMaxLines(3);instruction.setEllipsize(android.text.TextUtils.TruncateAt.END);texts.addView(distance);texts.addView(instruction);topText.addView(texts);
         LinearLayout.LayoutParams tf=new LinearLayout.LayoutParams(0,-2,1);tf.setMargins(dp(10),0,dp(8),0);top.addView(topText,tf);
-        ImageButton repeat=iconButton(c,"sound",Color.WHITE,"Ripeti indicazione","nav-repeat",()->s.repeat());top.addView(repeat,new LinearLayout.LayoutParams(dp(48),dp(48)));
+        ImageButton repeat=iconButton(c,"repeat",Color.WHITE,"Ripeti indicazione","nav-repeat",()->s.repeat());top.addView(repeat,new LinearLayout.LayoutParams(dp(48),dp(48)));
         LayoutParams tp=new LayoutParams(-1,-2,Gravity.TOP);tp.setMargins(dp(12),dp(8),dp(12),0);addView(top,tp);
         bottom=card(c,Color.rgb(250,250,252));bottom.setOrientation(LinearLayout.VERTICAL);bottomText=new BoundedScroll(c);
         LinearLayout info=column(c);header=new LinearLayout(c);header.setOrientation(LinearLayout.HORIZONTAL);header.setGravity(Gravity.CENTER_VERTICAL);header.addView(label(c,"PROSSIMA FERMATA",12,Color.GRAY,true));routeInfo=label(c,"",13,Color.rgb(0,122,255),true);routeInfo.setGravity(Gravity.END);routeInfo.setSingleLine(true);routeInfo.setEllipsize(android.text.TextUtils.TruncateAt.END);routeInfo.setVisibility(View.GONE);LinearLayout.LayoutParams rip=new LinearLayout.LayoutParams(0,-2,1);rip.setMargins(dp(8),0,0,0);header.addView(routeInfo,rip);info.addView(header);stopName=label(c,s.route.stops.length>0?s.route.stops[0]:"Solo percorso GPX",24,Color.BLACK,true);stopName.setMaxLines(2);stopName.setEllipsize(android.text.TextUtils.TruncateAt.END);info.addView(stopName);
@@ -167,20 +167,44 @@ final class DriverView extends FrameLayout {
     /** Near the point where detour and normal GPX part: which one to follow (no answer: stays). */
     void askAlternative(){askAlternative(null);}
     /** One of the questions of a trip with two detours (q), or the only one (null). */
+    /** Detour question: a compact banner under the instruction card, not a dialog over the map.
+     *  With no answer it goes away by itself after 20 s and nothing changes (same as iOS and web). */
+    static final int QUESTION_MS=20000;
+    private LinearLayout question;
     void askAlternative(org.json.JSONObject q){
         org.json.JSONObject a=q!=null?q:alternative;if(a==null||!isAttachedToWindow())return;
         final Object part=q!=null&&q.has("part")&&!q.isNull("part")?q.opt("part"):null;
         // A plan event (web layer, same list as iOS): "post" is its message for the web layer,
         // "ask": false means spoken only.
         final org.json.JSONObject post=q!=null?q.optJSONObject("post"):null;
-        MainActivity c=(MainActivity)getContext();
+        final MainActivity c=(MainActivity)getContext();
         if(q!=null&&!q.optBoolean("ask",true)){if(post!=null)c.postEvent(post);return;}
-        android.app.AlertDialog d=new android.app.AlertDialog.Builder(c).setTitle(a.optString("title","Deviazione")).setMessage(a.optString("question",""))
-            .setNegativeButton(a.optString("stay","Resta"),null).setPositiveButton(a.optString("change","Cambia"),(x,w)->{if(post!=null)c.postEvent(post);else c.requestRouteSwitch(part);}).create();
-        d.show();
+        closeQuestion();
+        final LinearLayout box=new LinearLayout(c);box.setOrientation(LinearLayout.VERTICAL);box.setPadding(dp(12),dp(10),dp(12),dp(8));
+        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();bg.setColor(Color.WHITE);bg.setCornerRadius(dp(18));bg.setStroke(dp(2),Color.rgb(255,140,0));
+        box.setBackground(bg);box.setElevation(dp(8));box.setTag("detour-question");
+        TextView head=label(c,a.optString("title","Deviazione"),15,Color.rgb(163,79,0),true);box.addView(head);
+        TextView text=label(c,a.optString("question",""),16,Color.rgb(15,23,42),true);text.setMaxLines(2);text.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams tl=new LinearLayout.LayoutParams(-1,-2);tl.setMargins(0,dp(2),0,dp(8));box.addView(text,tl);
+        LinearLayout row=new LinearLayout(c);row.setOrientation(LinearLayout.HORIZONTAL);
+        Button stay=new Button(c);stay.setText(a.optString("stay","Resta"));stay.setAllCaps(false);stay.setTypeface(Typeface.DEFAULT_BOLD);stay.setTextSize(15);stay.setSingleLine(true);
+        android.graphics.drawable.GradientDrawable sb=new android.graphics.drawable.GradientDrawable();sb.setColor(Color.rgb(238,242,247));sb.setCornerRadius(dp(12));stay.setBackground(sb);stay.setTextColor(Color.rgb(15,23,42));
+        Button change=new Button(c);change.setText(a.optString("change","Cambia"));change.setAllCaps(false);change.setTypeface(Typeface.DEFAULT_BOLD);change.setTextSize(15);change.setSingleLine(true);
+        android.graphics.drawable.GradientDrawable cb=new android.graphics.drawable.GradientDrawable();cb.setColor(Color.rgb(255,140,0));cb.setCornerRadius(dp(12));change.setBackground(cb);change.setTextColor(Color.WHITE);
+        LinearLayout.LayoutParams bl=new LinearLayout.LayoutParams(0,dp(48),1);bl.setMargins(0,0,dp(4),0);row.addView(stay,bl);
+        LinearLayout.LayoutParams cl=new LinearLayout.LayoutParams(0,dp(48),1);cl.setMargins(dp(4),0,0,0);row.addView(change,cl);
+        box.addView(row);
+        final View bar=new View(c);bar.setBackgroundColor(Color.rgb(255,140,0));
+        LinearLayout.LayoutParams pl=new LinearLayout.LayoutParams(-1,dp(3));pl.setMargins(0,dp(8),0,0);box.addView(bar,pl);
+        stay.setOnClickListener(v->closeQuestion());
+        change.setOnClickListener(v->{closeQuestion();if(post!=null)c.postEvent(post);else c.requestRouteSwitch(part);});
+        LayoutParams lp=new LayoutParams(-1,-2,Gravity.TOP|Gravity.LEFT);lp.setMargins(dp(12),0,dp(12),0);
+        question=box;addView(box,lp);
+        bar.setPivotX(0);bar.animate().scaleX(0).setDuration(QUESTION_MS).setInterpolator(new android.view.animation.LinearInterpolator()).start();
         try{performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);}catch(RuntimeException ignored){}
-        postDelayed(()->{if(d.isShowing())d.dismiss();},60000);
+        postDelayed(()->{if(question==box)closeQuestion();},QUESTION_MS);
     }
+    void closeQuestion(){if(question!=null){removeView(question);question=null;}}
     Location currentFix(){return lastFix;}
     private void openTickets(MainActivity c){
         if(tickets!=null&&tickets.isShowing())return;
@@ -195,6 +219,7 @@ final class DriverView extends FrameLayout {
         int width=MeasureSpec.getSize(widthSpec),height=MeasureSpec.getSize(heightSpec);
         landscape=width>height;
         int column=landscape?Math.min(dp(280),Math.max(dp(210),Math.round(width*.38f))):LayoutParams.MATCH_PARENT;
+        if(question!=null){LayoutParams qp=(LayoutParams)question.getLayoutParams();qp.width=landscape?column:LayoutParams.MATCH_PARENT;}
         for(LinearLayout panel:new LinearLayout[]{top,bottom}){
             LayoutParams params=(LayoutParams)panel.getLayoutParams();
             params.width=column;
@@ -209,6 +234,7 @@ final class DriverView extends FrameLayout {
 
     @Override protected void onLayout(boolean changed,int l,int t,int r,int b){
         super.onLayout(changed,l,t,r,b);
+        if(question!=null){int qt=top.getBottom()+dp(8);question.layout(top.getLeft(),qt,top.getRight(),qt+question.getMeasuredHeight());}
         int controlsBottom=landscape?getHeight()-dp(12):bottom.getTop()-dp(8);
         int right=getWidth()-dp(12), buttonSize=dp(48), signSize=dp(46);
         north.layout(right-buttonSize,controlsBottom-buttonSize,right,controlsBottom);
