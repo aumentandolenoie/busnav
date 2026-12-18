@@ -25,6 +25,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private var night: Bool?
     private var bigButtons: [(button: UIButton, title: String, height: NSLayoutConstraint)] = []
     private var endButton: UIButton?
+    private var endCompactWidth: NSLayoutConstraint?
     private var attributionLabel: UILabel?
     private var footerStack: UIStackView?
     /// Landscape: the panel column is narrow, so the footer is one row of icons (44 pt).
@@ -37,7 +38,12 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             item.button.accessibilityLabel = item.button.accessibilityLabel ?? item.title
             item.height.constant = compact ? 44 : 60
         }
-        if var c = endButton?.configuration { c.title = compact ? nil : "Termina corsa"; c.imagePadding = compact ? 0 : 6; endButton?.configuration = c }
+        if var c = endButton?.configuration {
+            c.title = compact ? nil : "Termina corsa"; c.imagePadding = compact ? 0 : 6
+            c.contentInsets = compact ? .zero : NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
+            endButton?.configuration = c
+        }
+        endCompactWidth?.isActive = compact
         attributionLabel?.isHidden = compact
         footerStack?.axis = compact ? .horizontal : .vertical
         footerStack?.spacing = compact ? 6 : 8
@@ -211,6 +217,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         end.setContentCompressionResistancePriority(.required, for: .horizontal)
         end.setContentHuggingPriority(.required, for: .horizontal)
         endButton = end
+        endCompactWidth = end.widthAnchor.constraint(equalToConstant: 44)
         end.addTarget(self,action:#selector(finish),for:.touchUpInside)
         let attribution = UILabel(); attribution.text = "GPX Academy · manovre © OpenStreetMap contributors"; attribution.font = .systemFont(ofSize:10); attribution.textColor = .secondaryLabel; attribution.numberOfLines = 2
         attribution.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
@@ -298,10 +305,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             bottomPanel.leadingAnchor.constraint(equalTo:topPanel.leadingAnchor),
             bottomPanel.widthAnchor.constraint(equalTo:topPanel.widthAnchor),
             compass.trailingAnchor.constraint(equalTo:safe.trailingAnchor,constant:-12),
-            center.trailingAnchor.constraint(equalTo:compass.leadingAnchor,constant:-10),
-            center.centerYAnchor.constraint(equalTo:compass.centerYAnchor),
-            sound.trailingAnchor.constraint(equalTo:center.leadingAnchor,constant:-10),
-            sound.centerYAnchor.constraint(equalTo:compass.centerYAnchor),
+
             speedSign.widthAnchor.constraint(equalToConstant:46),
             speedSign.heightAnchor.constraint(equalTo:speedSign.widthAnchor),
             speedRow.topAnchor.constraint(equalTo:speedBox.topAnchor,constant:4),
@@ -310,8 +314,18 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             speedRow.trailingAnchor.constraint(equalTo:speedBox.trailingAnchor,constant:-14),
             speedBox.centerYAnchor.constraint(equalTo:compass.centerYAnchor)
         ])
-        ticketPortrait = [speedBox.leadingAnchor.constraint(equalTo:safe.leadingAnchor,constant:12)] + switchPortrait
-        ticketLandscape = [speedBox.leadingAnchor.constraint(equalTo:topPanel.trailingAnchor,constant:12)] + switchLandscape
+        // Portrait: voice, GPS and compass in a row above the stop panel; landscape (short
+        // screen, narrow map): one above the other on the right edge.
+        ticketPortrait = [speedBox.leadingAnchor.constraint(equalTo:safe.leadingAnchor,constant:12),
+                          center.trailingAnchor.constraint(equalTo:compass.leadingAnchor,constant:-10),
+                          center.centerYAnchor.constraint(equalTo:compass.centerYAnchor),
+                          sound.trailingAnchor.constraint(equalTo:center.leadingAnchor,constant:-10),
+                          sound.centerYAnchor.constraint(equalTo:compass.centerYAnchor)] + switchPortrait
+        ticketLandscape = [speedBox.leadingAnchor.constraint(equalTo:topPanel.trailingAnchor,constant:12),
+                           center.centerXAnchor.constraint(equalTo:compass.centerXAnchor),
+                           center.bottomAnchor.constraint(equalTo:compass.topAnchor,constant:-8),
+                           sound.centerXAnchor.constraint(equalTo:compass.centerXAnchor),
+                           sound.bottomAnchor.constraint(equalTo:center.topAnchor,constant:-8)] + switchLandscape
         portraitConstraints = [
             topPanel.trailingAnchor.constraint(equalTo:safe.trailingAnchor,constant:-12),
             topPanel.heightAnchor.constraint(lessThanOrEqualTo:safe.heightAnchor,multiplier:0.42),
