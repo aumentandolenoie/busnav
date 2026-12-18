@@ -143,7 +143,7 @@ body.ui-tabs.navigating .ui-tabbar,body.ui-tabs:not(.navigating) .ui-stops-sheet
 #view-turno .shift-start{min-height:52px;border-radius:14px;background:var(--ui-blue);border:0;color:#fff;font-weight:700}
 
 /* Deviazioni */
-#view-deviazioni .detour-list{margin:0}
+#view-deviazioni .detour-list{margin:0;padding:0;background:none;border:0;gap:0}
 #view-deviazioni .detour-item{background:var(--ui-card);border-radius:18px;padding:12px 14px;border:0;box-shadow:0 1px 2px rgba(15,23,42,.06)}
 
 /* Capolinea: route indicator as on the bus display */
@@ -256,3 +256,60 @@ body.ui-tabs.native-preview.ui-map .sidebar-scroll{padding-top:calc((100vh - env
 
 /* Beta v2: what's new */
 .ui-news{padding:10px 2px}.ui-news summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}.ui-news p{margin:6px 0;color:var(--ui-muted);font-size:14px;line-height:1.45}
+
+/* ---- Oggi v2: avviso, prossima corsa con conto alla rovescia, linea del tempo del turno ---- */
+.ui-alert,.ui-alert:hover:not(:disabled),.ui-alert:active{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:14px;background:#fff4e5!important;color:#7a3d00;font-size:15px;font-weight:600;line-height:1.3;text-align:left;box-shadow:none}
+.ui-alert svg{flex:none;width:22px;height:22px;color:#c25e00}
+.ui-alert span:first-of-type{flex:1;min-width:0}
+.ui-hero{margin-top:12px;padding:16px;border-radius:20px;background:#0f172a;color:#fff;display:flex;flex-direction:column;gap:10px}
+.ui-hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ui-hero-words{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ui-hero-words small{font-size:12px;font-weight:700;letter-spacing:.6px;color:#a6b0c0}
+.ui-hero-words strong{font-size:26px;font-weight:800;line-height:1.1}
+.ui-hero-way{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:600}
+.ui-hero-way .ui-arrow{color:#a6b0c0}
+.ui-hero-note{margin:0;font-size:13px;color:#cbd5e1}
+.ui-hero .ui-actions{margin-top:4px}
+.ui-hero .ui-sim,.ui-hero .ui-sim:hover:not(:disabled),.ui-hero .ui-sim:active{background:#2a2150!important;border:0;color:#c4b5fd}
+.ui-timeline{margin-top:14px;display:flex;flex-direction:column}
+.ui-tl-row{display:grid;grid-template-columns:46px 14px minmax(0,1fr);align-items:start;gap:10px;padding:7px 0}
+.ui-tl-time{font-size:15px;font-weight:700;color:var(--ui-muted);font-variant-numeric:tabular-nums;line-height:1.3}
+.ui-tl-dot{width:12px;height:12px;margin-top:4px;border-radius:50%;border:2px solid var(--ui-text);box-sizing:border-box}
+.ui-tl-dot.pause{border-style:dashed;border-color:var(--ui-faint)}
+.ui-tl-dot.start,.ui-tl-dot.end{border-radius:3px;background:var(--ui-text)}
+.ui-tl-dot.detour{border-color:#c25e00}
+.ui-tl-dot.move{border-color:var(--ui-faint);width:10px;height:10px;margin-left:1px}
+.ui-tl-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ui-tl-text span{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ui-tl-text small{font-size:13px;font-weight:600;color:#c25e00}
+.ui-tl-row.past .ui-tl-text span,.ui-tl-row.past .ui-tl-time{color:var(--ui-faint);font-weight:500}
+.ui-tl-row.past .ui-tl-dot{border-color:var(--ui-faint);background:var(--ui-faint)}
+.ui-tl-row.now .ui-tl-time{color:var(--ui-blue)}
+.ui-tl-row.now .ui-tl-dot{border-color:var(--ui-blue);background:var(--ui-blue);box-shadow:0 0 0 4px rgba(11,99,246,.2)}
+.ui-tl-row.now .ui-tl-text span{font-weight:800}
+@media (prefers-color-scheme:dark){.ui-alert,.ui-alert:hover:not(:disabled),.ui-alert:active{background:#3a2a0d!important;color:#ffd28a}.ui-alert svg{color:#ffb35c}.ui-hero{background:#000;border:1px solid var(--ui-line)}.ui-tl-text small{color:#ffb35c}}
+
+/* ---- Comunicazioni v2: filtri, icona per tipo, anteprima della deviazione ---- */
+.comm-filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.comm-filter,.comm-filter:hover:not(:disabled),.comm-filter:active{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--ui-line);background:var(--ui-card)!important;color:var(--ui-text);font-size:14px;font-weight:600;box-shadow:none}
+.comm-filter[aria-pressed="true"],.comm-filter[aria-pressed="true"]:hover:not(:disabled){background:var(--ui-text)!important;color:var(--ui-bg);border-color:var(--ui-text);font-weight:700}
+#view-deviazioni .comm-card{margin-bottom:10px}
+.comm-card summary{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto;align-items:start;gap:4px 12px}
+.comm-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.comm-icon svg{width:24px;height:24px}
+.comm-icon.detour{background:#fff1e0;color:#c25e00}.comm-icon.stop{background:#dbe8ff;color:#0b63f6}.comm-icon.shifts{background:#ede9fe;color:#5b3fbf}
+.comm-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.comm-kicker{font-size:13px;font-weight:800;color:var(--ui-muted)}
+.comm-card summary strong{font-size:16px!important;color:var(--ui-text)!important;line-height:1.3}
+.comm-card summary small{flex-basis:auto!important;font-size:13px;color:var(--ui-muted)!important}
+.comm-card summary small.comm-mine{color:#c25e00!important;font-weight:700}
+.comm-card .comm-badge{align-self:start;white-space:nowrap}
+.comm-card .comm-badge.live{background:#dcfce7!important;color:#166534!important}
+.comm-card .comm-badge.planned{background:#fef3c7!important;color:#92400e!important}
+.comm-card .comm-badge.info{background:#ede9fe!important;color:#5b3fbf!important}
+.comm-card .comm-badge.old{background:#e5e7eb!important;color:#475569!important}
+.comm-thumb{grid-column:1/-1;width:100%;height:auto;aspect-ratio:340/96;border-radius:12px;background:#e8ecf1;margin-top:6px}
+.comm-thumb .thumb-base{fill:none;stroke:#94a3b8;stroke-width:4;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.comm-thumb .thumb-detour{fill:none;stroke:#ff8c00;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.comm-empty{margin:8px 2px;color:var(--ui-muted);font-size:15px}
+@media (prefers-color-scheme:dark){.comm-icon.detour{background:#3a2a0d;color:#ffb35c}.comm-icon.stop{background:#10264d;color:#7fb2ff}.comm-icon.shifts{background:#241b45;color:#b8a6ff}.comm-thumb{background:#161d2a}.comm-thumb .thumb-base{stroke:#4b5768}}

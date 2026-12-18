@@ -2821,18 +2821,64 @@ function shiftActions(shift=shiftShown){
  return out;
 }
 // List of communications in force, planned or just replaced (step 1).
+// ---- Comunicazioni (v2): filtri, un'icona e un colore per tipo, anteprima delle deviazioni ----
+let commFilter=null;
+const COMM_ICONS={
+ detour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V9a3 3 0 0 1 3-3h7"/><path d="M11 3l3 3-3 3"/><path d="M20 6v12"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
+ shifts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
+function commHead(sum,kind,kicker,title,badge,badgeState){
+ const icon=shiftEl('span','comm-icon '+kind);icon.innerHTML=COMM_ICONS[kind];
+ const text=shiftEl('span','comm-text');text.append(shiftEl('span','comm-kicker',kicker),shiftEl('strong','',title));
+ sum.append(icon,text);if(badge)sum.append(shiftEl('span','chip comm-badge '+(badgeState||''),badge));
+ return text;
+}
+// Small map of a detour: the official GPX (grey, dashed) and the detour (orange) around the
+// stretch where they differ. Drawn from the GPX alone: no tiles, works offline.
+function detourThumb(r,base){
+ if(!r?.points?.length||!base?.points?.length)return null;
+ const step=(a,n)=>a.length<=n?a:a.filter((_,i)=>i%Math.ceil(a.length/n)===0);
+ const d=step(r.points,400),b=step(base.points,400);
+ const far=d.filter(p=>{let m=Infinity;for(const q of b){const dx=(p[1]-q[1])*78000,dy=(p[0]-q[0])*111000,v=dx*dx+dy*dy;if(v<m)m=v}return m>40*40});
+ if(!far.length)return null;
+ let [s,w,n,e]=[90,180,-90,-180];for(const p of far){s=Math.min(s,p[0]);n=Math.max(n,p[0]);w=Math.min(w,p[1]);e=Math.max(e,p[1])}
+ // the stretch that changes, with room around it (at least ~600 m) so the turns are readable
+ const k=Math.cos(((s+n)/2)*Math.PI/180),cx=(w+e)/2,cy=(s+n)/2;
+ let W=Math.max((e-w)*k,0.0055)*1.5,H=Math.max(n-s,0.0025)*1.5;
+ if(W/H<340/96)W=H*340/96;else H=W*96/340;
+ const scale=340/W,x=lng=>170+(lng-cx)*k*scale,y=lat=>48-(lat-cy)*scale;
+ const near=p=>Math.abs((p[1]-cx)*k)<W&&Math.abs(p[0]-cy)<H;
+ const path=pts=>{let out='',pen=false;for(const p of pts){if(!near(p)){pen=false;continue}out+=(pen?'L':'M')+x(p[1]).toFixed(1)+' '+y(p[0]).toFixed(1);pen=true}return out};
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 340 96');svg.setAttribute('class','comm-thumb');svg.setAttribute('aria-hidden','true');
+ const add=(dd,cls)=>{const el=document.createElementNS(ns,'path');el.setAttribute('d',dd);el.setAttribute('class',cls);svg.append(el)};
+ add(path(base.points),'thumb-base');add(path(r.points),'thumb-detour');
+ return svg;
+}
+// Communications on the shift shown: detours of its trips, shift changes naming its code.
+function myCommunications(){
+ const out={detours:new Map(),shifts:new Set()};const shift=shiftShown;if(!shift)return out;
+ for(const leg of shift.legs||[]){let d=null;try{d=shiftDetour(leg,shift)}catch(e){}
+  for(const p of d?.parts||[]){const n=+p.communication.number;if(!out.detours.has(n))out.detours.set(n,leg.dep)}}
+ for(const c of variazioniData?.communications||[])for(const k of ['modified','new','suppressed'])if((c[k]?.[shift.day]||[]).includes(shift.code))out.shifts.add(String(c.number));
+ return out;
+}
 function renderDetourList(){
  const box=$('detourList');if(!box||!globalThis.Deviazioni)return;
- const items=Deviazioni.list(deviazioniData,new Date());
- box.replaceChildren();box.hidden=!items.length;
- if(!items.length){renderOtherCommunications(box);globalThis.LineaUI?.refresh();return}
- const head=shiftEl('div','detour-list-head');head.append(shiftEl('strong','','Deviazioni temporanee'));box.append(head);
+ const items=Deviazioni.list(deviazioniData,new Date()),mine=myCommunications(),entries=[];
+ box.replaceChildren();
  const label={'in-corso':'In corso',programmata:'Programmata',conclusa:'Conclusa',sostituita:'Sostituita',annullata:'Annullata'};
  for(const item of items){
-  const c=item.communication,row=shiftEl('details','detour-item '+item.state);
+  const c=item.communication,row=shiftEl('details','detour-item comm-card '+item.state);
   const sum=document.createElement('summary');
-  sum.append(shiftEl('span','chip',label[item.state]||item.state),shiftEl('strong','',Deviazioni.label(c)+' · '+(c.title||'')),shiftEl('small','',(c.lines||[]).join(', ')+(item.next?' · '+Deviazioni.windowText(item.next):'')));
+  const text=commHead(sum,'detour','Deviazione · '+Deviazioni.label(c),c.title||'',label[item.state]||item.state,item.state==='in-corso'?'live':item.state==='programmata'?'planned':'old');
+  text.append(shiftEl('small','',(c.lines||[]).join(', ')+(item.next?' · '+Deviazioni.windowText(item.next):'')));
+  const myDep=mine.detours.get(+c.number);
+  if(myDep)text.append(shiftEl('small','comm-mine','Riguarda la tua corsa delle '+myDep));
   row.append(sum);
+  const first=(c.detours||[]).map(d=>(deviazioniData.routes||[]).find(x=>x.id===d.route)).find(Boolean);
+  const thumb=Deviazioni.usable(c)&&first?detourThumb(first,academy.find(x=>x.id===first.base)):null;
+  if(thumb)sum.append(thumb);
   if(c.replacedBy)row.append(shiftEl('p','','Annullata e sostituita dalla Com. n.'+c.replacedBy+': non viene più usata.'));
   if(c.relation)row.append(shiftEl('p','',c.relation+'.'));
   if(c.summary)row.append(shiftEl('p','',c.summary));
@@ -2865,33 +2911,44 @@ function renderDetourList(){
    row.append(actions);
   }
   if(Deviazioni.usable(c)&&(c.detours||[]).length)row.append(shiftSpeedPicker());
-  box.append(row);
+  entries.push({kind:'detour',mine:!!myDep,node:row});
  }
- renderOtherCommunications(box);
+ renderOtherCommunications(entries,mine);
+ box.hidden=!entries.length;
+ if(!entries.length){globalThis.LineaUI?.refresh();return}
+ // Filters: on a shift, "Il mio turno" first when something concerns it.
+ const anyMine=entries.some(e=>e.mine),filters=[['mine','Il mio turno'],['all','Tutte'],['detour','Deviazioni'],['other','Fermate e turni']].filter(([k])=>k!=='mine'||shiftShown);
+ if(!commFilter||(commFilter==='mine'&&!shiftShown))commFilter=anyMine?'mine':'all';
+ const bar=shiftEl('div','comm-filters');bar.setAttribute('role','group');bar.setAttribute('aria-label','Filtra le comunicazioni');
+ for(const [k,t] of filters){const b=shiftButton(t,'comm-filter',()=>{commFilter=k;renderDetourList()});b.setAttribute('aria-pressed',String(commFilter===k));bar.append(b)}
+ box.append(bar);
+ const shown=entries.filter(e=>commFilter==='all'||(commFilter==='mine'?e.mine:commFilter==='detour'?e.kind==='detour':e.kind!=='detour'));
+ for(const e of shown)box.append(e.node);
+ if(!shown.length)box.append(shiftEl('p','comm-empty',commFilter==='mine'?'Nessuna comunicazione riguarda il turno '+shiftShown.code+'.':'Nessuna comunicazione di questo tipo.'));
  globalThis.LineaUI?.refresh();
 }
 // The other communications in the app: shift changes and moved stops.
-function renderOtherCommunications(box){
+function renderOtherCommunications(entries,mine){
  const shifts=(variazioniData?.communications||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const stops=Object.entries(stopFixes?.stops||{}).filter(([,f])=>f.communication).map(([id,f])=>({id,...f}));
- if(!shifts.length&&!stops.length)return;
- if(box.hidden){box.hidden=false}
- const head=shiftEl('div','detour-list-head');head.append(shiftEl('strong','','Turni e fermate'));box.append(head);
  for(const c of shifts){
-  const row=shiftEl('details','detour-item comm-shift'),sum=document.createElement('summary');
+  const row=shiftEl('details','detour-item comm-card comm-shift'),sum=document.createElement('summary');
   const n=k=>Object.values(c[k]||{}).reduce((t,x)=>t+(Array.isArray(x)?x.length:Object.keys(x||{}).length),0);
-  sum.append(shiftEl('span','chip','Turni'),shiftEl('strong','','Com. n.'+c.number+' · '+(c.title||'')),shiftEl('small','','dal '+detourDate(c.from||c.date)));
+  const isMine=mine?.shifts?.has(String(c.number));
+  const text=commHead(sum,'shifts','Variazioni turni · Com. n.'+c.number,c.title||'','dal '+detourDate(c.from||c.date),'info');
+  if(isMine)text.append(shiftEl('small','comm-mine','Riguarda il turno '+shiftShown.code));
   row.append(sum);
   row.append(shiftEl('p','',[n('modified')&&n('modified')+' turni modificati',n('new')&&n('new')+' nuovi',n('suppressed')&&n('suppressed')+' soppressi'].filter(Boolean).join(' · ')||'Variazioni ai turni'));
   if(c.where)row.append(shiftEl('p','','Dettagli: '+c.where));
-  box.append(row);
+  entries.push({kind:'shifts',mine:!!isMine,node:row});
  }
  for(const f of stops){
-  const row=shiftEl('details','detour-item comm-stop'),sum=document.createElement('summary');
-  sum.append(shiftEl('span','chip','Fermata'),shiftEl('strong','','Com. n.'+f.communication+' · '+f.name),shiftEl('small','','spostata di circa '+Math.abs(f.shiftM)+' m'));
+  const row=shiftEl('details','detour-item comm-card comm-stop'),sum=document.createElement('summary');
+  const text=commHead(sum,'stop','Fermata spostata · Com. n.'+f.communication,shiftTitle?shiftTitle(f.name):f.name,'','');
+  text.append(shiftEl('small','','spostata di circa '+Math.abs(f.shiftM)+' m'+(f.shiftM<0?', prima nel senso di marcia':f.shiftM>0?', dopo nel senso di marcia':'')));
   row.append(sum);
   row.append(shiftEl('p','','L’app annuncia la fermata nella nuova posizione.'));
-  box.append(row);
+  entries.push({kind:'stop',mine:false,node:row});
  }
 }
 // "Vedi deviazione" / "Simula deviazione": the detour GPX outside its hours too.

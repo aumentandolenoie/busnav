@@ -65,16 +65,20 @@ def run(engine):
             page.select_option('.ui-day select', page.locator('#shiftDay option').first.get_attribute('value'))
             page.fill('.ui-shift-form input', 'P034')
             page.click('.ui-shift-form button')
-            page.wait_for_selector('#uiHome .ui-code', timeout=20000)
+            page.wait_for_selector('#uiHome .ui-hero', timeout=20000)
             home = page.inner_text('#uiHome')
-            assert 'P034' in home and 'PRIMA CORSA · 05:30' in home and 'Padova → Noale' in home, home
+            assert 'P034' in home and 'PRIMA CORSA' in home and '05:30 Padova' in home and 'Noale' in home, home
+            # v2: the whole shift as a time line, from the start to the end of the shift.
+            assert page.locator('#uiHome .ui-tl-row').count() >= 3 and 'Fine turno' in home, home
             assert '463' in page.inner_text('#uiHome .ui-led'), home
             assert page.is_visible('#uiHome .ui-primary') and page.is_visible('#uiHome .ui-sim')
             big_enough(page, '#view-oggi')
             page.screenshot(path=str(out / f'{engine}-oggi.png'))
+            page.evaluate("for(const e of document.querySelectorAll('*'))if(e.scrollTop)e.scrollTop=0;scrollTo(0,0)")
+            page.screenshot(path=str(out / f'{engine}-oggi-top.png'))
             # The shift is remembered for the day: reopening the app shows it again.
             page.reload()
-            page.wait_for_selector('#uiHome .ui-code', timeout=30000)
+            page.wait_for_selector('#uiHome .ui-hero', timeout=30000)
             # Turno: the full list with the sticky start.
             page.click('text=Vedi tutte le corse del turno')
             assert page.is_visible('#view-turno') and page.is_visible('#shiftResult .shift-leg')
@@ -117,6 +121,11 @@ def run(engine):
             # Deviazioni from Oggi, back to Oggi.
             page.click('.ui-detour-row')
             assert page.is_visible('#view-deviazioni')
+            # v2: filters and one card per communication, with its type.
+            assert page.locator('#view-deviazioni .comm-filter').count() >= 3 and page.locator('#view-deviazioni .comm-card').count() >= 1
+            page.wait_for_timeout(700)
+            assert page.locator('#view-deviazioni .comm-thumb').count() >= 1  # map preview of the detours
+            page.screenshot(path=str(out / f'{engine}-comunicazioni.png'))
             page.click('#view-deviazioni .ui-back')
             assert page.is_visible('#view-oggi')
             # Altro: voice settings, data, version.

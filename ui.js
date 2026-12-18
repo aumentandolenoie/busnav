@@ -144,7 +144,7 @@ function show(view,opts={}){
  document.querySelectorAll('.ui-tab').forEach(b=>{if(b.dataset.view===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(view==='oggi')renderHome();
  if(view==='altro')renderAltro();
- if(view==='deviazioni')renderDetours();
+ if(view==='deviazioni'){if(typeof renderDetourList==='function')renderDetourList();renderDetours()}
  syncMap();
  if(!opts.keepScroll){const s=document.querySelector('.sidebar-scroll');if(s)s.scrollTop=0;window.scrollTo(0,0)}
 }
@@ -235,47 +235,91 @@ function renderShiftCard(home){
   home.append(card);return;
  }
  const info=Turni.summary(shift);
- const top=el('div','ui-shift-top');top.append(el('strong','ui-code',shift.code),el('span','ui-hours',info.start+' → '+info.end));
- const pause=longPause(shift);
- const meta=[info.trips+(info.trips===1?' corsa':' corse'),shift.depot?'Deposito '+shiftTitle(shift.depot):'',pause?'pausa '+pause.from+' → '+pause.to:''].filter(Boolean).join(' · ');
- card.append(top,el('p','ui-meta',meta));
+ kicker.textContent='Il mio turno · '+shift.code+' · '+shortDate(shift.date);
+ const today=shift.date===todayISO(),nowMin=today&&typeof shiftClockNow==='function'?shiftClockNow():null;
  const {index,label}=nextLegOf(shift);
+ // A communication on a trip still to drive: said at the top, it opens Comunicazioni.
+ const warn=shiftDetourWarning(shift,Math.max(0,index));
+ if(warn){
+  const a=button('','ui-alert',()=>{UI.back='oggi';show('deviazioni')});
+  a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>';
+  a.append(el('span','',warn),el('span','ui-chevron','›'));card.append(a);
+ }
+ // Next trip: big countdown, the bus display indicator, from → to with times, start.
  if(index>=0){
   const leg=shift.legs[index],route=shiftRoute(leg),journey=shiftJourney(index,shift);
-  const next=el('div','ui-next');
-  const indicator=route?routeIndicator(route):'';
-  if(indicator)next.append(led(indicator));
+  const hero=el('div','ui-hero');
+  const head=el('div','ui-hero-head'),words=el('div','ui-hero-words');
+  const dep=Turni.minutes(leg.dep),diff=nowMin===null?null:dep-nowMin;
+  words.append(el('small','',label));
+  words.append(el('strong','',label==='CORSA IN CORSO'||label==='SIMULAZIONE'?'partita alle '+leg.dep:diff!==null&&diff>0&&diff<=180?'parte tra '+(diff<60?diff+' min':Math.floor(diff/60)+' h '+String(diff%60).padStart(2,'0')):diff!==null&&diff<=0&&diff>-30?'in partenza':'alle '+leg.dep));
+  head.append(words);
+  const indicator=route?routeIndicator(route):'';if(indicator)head.append(led(indicator));
+  hero.append(head);
+  const end=journey&&journey.part===0&&shift.legs[index+1]?shift.legs[index+1]:leg;
+  const places=journey&&journey.part===0&&shift.legs[index+1]?journeyPlaces(leg.desc,end.desc):placesOf(leg.desc);
+  const way=el('div','ui-hero-way');
+  way.append(el('span','',leg.dep+' '+(places[0]||shiftTitle(leg.desc))),el('span','ui-arrow','→'),el('span','',end.arr+' '+(places[places.length-1]||'')));
+  hero.append(way);
   const corsia=shiftCorsia(leg,route);
-  const text=el('div','ui-next-text');next.append(text);
-  text.append(el('small','ui-next-kicker',[label,leg.dep,corsia?corsia.toUpperCase():''].filter(Boolean).join(' · ')));
-  if(journey&&journey.part===0&&shift.legs[index+1]){
-   const b=shift.legs[index+1];
-   text.append(el('strong','',journeyPlaces(leg.desc,b.desc).join(' → ')));
-   text.append(el('span','','Due corse unite · arrivo '+b.arr));
-  }else{
-   text.append(el('strong','',placesOf(leg.desc).join(' → ')||shiftTitle(leg.desc)));
-   text.append(el('span','',(route?'':'GPX da scegliere · ')+'arrivo '+leg.arr));
+  const notes=[corsia?corsia.toUpperCase():'',route?'':'GPX da scegliere',journey&&journey.part===0?'due corse unite':''].filter(Boolean).join(' · ');
+  if(notes)hero.append(el('p','ui-hero-note',notes));
+  const act=typeof shiftActions==='function'?shiftActions():null;
+  const actions=el('div','ui-actions');
+  if(act){
+   const main=act.now||act.start;
+   const b=button(main.label.replace(/ · prima corsa.*$/,'').replace(/^Avvia turno$/,'Avvia corsa'),'ui-primary',main.run);b.disabled=!!main.disabled;actions.append(b);
   }
-  card.append(next);
+  if(act&&!act.sim.disabled){
+   const b=button('','ui-sim',act.sim.run);
+   b.setAttribute('aria-label',act.sim.label);b.title=act.sim.label;
+   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>';
+   actions.append(b);
+  }
+  hero.append(actions);card.append(hero);
  }
- // The shift's own actions, called directly (no more clicks on the hidden old card).
- const act=typeof shiftActions==='function'?shiftActions():null;
- const actions=el('div','ui-actions');
- if(act){
-  const main=act.now||act.start;
-  const b=button(main.label.replace(/ · prima corsa.*$/,''),'ui-primary',main.run);b.disabled=!!main.disabled;actions.append(b);
- }
- if(act&&!act.sim.disabled){
-  const b=button('','ui-sim',act.sim.run);
-  b.setAttribute('aria-label',act.sim.label);b.title=act.sim.label;
-  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
-  actions.append(b);
- }
- card.append(actions);
+ // The whole shift as a time line: trips, transfers, pauses, vehicle changes, end.
+ card.append(shiftTimeline(shift,index,nowMin));
  card.append(button('Vedi tutte le corse del turno','ui-link center',()=>show('turno')));
  const running=shiftRun&&shiftRun.code===shift.code;
  if(!running)card.append(button('Cambia turno','ui-link quiet',()=>{$('shiftSearch').value='';shiftShown=null;store.set('lineapilot-ui-shift',null);searchShift().then(renderHome)}));
  home.append(card);
+}
+// First trip from "from" on with a detour (shiftDetour, app.js): "Deviazione Com. n.704 sulla corsa delle 07:30".
+function shiftDetourWarning(shift,from){
+ if(typeof shiftDetour!=='function')return '';
+ for(let i=from;i<shift.legs.length;i++){
+  const leg=shift.legs[i];let d=null;try{d=shiftDetour(leg,shift)}catch(e){}
+  if(!d)continue;
+  const names=[...new Set(d.parts.map(p=>Deviazioni.label(p.communication)))].join(' e ');
+  return (d.parts.length>1?'Deviazioni ':'Deviazione ')+names+(i===from?' sulla prossima corsa':' sulla corsa delle '+leg.dep);
+ }
+ return '';
+}
+function shiftTimeline(shift,current,nowMin){
+ const box=el('div','ui-timeline');
+ const row=(time,text,sub,state,dot)=>{const r=el('div','ui-tl-row'+(state?' '+state:''));r.append(el('span','ui-tl-time',time),el('span','ui-tl-dot '+(dot||'')));
+  const t=el('div','ui-tl-text');t.append(el('span','',text));if(sub)t.append(el('small','',sub));r.append(t);box.append(r)};
+ const ev=(shift.events||[]).find(e=>/^pre turno/i.test(e.what)),endEv=[...(shift.events||[])].reverse().find(e=>/^post turno/i.test(e.what));
+ if(ev)row(ev.time,'Inizio turno'+(shift.depot?' · '+shiftTitle(shift.depot):''),'',nowMin!==null&&Turni.minutes(ev.time)<=nowMin?'past':'','start');
+ let prev=null;
+ shift.legs.forEach((leg,i)=>{
+  if(prev){
+   const gap=Turni.minutes(leg.dep)-Turni.minutes(prev.arr);
+   if(gap>=20)row(prev.arr,'Pausa · '+(gap<60?gap+' min':Math.floor(gap/60)+' h '+String(gap%60).padStart(2,'0')),'',nowMin!==null&&Turni.minutes(leg.dep)<=nowMin?'past':'','pause');
+  }
+  const change=prev&&leg.vehicle&&prev.vehicle&&leg.vehicle!==prev.vehicle;
+  const past=nowMin!==null&&Turni.minutes(leg.arr)<=nowMin&&i<current;
+  let sub=[change?'cambio vettura '+leg.vehicle:''];
+  if(leg.kind==='service'){
+   let d=null;try{d=typeof shiftDetour==='function'?shiftDetour(leg,shift):null}catch(e){}
+   if(d)sub.push('con deviazione '+[...new Set(d.parts.map(p=>Deviazioni.label(p.communication)))].join(' e '));
+   row(leg.dep,(leg.line?leg.line+' ':'')+(placesOf(leg.desc).join(' → ')||shiftTitle(leg.desc)),sub.filter(Boolean).join(' · '),i===current?'now':past?'past':'',d?'detour':'trip');
+  }else row(leg.dep,'Trasferimento'+(leg.note?' · '+leg.note.toLowerCase():''),sub.filter(Boolean).join(' · '),i===current?'now':past?'past':'','move');
+  prev=leg;
+ });
+ if(endEv)row(endEv.time,'Fine turno','',nowMin!==null&&Turni.minutes(endEv.time)<=nowMin?'past':'','end');
+ return box;
 }
 function recentRoutes(){
  const ids=store.get('lineapilot-ui-recent',[]);
