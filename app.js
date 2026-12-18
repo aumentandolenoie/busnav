@@ -558,7 +558,7 @@ function leaveNavigationView(){
  if(!navigationFullscreen)return;
  resetRouteSplit();
  navigationFullscreen=false;document.body.classList.remove('navigating');
- closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
+ closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;routeTracker=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
  $('navigationPosition').hidden=true;
  map.dragging.enable();
  if(locationMarker)locationMarker.setStyle({opacity:1,fillOpacity:1});
@@ -651,7 +651,22 @@ function applyDriveHeading(){
  const arrow=$('navigationPosition').querySelector('svg');
  if(arrow)arrow.style.transform=driveNorthUp&&lastNavHeading!==null?'rotate('+lastNavHeading+'deg)':'';
 }
-function stableRouteMatch(p,points,dists,speed,isDemo){
+// Real GPS: the same tracker as the iOS and Android apps (gpx-tracker.js, verified on the
+// shared cases of tests/fixtures/tracker-cases.json). The simulation keeps the window below.
+let routeTracker=null,routeTrackerTime=0;
+function trackerMatch(p,points,speed,accuracy){
+ if(!routeTracker||routeTracker.source!==points){
+  try{routeTracker=new GPXTracker(points.map(q=>[q.lat,q.lng]));routeTracker.source=points}catch(e){routeTracker=null;return null}
+ }
+ const now=Math.max(performance.now()/1000,routeTrackerTime+.001);routeTrackerTime=now;
+ const hit=routeTracker.update([p.lat,p.lng],Math.max(0,speed||0),now,Math.max(0,Math.min(65,accuracy||0)));
+ if(hit)return {along:hit.along,d:hit.distance,fromTracker:true};
+ const g=routeTracker.project([p.lat,p.lng]);
+ // over 85 m from the GPX: off the route (same limit as the phones); else realigning
+ return g.distance>85?{along:g.along,d:g.distance,offRoute:true}:{along:g.along,d:g.distance,recovering:true};
+}
+function stableRouteMatch(p,points,dists,speed,isDemo,accuracy=0){
+ if(!isDemo&&globalThis.GPXTracker&&!globalThis.LINEAPILOT_OLD_MATCH){const m=trackerMatch(p,points,speed,accuracy);if(m){hasMatchedFix=true;return m}}
  const now=Date.now(),global=nearestOnShape(p,points,dists);
  // True off-route must be evaluated globally before accepting any local projection.
  if(global.d>180){recoveryCandidate=null;return {...global,offRoute:true}}
@@ -1700,7 +1715,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  // Keep the center on the GPS position even when the vehicle is off the Academy line.
  // Poor fixes are rejected above; the heading still comes from the GPX.
  followStableCamera(p,isDemo);
- let near=stableRouteMatch(p,points,dists,speed,isDemo);
+ let near=stableRouteMatch(p,points,dists,speed,isDemo,accuracy);
  if(near.offRoute||near.d>180){
   voicePositionOk=false;hideRoadSafety();setDriveTurn('Annunci sospesi','Fuori dal percorso ufficiale','warning');
   $('gpsStatus').textContent='GPS fuori dal GPX · '+Math.round(near.d)+' m';
@@ -1716,14 +1731,15 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
   return;
  }
  // Prevent map and stop list from moving backwards due to GPS jitter.
- if(near.along<lastAlong-30)near={...near,along:lastAlong};
+ // (the shared tracker may correct a wrong position backwards: it never jitters back)
+ if(near.along<lastAlong-30&&!near.fromTracker)near={...near,along:lastAlong};
  const along=near.along;
  // A capolinea is often also GTFS stop #1: on departure, the next alert is stop #2.
  if(firstVoiceFix){
   firstVoiceFix=false;
   if(stops.length>1&&offsets[0]<=50&&Math.abs(along-offsets[0])<30)nextStopIdx=1;
  }
- lastAlong=Math.max(lastAlong,along-30);
+ lastAlong=near.fromTracker?along:Math.max(lastAlong,along-30);
  splitWebRoute(along);
  shiftTrack(along,near.d);
  switchPromptCheck(along,near.d);
