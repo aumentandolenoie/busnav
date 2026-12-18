@@ -67,12 +67,12 @@ final class DriverView extends FrameLayout {
         stopsButton=bigButton(c,"Fermate","list","Elenco fermate","nav-stops",false,this::openStops);stopsButton.setEnabled(s.route.stops.length>1);
         Button repeat=bigButton(c,"Ripeti","repeat","Ripeti indicazione","nav-repeat",true,()->s.repeat());
         ticket=bigButton(c,"Biglietti","ticket","Calcola biglietto a bordo","nav-ticket",false,()->openTickets(c));ticket.setEnabled(s.route.tickets!=null);
-        for(Button b:new Button[]{stopsButton,repeat,ticket}){LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(0,dp(62),1);ap.setMargins(b==stopsButton?0:dp(4),0,b==ticket?0:dp(4),0);actions.addView(b,ap);}
+        for(Button b:new Button[]{stopsButton,repeat,ticket}){LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(0,-2,1);b.setMinHeight(dp(62));b.setMinimumHeight(dp(62));ap.setMargins(b==stopsButton?0:dp(4),0,b==ticket?0:dp(4),0);actions.addView(b,ap);}
         LinearLayout.LayoutParams acp=new LinearLayout.LayoutParams(-1,-2);acp.setMargins(0,dp(10),0,0);bottom.addView(actions,acp);
         controls=new LinearLayout(c);controls.setGravity(Gravity.CENTER_VERTICAL);controls.setPadding(0,dp(8),0,0);
         ImageButton sound=iconButton(c,s.voice?"sound":"muted",Color.rgb(11,99,246),"Attiva o disattiva annunci","nav-sound",null);sound.setBackground(null);sound.setOnClickListener(v->{s.voice=!s.voice;if(!s.voice)c.stopNativeSpeech();sound.setImageDrawable(new NavigationIcon(s.voice?"sound":"muted",night?Color.rgb(96,165,250):Color.rgb(11,99,246)));});controls.addView(sound,new LinearLayout.LayoutParams(dp(48),dp(48)));
         soundButton=sound;
-        attribution=label(c,"GPX Academy · manovre © OpenStreetMap contributors",10,Color.GRAY,false);attribution.setMaxLines(2);
+        attribution=label(c,"GPX Academy · manovre © OpenStreetMap contributors",10,Color.GRAY,false);attribution.setMaxLines(2);attribution.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams atp=new LinearLayout.LayoutParams(0,-2,1);atp.setMargins(dp(6),0,dp(6),0);controls.addView(attribution,atp);
         spacer=attribution;
         end=button(c,"✕  Termina corsa","Termina corsa","nav-end",c::endNavigation);end.setTypeface(Typeface.DEFAULT_BOLD);end.setTextSize(15);end.setSingleLine(true);end.setPadding(dp(14),0,dp(14),0);
