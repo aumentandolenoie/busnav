@@ -19,8 +19,6 @@ final class DriverView extends FrameLayout {
     private TextView routeInfo;
     /** "408 MIRANO · Corsia 5": route indicator and bay next to "PROSSIMA FERMATA". */
     void setRouteInfo(String text){if(routeInfo==null)return;boolean show=text!=null&&!text.isEmpty();routeInfo.setText(show?text:"");routeInfo.setVisibility(show?View.VISIBLE:View.GONE);}
-    /** Bottom-left, mirroring the speed sign: on-board ticket calculator (null without data). */
-    private final ImageButton ticket;
     private TicketDialog tickets;
     /** Limit currently on screen (0 = none): kept with a looser GPS check, see NativeRoute. */
     private int shownSpeedLimit;
@@ -34,36 +32,60 @@ final class DriverView extends FrameLayout {
         super(c);session=s;setTag("driver-screen");setBackgroundColor(Color.WHITE);
         nativeMap=new NativeMap(c,null,test);addView(nativeMap,new LayoutParams(-1,-1));nativeMap.show(s.route.points,s.route.stopCoordinates,s.route.stops);nativeMap.arrows(RouteArrows.visible(s.route.arrows,0));
         nativeMap.onUserGesture=()->following=false;
-        top=card(c,Color.rgb(20,57,40));top.setOrientation(LinearLayout.HORIZONTAL);top.setGravity(Gravity.CENTER_VERTICAL);
-        symbol=new ImageView(c);symbol.setImageDrawable(new NavigationIcon("forward",Color.WHITE));symbol.setScaleType(ImageView.ScaleType.FIT_CENTER);top.addView(symbol,new LinearLayout.LayoutParams(dp(36),dp(48)));
-        topText=new BoundedScroll(c);LinearLayout texts=column(c);distance=label(c,"Attesa GPS",36,Color.WHITE,true);distance.setMaxLines(1);distance.setEllipsize(android.text.TextUtils.TruncateAt.END);instruction=label(c,"Segui il percorso ufficiale",25,Color.WHITE,true);instruction.setMaxLines(3);instruction.setEllipsize(android.text.TextUtils.TruncateAt.END);texts.addView(distance);texts.addView(instruction);topText.addView(texts);
-        LinearLayout.LayoutParams tf=new LinearLayout.LayoutParams(0,-2,1);tf.setMargins(dp(10),0,dp(8),0);top.addView(topText,tf);
-        ImageButton repeat=iconButton(c,"repeat",Color.WHITE,"Ripeti indicazione","nav-repeat",()->s.repeat());top.addView(repeat,new LinearLayout.LayoutParams(dp(48),dp(48)));
+        // Instruction: dark band, big distance; under it the orange "prossima cosa da fare".
+        top=card(c,SLATE);top.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout topRow=new LinearLayout(c);topRow.setOrientation(LinearLayout.HORIZONTAL);topRow.setGravity(Gravity.CENTER_VERTICAL);
+        symbol=new ImageView(c);symbol.setImageDrawable(new NavigationIcon("forward",Color.WHITE));symbol.setScaleType(ImageView.ScaleType.FIT_CENTER);topRow.addView(symbol,new LinearLayout.LayoutParams(dp(44),dp(52)));
+        topText=new BoundedScroll(c);LinearLayout texts=column(c);distance=label(c,"Attesa GPS",40,Color.WHITE,true);distance.setMaxLines(1);distance.setEllipsize(android.text.TextUtils.TruncateAt.END);instruction=label(c,"Segui il percorso ufficiale",21,Color.WHITE,true);instruction.setMaxLines(3);instruction.setEllipsize(android.text.TextUtils.TruncateAt.END);texts.addView(distance);texts.addView(instruction);topText.addView(texts);
+        LinearLayout.LayoutParams tf=new LinearLayout.LayoutParams(0,-2,1);tf.setMargins(dp(12),0,0,0);topRow.addView(topText,tf);
+        top.addView(topRow,new LinearLayout.LayoutParams(-1,-2));
+        nextEvent=label(c,"",16,Color.rgb(26,18,5),true);nextEvent.setMaxLines(2);nextEvent.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        GradientDrawable chip=new GradientDrawable();chip.setColor(ORANGE);chip.setCornerRadius(dp(12));nextEvent.setBackground(chip);nextEvent.setPadding(dp(12),dp(8),dp(12),dp(8));
+        nextEvent.setTag("nav-next-event");nextEvent.setVisibility(GONE);
+        LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(-1,-2);np.setMargins(0,dp(10),0,0);top.addView(nextEvent,np);
         LayoutParams tp=new LayoutParams(-1,-2,Gravity.TOP);tp.setMargins(dp(12),dp(8),dp(12),0);addView(top,tp);
-        bottom=card(c,Color.rgb(250,250,252));bottom.setOrientation(LinearLayout.VERTICAL);bottomText=new BoundedScroll(c);
-        LinearLayout info=column(c);header=new LinearLayout(c);header.setOrientation(LinearLayout.HORIZONTAL);header.setGravity(Gravity.CENTER_VERTICAL);header.addView(label(c,"PROSSIMA FERMATA",12,Color.GRAY,true));routeInfo=label(c,"",13,Color.rgb(0,122,255),true);routeInfo.setGravity(Gravity.END);routeInfo.setSingleLine(true);routeInfo.setEllipsize(android.text.TextUtils.TruncateAt.END);routeInfo.setVisibility(View.GONE);LinearLayout.LayoutParams rip=new LinearLayout.LayoutParams(0,-2,1);rip.setMargins(dp(8),0,0,0);header.addView(routeInfo,rip);info.addView(header);stopName=label(c,s.route.stops.length>0?s.route.stops[0]:"Solo percorso GPX",24,Color.BLACK,true);stopName.setMaxLines(2);stopName.setEllipsize(android.text.TextUtils.TruncateAt.END);info.addView(stopName);
-        stopDistance=label(c,"",19,Color.rgb(0,122,255),true);info.addView(stopDistance);
+        // Stop panel: next stop with distance and time, three big buttons, voice and "Termina corsa".
+        bottom=card(c,Color.WHITE);bottom.setOrientation(LinearLayout.VERTICAL);bottomText=new BoundedScroll(c);
+        LinearLayout info=column(c);header=new LinearLayout(c);header.setOrientation(LinearLayout.HORIZONTAL);header.setGravity(Gravity.CENTER_VERTICAL);
+        stopLabel=label(c,"PROSSIMA FERMATA",12,Color.rgb(71,85,105),true);header.addView(stopLabel);
+        routeInfo=label(c,"",13,Color.rgb(0,122,255),true);routeInfo.setGravity(Gravity.END);routeInfo.setSingleLine(true);routeInfo.setEllipsize(android.text.TextUtils.TruncateAt.END);routeInfo.setVisibility(View.GONE);LinearLayout.LayoutParams rip=new LinearLayout.LayoutParams(0,-2,1);rip.setMargins(dp(8),0,0,0);header.addView(routeInfo,rip);info.addView(header);
+        LinearLayout stopRow=new LinearLayout(c);stopRow.setOrientation(LinearLayout.HORIZONTAL);stopRow.setGravity(Gravity.BOTTOM);
+        stopName=label(c,s.route.stops.length>0?s.route.stops[0]:"Solo percorso GPX",24,Color.rgb(15,23,42),true);stopName.setMaxLines(2);stopName.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        stopRow.addView(stopName,new LinearLayout.LayoutParams(0,-2,1));
+        LinearLayout side=column(c);side.setGravity(Gravity.END);
+        stopDistance=label(c,"",20,Color.rgb(15,23,42),true);stopDistance.setGravity(Gravity.END);stopDistance.setMaxLines(1);side.addView(stopDistance);
+        stopTime=label(c,"",14,Color.rgb(21,128,61),true);stopTime.setGravity(Gravity.END);stopTime.setMaxLines(2);stopTime.setVisibility(GONE);stopTime.setTag("nav-stop-time");side.addView(stopTime);
+        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-2,-2);sp.setMargins(dp(10),0,0,0);stopRow.addView(side,sp);
+        info.addView(stopRow);
         roadStatus=label(c,"",13,Color.DKGRAY,true);
         roadStatus.setMaxLines(2);
         roadStatus.setVisibility(GONE);
         info.addView(roadStatus);
-        status=label(c,"GPX ufficiale · GPS in primo piano",13,Color.DKGRAY,false);status.setMaxLines(2);info.addView(status);info.addView(label(c,"GPX Academy · manovre © OpenStreetMap contributors",10,Color.GRAY,false));
+        status=label(c,"GPX ufficiale · GPS in primo piano",13,Color.rgb(71,85,105),false);status.setMaxLines(2);info.addView(status);
         bottomText.addView(info);bottom.addView(bottomText,new LinearLayout.LayoutParams(-1,-2));
+        actions=new LinearLayout(c);actions.setOrientation(LinearLayout.HORIZONTAL);
+        stopsButton=bigButton(c,"Fermate","list","Elenco fermate","nav-stops",false,this::openStops);stopsButton.setEnabled(s.route.stops.length>1);
+        Button repeat=bigButton(c,"Ripeti","repeat","Ripeti indicazione","nav-repeat",true,()->s.repeat());
+        ticket=bigButton(c,"Biglietti","ticket","Calcola biglietto a bordo","nav-ticket",false,()->openTickets(c));ticket.setEnabled(s.route.tickets!=null);
+        for(Button b:new Button[]{stopsButton,repeat,ticket}){LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(0,dp(62),1);ap.setMargins(b==stopsButton?0:dp(4),0,b==ticket?0:dp(4),0);actions.addView(b,ap);}
+        LinearLayout.LayoutParams acp=new LinearLayout.LayoutParams(-1,-2);acp.setMargins(0,dp(10),0,0);bottom.addView(actions,acp);
         controls=new LinearLayout(c);controls.setGravity(Gravity.CENTER_VERTICAL);controls.setPadding(0,dp(8),0,0);
-        Button end=button(c,"Termina","Termina navigazione","nav-end",c::endNavigation);end.setTextColor(Color.rgb(235,60,60));controls.addView(end,new LinearLayout.LayoutParams(-2,dp(48)));
-        // "Fermate": all the stops of the trip grouped by town; a tap shows the stop on the map.
-        if(s.route.stops.length>1){
-            stopsButton=button(c,"☰ Fermate","Elenco fermate","nav-stops",this::openStops);
-            stopsButton.setTextColor(Color.rgb(0,122,255));stopsButton.setAllCaps(false);stopsButton.setTypeface(Typeface.DEFAULT_BOLD);stopsButton.setTextSize(17);stopsButton.setBackground(null);stopsButton.setSingleLine(true);stopsButton.setPadding(dp(10),0,dp(10),0);
-            LinearLayout.LayoutParams sl=new LinearLayout.LayoutParams(-2,dp(48));sl.setMargins(dp(4),0,0,0);controls.addView(stopsButton,sl);
-        }
-        spacer=new View(c);controls.addView(spacer,new LinearLayout.LayoutParams(0,1,1));
-        ImageButton sound=iconButton(c,s.voice?"sound":"muted",Color.rgb(0,122,255),"Attiva o disattiva annunci","nav-sound",null);sound.setOnClickListener(v->{s.voice=!s.voice;if(!s.voice)c.stopNativeSpeech();sound.setImageDrawable(new NavigationIcon(s.voice?"sound":"muted",Color.rgb(0,122,255)));});controls.addView(sound,new LinearLayout.LayoutParams(dp(48),dp(48)));
-        ImageButton center=iconButton(c,"location",Color.rgb(0,122,255),"Centra GPS","nav-center",()->{following=true;nativeMap.showStop(null);if(lastFix!=null)location(lastFix,session.matched,session.along);else nativeMap.fitRoute();});controls.addView(center,new LinearLayout.LayoutParams(dp(48),dp(48)));bottom.addView(controls);
+        ImageButton sound=iconButton(c,s.voice?"sound":"muted",Color.rgb(11,99,246),"Attiva o disattiva annunci","nav-sound",null);sound.setBackground(null);sound.setOnClickListener(v->{s.voice=!s.voice;if(!s.voice)c.stopNativeSpeech();sound.setImageDrawable(new NavigationIcon(s.voice?"sound":"muted",night?Color.rgb(96,165,250):Color.rgb(11,99,246)));});controls.addView(sound,new LinearLayout.LayoutParams(dp(48),dp(48)));
+        soundButton=sound;
+        attribution=label(c,"GPX Academy · manovre © OpenStreetMap contributors",10,Color.GRAY,false);attribution.setMaxLines(2);
+        LinearLayout.LayoutParams atp=new LinearLayout.LayoutParams(0,-2,1);atp.setMargins(dp(6),0,dp(6),0);controls.addView(attribution,atp);
+        spacer=attribution;
+        end=button(c,"✕  Termina corsa","Termina corsa","nav-end",c::endNavigation);end.setTypeface(Typeface.DEFAULT_BOLD);end.setTextSize(15);end.setSingleLine(true);end.setPadding(dp(14),0,dp(14),0);
+        controls.addView(end,new LinearLayout.LayoutParams(-2,dp(48)));
+        bottom.addView(controls);
         LayoutParams bp=new LayoutParams(-1,-2,Gravity.BOTTOM);bp.setMargins(dp(12),0,dp(12),dp(8));addView(bottom,bp);
+        // On the map, right: centre on GPS and north; left: speed limit and current speed.
         north=iconButton(c,"north",Color.DKGRAY,"Orienta a nord","nav-north",()->{if(nativeMap.map!=null)nativeMap.map.animateCamera(CameraUpdateFactory.bearingTo(0));following=false;});
-        north.setBackground(background(Color.WHITE));
+        north.setBackground(round(Color.WHITE));north.setElevation(dp(4));
         addView(north,new LayoutParams(dp(48),dp(48)));
+        center=iconButton(c,"location",Color.rgb(11,99,246),"Centra GPS","nav-center",()->{following=true;nativeMap.showStop(null);if(lastFix!=null)location(lastFix,session.matched,session.along);else nativeMap.fitRoute();});
+        center.setBackground(round(Color.WHITE));center.setElevation(dp(4));
+        addView(center,new LayoutParams(dp(48),dp(48)));
         speedSign=new TextView(c);
         speedSign.setTag("nav-speed-limit");
         speedSign.setGravity(Gravity.CENTER);
@@ -75,42 +97,85 @@ final class DriverView extends FrameLayout {
         sign.setColor(Color.WHITE);
         sign.setStroke(dp(4),Color.rgb(212,26,33));
         speedSign.setBackground(sign);
-        speedSign.setVisibility(INVISIBLE);
+        speedSign.setVisibility(GONE);
         speedSign.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
-        addView(speedSign,new LayoutParams(dp(46),dp(46)));
-        if(s.route.tickets!=null){
-            ticket=iconButton(c,"calculator",Color.rgb(11,110,79),"Calcola biglietto a bordo","nav-ticket",null);
-            // 48 dp touch target (Android minimum) around a 46 dp disc, the size of the speed sign.
-            ticket.setPadding(dp(11),dp(11),dp(11),dp(11));
-            GradientDrawable round=new GradientDrawable();round.setShape(GradientDrawable.OVAL);round.setColor(Color.WHITE);
-            android.graphics.drawable.InsetDrawable disc=new android.graphics.drawable.InsetDrawable(round,dp(1));
-            ticket.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x330b6e4f),disc,null));
-            ticket.setElevation(dp(4));
-            ticket.setOnClickListener(v->openTickets(c));
-            addView(ticket,new LayoutParams(dp(48),dp(48)));
-        }else ticket=null;
+        speedBox=new LinearLayout(c);speedBox.setOrientation(LinearLayout.HORIZONTAL);speedBox.setGravity(Gravity.CENTER_VERTICAL);speedBox.setTag("nav-speed-box");
+        GradientDrawable pill=new GradientDrawable();pill.setColor(Color.WHITE);pill.setCornerRadius(dp(27));speedBox.setBackground(pill);speedBox.setElevation(dp(4));
+        speedBox.setPadding(dp(4),dp(4),dp(14),dp(4));
+        speedBox.addView(speedSign,new LinearLayout.LayoutParams(dp(46),dp(46)));
+        LinearLayout speedText=column(c);speedNow=label(c,"",22,Color.rgb(15,23,42),true);speedNow.setPadding(0,0,0,0);speedUnit=label(c,"km/h",11,Color.rgb(71,85,105),true);speedUnit.setPadding(0,0,0,0);
+        speedText.addView(speedNow);speedText.addView(speedUnit);speedText.setVisibility(GONE);speedTextBox=speedText;
+        LinearLayout.LayoutParams stp=new LinearLayout.LayoutParams(-2,-2);stp.setMargins(dp(8),0,0,0);speedBox.addView(speedText,stp);
+        speedBox.setVisibility(GONE);
+        addView(speedBox,new LayoutParams(-2,-2));
+        // Night: a dark veil over the map (inside the map, under every control) and dark panels.
+        nightVeil=new View(c);nightVeil.setBackgroundColor(0x66000000);nightVeil.setVisibility(GONE);nightVeil.setClickable(false);
+        nativeMap.addView(nightVeil,new LayoutParams(-1,-1));
+        applyNight();
     }
-
+    private static final int SLATE=Color.rgb(15,23,42),ORANGE=Color.rgb(255,140,0);
+    private TextView nextEvent,stopTime,speedNow,speedUnit,stopLabel,attribution;private LinearLayout actions,speedBox,speedTextBox;
+    private Button ticket,end;private ImageButton center,soundButton;private View nightVeil;
+    private boolean night;private Boolean shownNight;
+    /** Deviation from the timetable at the last stop passed (real GPS only), seconds; null = unknown. */
+    private Integer stopDelay;private int lastStop=-1;
+    private GradientDrawable round(int color){GradientDrawable d=new GradientDrawable();d.setShape(GradientDrawable.OVAL);d.setColor(color);return d;}
+    private Button bigButton(Context c,String text,String icon,String description,String tag,boolean main,Runnable action){
+        Button v=new Button(c);v.setText(text);v.setAllCaps(false);v.setTypeface(Typeface.DEFAULT_BOLD);v.setTextSize(15);v.setSingleLine(true);
+        v.setContentDescription(description);v.setTag(tag);v.setOnClickListener(x->action.run());
+        v.setCompoundDrawablePadding(dp(2));v.setPadding(dp(4),dp(6),dp(4),dp(6));v.setMinHeight(dp(48));v.setMinimumHeight(dp(48));v.setMinWidth(dp(48));v.setMinimumWidth(dp(48));
+        v.setStateListAnimator(null);
+        bigIcon(v,icon,main);
+        return v;
+    }
+    private void bigIcon(Button v,String icon,boolean main){
+        int fg=main?Color.WHITE:(night?Color.rgb(238,242,248):SLATE),bg=main?(night?Color.rgb(37,99,235):Color.rgb(11,99,246)):(night?Color.rgb(35,43,58):Color.rgb(238,242,247));
+        NavigationIcon d=new NavigationIcon(icon,fg);d.setBounds(0,0,dp(22),dp(22));v.setCompoundDrawables(null,d,null,null);
+        v.setTextColor(fg);GradientDrawable b=new GradientDrawable();b.setColor(bg);b.setCornerRadius(dp(16));v.setBackground(b);
+        v.setAlpha(v.isEnabled()?1f:.45f);
+    }
+    /** "Tra 1,2 km: Fine deviazione" (same list as iOS and web), empty = nothing near. */
+    void nextEvent(String text){boolean show=text!=null&&!text.isEmpty();nextEvent.setText(show?text:"");if((nextEvent.getVisibility()==VISIBLE)!=show)nextEvent.setVisibility(show?VISIBLE:GONE);}
+    /** From sunset to sunrise at the place driven: dark panels and a veil over the map. */
+    private void applyNight(){
+        double[] p=lastFix!=null?new double[]{lastFix.getLatitude(),lastFix.getLongitude()}:session.route.points.length>0?session.route.points[0]:new double[]{45.4064,11.8768};
+        night=SunClock.isNight(p[0],p[1],System.currentTimeMillis());
+        if(shownNight!=null&&shownNight==night)return;
+        shownNight=night;
+        int panel=night?Color.rgb(22,27,38):Color.WHITE,text=night?Color.rgb(238,242,248):Color.rgb(15,23,42),muted=night?Color.rgb(166,176,192):Color.rgb(71,85,105);
+        top.setBackground(background(night?Color.BLACK:SLATE));
+        GradientDrawable chip=new GradientDrawable();chip.setColor(night?Color.rgb(199,109,0):ORANGE);chip.setCornerRadius(dp(12));nextEvent.setBackground(chip);
+        bottom.setBackground(background(panel));
+        stopName.setTextColor(text);stopDistance.setTextColor(text);stopLabel.setTextColor(muted);status.setTextColor(muted);attribution.setTextColor(muted);
+        GradientDrawable pill=new GradientDrawable();pill.setColor(panel);pill.setCornerRadius(dp(27));speedBox.setBackground(pill);speedNow.setTextColor(text);speedUnit.setTextColor(muted);
+        north.setBackground(round(panel));center.setBackground(round(panel));center.setImageDrawable(new NavigationIcon("location",night?Color.rgb(96,165,250):Color.rgb(11,99,246)));
+        soundButton.setImageDrawable(new NavigationIcon(session.voice?"sound":"muted",night?Color.rgb(96,165,250):Color.rgb(11,99,246)));
+        GradientDrawable e=new GradientDrawable();e.setColor(night?Color.rgb(42,21,23):Color.WHITE);e.setCornerRadius(dp(14));e.setStroke(dp(2),night?Color.rgb(127,29,29):Color.rgb(241,180,180));
+        end.setBackground(e);end.setTextColor(night?Color.rgb(252,165,165):Color.rgb(185,28,28));
+        bigIcon(stopsButton,"list",false);bigIcon(ticket,"ticket",false);
+        Button repeat=(Button)actions.getChildAt(1);bigIcon(repeat,"repeat",true);
+        nightVeil.setVisibility(night?VISIBLE:GONE);
+        if(swap!=null)styleSwap();
+    }
     /** A dialog over the driving screen: the session, GPS and voice keep running. */
     /** Lines with a detour: "⇄ Percorso normale" / "⇄ Deviazione" next to Termina. */
     void setAlternative(org.json.JSONObject a){
         if(a==null||a.optString("button","").isEmpty())return;
         MainActivity c=(MainActivity)getContext();
-        Button swap=button(c,"⇄ "+a.optString("button"),"Passa a: "+a.optString("button"),"nav-switch",c::requestRouteSwitch);
-        // Plain blue text, like the distance to the terminus.
-        swap.setTextColor(Color.rgb(0,122,255));swap.setAllCaps(false);swap.setTypeface(Typeface.DEFAULT_BOLD);swap.setTextSize(17);swap.setBackground(null);swap.setSingleLine(true);
-        swap.setPadding(dp(10),0,dp(10),0);
-        // It takes the free width of the bar and shortens its text when there is not enough,
-        // so the voice and position buttons keep their size on narrow phones.
-        swap.setEllipsize(android.text.TextUtils.TruncateAt.END);swap.setMinWidth(dp(48));swap.setMinimumWidth(dp(48));
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(48),1);lp.setMargins(dp(6),0,0,0);
-        controls.addView(swap,1,lp);
-        spacer.setLayoutParams(new LinearLayout.LayoutParams(0,1,0));
-        // Detour switch and stops list side by side: the list keeps only its symbol.
-        // No room for both in the bottom bar of a narrow phone: the list goes beside
-        // "PROSSIMA FERMATA" as a symbol (same as iOS).
-        if(stopsButton!=null&&stopsButton.getParent()==controls){controls.removeView(stopsButton);stopsButton.setText("☰");stopsButton.setPadding(0,0,0,0);header.addView(stopsButton,new LinearLayout.LayoutParams(dp(48),dp(48)));}
+        // A pill on the map under the instruction (top-right), same as iOS and web.
+        if(swap==null){
+            swap=button(c,"⇄  "+a.optString("button"),"Passa a: "+a.optString("button"),"nav-switch",c::requestRouteSwitch);
+            swap.setAllCaps(false);swap.setTypeface(Typeface.DEFAULT_BOLD);swap.setTextSize(15);swap.setSingleLine(true);
+            swap.setEllipsize(android.text.TextUtils.TruncateAt.END);swap.setPadding(dp(16),0,dp(16),0);swap.setElevation(dp(4));swap.setStateListAnimator(null);
+            addView(swap,new LayoutParams(-2,dp(48)));
+        }else{swap.setText("⇄  "+a.optString("button"));swap.setContentDescription("Passa a: "+a.optString("button"));}
+        styleSwap();
         alternative=a;
+    }
+    private Button swap;
+    private void styleSwap(){
+        GradientDrawable d=new GradientDrawable();d.setColor(night?Color.rgb(22,27,38):Color.WHITE);d.setCornerRadius(dp(24));d.setStroke(dp(2),night?Color.rgb(199,109,0):ORANGE);
+        swap.setBackground(d);swap.setTextColor(night?Color.rgb(255,179,92):Color.rgb(163,79,0));
     }
     private org.json.JSONObject alternative;
     private Button stopsButton;private LinearLayout header;private View spacer;private int nextStop;private double lastAlong;
@@ -220,6 +285,7 @@ final class DriverView extends FrameLayout {
         landscape=width>height;
         int column=landscape?Math.min(dp(280),Math.max(dp(210),Math.round(width*.38f))):LayoutParams.MATCH_PARENT;
         if(question!=null){LayoutParams qp=(LayoutParams)question.getLayoutParams();qp.width=landscape?column:LayoutParams.MATCH_PARENT;}
+        if(swap!=null){swap.setMaxWidth(Math.round((landscape?width-column-dp(36):width*.62f)));}
         for(LinearLayout panel:new LinearLayout[]{top,bottom}){
             LayoutParams params=(LayoutParams)panel.getLayoutParams();
             params.width=column;
@@ -227,8 +293,9 @@ final class DriverView extends FrameLayout {
         }
         int budget=Math.max(dp(144),height-dp(landscape?24:76));
         int topHeight=Math.max(dp(72),Math.round(budget*.42f));
-        topText.setLimit(topHeight-dp(24));
-        bottomText.setLimit(Math.max(0,budget-topHeight-dp(80)));
+        topText.setLimit(Math.max(dp(48),topHeight-dp(24)-(nextEvent.getVisibility()==VISIBLE?dp(60):0)));
+        // the stop panel keeps room for the three big buttons and the bottom row
+        bottomText.setLimit(Math.max(0,budget-topHeight-dp(150)));
         super.onMeasure(widthSpec,heightSpec);
     }
 
@@ -236,12 +303,16 @@ final class DriverView extends FrameLayout {
         super.onLayout(changed,l,t,r,b);
         if(question!=null){int qt=top.getBottom()+dp(8);question.layout(top.getLeft(),qt,top.getRight(),qt+question.getMeasuredHeight());}
         int controlsBottom=landscape?getHeight()-dp(12):bottom.getTop()-dp(8);
-        int right=getWidth()-dp(12), buttonSize=dp(48), signSize=dp(46);
+        int right=getWidth()-dp(12), buttonSize=dp(48);
+        // Right: north, and "centre on GPS" beside it; left (beside the panel column in
+        // landscape): speed limit and current speed, centred on the same row.
         north.layout(right-buttonSize,controlsBottom-buttonSize,right,controlsBottom);
-        int signRight=right-buttonSize-dp(8);
-        speedSign.layout(signRight-signSize,controlsBottom-signSize-dp(1),signRight,controlsBottom-dp(1));
+        int centerRight=right-buttonSize-dp(10);
+        center.layout(centerRight-buttonSize,controlsBottom-buttonSize,centerRight,controlsBottom);
         int ticketLeft=landscape?top.getRight()+dp(12):dp(12);
-        if(ticket!=null)ticket.layout(ticketLeft,controlsBottom-buttonSize,ticketLeft+buttonSize,controlsBottom);
+        int boxH=speedBox.getMeasuredHeight(),boxW=speedBox.getMeasuredWidth(),rowMid=controlsBottom-buttonSize/2;
+        speedBox.layout(ticketLeft,rowMid-boxH/2,ticketLeft+boxW,rowMid-boxH/2+boxH);
+        if(swap!=null){int st=landscape?dp(8):top.getBottom()+dp(10),sw=swap.getMeasuredWidth();swap.layout(right-sw,st,right,st+swap.getMeasuredHeight());}
         int leftInset=landscape?top.getRight()+dp(8):dp(8);
         int topInset=landscape?dp(8):top.getBottom()+dp(8);
         int bottomInset=landscape?dp(8):getHeight()-bottom.getTop()+dp(8);
@@ -253,7 +324,7 @@ final class DriverView extends FrameLayout {
                 ||followPadding[2]!=rightInset||followPadding[3]!=bottomInset;
         followPadding[0]=leftInset;followPadding[1]=paddedTop;
         followPadding[2]=rightInset;followPadding[3]=bottomInset;
-        nativeMap.setInsets(leftInset,topInset,rightInset,bottomInset,ticket!=null?Math.max(leftInset,ticketLeft+buttonSize+dp(6)):leftInset);
+        nativeMap.setInsets(leftInset,topInset,rightInset,bottomInset,speedBox.getVisibility()==VISIBLE?Math.max(leftInset,ticketLeft+speedBox.getMeasuredWidth()+dp(6)):leftInset);
         if(viewportChanged&&following&&lastFix!=null)location(lastFix,session.matched,session.along);
     }
 
@@ -270,7 +341,8 @@ final class DriverView extends FrameLayout {
         int limit = reliable && lastFix != null && lastFix.hasAccuracy()
                 ? session.route.speedLimit(along,lastFix.getAccuracy(),deviation,shownSpeedLimit) : 0;
         shownSpeedLimit = limit;
-        speedSign.setVisibility(limit > 0 ? VISIBLE : INVISIBLE);
+        speedSign.setVisibility(limit > 0 ? VISIBLE : GONE);
+        updateSpeedBox();
         speedSign.setText(limit > 0 ? Integer.toString(limit) : "");
         speedSign.setContentDescription(limit > 0 ? "Limite di velocità " + limit + " chilometri orari" : null);
         String roadDetails = "";
@@ -287,8 +359,16 @@ final class DriverView extends FrameLayout {
         NativeRoute.Turn next=session.route.nextTurn(along);if(next!=null){distance.setText(metres(Math.max(0,next.at-along)));instruction.setText(next.text);symbol.setImageDrawable(new NavigationIcon("roundabout".equals(next.kind)?"roundabout":"sinistra".equals(next.side)?"left":"right",Color.WHITE));}
         else{boolean covered=session.route.covered(along,along);distance.setText(covered?metres(session.tracker.total()-along):"Tratto non coperto");instruction.setText(covered?"Segui il GPX ufficiale":"Manovre non disponibili qui: segui il GPX ufficiale");symbol.setImageDrawable(new NavigationIcon("forward",Color.WHITE));}
         nextStop=stop;lastAlong=along;
-        if(stop<session.route.stops.length){stopName.setText(session.route.stops[stop]);stopDistance.setText(metres(Math.max(0,session.route.offsets[stop]-along))+" · fermata "+(stop+1)+" di "+session.route.stops.length);}
-        else{stopName.setText(session.route.stops.length==0?"Solo percorso GPX":"Capolinea raggiunto");stopDistance.setText(metres(Math.max(0,session.tracker.total()-along))+" al termine");}
+        // Deviation from the timetable: measured when a stop is passed, real GPS only.
+        Integer[] times=session.route.stopTimes;
+        if(session.demo)stopDelay=null;
+        else if(stop>lastStop&&lastStop>=0&&times!=null&&stop-1<times.length&&times[stop-1]!=null)stopDelay=StopClock.difference(StopClock.secondsOfDay(),times[stop-1]);
+        lastStop=stop;
+        if(stop<session.route.stops.length){stopName.setText(session.route.stops[stop]);stopDistance.setText(metres(Math.max(0,session.route.offsets[stop]-along)));
+            if(times!=null&&stop<times.length&&times[stop]!=null){String[] t=StopClock.text(times[stop],stopDelay);stopTime.setText(t[0]);stopTime.setVisibility(VISIBLE);
+                stopTime.setTextColor("late".equals(t[1])?Color.rgb(194,65,12):"early".equals(t[1])?Color.rgb(11,99,246):night?Color.rgb(74,222,128):Color.rgb(21,128,61));}
+            else stopTime.setVisibility(GONE);}
+        else{stopName.setText(session.route.stops.length==0?"Solo percorso GPX":"Capolinea raggiunto");stopDistance.setText(metres(Math.max(0,session.tracker.total()-along))+" al termine");stopTime.setVisibility(GONE);}
     }
     private double splitAlong=-1;
     private double cameraPitch=55;
@@ -301,7 +381,14 @@ final class DriverView extends FrameLayout {
         }
         return pitch;
     }
+    private void updateSpeedBox(){
+        boolean any=speedSign.getVisibility()==VISIBLE||speedTextBox.getVisibility()==VISIBLE;
+        if((speedBox.getVisibility()==VISIBLE)!=any){speedBox.setVisibility(any?VISIBLE:GONE);requestLayout();}
+    }
     void location(Location p,boolean reliable,double along){lastFix=p;
+        if(p.hasSpeed()){speedNow.setText(Integer.toString(Math.round(p.getSpeed()*3.6f)));speedNow.setContentDescription("Velocità "+Math.round(p.getSpeed()*3.6f)+" chilometri orari");speedTextBox.setVisibility(VISIBLE);}
+        else speedTextBox.setVisibility(GONE);
+        updateSpeedBox();applyNight();
         // Direction of travel: route bearing while matched, otherwise the GPS course.
         if(reliable){double[] a=session.tracker.coordinate(along),b=session.tracker.coordinate(along+40);double r=Math.PI/180,d=(b[1]-a[1])*r;if(GPXTracker.metres(a,b)>10)heading=Math.atan2(Math.sin(d)*Math.cos(b[0]*r),Math.cos(a[0]*r)*Math.sin(b[0]*r)-Math.sin(a[0]*r)*Math.cos(b[0]*r)*Math.cos(d))/r;}
         else if(p.hasBearing()&&p.getSpeed()>3)heading=p.getBearing();

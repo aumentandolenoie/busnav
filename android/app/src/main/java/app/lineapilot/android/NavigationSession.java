@@ -26,7 +26,7 @@ final class NavigationSession implements LocationListener {
         double best=Double.POSITIVE_INFINITY;String label=null;
         for(int i=0;i<altPrompts.length();i++){org.json.JSONObject q=altPrompts.optJSONObject(i);if(q==null||q.isNull("label"))continue;
             double at=q.optDouble("promptAt",Double.NaN);if(Double.isNaN(at)||at<=along+30||at-along>3000||at>=best)continue;best=at;label=q.optString("label","");}
-        return label==null||label.isEmpty()?"":"Tra "+DistanceText.display(best-along)+": "+label+" · ";
+        return label==null||label.isEmpty()?"":"Tra "+DistanceText.display(best-along)+": "+label;
     }
     NavigationSession(MainActivity owner,NativeRoute route,boolean voice,boolean turns,boolean demo){this.demo=demo;this.owner=owner;this.route=route;this.voice=voice;turnVoice=turns;tracker=new GPXTracker(route.points);locations=(LocationManager)owner.getSystemService(android.content.Context.LOCATION_SERVICE);screen=new DriverView(owner,this,owner.layoutTest);lastGood=SystemClock.elapsedRealtime();}
     private final Runnable demoTick=new Runnable(){public void run(){if(!active)return;double[] point=tracker.coordinate(demoProgress);Location p=new Location("simulation");p.setLatitude(point[0]);p.setLongitude(point[1]);p.setAccuracy(5);p.setSpeed(14);p.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());p.setTime(System.currentTimeMillis());onLocationChanged(p);screen.message(demoSpeed>1?"SIMULAZIONE "+Math.round(demoSpeed)+"x · posizione virtuale":"SIMULAZIONE · posizione virtuale");demoProgress+=14;if(demoProgress>tracker.total()+50){pause();screen.message("Simulazione completata");return;}handler.postDelayed(this,Math.round(1000/demoSpeed));}};
@@ -71,7 +71,7 @@ final class NavigationSession implements LocationListener {
         }
         while(stopIndex<route.stops.length&&along>route.offsets[stopIndex]+35)stopIndex++;
         if(stopIndex==0&&route.offsets.length>1&&route.offsets[0]<50&&Math.abs(along-route.offsets[0])<30)stopIndex=1;
-        screen.location(p,true,along);screen.progress(along,stopIndex,true,hit.distance);screen.message(nextEvent(along)+"GPS ±"+Math.round(p.getAccuracy())+" m · GPX ufficiale");
+        screen.location(p,true,along);screen.progress(along,stopIndex,true,hit.distance);screen.message("GPS ±"+Math.round(p.getAccuracy())+" m · GPX ufficiale");screen.nextEvent(nextEvent(along));
         announce(speed, hit.distance);
         if (voice && hit.distance < 45) {
             int index = route.nextCamera(along, Math.max(120, Math.min(250, speed * 12)), spokenCameras);

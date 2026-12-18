@@ -18,6 +18,8 @@ final class NavigationIcon extends Drawable {
             case "right":{Path p=new Path();p.moveTo(5,21);p.lineTo(5,10);p.quadTo(5,6,9,6);p.lineTo(20,6);canvas.drawPath(p,paint);line(canvas,15,1,20,6,15,11);break;}
             case "calculator":{canvas.drawRoundRect(new RectF(5,2.8f,19,21.2f),2.6f,2.6f,paint);paint.setStyle(Paint.Style.FILL);canvas.drawRoundRect(new RectF(7.8f,5.6f,16.2f,9.2f),.8f,.8f,paint);for(float y:new float[]{12.6f,15.6f,18.4f})for(float x:new float[]{8.6f,12f,15.4f})canvas.drawCircle(x,y,1.15f,paint);break;}
             case "repeat":canvas.drawArc(new RectF(4,4,20,20),-170,290,false,paint);line(canvas,3,4,4,10,10,9);break;
+            case "list":line(canvas,9,6,20,6);line(canvas,9,12,20,12);line(canvas,9,18,20,18);paint.setStyle(Paint.Style.FILL);canvas.drawCircle(4.5f,6,1.3f,paint);canvas.drawCircle(4.5f,12,1.3f,paint);canvas.drawCircle(4.5f,18,1.3f,paint);break;
+            case "ticket":{Path p=new Path();p.moveTo(3,8);p.quadTo(5,10,3,12);p.lineTo(3,16);p.lineTo(21,16);p.lineTo(21,12);p.quadTo(19,10,21,8);p.lineTo(21,4);p.lineTo(3,4);p.close();canvas.drawPath(p,paint);line(canvas,9,6,9,8);line(canvas,9,11,9,14);break;}
             case "warning":line(canvas,12,3,22,21,2,21,12,3);line(canvas,12,9,12,14);canvas.drawPoint(12,18,paint);break;
             default:line(canvas,12,21,12,3);line(canvas,5,10,12,3,19,10);
         }

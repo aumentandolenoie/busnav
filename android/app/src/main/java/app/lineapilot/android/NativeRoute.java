@@ -22,6 +22,8 @@ final class NativeRoute {
     final String[] stopTowns;final List<Turn> turns=new ArrayList<>();final String name;
     /** "Padova → Selvazzano Dentro (Brentelle di Sotto, Tencarola) → …" for the stops list. */
     final String stopsSummary;
+    /** GTFS time of each stop (seconds of the day, null = none), for "in orario · 07:48". */
+    final Integer[] stopTimes;
     /** Direction arrows at forks (route-arrows.js), see {@link RouteArrows}. */
     final double[][] arrows;
     /** On-board ticket calculator data; null hides the calculator button. Set from
@@ -33,6 +35,7 @@ final class NativeRoute {
         if(n>1000||ds==null||ds.length()!=n)throw new IllegalArgumentException("Fermate non valide");
         for(int i=0;i<n;i++){stops[i]=ss.getString(i);offsets[i]=ds.getDouble(i);if(!Double.isFinite(offsets[i])||offsets[i]<0||offsets[i]>tracker.total()+1||(i>0&&offsets[i]<offsets[i-1]))throw new IllegalArgumentException("Ordine fermate non valido");}
         stopsSummary=raw.optString("stopsSummary","");
+        JSONArray st=raw.optJSONArray("stopTimes");if(st!=null&&st.length()==n){stopTimes=new Integer[n];for(int i=0;i<n;i++)stopTimes[i]=st.isNull(i)?null:st.optInt(i);}else stopTimes=null;
         JSONArray tw=raw.optJSONArray("stopTowns");if(tw!=null&&tw.length()==n){stopTowns=new String[n];for(int i=0;i<n;i++)stopTowns[i]=tw.optString(i,"");}else stopTowns=null;
         arrows=RouteArrows.parse(raw.optJSONArray("arrows"));
         JSONArray sc=raw.optJSONArray("stopCoordinates");stopCoordinates=sc==null?new double[0][2]:coordinates(sc);

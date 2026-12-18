@@ -24,4 +24,20 @@ public class DistanceTextTest {
         }
         assertEquals(19,count);
     }
+
+    @org.junit.Test public void nightAndStopTimesMatchWebAndIos() {
+        long noonDec = java.util.Date.UTC(126, 11, 18, 11, 0, 0), eveDec = java.util.Date.UTC(126, 11, 18, 19, 0, 0);
+        long mornJun = java.util.Date.UTC(126, 5, 21, 6, 0, 0), nightJun = java.util.Date.UTC(126, 5, 21, 20, 30, 0);
+        org.junit.Assert.assertFalse(SunClock.isNight(45.41, 11.88, noonDec));
+        org.junit.Assert.assertTrue(SunClock.isNight(45.41, 11.88, eveDec));
+        org.junit.Assert.assertFalse(SunClock.isNight(45.41, 11.88, mornJun));
+        org.junit.Assert.assertTrue(SunClock.isNight(45.41, 11.88, nightJun));
+        int t = 7 * 3600 + 48 * 60;
+        org.junit.Assert.assertEquals("orario 07:48", StopClock.text(t, null)[0]);
+        org.junit.Assert.assertEquals("in orario · 07:48", StopClock.text(t, 20)[0]);
+        org.junit.Assert.assertEquals("2 min in ritardo · 07:48", StopClock.text(t, 130)[0]);
+        org.junit.Assert.assertEquals("1 min in anticipo · 07:48", StopClock.text(t, -70)[0]);
+        org.junit.Assert.assertEquals("01:05", StopClock.clock(25 * 3600 + 5 * 60));
+        org.junit.Assert.assertEquals(120, StopClock.difference(60, 86340));
+    }
 }

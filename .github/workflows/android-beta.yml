@@ -61,6 +61,29 @@ jobs:
           key: lineapilot-android-debug-signing-v1
       - name: Compile APK and native unit tests
         run: gradle -p android --no-daemon testDebugUnitTest assembleDebug
+      - name: Enable Android emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # Same emulator checks as the official build: controls inside the screen, no overlaps,
+      # portrait and landscape, standard and large text; screenshots published with the APK.
+      - name: Verify the driving screen on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb shell wm size 720x1280
+            adb shell wm density 320
+            gradle -p android --no-daemon connectedDebugAndroidTest
+            adb pull /sdcard/Download/lineapilot-navigation-standard.png build/android-native-navigation.png
+            adb shell settings put system font_scale 1.5
+            gradle -p android --no-daemon connectedDebugAndroidTest --rerun-tasks
+            adb pull /sdcard/Download/lineapilot-navigation-large.png build/android-native-large-text.png
       - name: Publish LineaPilot Beta
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,4 +92,4 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk LineaPilot-Beta.apk
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "LineaPilot Beta Android · ${GITHUB_SHA:0:12}" \
             --notes "Versione Beta per Android, solo per prova. App separata (LineaPilot Beta): si installa accanto a quella ufficiale e riceve solo aggiornamenti Beta."
-          gh release upload "$TAG" LineaPilot-Beta.apk --clobber
+          gh release upload "$TAG" LineaPilot-Beta.apk build/android-native-navigation.png build/android-native-large-text.png --clobber
