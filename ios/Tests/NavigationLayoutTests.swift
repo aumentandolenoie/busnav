@@ -54,7 +54,9 @@ import MapKit
                 XCTAssertEqual(panels.count,2)
                 XCTAssertFalse(panels[0].frame.intersects(panels[1].frame))
                 if landscape {
-                    XCTAssertGreaterThan(safe.maxX - panels.map { $0.frame.maxX }.max()!, safe.width * 0.45)
+                    let detail = descendants(drive.view).filter { $0 is UIButton || ["instructionPanel","stopPanel"].contains($0.accessibilityIdentifier ?? "") }
+                        .map { "\($0.accessibilityIdentifier ?? String(describing: type(of: $0))) \($0.convert($0.bounds, to: drive.view)) \(($0 as? UIButton)?.configuration?.title ?? "-")" }.joined(separator: " | ")
+                    XCTAssertGreaterThan(safe.maxX - panels.map { $0.frame.maxX }.max()!, safe.width * 0.45, "panel column too wide at \(size) \(category.rawValue): \(detail)")
                 }
                 let sign = descendants(drive.view).first { $0.accessibilityIdentifier == "speedLimitSign" } as! UILabel
                 XCTAssertFalse(sign.isHidden)
@@ -62,7 +64,7 @@ import MapKit
                 let signFrame = sign.convert(sign.bounds,to:drive.view)
                 XCTAssertTrue(safe.contains(signFrame))
                 for frame in frames { XCTAssertFalse(signFrame.intersects(frame)) }
-                for panel in panels { XCTAssertFalse(signFrame.intersects(panel.frame)) }
+                for panel in panels { XCTAssertFalse(signFrame.intersects(panel.frame),"speed sign \(signFrame) on \(panel.accessibilityIdentifier ?? "") \(panel.frame) at \(size) \(category.rawValue)") }
                 let image = UIGraphicsImageRenderer(size:size).image { _ in root.view.drawHierarchy(in:root.view.bounds,afterScreenUpdates:true) }
                 let attachment = XCTAttachment(image:image); attachment.name = "Navigation-\(Int(size.width))-\(category.rawValue)"; attachment.lifetime = .keepAlways; add(attachment)
                 // v2: "Biglietti" is one of the three big buttons of the stop panel; the speed
