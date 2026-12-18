@@ -190,7 +190,7 @@ final class DriverView extends FrameLayout {
         Button stay=new Button(c);stay.setText(a.optString("stay","Resta"));stay.setAllCaps(false);stay.setTypeface(Typeface.DEFAULT_BOLD);stay.setTextSize(15);stay.setSingleLine(true);
         android.graphics.drawable.GradientDrawable sb=new android.graphics.drawable.GradientDrawable();sb.setColor(Color.rgb(238,242,247));sb.setCornerRadius(dp(12));stay.setBackground(sb);stay.setTextColor(Color.rgb(15,23,42));
         Button change=new Button(c);change.setText(a.optString("change","Cambia"));change.setAllCaps(false);change.setTypeface(Typeface.DEFAULT_BOLD);change.setTextSize(15);change.setSingleLine(true);
-        android.graphics.drawable.GradientDrawable cb=new android.graphics.drawable.GradientDrawable();cb.setColor(Color.rgb(255,140,0));cb.setCornerRadius(dp(12));change.setBackground(cb);change.setTextColor(Color.WHITE);
+        android.graphics.drawable.GradientDrawable cb=new android.graphics.drawable.GradientDrawable();cb.setColor(Color.rgb(194,65,12));cb.setCornerRadius(dp(12));change.setBackground(cb);change.setTextColor(Color.WHITE);
         LinearLayout.LayoutParams bl=new LinearLayout.LayoutParams(0,dp(48),1);bl.setMargins(0,0,dp(4),0);row.addView(stay,bl);
         LinearLayout.LayoutParams cl=new LinearLayout.LayoutParams(0,dp(48),1);cl.setMargins(dp(4),0,0,0);row.addView(change,cl);
         box.addView(row);
