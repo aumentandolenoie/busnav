@@ -72,6 +72,32 @@ if let data = FileManager.default.contents(atPath: "tests/fixtures/distance-text
     check(false, "tests/fixtures/distance-text.json missing")
 }
 
+// Motore di guida unico: the same GPS samples give the same metres along the GPX as the web
+// (gpx-tracker.js) and Android (GPXTracker.java): tests/fixtures/tracker-cases.json.
+if let data = FileManager.default.contents(atPath: "tests/fixtures/tracker-cases.json"),
+   let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+   let cases = root["cases"] as? [[String: Any]] {
+    var samples = 0, differences = 0
+    for c in cases {
+        let points = (c["points"] as! [[NSNumber]]).map { $0.map(\.doubleValue) }
+        var tracker = GPXTracker(points: points)!
+        let expected = c["along"] as! [Any]
+        for (i, raw) in (c["samples"] as! [[String: Any]]).enumerated() {
+            let p = (raw["p"] as! [NSNumber]).map(\.doubleValue)
+            let hit = tracker.update(p, speed: (raw["speed"] as! NSNumber).doubleValue, time: (raw["time"] as! NSNumber).doubleValue,
+                                     accuracy: (raw["accuracy"] as! NSNumber).doubleValue)
+            samples += 1
+            if let want = expected[i] as? NSNumber {
+                if hit == nil || abs(hit!.along - want.doubleValue) > 0.02 { differences += 1; if differences < 5 { print("tracker \(c["name"]!) #\(i): \(String(describing: hit?.along)) vs \(want)") } }
+            } else if hit != nil { differences += 1; if differences < 5 { print("tracker \(c["name"]!) #\(i): accepted, expected refused") } }
+        }
+    }
+    check(differences == 0, "tracker: \(differences) differences from the web on \(samples) samples")
+    print("GPXTracker: \(cases.count) shared cases, \(samples) samples identical to web and Android")
+} else {
+    check(false, "tests/fixtures/tracker-cases.json missing")
+}
+
 // On-board ticket calculator: same polimetriche and cases as tickets.js and Android.
 if let raw = FileManager.default.contents(atPath: "fares/polimetriche-padova.json"),
    let casesData = FileManager.default.contents(atPath: "tests/fixtures/ticket-cases.json"),

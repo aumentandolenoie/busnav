@@ -425,6 +425,12 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
         }
         matched = true
         onStatus?("GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
+        if hit.along < along - 60 {
+            // The tracker went back (it had held a wrong lap of a circular GPX): the stops and
+            // the terminus check follow it back instead of staying at the end of the line.
+            maxAlong = hit.along
+            stopIndex = min(stopIndex, route.offsets.firstIndex { $0 + 35 >= hit.along } ?? stopIndex)
+        }
         along = hit.along
         maxAlong = max(maxAlong, along)
         if !alternativePrompts.isEmpty {

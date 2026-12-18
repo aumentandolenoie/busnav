@@ -308,7 +308,7 @@ async function loadRoadGuidance(chosen,dists){
  }catch(err){console.info('Nessun arricchimento stradale valido per Academy '+id,err.message)}
 }
 
-let navigationFullscreen=false,lastNavHeading=null,lastCameraAt=0,lastCameraPoint=null,lastMatchedAt=0,hasMatchedFix=false,realGpsFix=null,realGpsFixAt=0,recoveryCandidate=null;
+let navigationFullscreen=false,lastNavHeading=null,lastCameraAt=0,lastCameraPoint=null,lastMatchedAt=0,hasMatchedFix=false,realGpsFix=null,realGpsFixAt=0,recoveryCandidate=null,backwardCandidate=null;
 
 // ---- Driving view (same layout and wording as the iOS app's DriveViewController) ----
 const DRIVE_ICONS={
@@ -556,7 +556,7 @@ function leaveNavigationView(){
  if(!navigationFullscreen)return;
  resetRouteSplit();
  navigationFullscreen=false;document.body.classList.remove('navigating');
- closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
+ closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;backwardCandidate=null;
  $('navigationPosition').hidden=true;
  map.dragging.enable();
  if(locationMarker)locationMarker.setStyle({opacity:1,fillOpacity:1});
@@ -655,8 +655,11 @@ function stableRouteMatch(p,points,dists,speed,isDemo){
  if(global.d>180){recoveryCandidate=null;return {...global,offRoute:true}}
  if(!hasMatchedFix){
   if(global.d>140)return {...global,offRoute:global.d>180,waiting:true};
-  hasMatchedFix=true;lastMatchedAt=now;recoveryCandidate=null;
-  return global;
+  hasMatchedFix=true;lastMatchedAt=now;recoveryCandidate=null;backwardCandidate=null;
+  // A GPX that starts where it ends (circolari) or crosses its start would otherwise be
+  // matched to the end and stay stuck there. Near the start, the start wins (as on iOS/Android).
+  const e=dists.findIndex(d=>d>=1000),start=nearestOnShape(p,points,dists,0,e<0?points.length-1:Math.max(1,e));
+  return start.d<=Math.min(140,global.d+20)?start:global;
  }
  const elapsed=Math.max(.5,Math.min(15,(now-lastMatchedAt)/1000));
  lastMatchedAt=now;
@@ -686,6 +689,12 @@ function stableRouteMatch(p,points,dists,speed,isDemo){
   return {d:global.d,along:lastAlong,idx:global.idx,recovering:true};
  }
  recoveryCandidate=null;
+ // On the GPX but behind the held position for 20 s and 3 fixes: the held position was a
+ // wrong lap; the bus never drives backwards, so go back to where it really is.
+ if(global.d<=125&&global.along<lastAlong-70){
+  backwardCandidate=backwardCandidate&&now-backwardCandidate.at<60000?{...backwardCandidate,count:backwardCandidate.count+1}:{at:now,count:1};
+  if(backwardCandidate.count>=3&&now-backwardCandidate.at>=20000){backwardCandidate=null;return {...global,backwards:true}}
+ }else backwardCandidate=null;
  if(global.d<=180){
   return {d:global.d,along:lastAlong,idx:global.idx,recovering:true};
  }
@@ -1712,14 +1721,15 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
   return;
  }
  // Prevent map and stop list from moving backwards due to GPS jitter.
- if(near.along<lastAlong-30)near={...near,along:lastAlong};
+ if(near.along<lastAlong-30&&!near.backwards)near={...near,along:lastAlong};
  const along=near.along;
  // A capolinea is often also GTFS stop #1: on departure, the next alert is stop #2.
  if(firstVoiceFix){
   firstVoiceFix=false;
   if(stops.length>1&&offsets[0]<=50&&Math.abs(along-offsets[0])<30)nextStopIdx=1;
  }
- lastAlong=Math.max(lastAlong,along-30);
+ if(near.backwards){let k=0;while(k<offsets.length&&offsets[k]+35<along)k++;nextStopIdx=Math.min(nextStopIdx,k)}
+ lastAlong=near.backwards?along:Math.max(lastAlong,along-30);
  splitWebRoute(along);
  shiftTrack(along,near.d);
  switchPromptCheck(along,near.d);

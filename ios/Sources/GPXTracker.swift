@@ -8,6 +8,7 @@ struct GPXTracker {
     private(set) var along: Double? = nil
     private var lastTime: Double? = nil
     private var recovery: (Double, Double)? = nil
+    private var stuck: (time: Double, count: Int)? = nil
 
     init?(points: [[Double]]) {
         guard points.count >= 2, points.allSatisfy({ p in
@@ -50,16 +51,21 @@ struct GPXTracker {
         let elapsed = min(30,max(0.5,time-(lastTime ?? time-1)))
         lastTime = time
         let global = project(p)
-        guard global.distance <= max(45,min(85,accuracy*1.5)) else { recovery = nil; return nil }
+        let limit = max(45,min(85,accuracy*1.5))
+        guard global.distance <= limit else { recovery = nil; stuck = nil; return nil }
         guard let old = along else {
-            along = global.along
-            return global
+            // First fix: a GPX that starts where it ends (circolari) or crosses its start would
+            // otherwise be matched to the end and stay stuck there. Near the start, the start wins.
+            let start = project(p, window: 0...min(distances.last!,1000))
+            let first = start.distance <= min(limit,global.distance+20) ? start : global
+            along = first.along; stuck = nil
+            return first
         }
         let jump = max(65,min(450,max(5,speed)*elapsed*1.8+40))
         let local = project(p,window: max(0,old-30)...min(distances.last!,old+jump))
         let tolerance = max(20,min(45,accuracy))
         if local.distance <= min(65,global.distance+tolerance) {
-            recovery = nil
+            recovery = nil; stuck = nil
             along = max(old,local.along)
             return Hit(along: along!,distance: local.distance)
         }
@@ -71,6 +77,15 @@ struct GPXTracker {
                 return Hit(along: along!,distance: global.distance)
             }
             recovery = (global.along,time)
+        } else {
+            // On the GPX but behind the position held for 20 s and 3 samples: the held position was
+            // wrong (a later lap); the bus never drives backwards, so go back to where it really is.
+            var s = stuck ?? (time: time, count: 0)
+            s.count += 1; stuck = s
+            if s.count >= 3 && time - s.time >= 20 {
+                along = global.along; stuck = nil; recovery = nil
+                return Hit(along: global.along, distance: global.distance)
+            }
         }
         return nil
     }
