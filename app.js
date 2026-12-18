@@ -1739,6 +1739,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
   firstVoiceFix=false;
   if(stops.length>1&&offsets[0]<=50&&Math.abs(along-offsets[0])<30)nextStopIdx=1;
  }
+ if(near.fromTracker&&along<lastAlong-60){let k=0;while(k<offsets.length&&offsets[k]+35<along)k++;nextStopIdx=Math.min(nextStopIdx,k)}
  lastAlong=near.fromTracker?along:Math.max(lastAlong,along-30);
  {const next=nextEventText(along);if(next!==driveNextEvent){driveNextEvent=next;renderDriveStatus()}}
  splitWebRoute(along);

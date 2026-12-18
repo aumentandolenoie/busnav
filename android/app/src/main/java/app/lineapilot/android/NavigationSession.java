@@ -49,7 +49,10 @@ final class NavigationSession implements LocationListener {
         lastGood=SystemClock.elapsedRealtime();
         double speed=p.hasSpeed()?Math.max(0,p.getSpeed()):0;double[] point={p.getLatitude(),p.getLongitude()};GPXTracker.Hit hit=tracker.update(point,speed,p.getElapsedRealtimeNanos()/1e9,p.getAccuracy());
         if(hit==null){matched=false;double distance=tracker.project(point).distance;screen.location(p,false,along);screen.progress(along,stopIndex,false,distance);screen.message(distance>85?"Fuori percorso · segui il GPX ufficiale":"GPS in riallineamento · annunci sospesi");if(distance>85&&SystemClock.elapsedRealtime()-lastOffRoute>45000){if(voice){cues.clear();enqueueCue("offroute",null,left->"Sei fuori dal percorso ufficiale. Controlla la posizione sul GPX.");}lastOffRoute=SystemClock.elapsedRealtime();}return;}
-        matched=true;along=hit.along;maxAlong=Math.max(maxAlong,along);
+        matched=true;
+        // The tracker went back (it had held a wrong lap of a circular GPX): stops and terminus follow it.
+        if(hit.along<along-60){maxAlong=hit.along;int k=0;while(k<route.offsets.length&&route.offsets[k]+35<hit.along)k++;stopIndex=Math.min(stopIndex,k);}
+        along=hit.along;maxAlong=Math.max(maxAlong,along);
         // Detour ↔ normal GPX: asked once, about 700 m before the point where they part.
         // Two detours on one trip: one question each, near its own point.
         if(altPrompts!=null&&altPrompts.length()>0){if(hit.distance<60)for(int i=0;i<altPrompts.length();i++){org.json.JSONObject q=altPrompts.optJSONObject(i);if(q==null||altPromptsAsked.contains(i))continue;double at=q.optDouble("promptAt",Double.NaN);if(Double.isNaN(at)||along<at-q.optDouble("before",700)||along>=at-q.optDouble("after",60))continue;altPromptsAsked.add(i);final String said=q.isNull("voice")?null:q.optString("voice",null);if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative(q);break;}}
