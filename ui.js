@@ -384,13 +384,15 @@ UI.refresh=function(){
 // ---- Guida: elenco fermate per località ---------------------------------------
 // Web drive screen (the iPhone app has the same list in its native drive screen).
 function buildStopsSheet(){
+ // v2: "Fermate" is one of the three big buttons of the stop panel (index.html).
+ const own=$('driveStops');
+ if(own)own.addEventListener('click',()=>$('uiStopsSheet')?.hidden===false?closeStopsSheet():openStopsSheet());
  const footer=document.querySelector('#driveBottom .drive-footer');
- if(!footer)return;
- const b=button('','drive-stops-button',openStopsSheet);b.id='driveStops';b.hidden=true;
+ if(!footer&&!own)return;
+ const b=own||button('','drive-stops-button',openStopsSheet);if(!own){b.id='driveStops';b.hidden=true;}
  b.setAttribute('aria-haspopup','dialog');
- b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg>';
- b.append(el('span','','Fermate'));
- footer.insertBefore(b,footer.querySelector('.drive-spacer'));
+ if(!own)b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg>';
+ if(!own){b.append(el('span','','Fermate'));footer.insertBefore(b,footer.querySelector('.drive-spacer'));}
  const sheet=el('section','ui-stops-sheet');sheet.id='uiStopsSheet';sheet.hidden=true;
  sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Elenco fermate');
  const head=el('div','ui-stops-head');
@@ -402,13 +404,13 @@ function buildStopsSheet(){
  $('driveRecenter')?.addEventListener('click',()=>{if(stopMarker){try{map.removeLayer(stopMarker)}catch{}stopMarker=null}});
 }
 let stopMarker=null;
-function openStopsSheet(){renderStopsSheet(true);$('uiStopsSheet').hidden=false;$('driveStops')?.setAttribute('aria-expanded','true')}
+function openStopsSheet(){globalThis.closeTicketSheet?.();renderStopsSheet(true);$('uiStopsSheet').hidden=false;$('driveStops')?.setAttribute('aria-expanded','true')}
 function closeStopsSheet(){const s=$('uiStopsSheet');if(s)s.hidden=true;$('driveStops')?.setAttribute('aria-expanded','false')}
 // The stops sheet belongs to the drive screen: it closes when the navigation ends.
 new MutationObserver(()=>{if(!document.body.classList.contains('navigating'))closeStopsSheet()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 function renderStopsSheet(force){
  const pts=stopPoints();
- const b=$('driveStops');if(b)b.hidden=pts.length<2;
+ const b=$('driveStops');if(b){if(b.classList.contains('drive-action'))b.disabled=pts.length<2;else b.hidden=pts.length<2;}
  const sheet=$('uiStopsSheet');if(!sheet||(sheet.hidden&&!force))return;
  const body=$('uiStopsBody');body.replaceChildren();
  const groups=UI.comuni&&globalThis.Comuni?Comuni.groups(UI.comuni,pts):[{town:'',stops:pts.map((s,index)=>({...s,index}))}];
@@ -454,6 +456,7 @@ buildViews();
 buildStopsSheet();
 $('academyRoute')?.addEventListener('change',()=>{const id=+$('academyRoute').value;UI.picked(academy.find(r=>r.id===id))});
 UI.setComuni=d=>{UI.comuni=d;renderStopsSheet();if(typeof renderStops==='function')renderStops()};
+UI.closeStopsSheet=closeStopsSheet;
 window.LineaUI=UI;
 restoreRememberedShift();
 show('oggi');

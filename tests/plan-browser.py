@@ -65,6 +65,17 @@ def main():
         assert nxt[0].startswith('Tra 600 m: Deviazione ') and '9704' in nxt[0], nxt
         assert nxt[1] == 'Tra 1,2 km: Fine deviazione', nxt
         assert nxt[2] == '' and '9705' in nxt[3], nxt
+        # v2 drive screen: the next event in its own orange line, the stop time and its deviation,
+        # the night colours from the sun at the place.
+        chip = page.evaluate("driveNextEvent='Tra 600 m: Fine deviazione';renderDriveStatus();[driveNext.hidden,driveNext.textContent]")
+        assert chip == [False, 'Tra 600 m: Fine deviazione'], chip
+        times = page.evaluate("""(()=>{const s={arrival:'07:48:00'},out=[];
+          for(const d of [null,20,130,-70]){stopDelaySec=d;out.push(stopTimeInfo(s).text)}
+          stopDelaySec=null;out.push(stopTimeInfo({arrival:'25:05:00'}).text,String(stopTimeInfo({})));return out})()""")
+        assert times == ['orario 07:48','in orario · 07:48','2 min in ritardo · 07:48','1 min in anticipo · 07:48','orario 01:05','null'], times
+        sun = page.evaluate("""[sunBelowHorizon(45.41,11.88,new Date(Date.UTC(2026,11,18,11))),sunBelowHorizon(45.41,11.88,new Date(Date.UTC(2026,11,18,19))),
+          sunBelowHorizon(45.41,11.88,new Date(Date.UTC(2026,5,21,6))),sunBelowHorizon(45.41,11.88,new Date(Date.UTC(2026,5,21,20,30)))]""")
+        assert sun == [False, True, False, True], sun
         # Web player: each event once, in its window; the spoken ones do not open the sheet.
         fired = page.evaluate("""()=>{
           const said=[];const orig=enqueueVoice;enqueueVoice=(t)=>said.push(t);

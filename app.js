@@ -329,13 +329,60 @@ function setDriveTurn(distance,text,icon){
  $('driveDistance').textContent=distance;$('driveInstruction').textContent=text;
  const el=$('driveSymbol');if(el.dataset.icon!==icon){el.dataset.icon=icon;el.innerHTML=DRIVE_ICONS[icon]||DRIVE_ICONS.up}
 }
-function setDriveStop(name,distance){$('driveStopName').textContent=name;$('driveStopDistance').textContent=distance}
+function setDriveStop(name,distance,time){
+ $('driveStopName').textContent=name;$('driveStopDistance').textContent=distance;
+ const t=$('driveStopTime');if(!t)return;
+ t.hidden=!time;t.textContent=time?.text||'';t.dataset.state=time?.state||'';
+}
 function renderDriveStatus(){
  const el=$('driveStatus');if(!el)return;
  const gps=$('gpsStatus')?.textContent||'';
- el.textContent=driveVoiceProblem?driveVoiceText+' · tocca 🔊 in alto per riattivare':[driveNextEvent,gps,driveVoiceText].filter(Boolean).join(' · ');
+ el.textContent=driveVoiceProblem?driveVoiceText+' · tocca Ripeti per riattivare':[gps,driveVoiceText].filter(Boolean).join(' · ');
  el.dataset.problem=driveVoiceProblem?'yes':'no';
+ // "Prossima cosa da fare": its own orange line under the instruction.
+ const next=$('driveNext');if(next){next.hidden=!driveNextEvent;next.textContent=driveNextEvent;if(next.hidden!==!!next.dataset.was){next.dataset.was=next.hidden?'1':'';globalThis.scheduleDriveLayout?.()}}
 }
+// ---- Orario della fermata (GTFS) e scostamento ----
+// The time of the next stop comes from the GTFS trip associated to the GPX. The deviation is
+// measured when the bus passes a stop (real GPS only): passing time minus scheduled time.
+let stopDelaySec=null;
+function gtfsSeconds(t){const m=/^(\d+):(\d\d)(?::(\d\d))?/.exec(String(t||''));return m?+m[1]*3600+ +m[2]*60+(+m[3]||0):null}
+function clockText(sec){const d=((sec%86400)+86400)%86400;return String(Math.floor(d/3600)).padStart(2,'0')+':'+String(Math.floor(d%3600/60)).padStart(2,'0')}
+function nowSeconds(){const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()}
+// Difference between two times of day, in (-12 h, 12 h]: GTFS times can pass 24:00.
+function daySecondsDiff(a,b){let d=(a-b)%86400;if(d>43200)d-=86400;if(d<=-43200)d+=86400;return d}
+function stopPassed(stop,isDemo){
+ if(isDemo){stopDelaySec=null;return}
+ const sched=gtfsSeconds(stop?.arrival||stop?.departure);if(sched===null)return;
+ stopDelaySec=daySecondsDiff(nowSeconds(),sched);
+}
+function stopTimeInfo(stop){
+ const sched=gtfsSeconds(stop?.arrival||stop?.departure);if(sched===null)return null;
+ const time=clockText(sched);
+ if(stopDelaySec===null||Math.abs(stopDelaySec)>3600)return {text:'orario '+time,state:''};
+ const min=Math.round(stopDelaySec/60);
+ if(min===0)return {text:'in orario · '+time,state:'ok'};
+ return min>0?{text:min+' min in ritardo · '+time,state:'late'}:{text:(-min)+' min in anticipo · '+time,state:'early'};
+}
+// ---- Tema notte: dal tramonto all'alba, nel punto in cui si guida ----
+// Solar elevation (NOAA approximation): night when the sun is below -0.833°.
+function sunBelowHorizon(lat,lng,date=new Date()){
+ const rad=Math.PI/180,day=(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-Date.UTC(date.getUTCFullYear(),0,0))/864e5;
+ const hour=date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600,g=2*Math.PI/365*(day-1+(hour-12)/24);
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const solarMin=hour*60+eq+4*lng,ha=(solarMin/4-180)*rad,la=lat*rad;
+ const elev=Math.asin(Math.sin(la)*Math.sin(decl)+Math.cos(la)*Math.cos(decl)*Math.cos(ha))/rad;
+ return elev<-0.833;
+}
+let driveNight=null;
+function updateDriveNight(){
+ const p=lastFix||{lat:45.4064,lng:11.8768},night=sunBelowHorizon(p.lat,p.lng);
+ if(night===driveNight)return;
+ driveNight=night;
+ $('driveView')?.classList.toggle('drive-night',night);document.body.classList.toggle('drive-night-map',night&&navigationFullscreen);
+}
+setInterval(()=>{if(navigationFullscreen)updateDriveNight()},60000);
 // On-board ticket calculator (polimetriche Busitalia, see tickets.js). It is an
 // overlay inside the drive view: navigation, GPS and voice keep running.
 let ticketData=null,ticketDataPromise=null,ticketState={route:null,line:-1,from:-1,to:-1};
@@ -395,7 +442,7 @@ function renderTicketResult(){
 }
 async function openTicketSheet(){
  const sheet=$('ticketSheet');
- sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
+ closeDriveStops();sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
  $('ticketResult').textContent='Caricamento polimetriche…';$('ticketResult').dataset.empty='yes';
  const data=await loadTicketData();
  if(sheet.hidden)return;
@@ -410,6 +457,8 @@ async function openTicketSheet(){
  renderTicketLines();renderTicketStops();
 }
 function closeTicketSheet(){$('ticketSheet').hidden=true;$('ticketButton').setAttribute('aria-expanded','false')}
+// "Fermate" (ui.js, list by town) and the ticket sheet: one of the two at a time.
+function closeDriveStops(){globalThis.LineaUI?.closeStopsSheet?.()}
 $('ticketButton').addEventListener('click',()=>{$('ticketSheet').hidden?openTicketSheet():closeTicketSheet()});
 $('ticketClose').addEventListener('click',closeTicketSheet);
 $('ticketLine').addEventListener('change',e=>{
@@ -456,9 +505,10 @@ function layoutDriveView(){
  // Above the speed/compass row when it fits, otherwise over the stop panel
  // (the instruction panel stays visible: guidance goes on underneath).
  const above=bottomTop-9-(topBottom+8),fits=landscape||above>=260;
- sheet.style.left=column;
- sheet.style.bottom=landscape?'':fits?toolsBottom:(safe.bottom+8)+'px';
- sheet.style.maxHeight=landscape?'':Math.max(160,fits?above:H-safe.bottom-8-(topBottom+8))+'px';
+ for(const el of [sheet]){
+  el.style.left=column;
+  el.style.bottom=landscape?'':fits?toolsBottom:(safe.bottom+8)+'px';
+  el.style.maxHeight=landscape?'':Math.max(160,fits?above:H-safe.bottom-8-(topBottom+8))+'px';}
  const view=landscape?{left:top.offsetLeft+top.offsetWidth+8,top:safe.top+8,right:W-safe.right-8,bottom:H-safe.bottom-8}
   :{left:safe.left+8,top:topBottom+8,right:W-safe.right-8,bottom:bottomTop-8};
  const ax=(view.left+view.right)/2,ay=view.top+Math.max(0,view.bottom-view.top)*DRIVE_POSITION_ANCHOR;
@@ -535,6 +585,7 @@ function enterNavigationView(){
  navigationFullscreen=true;
  document.body.classList.add('navigating');
  $('driveView').hidden=false;
+ stopDelaySec=null;driveNight=null;updateDriveNight();closeDriveStops();
  driveNorthUp=false;$('driveCompass').setAttribute('aria-pressed','false');
  renderDriveVoiceButton();
  refreshRouteSwitch();
@@ -557,7 +608,7 @@ function enterNavigationView(){
 function leaveNavigationView(){
  if(!navigationFullscreen)return;
  resetRouteSplit();
- navigationFullscreen=false;document.body.classList.remove('navigating');
+ navigationFullscreen=false;document.body.classList.remove('navigating','drive-night-map');closeDriveStops();
  closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;driveNextEvent='';routeTracker=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
  $('navigationPosition').hidden=true;
  map.dragging.enable();
@@ -1712,6 +1763,8 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  lastFix=p;
  if(!isDemo){realGpsFix={lat:p.lat,lng:p.lng};realGpsFixAt=Date.now();}
  const speed=speedEstimate(p,reportedSpeed,isDemo);
+ {const box=$('driveSpeed');if(box){const kmh=Math.round(speed*3.6);box.hidden=!Number.isFinite(kmh);$('driveSpeedValue').textContent=Number.isFinite(kmh)?kmh:''}}
+ updateDriveNight();
  // Keep the center on the GPS position even when the vehicle is off the Academy line.
  // Poor fixes are rejected above; the heading still comes from the GPX.
  followStableCamera(p,isDemo);
@@ -1752,7 +1805,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  $('navStatus').textContent=current.trip.trip_headsign||'Corsa in corso';
  // This value must move forward only once the stop is actually passed.
  const previousStopIdx=nextStopIdx;
- while(nextStopIdx<stops.length&&along>offsets[nextStopIdx]+35)nextStopIdx++;
+ while(nextStopIdx<stops.length&&along>offsets[nextStopIdx]+35){stopPassed(stops[nextStopIdx],isDemo);nextStopIdx++}
  // Avoid rebuilding every stop DOM node on every GPS update.
  if(nextStopIdx!==previousStopIdx)renderStops();
  const done=stops.length>0&&nextStopIdx>=stops.length;
@@ -1763,7 +1816,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  $('progressBar').style.width=Math.min(100,Math.max(0,along/(dists.at(-1)||1)*100))+'%';
  $('progressLabel').textContent=nextStopIdx+' / '+stops.length+' fermate';
  const toEnd=Math.max(0,(dists.at(-1)||0)-along);
- if(stops.length&&!done)setDriveStop(stops[nextStopIdx].stop.stop_name,niceDistance(remaining)+' · fermata '+(nextStopIdx+1)+' di '+stops.length);
+ if(stops.length&&!done)setDriveStop(stops[nextStopIdx].stop.stop_name,niceDistance(remaining),stopTimeInfo(stops[nextStopIdx]));
  else setDriveStop(stops.length?'Capolinea raggiunto':'Solo percorso GPX',niceDistance(toEnd)+' al termine');
  if(stops.length&&!done&&near.d<100){
   planStopVoice(nextStopIdx,remaining,speed,false,isDemo);
@@ -3070,7 +3123,7 @@ function nativeAlternative(){
 function refreshRouteSwitch(){
  const button=$('driveSwitch');if(!button)return;
  const alt=currentAlt=routeAlternative();
- button.hidden=!alt;if(alt){button.textContent='⇄ '+alt.button;button.setAttribute('aria-label','Passa a: '+alt.button)}
+ button.hidden=!alt;if(alt){button.textContent=alt.button;button.setAttribute('aria-label','Passa a: '+alt.button)}
  switchPrompted=new Set();switchPromptPart=null;hideSwitchPrompt();
 }
 function hideSwitchPrompt(){clearTimeout(switchPromptTimer);const p=$('driveSwitchPrompt');if(p)p.hidden=true}
