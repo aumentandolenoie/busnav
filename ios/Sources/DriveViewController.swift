@@ -23,6 +23,25 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private var switchPortrait: [NSLayoutConstraint] = []
     private var switchLandscape: [NSLayoutConstraint] = []
     private var night: Bool?
+    private var bigButtons: [(button: UIButton, title: String, height: NSLayoutConstraint)] = []
+    private var endButton: UIButton?
+    private var attributionLabel: UILabel?
+    private var footerStack: UIStackView?
+    /// Landscape: the panel column is narrow, so the footer is one row of icons (44 pt).
+    private func applyCompact(_ compact: Bool) {
+        for item in bigButtons {
+            var c = item.button.configuration
+            c?.title = compact ? nil : item.title
+            c?.imagePlacement = compact ? .leading : .top
+            item.button.configuration = c
+            item.button.accessibilityLabel = item.button.accessibilityLabel ?? item.title
+            item.height.constant = compact ? 44 : 60
+        }
+        if var c = endButton?.configuration { c.title = compact ? nil : "Termina corsa"; c.imagePadding = compact ? 0 : 6; endButton?.configuration = c }
+        attributionLabel?.isHidden = compact
+        footerStack?.axis = compact ? .horizontal : .vertical
+        footerStack?.spacing = compact ? 6 : 8
+    }
     /// Deviation from the timetable measured at the last stop passed (real GPS only).
     private var stopDelay: Int?
     private var lastStop = -1
@@ -160,7 +179,9 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             config.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 4, bottom: 6, trailing: 4)
             let b = UIButton(configuration: config)
             b.accessibilityIdentifier = id; b.translatesAutoresizingMaskIntoConstraints = false
-            b.heightAnchor.constraint(greaterThanOrEqualToConstant: 60).isActive = true
+            let h = b.heightAnchor.constraint(equalToConstant: 60); h.isActive = true
+            b.widthAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+            bigButtons.append((b, title, h))
             b.addTarget(self, action: action, for: .touchUpInside)
             return b
         }
@@ -171,7 +192,11 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         ticket.isEnabled = tickets != nil; ticketButton = ticket
         let actions = UIStackView(arrangedSubviews:[list,repeatButton,ticket]); actions.distribution = .fillEqually; actions.spacing = 8
         // Footer: voice on/off, attribution, "Termina corsa" (red, away from the big buttons).
-        let sound = UIButton(type:.system); sound.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); sound.accessibilityLabel = "Attiva o disattiva annunci"; sound.accessibilityIdentifier = "toggleVoice"; touchTarget(sound); sound.addTarget(self,action:#selector(toggleVoice(_:)),for:.touchUpInside)
+        // Voice on/off: on the map beside "centre on GPS" (the stop panel keeps the big buttons).
+        let sound = UIButton(type:.system); sound.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); sound.accessibilityLabel = "Attiva o disattiva annunci"; sound.accessibilityIdentifier = "toggleVoice"; touchTarget(sound,width:48); sound.addTarget(self,action:#selector(toggleVoice(_:)),for:.touchUpInside)
+        sound.heightAnchor.constraint(equalToConstant:48).isActive = true
+        sound.backgroundColor = .systemBackground; sound.layer.cornerRadius = 24
+        sound.layer.shadowColor = UIColor.black.cgColor; sound.layer.shadowOpacity = 0.18; sound.layer.shadowRadius = 6; sound.layer.shadowOffset = CGSize(width:0,height:2)
         var endConfig = UIButton.Configuration.bordered()
         endConfig.title = "Termina corsa"; endConfig.image = UIImage(systemName:"xmark"); endConfig.imagePadding = 6
         endConfig.baseForegroundColor = .systemRed; endConfig.baseBackgroundColor = UIColor.systemRed.withAlphaComponent(0.10)
@@ -179,15 +204,24 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         endConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = .systemFont(ofSize:15,weight:.bold); return a }
         endConfig.titleLineBreakMode = .byTruncatingTail
         endConfig.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
-        let end = UIButton(configuration: endConfig); end.accessibilityIdentifier = "endNavigation"
+        let end = UIButton(configuration: endConfig); end.accessibilityIdentifier = "endNavigation"; end.accessibilityLabel = "Termina corsa"
         end.translatesAutoresizingMaskIntoConstraints = false
         end.heightAnchor.constraint(equalToConstant: 48).isActive = true
         end.widthAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
         end.setContentCompressionResistancePriority(.required, for: .horizontal)
+        end.setContentHuggingPriority(.required, for: .horizontal)
+        endButton = end
         end.addTarget(self,action:#selector(finish),for:.touchUpInside)
         let attribution = UILabel(); attribution.text = "GPX Academy · manovre © OpenStreetMap contributors"; attribution.font = .systemFont(ofSize:10); attribution.textColor = .secondaryLabel; attribution.numberOfLines = 2
         attribution.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-        let buttons = UIStackView(arrangedSubviews:[sound,attribution,end]); buttons.spacing = 6; buttons.alignment = .center
+        attribution.setContentHuggingPriority(UILayoutPriority(1), for: .horizontal)
+        attributionLabel = attribution
+        let buttons = UIStackView(arrangedSubviews:[attribution,end]); buttons.spacing = 8; buttons.alignment = .center
+        buttons.setContentHuggingPriority(.required, for: .horizontal)
+        // Footer, always visible: the three big buttons, then attribution and "Termina corsa".
+        // In landscape (narrow column) one row of icons.
+        let footer = UIStackView(arrangedSubviews:[actions,buttons]); footer.axis = .vertical; footer.spacing = 8
+        footerStack = footer
         roadStatus.font = UIFont.preferredFont(forTextStyle: .footnote)
         roadStatus.adjustsFontForContentSizeCategory = true
         roadStatus.numberOfLines = 2
@@ -199,9 +233,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         info.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         label.setContentCompressionResistancePriority(.required, for: .horizontal)
         let header = UIStackView(arrangedSubviews:[label,info]); header.spacing = 8; header.alignment = .firstBaseline
-        let bottom = UIStackView(arrangedSubviews:[header,stopRow,roadStatus,status,actions]); bottom.axis = .vertical; bottom.spacing = 8
-        bottom.setCustomSpacing(12, after: status)
-        bottomPanel = panel(bottom,dark:false,footer:buttons); bottomPanel.accessibilityIdentifier = "stopPanel"; view.addSubview(bottomPanel)
+        let bottom = UIStackView(arrangedSubviews:[header,stopRow,roadStatus,status]); bottom.axis = .vertical; bottom.spacing = 8
+        bottomPanel = panel(bottom,dark:false,footer:footer); bottomPanel.accessibilityIdentifier = "stopPanel"; view.addSubview(bottomPanel)
         // On the map, right: centre on GPS and compass; left: speed limit and current speed.
         let center = UIButton(type:.system); center.setImage(UIImage(systemName:"location.fill"),for:.normal); center.accessibilityLabel = "Centra GPS"; center.accessibilityIdentifier = "recenter"; touchTarget(center,width:48); center.addTarget(self,action:#selector(recenter),for:.touchUpInside)
         center.heightAnchor.constraint(equalToConstant:48).isActive = true
@@ -209,7 +242,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         center.layer.shadowColor = UIColor.black.cgColor; center.layer.shadowOpacity = 0.18; center.layer.shadowRadius = 6; center.layer.shadowOffset = CGSize(width:0,height:2)
         let compass = MKCompassButton(mapView:map); compass.compassVisibility = .visible
         compass.accessibilityLabel = "Orienta a nord"; compass.accessibilityIdentifier = "compass"; touchTarget(compass)
-        view.addSubview(center); view.addSubview(compass)
+        view.addSubview(sound); view.addSubview(center); view.addSubview(compass)
         let safe = view.safeAreaLayoutGuide
         speedSign.translatesAutoresizingMaskIntoConstraints = false
         speedSign.accessibilityIdentifier = "speedLimitSign"
@@ -267,6 +300,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             compass.trailingAnchor.constraint(equalTo:safe.trailingAnchor,constant:-12),
             center.trailingAnchor.constraint(equalTo:compass.leadingAnchor,constant:-10),
             center.centerYAnchor.constraint(equalTo:compass.centerYAnchor),
+            sound.trailingAnchor.constraint(equalTo:center.leadingAnchor,constant:-10),
+            sound.centerYAnchor.constraint(equalTo:compass.centerYAnchor),
             speedSign.widthAnchor.constraint(equalToConstant:46),
             speedSign.heightAnchor.constraint(equalTo:speedSign.widthAnchor),
             speedRow.topAnchor.constraint(equalTo:speedBox.topAnchor,constant:4),
@@ -284,12 +319,12 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             bottomPanel.topAnchor.constraint(greaterThanOrEqualTo:topPanel.bottomAnchor,constant:60),
             compass.bottomAnchor.constraint(equalTo:bottomPanel.topAnchor,constant:-9)
         ]
-        let columnWidth = topPanel.widthAnchor.constraint(equalTo:safe.widthAnchor,multiplier:0.40)
+        let columnWidth = topPanel.widthAnchor.constraint(equalTo:safe.widthAnchor,multiplier:0.38)
         columnWidth.priority = UILayoutPriority(999)
         landscapeConstraints = [
             columnWidth,
-            topPanel.widthAnchor.constraint(greaterThanOrEqualToConstant:230),
-            topPanel.widthAnchor.constraint(lessThanOrEqualToConstant:300),
+            topPanel.widthAnchor.constraint(greaterThanOrEqualToConstant:236),   // three 44 pt icons and "Termina"
+            topPanel.widthAnchor.constraint(lessThanOrEqualToConstant:280),
             topPanel.heightAnchor.constraint(lessThanOrEqualTo:safe.heightAnchor,multiplier:0.42),
             bottomPanel.topAnchor.constraint(greaterThanOrEqualTo:topPanel.bottomAnchor,constant:8),
             compass.bottomAnchor.constraint(equalTo:safe.bottomAnchor,constant:-12)
@@ -360,6 +395,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         closeTicketSheet()   // its constraints belong to the previous orientation
         NSLayoutConstraint.deactivate(portraitConstraints + landscapeConstraints + ticketPortrait + ticketLandscape)
         NSLayoutConstraint.activate(isLandscape ? landscapeConstraints + ticketLandscape : portraitConstraints + ticketPortrait)
+        applyCompact(isLandscape)
         landscape = isLandscape
     }
 
