@@ -219,7 +219,13 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     /// the GPX (defaults 700 and 60) with a fix on it, speaking `voice`; the screen then asks
     /// its question or sends its `post` message (two detours on one trip, and future events,
     /// need no native change).
-    var alternativePrompts: [(at: Double, voice: String?, before: Double, after: Double)] = []
+    var alternativePrompts: [(at: Double, voice: String?, before: Double, after: Double, label: String?)] = []
+    /// "Prossima cosa da fare": the next labelled event within 3 km, for the driving screen
+    /// (same list and labels as the web app and Android).
+    func nextEvent(at along: Double) -> String? {
+        guard let e = alternativePrompts.filter({ $0.label != nil && $0.at > along + 30 && $0.at - along <= 3000 }).min(by: { $0.at < $1.at }) else { return nil }
+        return "Tra \(DistanceText.display(e.at - along)): \(e.label!)"
+    }
     var onAlternativePromptAt: ((Int) -> Void)?
     private var alternativePromptsAsked = Set<Int>()
     private var maxAlong = 0.0
@@ -428,9 +434,9 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
             return
         }
         matched = true
-        onStatus?("GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
         along = hit.along
         maxAlong = max(maxAlong, along)
+        onStatus?((nextEvent(at: along).map { $0 + " · " } ?? "") + "GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
         if !alternativePrompts.isEmpty {
             if let i = alternativePrompts.indices.first(where: { !alternativePromptsAsked.contains($0) && along >= alternativePrompts[$0].at - alternativePrompts[$0].before && along < alternativePrompts[$0].at - alternativePrompts[$0].after }), hit.distance < 60 {
                 alternativePromptsAsked.insert(i)

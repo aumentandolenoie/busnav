@@ -91,6 +91,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         symbol.contentMode = .scaleAspectFit
         symbol.widthAnchor.constraint(equalToConstant:36).isActive = true
         instruction.font = UIFontMetrics(forTextStyle:.title2).scaledFont(for:.systemFont(ofSize:25,weight:.semibold),maximumPointSize:34); instruction.adjustsFontForContentSizeCategory = true; instruction.numberOfLines = 3; instruction.textColor = .white
+        // long instructions and big text sizes: smaller letters rather than "Alla pros…"
+        instruction.adjustsFontSizeToFitWidth = true; instruction.minimumScaleFactor = 0.6; instruction.lineBreakMode = .byTruncatingTail
         instruction.text = route.turns.contains(where: { $0.verifiedRoad == true }) ? "Segui il percorso ufficiale" : "Manovre stradali non disponibili"
         turnDistance.font = UIFontMetrics(forTextStyle:.largeTitle).scaledFont(for:.systemFont(ofSize:36,weight:.bold),maximumPointSize:46); turnDistance.adjustsFontForContentSizeCategory = true; turnDistance.textColor = .white
         turnDistance.adjustsFontSizeToFitWidth = true; turnDistance.minimumScaleFactor = 0.5
@@ -105,6 +107,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         view.addSubview(topPanel)
         let label = UILabel(); label.text = "PROSSIMA FERMATA"; label.font = .systemFont(ofSize:12,weight:.bold); label.textColor = .secondaryLabel
         stopName.text = route.stops.first ?? "Solo percorso GPX"; stopName.font = UIFontMetrics(forTextStyle:.title2).scaledFont(for:.systemFont(ofSize:24,weight:.bold),maximumPointSize:34); stopName.adjustsFontForContentSizeCategory = true; stopName.numberOfLines = 2
+        stopName.adjustsFontSizeToFitWidth = true; stopName.minimumScaleFactor = 0.6; stopName.lineBreakMode = .byTruncatingTail
         stopDistance.font = .monospacedDigitSystemFont(ofSize:19,weight:.semibold); stopDistance.textColor = .systemBlue
         status.font = UIFontMetrics(forTextStyle:.footnote).scaledFont(for:.systemFont(ofSize:13,weight:.medium),maximumPointSize:22); status.adjustsFontForContentSizeCategory = true; status.textColor = .secondaryLabel; status.numberOfLines = 2
         status.text = "GPX ufficiale · GPS in primo piano"

@@ -60,6 +60,11 @@ def main():
         assert page.evaluate(SETUP) == 900006459
         plan = page.evaluate("nativeAlternative().prompts.map(p=>[p.ask===false?'say':'ask',Math.round(p.promptAt),p.part])")
         assert plan == [['ask', 900, 9704], ['say', 3150, None], ['ask', 20150, 9705], ['say', 22250, None]], plan
+        # "Prossima cosa da fare" on the driving screen (same list and labels on the phones).
+        nxt = page.evaluate("currentAlt=routeAlternative(),[nextEventText(300),nextEventText(2000),nextEventText(5000),nextEventText(19000)]")
+        assert nxt[0].startswith('Tra 600 m: Deviazione ') and '9704' in nxt[0], nxt
+        assert nxt[1] == 'Tra 1,2 km: Fine deviazione', nxt
+        assert nxt[2] == '' and '9705' in nxt[3], nxt
         # Web player: each event once, in its window; the spoken ones do not open the sheet.
         fired = page.evaluate("""()=>{
           const said=[];const orig=enqueueVoice;enqueueVoice=(t)=>said.push(t);

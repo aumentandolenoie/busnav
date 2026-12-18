@@ -118,7 +118,10 @@ function buildAltro(){
   for(const t of ['Dati sempre aggiornati senza reinstallare: turni, comunicazioni, fermate, GPX e istruzioni arrivano da soli (Altro › Aggiornamenti dati).',
                   'Domande e annunci di guida uguali su iPhone, Android e web; a fine deviazione l’app dice che si torna sul percorso normale.',
                   'Pagina Comunicazioni: deviazioni raggruppate per direzione con l’elenco dei GPX, variazioni turni e fermate spostate.',
-                  'Deviazioni pubblicate in pochi minuti (mappa del Veneto preparata ogni settimana).'])news.append(el('p','',t));
+                  'Deviazioni pubblicate in pochi minuti (mappa del Veneto preparata ogni settimana).',
+                  'In guida, sotto le indicazioni: la prossima cosa da fare entro 3 km (es. “Tra 1,2 km: Fine deviazione”).',
+                  'Posizione sul GPX più affidabile all’avvio, anche sulle linee circolari, con lo stesso calcolo su iPhone, Android e web.',
+                  'iPhone: istruzioni e nomi delle fermate lunghi rimpiccioliscono invece di essere tagliati.'])news.append(el('p','',t));
   dataCard.append(news);
  }
  dataCard.append(row('Versione app',m?(m[2]==='beta'?'LineaPilot Beta · ':'LineaPilot · ')+m[3].slice(0,7):'Versione web',null,'uiVersion'));
@@ -186,7 +189,6 @@ function led(text){
  return box;
 }
 UI.led=led;
-function clickIn(selector){const b=document.querySelector('#shiftResult '+selector);if(b&&!b.disabled){b.click();return true}return false}
 function renderShiftCard(home){
  const card=el('article','ui-card ui-shift');
  const shift=shiftShown;
@@ -253,13 +255,16 @@ function renderShiftCard(home){
   }
   card.append(next);
  }
- const start=document.querySelector('#shiftResult .shift-start');
+ // The shift's own actions, called directly (no more clicks on the hidden old card).
+ const act=typeof shiftActions==='function'?shiftActions():null;
  const actions=el('div','ui-actions');
- if(start)actions.append(button(start.textContent.replace(/ · prima corsa.*$/,''),'ui-primary',()=>clickIn('.shift-start')));
- const sim=document.querySelector('#shiftResult .shift-sim');
- if(sim&&!sim.disabled){
-  const b=button('','ui-sim',()=>clickIn('.shift-sim'));
-  b.setAttribute('aria-label',sim.textContent);b.title=sim.textContent;
+ if(act){
+  const main=act.now||act.start;
+  const b=button(main.label.replace(/ · prima corsa.*$/,''),'ui-primary',main.run);b.disabled=!!main.disabled;actions.append(b);
+ }
+ if(act&&!act.sim.disabled){
+  const b=button('','ui-sim',act.sim.run);
+  b.setAttribute('aria-label',act.sim.label);b.title=act.sim.label;
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
   actions.append(b);
  }

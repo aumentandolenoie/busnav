@@ -153,7 +153,8 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             // Two detours on one trip: one question each; the answer says which one changes.
             let prompts = (alternative?["prompts"] as? [[String: Any]] ?? []).filter { ($0["promptAt"] as? Double) != nil }
             navigation.alternativePrompts = prompts.map { (at: $0["promptAt"] as? Double ?? 0, voice: $0["voice"] as? String,
-                                                           before: $0["before"] as? Double ?? 700, after: $0["after"] as? Double ?? 60) }
+                                                           before: $0["before"] as? Double ?? 700, after: $0["after"] as? Double ?? 60,
+                                                           label: $0["label"] as? String) }
             navigation.onAlternativePromptAt = { [weak self, weak screen] i in
                 guard let self, let screen, i < prompts.count else { return }
                 let p = prompts[i]
