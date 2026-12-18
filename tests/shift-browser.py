@@ -130,7 +130,11 @@ def run(engine):
             assert page.evaluate("shiftSimSpeed") == 10
             page.screenshot(path=str(out / f'shift-sim-{engine}.png'))
             page.click('.shift-sim')
-            page.wait_for_function("shiftRun&&shiftRun.sim&&simulation!==null", timeout=20000)
+            try:
+                page.wait_for_function("shiftRun&&shiftRun.sim&&simulation!==null", timeout=20000)
+            except Exception:
+                print('sim did not start', engine, errors, page.evaluate("({run:shiftRun,sim:typeof simulation,nav:typeof navigationFullscreen!=='undefined'&&navigationFullscreen,toast:document.getElementById('toast')?.textContent,ready:document.getElementById('readyShift')?.textContent})"))
+                raise
             assert page.evaluate("readyShift.textContent").startswith('Simulazione 10x · Turno P085 · corsa 1 di 6')
             # fast-forward the virtual drive to the end of the GPX
             page.evaluate("simIndex=current.dists.at(-1)-60")

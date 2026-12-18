@@ -2878,7 +2878,7 @@ function renderDetourList(){
   if(myDep)text.append(shiftEl('small','comm-mine','Riguarda la tua corsa delle '+myDep));
   row.append(sum);
   const first=(c.detours||[]).map(d=>(deviazioniData.routes||[]).find(x=>x.id===d.route)).find(Boolean);
-  const thumb=Deviazioni.usable(c)&&first?detourThumb(first,academy.find(x=>x.id===first.base)):null;
+  let thumb=null;try{thumb=Deviazioni.usable(c)&&first?detourThumb(first,academy.find(x=>x.id===first.base)):null}catch(e){console.warn('anteprima deviazione',e)}
   if(thumb)sum.append(thumb);
   if(c.replacedBy)row.append(shiftEl('p','','Annullata e sostituita dalla Com. n.'+c.replacedBy+': non viene più usata.'));
   if(c.relation)row.append(shiftEl('p','',c.relation+'.'));

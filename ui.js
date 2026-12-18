@@ -239,7 +239,7 @@ function renderShiftCard(home){
  const today=shift.date===todayISO(),nowMin=today&&typeof shiftClockNow==='function'?shiftClockNow():null;
  const {index,label}=nextLegOf(shift);
  // A communication on a trip still to drive: said at the top, it opens Comunicazioni.
- const warn=shiftDetourWarning(shift,Math.max(0,index));
+ let warn='';try{warn=shiftDetourWarning(shift,Math.max(0,index))}catch(e){console.warn('avviso turno',e)}
  if(warn){
   const a=button('','ui-alert',()=>{UI.back='oggi';show('deviazioni')});
   a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>';
@@ -279,7 +279,7 @@ function renderShiftCard(home){
   hero.append(actions);card.append(hero);
  }
  // The whole shift as a time line: trips, transfers, pauses, vehicle changes, end.
- card.append(shiftTimeline(shift,index,nowMin));
+ try{card.append(shiftTimeline(shift,index,nowMin))}catch(e){console.warn('linea del tempo',e)}
  card.append(button('Vedi tutte le corse del turno','ui-link center',()=>show('turno')));
  const running=shiftRun&&shiftRun.code===shift.code;
  if(!running)card.append(button('Cambia turno','ui-link quiet',()=>{$('shiftSearch').value='';shiftShown=null;store.set('lineapilot-ui-shift',null);searchShift().then(renderHome)}));
