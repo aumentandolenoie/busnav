@@ -59,6 +59,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         navigation.onArrived = { [weak self] in self?.deliverArrival() }
         navigation.onSplit = { [weak self] in self?.deliverSplit() }
         navigation.onStatus = { [weak self] message in self?.deliverStatus(message); self?.drive?.message(message) }
+        navigation.onNextEvent = { [weak self] text in self?.drive?.nextEventText(text) }
         navigation.onProgress = { [weak self] along, deviation, stop, reliable in
             self?.drive?.update(along: along, deviation: deviation, stop: stop, reliable: reliable)
         }

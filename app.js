@@ -1880,6 +1880,7 @@ async function startGPS(simulated=false){
    stops:current.stops.map(s=>s.stop?.stop_name||''),
    stopTowns:globalThis.LineaUI?.stopTowns(current)||null,
    stopsSummary:globalThis.LineaUI?.stopsSummary?.(current)||'',
+   stopTimes:current.stops.map(s=>gtfsSeconds(s.arrival||s.departure)),
    arrows:routeArrows(),
    turns:turns.filter(t=>t.verifiedRoad).map(t=>({at:t.at,side:t.side,kind:t.kind||'turn',text:t.verifiedRoad?t.text:null,verifiedRoad:!!t.verifiedRoad})),
    tickets:nativeTicketPayload(),

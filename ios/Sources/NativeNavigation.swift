@@ -123,6 +123,7 @@ struct NativeRoute: Decodable {
     let stops: [String]           // Busitalia GTFS names only, no MOM supplements
     let stopTowns: [String]?      // Comune of each stop (comuni.json), for the stops list
     let stopsSummary: String?     // "Padova → Selvazzano Dentro (Brentelle di Sotto, Tencarola) → …"
+    let stopTimes: [Int?]?        // GTFS time of each stop (seconds of the day), for "in orario · 07:48"
     let arrows: [[Double]]?       // Direction arrows at forks (route-arrows.js), see RouteArrows
     let turns: [Turn]             // Validated road annotations only; geometry never routes
     let tickets: TicketData?      // On-board ticket calculator (polimetriche); optional
@@ -222,6 +223,8 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     var alternativePrompts: [(at: Double, voice: String?, before: Double, after: Double, label: String?)] = []
     /// "Prossima cosa da fare": the next labelled event within 3 km, for the driving screen
     /// (same list and labels as the web app and Android).
+    var onNextEvent: ((String?) -> Void)?
+    private var shownNextEvent: String?
     func nextEvent(at along: Double) -> String? {
         guard let e = alternativePrompts.filter({ $0.label != nil && $0.at > along + 30 && $0.at - along <= 3000 }).min(by: { $0.at < $1.at }) else { return nil }
         return "Tra \(DistanceText.display(e.at - along)): \(e.label!)"
@@ -269,7 +272,7 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     func start(route: NativeRoute, voiceEnabled: Bool, turnsEnabled: Bool, simulated: Bool = false, simulationSpeed: Double = 1, simulationStart: Double = 0) {
         stop()
         isSimulating = simulated
-        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false; alternativePromptsAsked = []; splitDone = false
+        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false; alternativePromptsAsked = []; shownNextEvent = nil; splitDone = false
         self.route = route
         self.voiceEnabled = voiceEnabled
         self.turnsEnabled = turnsEnabled
@@ -442,7 +445,9 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
         }
         along = hit.along
         maxAlong = max(maxAlong, along)
-        onStatus?((nextEvent(at: along).map { $0 + " · " } ?? "") + "GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
+        onStatus?("GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
+        let next = nextEvent(at: along)
+        if next != shownNextEvent { shownNextEvent = next; onNextEvent?(next) }
         if !alternativePrompts.isEmpty {
             if let i = alternativePrompts.indices.first(where: { !alternativePromptsAsked.contains($0) && along >= alternativePrompts[$0].at - alternativePrompts[$0].before && along < alternativePrompts[$0].at - alternativePrompts[$0].after }), hit.distance < 60 {
                 alternativePromptsAsked.insert(i)

@@ -59,28 +59,32 @@ import MapKit
                 let sign = descendants(drive.view).first { $0.accessibilityIdentifier == "speedLimitSign" } as! UILabel
                 XCTAssertFalse(sign.isHidden)
                 XCTAssertEqual(sign.text,"50")
-                XCTAssertTrue(safe.contains(sign.frame))
-                for frame in frames { XCTAssertFalse(sign.frame.intersects(frame)) }
-                for panel in panels { XCTAssertFalse(sign.frame.intersects(panel.frame)) }
+                let signFrame = sign.convert(sign.bounds,to:drive.view)
+                XCTAssertTrue(safe.contains(signFrame))
+                for frame in frames { XCTAssertFalse(signFrame.intersects(frame)) }
+                for panel in panels { XCTAssertFalse(signFrame.intersects(panel.frame)) }
                 let image = UIGraphicsImageRenderer(size:size).image { _ in root.view.drawHierarchy(in:root.view.bounds,afterScreenUpdates:true) }
                 let attachment = XCTAttachment(image:image); attachment.name = "Navigation-\(Int(size.width))-\(category.rawValue)"; attachment.lifetime = .keepAlways; add(attachment)
-                // Ticket calculator: bottom-left, same size and row as the speed sign; the sheet opens over the running navigation.
+                // v2: "Biglietti" is one of the three big buttons of the stop panel; the speed
+                // row (limit and current speed) sits on the map, bottom-left.
                 let ticket = buttons.first { $0.accessibilityIdentifier == "ticketButton" } as! UIButton
                 let ticketFrame = ticket.convert(ticket.bounds,to:drive.view)
-                XCTAssertEqual(ticketFrame.size,sign.frame.size,"ticket button size at \(size)")
-                XCTAssertEqual(ticketFrame.midY,sign.frame.midY,accuracy:1,"ticket button row at \(size)")
-                XCTAssertLessThan(ticketFrame.midX,sign.frame.minX,"ticket button not on the left at \(size)")
-                for panel in panels { XCTAssertFalse(ticketFrame.intersects(panel.frame),"ticket button on a panel at \(size)") }
-                // MapKit's legal label: beside the button and on its row (when MapKit exposes it).
+                let stopPanel = panels.first { $0.accessibilityIdentifier == "stopPanel" }!
+                XCTAssertTrue(stopPanel.frame.insetBy(dx:-0.5,dy:-0.5).contains(ticketFrame),"ticket button outside the stop panel at \(size)")
+                let speedBox = descendants(drive.view).first { $0.accessibilityIdentifier == "speedBox" }!
+                let speedFrame = speedBox.convert(speedBox.bounds,to:drive.view)
+                XCTAssertTrue(safe.insetBy(dx:-0.5,dy:-0.5).contains(speedFrame),"speed row outside the safe area at \(size)")
+                for panel in panels { XCTAssertFalse(speedFrame.intersects(panel.frame),"speed row on a panel at \(size)") }
+                // MapKit's legal label: beside the speed row and on its row (when MapKit exposes it).
                 for _ in 0..<4 { RunLoop.main.run(until: Date().addingTimeInterval(0.15)); drive.view.layoutIfNeeded() }
                 let legal = descendants(drive.view).filter { v in
                     let name = String(describing: type(of: v))
                     return (name.contains("Attribution") || name.contains("Legal") || name.contains("AppleLogo")) && !v.isHidden && !v.bounds.isEmpty
                 }.map { $0.convert($0.bounds, to: drive.view) }.min { $0.minX < $1.minX }
                 if let legal, category == .large {
-                    XCTAssertEqual(legal.midY, ticketFrame.midY, accuracy: 3, "legal label not on the ticket row at \(size): \(legal) vs \(ticketFrame)")
-                    XCTAssertGreaterThanOrEqual(legal.minX, ticketFrame.maxX, "legal label under the ticket button at \(size)")
-                    XCTAssertLessThan(legal.minX - ticketFrame.maxX, 24, "legal label far from the ticket button at \(size)")
+                    XCTAssertEqual(legal.midY, speedFrame.midY, accuracy: 3, "legal label not on the speed row at \(size): \(legal) vs \(speedFrame)")
+                    XCTAssertGreaterThanOrEqual(legal.minX, speedFrame.maxX, "legal label under the speed row at \(size)")
+                    XCTAssertLessThan(legal.minX - speedFrame.maxX, 24, "legal label far from the speed row at \(size)")
                 }
                 ticket.sendActions(for:.touchUpInside)
                 drive.view.layoutIfNeeded()
