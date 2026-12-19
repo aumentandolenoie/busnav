@@ -101,10 +101,10 @@ final class DriverView extends FrameLayout {
         speedSign.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
         speedBox=new LinearLayout(c);speedBox.setOrientation(LinearLayout.HORIZONTAL);speedBox.setGravity(Gravity.CENTER_VERTICAL);speedBox.setTag("nav-speed-box");
         GradientDrawable pill=new GradientDrawable();pill.setColor(Color.WHITE);pill.setCornerRadius(dp(27));speedBox.setBackground(pill);speedBox.setElevation(dp(4));
-        speedBox.setPadding(dp(4),dp(4),dp(14),dp(4));
+        speedBox.setPadding(dp(4),dp(4),dp(14),dp(4));speedBox.setMinimumWidth(dp(54));speedBox.setMinimumHeight(dp(54));
         speedBox.addView(speedSign,new LinearLayout.LayoutParams(dp(46),dp(46)));
         LinearLayout speedText=column(c);speedNow=label(c,"",22,Color.rgb(15,23,42),true);speedNow.setPadding(0,0,0,0);speedUnit=label(c,"km/h",11,Color.rgb(71,85,105),true);speedUnit.setPadding(0,0,0,0);
-        speedText.addView(speedNow);speedText.addView(speedUnit);speedText.setVisibility(GONE);speedTextBox=speedText;
+        speedText.setGravity(Gravity.CENTER_HORIZONTAL);speedText.addView(speedNow);speedText.addView(speedUnit);speedText.setVisibility(GONE);speedTextBox=speedText;
         LinearLayout.LayoutParams stp=new LinearLayout.LayoutParams(-2,-2);stp.setMargins(dp(8),0,0,0);speedBox.addView(speedText,stp);
         speedBox.setVisibility(GONE);
         addView(speedBox,new LayoutParams(-2,-2));
@@ -390,6 +390,9 @@ final class DriverView extends FrameLayout {
     }
     private void updateSpeedBox(){
         boolean any=speedSign.getVisibility()==VISIBLE||speedTextBox.getVisibility()==VISIBLE;
+        // Speed alone: same margin on both sides, a circle with the number in the middle.
+        int left=speedSign.getVisibility()==VISIBLE?dp(4):dp(14);
+        if(speedBox.getPaddingLeft()!=left)speedBox.setPadding(left,dp(4),dp(14),dp(4));
         if((speedBox.getVisibility()==VISIBLE)!=any){speedBox.setVisibility(any?VISIBLE:GONE);requestLayout();}
     }
     void location(Location p,boolean reliable,double along){lastFix=p;

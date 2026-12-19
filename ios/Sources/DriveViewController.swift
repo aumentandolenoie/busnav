@@ -26,6 +26,12 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private var bigButtons: [(button: UIButton, title: String, height: NSLayoutConstraint)] = []
     private var endButton: UIButton?
     private var endCompactWidth: NSLayoutConstraint?
+    private var speedRowLeading = NSLayoutConstraint()
+    /// Speed alone: same margin on both sides, so the number sits in the middle of the circle.
+    private func updateSpeedBox() {
+        speedBox.isHidden = speedSign.isHidden && speedNow.isHidden
+        speedRowLeading.constant = speedSign.isHidden ? 14 : 4
+    }
     private var attributionLabel: UILabel?
     private var footerStack: UIStackView?
     /// Landscape: the panel column is narrow, so the footer is one row of icons (44 pt).
@@ -47,6 +53,11 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         attributionLabel?.isHidden = compact
         footerStack?.axis = compact ? .horizontal : .vertical
         footerStack?.spacing = compact ? 6 : 8
+        // The new titles change the buttons' natural width: apply them now, not at the next
+        // layout (otherwise "Termina corsa" stays a narrow icon after landscape → portrait).
+        for b in bigButtons.map(\.button) + [endButton].compactMap({ $0 }) { b.updateConfiguration(); b.invalidateIntrinsicContentSize() }
+        footerStack?.setNeedsLayout()
+        DispatchQueue.main.async { [weak self] in self?.view.setNeedsLayout(); self?.view.layoutIfNeeded() }
     }
     /// Deviation from the timetable measured at the last stop passed (real GPS only).
     private var stopDelay: Int?
@@ -267,9 +278,10 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         speedNow.isHidden = true; speedNow.accessibilityIdentifier = "currentSpeed"
         let unit = UILabel(); unit.text = "km/h"; unit.font = .systemFont(ofSize:11,weight:.semibold); unit.textColor = .secondaryLabel
         speedUnit = unit; unit.isHidden = true
-        let speedText = UIStackView(arrangedSubviews:[speedNow,unit]); speedText.axis = .vertical; speedText.spacing = -2
+        let speedText = UIStackView(arrangedSubviews:[speedNow,unit]); speedText.axis = .vertical; speedText.spacing = -2; speedText.alignment = .center
         let speedRow = UIStackView(arrangedSubviews:[speedSign,speedText]); speedRow.spacing = 8; speedRow.alignment = .center
         speedRow.translatesAutoresizingMaskIntoConstraints = false
+        speedRowLeading = speedRow.leadingAnchor.constraint(equalTo:speedBox.leadingAnchor,constant:4)
         speedBox.backgroundColor = .systemBackground; speedBox.layer.cornerRadius = 27
         speedBox.layer.shadowColor = UIColor.black.cgColor; speedBox.layer.shadowOpacity = 0.18; speedBox.layer.shadowRadius = 6; speedBox.layer.shadowOffset = CGSize(width:0,height:2)
         speedBox.translatesAutoresizingMaskIntoConstraints = false; speedBox.accessibilityIdentifier = "speedBox"
@@ -310,8 +322,11 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             speedSign.heightAnchor.constraint(equalTo:speedSign.widthAnchor),
             speedRow.topAnchor.constraint(equalTo:speedBox.topAnchor,constant:4),
             speedRow.bottomAnchor.constraint(equalTo:speedBox.bottomAnchor,constant:-4),
-            speedRow.leadingAnchor.constraint(equalTo:speedBox.leadingAnchor,constant:4),
+            speedRowLeading,
             speedRow.trailingAnchor.constraint(equalTo:speedBox.trailingAnchor,constant:-14),
+            // a circle when it only shows the speed, a pill beside the speed sign
+            speedBox.heightAnchor.constraint(greaterThanOrEqualToConstant:54),
+            speedBox.widthAnchor.constraint(greaterThanOrEqualTo:speedBox.heightAnchor),
             speedBox.centerYAnchor.constraint(equalTo:compass.centerYAnchor)
         ])
         // Portrait: voice, GPS and compass in a row above the stop panel; landscape (short
@@ -498,7 +513,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         let kmh = location.speed >= 0 ? Int((location.speed * 3.6).rounded()) : nil
         speedNow.text = kmh.map(String.init); speedNow.isHidden = kmh == nil; speedUnit?.isHidden = kmh == nil
         speedNow.accessibilityLabel = kmh.map { "Velocità \($0) chilometri orari" }
-        speedBox.isHidden = speedSign.isHidden && speedNow.isHidden
+        updateSpeedBox()
         applyNightColors()
         puck.coordinate = location.coordinate
         if !map.annotations.contains(where: { $0 === puck }) { map.addAnnotation(puck) }
@@ -531,7 +546,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         speedSign.text = limit.map { String($0) }
         speedSign.accessibilityLabel = limit.map { "Limite di velocità \($0) chilometri orari" }
         speedSign.isHidden = limit == nil
-        speedBox.isHidden = speedSign.isHidden && speedNow.isHidden
+        updateSpeedBox()
         var roadDetails: [String] = []
         if reliable, deviation < 45 {
             if let index = route.nextCamera(at: along, within: 350), let camera = route.roadCameras?[index] {

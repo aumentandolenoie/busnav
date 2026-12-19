@@ -429,7 +429,10 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .drive-speed{gap:8px;height:auto;padding:4px 14px 4px 4px;border-radius:30px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.16)}
 .drive-speed:not(:has(.speed-limit-sign:not([hidden]))):not(:has(.drive-speed-now:not([hidden]))){display:none}
 .drive-speed .speed-limit-sign{box-shadow:none}
-.drive-speed-now{display:flex;flex-direction:column;line-height:1.05;padding-left:2px}
+.drive-speed-now{display:flex;flex-direction:column;align-items:center;line-height:1.05;padding-left:2px}
+/* speed alone (no limit sign): a circle with the number in the middle */
+.drive-speed:not(:has(.speed-limit-sign:not([hidden]))){min-width:54px;min-height:54px;padding:4px 10px;justify-content:center;box-sizing:border-box}
+.drive-speed:not(:has(.speed-limit-sign:not([hidden]))) .drive-speed-now{padding-left:0}
 .drive-speed-now[hidden]{display:none}
 .drive-speed-now strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .drive-speed-now span{font-size:11px;font-weight:600;color:#475569}
