@@ -75,7 +75,9 @@ final class DriverView extends FrameLayout {
         attribution=label(c,"GPX Academy · manovre © OpenStreetMap contributors",10,Color.GRAY,false);attribution.setMaxLines(2);attribution.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams atp=new LinearLayout.LayoutParams(0,-2,1);atp.setMargins(dp(6),0,dp(6),0);controls.addView(attribution,atp);
         spacer=attribution;
-        end=button(c,"✕  Termina corsa","Termina corsa","nav-end",c::endNavigation);end.setTypeface(Typeface.DEFAULT_BOLD);end.setTextSize(15);end.setSingleLine(true);end.setPadding(dp(14),0,dp(14),0);
+        // "Termina corsa" asks first: a tap by mistake must not end the navigation.
+        end=button(c,"✕  Termina corsa","Termina corsa","nav-end",()->new android.app.AlertDialog.Builder(c).setTitle("Terminare la corsa?").setMessage("La navigazione si chiude e torni alle linee.")
+            .setNegativeButton("Continua la guida",null).setPositiveButton("Termina corsa",(d,w)->c.endNavigation()).show());end.setTypeface(Typeface.DEFAULT_BOLD);end.setTextSize(15);end.setSingleLine(true);end.setPadding(dp(14),0,dp(14),0);
         controls.addView(end,new LinearLayout.LayoutParams(-2,dp(48)));
         bottom.addView(controls);
         LayoutParams bp=new LayoutParams(-1,-2,Gravity.BOTTOM);bp.setMargins(dp(12),0,dp(12),dp(8));addView(bottom,bp);
@@ -119,7 +121,7 @@ final class DriverView extends FrameLayout {
     private Button ticket,end;private ImageButton center,soundButton;private View nightVeil;
     private boolean night;private Boolean shownNight;
     /** Deviation from the timetable at the last stop passed (real GPS only), seconds; null = unknown. */
-    private Integer stopDelay;private int lastStop=-1;
+    private Integer stopDelay;private int lastStop=-1;private boolean departureMeasured;
     private GradientDrawable round(int color){GradientDrawable d=new GradientDrawable();d.setShape(GradientDrawable.OVAL);d.setColor(color);return d;}
     private Button bigButton(Context c,String text,String icon,String description,String tag,boolean main,Runnable action){
         Button v=new Button(c);v.setText(text);v.setAllCaps(false);v.setTypeface(Typeface.DEFAULT_BOLD);v.setTextSize(15);v.setSingleLine(true);
@@ -371,10 +373,14 @@ final class DriverView extends FrameLayout {
         Integer[] times=session.route.stopTimes;
         if(session.demo)stopDelay=null;
         else if(stop>lastStop&&lastStop>=0&&times!=null&&stop-1<times.length&&times[stop-1]!=null)stopDelay=StopClock.difference(StopClock.secondsOfDay(),times[stop-1]);
+        // Departure from the first stop (capolinea): the first measure of the deviation.
+        if(!departureMeasured&&!session.demo&&stopDelay==null&&session.route.offsets.length>0&&session.route.offsets[0]<=50&&along>session.route.offsets[0]+35&&times!=null&&times.length>0&&times[0]!=null)
+            stopDelay=StopClock.difference(StopClock.secondsOfDay(),times[0]);
+        if(session.route.offsets.length>0&&along>session.route.offsets[0]+35)departureMeasured=true;
         lastStop=stop;
         if(stop<session.route.stops.length){stopName.setText(session.route.stops[stop]);stopDistance.setText(metres(Math.max(0,session.route.offsets[stop]-along)));
             if(times!=null&&stop<times.length&&times[stop]!=null){String[] t=StopClock.text(times[stop],stopDelay);stopTime.setText(t[0]);stopTime.setVisibility(VISIBLE);
-                stopTime.setTextColor("late".equals(t[1])?Color.rgb(194,65,12):"early".equals(t[1])?Color.rgb(11,99,246):night?Color.rgb(74,222,128):Color.rgb(21,128,61));}
+                stopTime.setTextColor("late".equals(t[1])?Color.rgb(194,65,12):"early".equals(t[1])?Color.rgb(11,99,246):"ok".equals(t[1])?(night?Color.rgb(74,222,128):Color.rgb(21,128,61)):(night?Color.rgb(166,176,192):Color.rgb(71,85,105)));}
             else stopTime.setVisibility(GONE);}
         else{stopName.setText(session.route.stops.length==0?"Solo percorso GPX":"Capolinea raggiunto");stopDistance.setText(metres(Math.max(0,session.tracker.total()-along))+" al termine");stopTime.setVisibility(GONE);}
     }

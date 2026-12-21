@@ -66,10 +66,10 @@ enum StopClock {
         if d <= -43200 { d += 86400 }
         return d
     }
-    /// "orario 07:48", "in orario · 07:48", "2 min in ritardo · 07:48", "1 min in anticipo · 07:48".
+    /// "prevista 07:48" (not measured yet), "in orario · 07:48", "2 min in ritardo · 07:48", "1 min in anticipo · 07:48".
     static func text(scheduled: Int, delay: Int?) -> (text: String, state: String) {
         let time = clock(scheduled)
-        guard let delay, abs(delay) <= 3600 else { return ("orario " + time, "") }
+        guard let delay, abs(delay) <= 3600 else { return ("prevista " + time, "") }
         let minutes = Int((Double(delay) / 60).rounded())
         if minutes == 0 { return ("in orario · " + time, "ok") }
         return minutes > 0 ? ("\(minutes) min in ritardo · " + time, "late") : ("\(-minutes) min in anticipo · " + time, "early")

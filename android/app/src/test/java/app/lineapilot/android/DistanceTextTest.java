@@ -33,7 +33,7 @@ public class DistanceTextTest {
         org.junit.Assert.assertFalse(SunClock.isNight(45.41, 11.88, mornJun));
         org.junit.Assert.assertTrue(SunClock.isNight(45.41, 11.88, nightJun));
         int t = 7 * 3600 + 48 * 60;
-        org.junit.Assert.assertEquals("orario 07:48", StopClock.text(t, null)[0]);
+        org.junit.Assert.assertEquals("prevista 07:48", StopClock.text(t, null)[0]);
         org.junit.Assert.assertEquals("in orario · 07:48", StopClock.text(t, 20)[0]);
         org.junit.Assert.assertEquals("2 min in ritardo · 07:48", StopClock.text(t, 130)[0]);
         org.junit.Assert.assertEquals("1 min in anticipo · 07:48", StopClock.text(t, -70)[0]);

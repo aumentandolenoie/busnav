@@ -62,6 +62,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     /// Deviation from the timetable measured at the last stop passed (real GPS only).
     private var stopDelay: Int?
     private var lastStop = -1
+    private var departureMeasured = false
     static let orange = UIColor(red:1,green:0.55,blue:0,alpha:1)
     static let orangeText = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red:1,green:0.70,blue:0.36,alpha:1) : UIColor(red:0.64,green:0.31,blue:0,alpha:1) }
     static let slate = UIColor { $0.userInterfaceStyle == .dark ? .black : UIColor(red:0.06,green:0.09,blue:0.16,alpha:1) }
@@ -578,6 +579,12 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         if stop > lastStop, lastStop >= 0, !simulated, let times = route.stopTimes, times.indices.contains(stop - 1), let sched = times[stop - 1] {
             stopDelay = StopClock.difference(StopClock.secondsOfDay(), sched)
         }
+        // Departure from the first stop (capolinea): the first measure of the deviation.
+        if !departureMeasured, !simulated, stopDelay == nil, let first = route.offsets.first, first <= 50, along > first + 35,
+           let times = route.stopTimes, let sched = times.first ?? nil {
+            stopDelay = StopClock.difference(StopClock.secondsOfDay(), sched)
+        }
+        if along > (route.offsets.first ?? 0) + 35 { departureMeasured = true }
         if simulated { stopDelay = nil }
         lastStop = stop
         if stop < route.stops.count {
@@ -585,7 +592,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             if let times = route.stopTimes, times.indices.contains(stop), let sched = times[stop] {
                 let t = StopClock.text(scheduled: sched, delay: stopDelay)
                 stopTime.text = t.text; stopTime.isHidden = false
-                stopTime.textColor = t.state == "late" ? .systemOrange : t.state == "early" ? .systemBlue : .systemGreen
+                stopTime.textColor = t.state == "late" ? .systemOrange : t.state == "early" ? .systemBlue : t.state == "ok" ? .systemGreen : .secondaryLabel
             } else { stopTime.isHidden = true }
         } else {
             stopName.text = route.stops.isEmpty ? "Solo percorso GPX" : "Capolinea raggiunto"
@@ -734,7 +741,14 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     @objc private func questionChangeTapped() { let run = questionChange; closeQuestion(); run?() }
     private func closeQuestion() { questionBanner?.removeFromSuperview(); questionBanner = nil; questionChange = nil }
     @objc private func toggleVoice(_ sender:UIButton) { voice.toggle(); sender.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); onVoiceToggle?(voice) }
-    @objc private func finish() { onEnd?(); dismiss(animated:true) }
+    /// "Termina corsa" asks first: a tap by mistake must not end the navigation.
+    @objc private func finish() {
+        let alert = UIAlertController(title: "Terminare la corsa?", message: "La navigazione si chiude e torni alle linee.", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Continua la guida", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Termina corsa", style: .destructive) { [weak self] _ in self?.endNow() })
+        present(alert, animated: true)
+    }
+    private func endNow() { onEnd?(); dismiss(animated:true) }
     @objc private func toggleTicketSheet() {
         if ticketSheet != nil { closeTicketSheet(); return }
         guard let data = tickets else { return }

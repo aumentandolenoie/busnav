@@ -345,7 +345,7 @@ function renderDriveStatus(){
 // ---- Orario della fermata (GTFS) e scostamento ----
 // The time of the next stop comes from the GTFS trip associated to the GPX. The deviation is
 // measured when the bus passes a stop (real GPS only): passing time minus scheduled time.
-let stopDelaySec=null;
+let stopDelaySec=null,departureMeasured=false;
 function gtfsSeconds(t){const m=/^(\d+):(\d\d)(?::(\d\d))?/.exec(String(t||''));return m?+m[1]*3600+ +m[2]*60+(+m[3]||0):null}
 function clockText(sec){const d=((sec%86400)+86400)%86400;return String(Math.floor(d/3600)).padStart(2,'0')+':'+String(Math.floor(d%3600/60)).padStart(2,'0')}
 function nowSeconds(){const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()}
@@ -359,7 +359,7 @@ function stopPassed(stop,isDemo){
 function stopTimeInfo(stop){
  const sched=gtfsSeconds(stop?.arrival||stop?.departure);if(sched===null)return null;
  const time=clockText(sched);
- if(stopDelaySec===null||Math.abs(stopDelaySec)>3600)return {text:'orario '+time,state:''};
+ if(stopDelaySec===null||Math.abs(stopDelaySec)>3600)return {text:'prevista '+time,state:''};
  const min=Math.round(stopDelaySec/60);
  if(min===0)return {text:'in orario · '+time,state:'ok'};
  return min>0?{text:min+' min in ritardo · '+time,state:'late'}:{text:(-min)+' min in anticipo · '+time,state:'early'};
@@ -585,7 +585,7 @@ function enterNavigationView(){
  navigationFullscreen=true;
  document.body.classList.add('navigating');
  $('driveView').hidden=false;
- stopDelaySec=null;driveNight=null;updateDriveNight();closeDriveStops();
+ stopDelaySec=null;departureMeasured=false;driveNight=null;updateDriveNight();closeDriveStops();$('driveEndConfirm').hidden=true;
  driveNorthUp=false;$('driveCompass').setAttribute('aria-pressed','false');
  renderDriveVoiceButton();
  refreshRouteSwitch();
@@ -608,7 +608,7 @@ function enterNavigationView(){
 function leaveNavigationView(){
  if(!navigationFullscreen)return;
  resetRouteSplit();
- navigationFullscreen=false;document.body.classList.remove('navigating','drive-night-map');closeDriveStops();
+ navigationFullscreen=false;document.body.classList.remove('navigating','drive-night-map');closeDriveStops();$('driveEndConfirm').hidden=true;
  closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;driveNextEvent='';routeTracker=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
  $('navigationPosition').hidden=true;
  map.dragging.enable();
@@ -803,7 +803,11 @@ function recenterOnRealGPS(){
  },err=>toast('Impossibile trovare la posizione GPS: '+err.message),
  {enableHighAccuracy:true,maximumAge:2000,timeout:12000});
 }
-$('exitNavigation').addEventListener('click',()=>{stopNavigation();$('navStatus').textContent='Navigazione terminata'});
+// "Termina corsa" asks first (same words as iOS and Android): a tap by mistake must not end the navigation.
+function endNavigationNow(){$('driveEndConfirm').hidden=true;stopNavigation();$('navStatus').textContent='Navigazione terminata'}
+$('exitNavigation').addEventListener('click',()=>{$('driveEndConfirm').hidden=false;$('driveEndYes').focus()});
+$('driveEndNo').addEventListener('click',()=>{$('driveEndConfirm').hidden=true;$('exitNavigation').focus()});
+$('driveEndYes').addEventListener('click',endNavigationNow);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigationFullscreen){stopNavigation();$('navStatus').textContent='Navigazione terminata'}});
 
 
@@ -1816,6 +1820,8 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  $('progressBar').style.width=Math.min(100,Math.max(0,along/(dists.at(-1)||1)*100))+'%';
  $('progressLabel').textContent=nextStopIdx+' / '+stops.length+' fermate';
  const toEnd=Math.max(0,(dists.at(-1)||0)-along);
+ // Departure from the first stop (capolinea): the first measure of the deviation.
+ if(!departureMeasured&&stops.length&&offsets[0]<=50&&along>offsets[0]+35){departureMeasured=true;if(stopDelaySec===null)stopPassed(stops[0],isDemo)}
  if(stops.length&&!done)setDriveStop(stops[nextStopIdx].stop.stop_name,niceDistance(remaining),stopTimeInfo(stops[nextStopIdx]));
  else setDriveStop(stops.length?'Capolinea raggiunto':'Solo percorso GPX',niceDistance(toEnd)+' al termine');
  if(stops.length&&!done&&near.d<100){

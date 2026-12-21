@@ -458,3 +458,11 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .drive-night .drive-end{background:#2a1517;color:#fca5a5;border-color:#7f1d1d}
 .drive-night .drive-icon-button,.drive-night .drive-recenter{color:#60a5fa}
 body.drive-night-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9)}
+
+/* Conferma di "Termina corsa": al centro, sopra la mappa, finché non si sceglie */
+.drive-end-confirm{left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 32px));display:flex;flex-direction:column;gap:8px;padding:16px;background:#fff;color:#0f172a;border-radius:18px;z-index:40;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.drive-end-confirm[hidden]{display:none}
+.drive-end-confirm strong{font-size:19px}.drive-end-confirm p{margin:0;font-size:15px;color:#475569}
+.drive-end-confirm #driveEndYes{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.drive-night .drive-end-confirm{background:#161b26;color:#eef2f8}.drive-night .drive-end-confirm p{color:#a6b0c0}
+.drive-stop-time[data-state=""]{color:#64748b}.drive-night .drive-stop-time[data-state=""]{color:#a6b0c0}

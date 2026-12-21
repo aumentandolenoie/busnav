@@ -38,10 +38,10 @@ final class StopClock {
         if (d <= -43200) d += 86400;
         return d;
     }
-    /** {text, state}: "orario 07:48", "in orario · 07:48", "2 min in ritardo · 07:48", "1 min in anticipo · 07:48". */
+    /** {text, state}: "prevista 07:48" (not measured yet), "in orario · 07:48", "2 min in ritardo · 07:48", "1 min in anticipo · 07:48". */
     static String[] text(int scheduled, Integer delay) {
         String time = clock(scheduled);
-        if (delay == null || Math.abs(delay) > 3600) return new String[]{"orario " + time, ""};
+        if (delay == null || Math.abs(delay) > 3600) return new String[]{"prevista " + time, ""};
         int minutes = (int) Math.round(delay / 60.0);
         if (minutes == 0) return new String[]{"in orario · " + time, "ok"};
         return minutes > 0 ? new String[]{minutes + " min in ritardo · " + time, "late"} : new String[]{(-minutes) + " min in anticipo · " + time, "early"};

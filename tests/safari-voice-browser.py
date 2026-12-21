@@ -142,6 +142,11 @@ def main():
             assert page.evaluate("driveStatus.dataset.problem") == 'no', (engine, page.evaluate("driveStatus.textContent"))
             assert not errors, (engine, errors)
             page.evaluate("exitNavigation.click()")
+            # v2: Termina asks first; "Continua la guida" keeps driving, "Termina corsa" ends.
+            assert page.evaluate("!driveEndConfirm.hidden&&navigationFullscreen"), (engine, 'no confirmation before ending')
+            page.evaluate("driveEndNo.click()")
+            assert page.evaluate("driveEndConfirm.hidden&&navigationFullscreen"), (engine, 'Continua la guida ended the navigation')
+            page.evaluate("exitNavigation.click();driveEndYes.click()")
             assert page.evaluate("navigator.audioSession.type") == 'auto', (engine, 'audio session not released after Termina')
             results.append({'engine': engine, 'spoken': len(said), 'sample': texts[:4]})
             context.close()

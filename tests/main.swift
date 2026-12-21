@@ -156,7 +156,7 @@ check(!SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 1
 check(SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 12, 18, 19)), "20:00 in December is night")
 check(!SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 6, 21, 6)), "08:00 in June is not night")
 check(SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 6, 21, 20, 30)), "22:30 in June is night")
-check(StopClock.text(scheduled: 7*3600+48*60, delay: nil).text == "orario 07:48", "stop time without deviation")
+check(StopClock.text(scheduled: 7*3600+48*60, delay: nil).text == "prevista 07:48", "stop time without deviation")
 check(StopClock.text(scheduled: 7*3600+48*60, delay: 20).text == "in orario · 07:48", "stop time on time")
 check(StopClock.text(scheduled: 7*3600+48*60, delay: 130).text == "2 min in ritardo · 07:48", "stop time late")
 check(StopClock.text(scheduled: 7*3600+48*60, delay: -70).text == "1 min in anticipo · 07:48", "stop time early")
