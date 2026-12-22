@@ -126,8 +126,12 @@ def main():
         evening = page.evaluate("[shiftShown.legs[shiftIndexNow(shiftShown)]?.dep,shiftActions().now?.label||shiftActions().start.label]")
         assert evening[0] == '23:50' and '23:50' in evening[1], evening
         page.evaluate("()=>{shiftRun={code:'P059',day:'weekday',date:'2027-01-20',index:shiftIndexNow(shiftShown),end:Turni.endClock(shiftShown)};saveShiftRun()}")
-        context.add_init_script(clock % '2027,0,21,0,20')
-        page.reload()
+        page.close()                                    # app opened again 25 minutes later
+        page = context.new_page()
+        page.errors = []
+        page.on('pageerror', lambda e: page.errors.append(str(e)))
+        page.add_init_script(clock % '2027,0,21,0,20')
+        page.goto(base + '/')
         page.wait_for_function(READY, timeout=30000)
         assert page.evaluate("!!savedShiftRun()&&new Date().getDate()===21")
         page.evaluate("restoreShiftRun()")
