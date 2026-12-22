@@ -188,3 +188,17 @@ test('urban shifts: codes, school / non-school weekday calendar, suggestions',()
  const catalog=Object.fromEntries((require('../official-routes.json').routes||require('../official-routes.json')).map(r=>[r.id,r]));
  for(const leg of school.legs)for(const id of [leg.route,...(leg.options||[])].filter(Number.isInteger))assert.ok(['Urbano','Colli'].includes(catalog[id].category),leg.desc);
 });
+
+test('extraurban non-school shifts from 24/12/2026',()=>{
+ assert.equal(Turni.nonSchoolFrom(data),'2026-12-24');
+ assert.equal(Turni.dayKey(data,'weekday','P001',true,'2026-12-23'),'weekday');
+ assert.equal(Turni.dayKey(data,'weekday','P001',true,'2026-12-24'),'weekdayns');
+ assert.equal(Turni.dayKey(data,'weekday','P001',false,'2026-12-24'),'weekday');
+ assert.equal(Turni.dayKey(data,'saturday','P001',true,'2027-01-02'),'saturday');
+ const ns=data.days.weekdayns.shifts;
+ assert.equal(Object.keys(ns).filter(k=>k[0]==='P').length,222);
+ const p1=Turni.find(data,'weekdayns','p1');
+ assert.equal(p1.legs[1].dep,'06:10');assert.equal(p1.legs[1].desc,'PADOVA - MONSELICE - ESTE');
+ assert.equal(p1.events[0].time,'05:54');assert.equal(p1.depot,'PADOVA');
+ assert.equal(Turni.variations({communications:[{number:1,from:'2026-12-09',modified:{weekday:['P004']}}]},'weekdayns','P004','2026-12-28').length,0);
+});

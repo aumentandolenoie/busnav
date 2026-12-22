@@ -2382,18 +2382,27 @@ async function searchShift(){
  if(!query.trim()){shiftShown=null;renderShift();$('shiftHint').textContent='Scrivi il numero del turno, es. P085 o GL016M.';return}
  const data=await loadTurni();if(!data)return;
  await variazioniReady;
- const date=$('shiftDay').value,day=Turni.dayFor(isoDate(date)),notice=shiftNotices(day,query,date)[0];
+ const date=$('shiftDay').value,day=Turni.dayFor(isoDate(date));
  syncShiftSchool();
- const key=Turni.dayKey(data,day,query,shiftNonSchool());
+ const key=Turni.dayKey(data,day,query,shiftNonSchool(),date);
+ // The communications change the school-day shifts: the non-school document is newer and complete.
+ const notice=shiftNotices(key,query,date)[0];
  // A shift suppressed by a communication is not offered from its date on.
  const shift=notice?.kind==='suppressed'?null:Turni.find(data,key,query);
  shiftShown=shift?{...shift,date,legs:shift.legs.map(l=>({...l}))}:null;
  const com=n=>' dal '+italianDate(n.from)+' (comunicazione n. '+n.number+')';
  if(notice?.kind==='suppressed')$('shiftHint').textContent='Il turno '+Turni.code(query)+' è soppresso'+com(notice)+'.';
  else if(!shift&&notice?.kind==='new')$('shiftHint').textContent='Il turno '+Turni.code(query)+' è nuovo'+com(notice)+' e non è ancora nell’app: consultalo su '+(notice.where||'Portale Movimento')+'.'+(notice.trips.length?' Variazioni indicate: '+notice.trips.join('; ')+'.':'');
- else if(!shift){const near=Turni.suggest(data,key,query);$('shiftHint').textContent='Turno '+Turni.code(query)+' non trovato nei turni '+data.days[key]?.label.toLowerCase()+(near.length?'. Forse: '+near.join(', '):'')+'.'}
+ else if(!shift){const near=Turni.suggest(data,key,query);$('shiftHint').textContent='Turno '+Turni.code(query)+' non trovato nei turni '+data.days[key]?.label.toLowerCase()+(near.length?'. Forse: '+near.join(', '):'')+'.'+otherCalendarHint(data,day,key,query,date)}
  else $('shiftHint').textContent='';
  renderShift();
+}
+// The same code in the other weekday calendar: says to change "Scolastico / Non scolastico".
+function otherCalendarHint(data,day,key,query,date){
+ if(day!=='weekday')return '';
+ const other=key==='weekdayns'?'weekday':Turni.dayKey(data,day,query,true,date);
+ if(other===key||!Turni.find(data,other,query))return '';
+ return ' C’è nel calendario '+(other==='weekdayns'?'non scolastico':'scolastico')+': cambia la scelta qui sopra.';
 }
 function currentShift(){
  if(!shiftRun||!turniData)return null;
@@ -2575,12 +2584,12 @@ function shiftReadyText(){
 }
 fillShiftDays();
 // Urban weekday shifts differ on school and non-school days: the driver picks the calendar
-// (remembered); it is offered only on weekdays and changes only the urban shifts (G…).
+// (remembered); it is offered only on weekdays (extraurban shifts: from 24/12/2026).
 function shiftNonSchool(){return $('shiftSchool')?.value==='nonschool'}
 function setShiftSchool(nonSchool){const s=$('shiftSchool');if(!s)return;s.value=nonSchool?'nonschool':'school';try{localStorage.setItem('lineapilot-shift-school',s.value)}catch{}}
 function syncShiftSchool(){const f=$('shiftSchoolField');if(f)f.hidden=Turni.dayFor(isoDate($('shiftDay').value))!=='weekday'}
-// A shift run of an urban weekday shift brings back the calendar it was found in.
-function shiftRunSchool(run){if(run&&/^G/.test(run.code)&&(run.day==='weekday'||run.day==='weekdayns'))setShiftSchool(run.day==='weekdayns')}
+// A run of a weekday shift brings back the calendar it was found in.
+function shiftRunSchool(run){if(run&&(run.day==='weekday'||run.day==='weekdayns'))setShiftSchool(run.day==='weekdayns')}
 try{if(localStorage.getItem('lineapilot-shift-school')==='nonschool')$('shiftSchool').value='nonschool'}catch{}
 $('shiftSchool')?.addEventListener('change',()=>{setShiftSchool(shiftNonSchool());searchShift()});
 function setShiftDate(iso){if(![...$('shiftDay').options].some(o=>o.value===iso))$('shiftDay').add(asOption(iso,iso.split('-').reverse().join('/')));$('shiftDay').value=iso}

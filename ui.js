@@ -176,7 +176,7 @@ function clickIn(selector){const b=document.querySelector('#shiftResult '+select
 function renderShiftCard(home){
  const card=el('article','ui-card ui-shift');
  const shift=shiftShown;
- const kicker=el('div','ui-kicker','Il mio turno'+(shift?' · '+shortDate(shift.date)+(shift.day==='weekdayns'?' · non scolastico':/^G/.test(shift.code)&&shift.day==='weekday'?' · scolastico':''):''));
+ const kicker=el('div','ui-kicker','Il mio turno'+(shift?' · '+shortDate(shift.date)+(shift.day==='weekdayns'?' · non scolastico':shift.day==='weekday'&&typeof turniData!=='undefined'&&Turni.dayKey(turniData,'weekday',shift.code,true,shift.date)==='weekdayns'?' · scolastico':''):''));
  card.append(kicker);
  if(!shift){
   const form=el('form','ui-shift-form');
@@ -196,14 +196,14 @@ function renderShiftCard(home){
    sel.addEventListener('change',()=>{day.value=sel.value;day.dispatchEvent(new Event('change'));text.textContent='Giorno: '+(day.selectedOptions[0]?.textContent||'')+' ›';sel.blur()});
    pick.append(text,sel);card.append(pick);
   }
-  // Weekdays: urban shifts follow the school or the non-school calendar (picked by the driver).
+  // Weekdays: the shifts follow the school or the non-school calendar (picked by the driver).
   const school=$('shiftSchool');
   if(school&&opt&&typeof Turni!=='undefined'&&Turni.dayFor(isoDate(day.value))==='weekday'){
    const pick=el('label','ui-day');
-   const text=el('span','','Urbani: '+(school.selectedOptions[0]?.textContent||'')+' ›');
-   const sel=el('select');sel.setAttribute('aria-label','Calendario dei turni urbani');
+   const text=el('span','','Calendario: '+(school.selectedOptions[0]?.textContent||'')+' ›');
+   const sel=el('select');sel.setAttribute('aria-label','Calendario scolastico o non scolastico');
    for(const o of school.options)sel.add(new Option(o.textContent,o.value,false,o.value===school.value));
-   sel.addEventListener('change',()=>{school.value=sel.value;school.dispatchEvent(new Event('change'));text.textContent='Urbani: '+(school.selectedOptions[0]?.textContent||'')+' ›';sel.blur()});
+   sel.addEventListener('change',()=>{school.value=sel.value;school.dispatchEvent(new Event('change'));text.textContent='Calendario: '+(school.selectedOptions[0]?.textContent||'')+' ›';sel.blur()});
    pick.append(text,sel);card.append(pick);
   }
   const hint=$('shiftHint')?.textContent;if(hint)card.append(el('p','ui-hint',hint));

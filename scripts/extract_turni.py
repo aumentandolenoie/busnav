@@ -84,7 +84,7 @@ def read(path, day):
                     if re.match(r'^Pag \d+|^\d{2}/\d{2}/\d{4}|^BUSITALIA', t):
                         continue
                     continue
-                m = re.match(r'^((?:INV\.?|INVERNALE|EST\.?|ESTIVO)\b.*?)\b(P\d{3})\s*-\s*(.+)$', t)
+                m = re.match(r'^((?:NON SCOLASTICO|INV\.?|INVERNALE|EST\.?|ESTIVO)\b.*?)\b(P\d{3})\s*-\s*(.+)$', t)
                 if m and any('Bold' in w['fontname'] for w in ws):
                     code, skipping = m.group(2), False
                     if code in shifts:
