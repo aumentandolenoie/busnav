@@ -1,6 +1,6 @@
 {
-  "before": null,
-  "after": {
+  "before": {
+    "sourceRelease": "ios-preview-7f093fef85e6",
     "routes": 980,
     "maneuvers": 24968,
     "roundaboutExitHistogram": {
@@ -15,19 +15,557 @@
     "roundaboutsWithoutVerifiedNumber": 340,
     "verifiedNumberChecks": 13958,
     "recovery": {
-      "recovered": 614,
-      "arm-deviation": 116,
-      "local-trace-rejected": 155,
       "circle-deviation": 42,
-      "incomplete-circle": 12,
+      "local-trace-rejected": 155,
       "insufficient-arm-context": 8,
-      "different-local-exit-counts": 3,
+      "recovered": 614,
+      "incomplete-circle": 12,
+      "arm-deviation": 116,
       "arm-progression": 3,
-      "arm-heading": 1
+      "arm-heading": 1,
+      "different-local-exit-counts": 3
     },
     "recoverySamples": [
       {
-        "id": "881",
+        "id": "119",
+        "at": 4252.134265864228,
+        "recovered": false,
+        "exit": null,
+        "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "298",
+        "at": 17971,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "298",
+        "at": 22183,
+        "recovered": false,
+        "exit": null,
+        "reason": "insufficient-arm-context",
+        "methods": []
+      },
+      {
+        "id": "643",
+        "at": 8975,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "549",
+        "at": 6502,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "549",
+        "at": 11808,
+        "recovered": false,
+        "exit": null,
+        "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "216",
+        "at": 9882,
+        "recovered": true,
+        "exit": 3,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "863",
+        "at": 3689.2008671797157,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "100",
+        "at": 26368,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "283",
+        "at": 5128,
+        "recovered": false,
+        "exit": null,
+        "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "265",
+        "at": 8722,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "265",
+        "at": 14076,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "914",
+        "at": 3586,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "166",
+        "at": 2466,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "388",
+        "at": 31291,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "388",
+        "at": 37221,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "563",
+        "at": 237,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "563",
+        "at": 5544,
+        "recovered": false,
+        "exit": null,
+        "reason": "insufficient-arm-context",
+        "methods": []
+      },
+      {
+        "id": "582",
+        "at": 8978,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "582",
+        "at": 21583,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "582",
+        "at": 24166,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "582",
+        "at": 24947,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "847",
+        "at": 16468.63686683453,
+        "recovered": true,
+        "exit": 3,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "90",
+        "at": 4253,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "146",
+        "at": 15053,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "542",
+        "at": 28575,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "511",
+        "at": 2084,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "131",
+        "at": 827,
+        "recovered": false,
+        "exit": null,
+        "reason": "incomplete-circle",
+        "methods": []
+      },
+      {
+        "id": "381",
+        "at": 8167,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "381",
+        "at": 8329,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "381",
+        "at": 13750,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "158",
+        "at": 293,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "158",
+        "at": 1023,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "158",
+        "at": 4318,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "158",
+        "at": 10121,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "710",
+        "at": 13569,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "710",
+        "at": 13867,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "193",
+        "at": 360,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "193",
+        "at": 413,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "193",
+        "at": 3413,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "193",
+        "at": 13422,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "623",
+        "at": 2954,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "623",
+        "at": 35650,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "623",
+        "at": 43031,
+        "recovered": true,
+        "exit": 4,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "623",
+        "at": 51244,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "0",
+        "at": 15334,
+        "recovered": false,
+        "exit": null,
+        "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "385",
+        "at": 10689,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "385",
+        "at": 16619,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "751",
+        "at": 3879,
+        "recovered": false,
+        "exit": null,
+        "reason": "incomplete-circle",
+        "methods": []
+      },
+      {
+        "id": "799",
+        "at": 4360,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "619",
+        "at": 38971,
+        "recovered": true,
+        "exit": 4,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "619",
+        "at": 47184,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "524",
+        "at": 6498,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "524",
+        "at": 11805,
+        "recovered": false,
+        "exit": null,
+        "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "524",
+        "at": 38953,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "899",
+        "at": 8830,
+        "recovered": false,
+        "exit": null,
+        "reason": "incomplete-circle",
+        "methods": []
+      },
+      {
+        "id": "879",
         "at": 3269,
         "recovered": true,
         "exit": 2,
@@ -38,38 +576,8 @@
         ]
       },
       {
-        "id": "733",
-        "at": 17759,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "113",
-        "at": 18958,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "113",
-        "at": 22406,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "113",
-        "at": 24590,
+        "id": "12",
+        "at": 1568,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -79,10 +587,10 @@
         ]
       },
       {
-        "id": "624",
-        "at": 36693,
+        "id": "12",
+        "at": 1731,
         "recovered": true,
-        "exit": 4,
+        "exit": 2,
         "reason": null,
         "methods": [
           "verified-arms",
@@ -90,16 +598,16 @@
         ]
       },
       {
-        "id": "624",
-        "at": 44906,
+        "id": "98",
+        "at": 4253,
         "recovered": false,
         "exit": null,
-        "reason": "local-trace-rejected",
+        "reason": "arm-deviation",
         "methods": []
       },
       {
-        "id": "655",
-        "at": 10371.773373364735,
+        "id": "98",
+        "at": 13614,
         "recovered": true,
         "exit": 1,
         "reason": null,
@@ -109,12 +617,306 @@
         ]
       },
       {
-        "id": "522",
-        "at": 17870,
+        "id": "365",
+        "at": 23396,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "365",
+        "at": 26269,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "133",
+        "at": 39312,
+        "recovered": false,
+        "exit": null,
+        "reason": "incomplete-circle",
+        "methods": []
+      },
+      {
+        "id": "310",
+        "at": 7179,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "310",
+        "at": 30990,
+        "recovered": false,
+        "exit": null,
+        "reason": "insufficient-arm-context",
+        "methods": []
+      },
+      {
+        "id": "915",
+        "at": 8197,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "915",
+        "at": 13801,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "915",
+        "at": 14085,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "157",
+        "at": 13021,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "734",
+        "at": 4274,
         "recovered": false,
         "exit": null,
         "reason": "circle-deviation",
         "methods": []
+      },
+      {
+        "id": "154",
+        "at": 12390,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "291",
+        "at": 14655,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "646",
+        "at": 4542,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "805",
+        "at": 6552,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "420",
+        "at": 3021,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "822",
+        "at": 5198.391155952357,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "702",
+        "at": 4519,
+        "recovered": false,
+        "exit": null,
+        "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "702",
+        "at": 13202,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "702",
+        "at": 21137,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "829",
+        "at": 3506,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "829",
+        "at": 7800,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "460",
+        "at": 20067,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "103",
+        "at": 7625,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "534",
+        "at": 9912,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "357",
+        "at": 8710,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "357",
+        "at": 11602,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "234",
+        "at": 12146,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "287",
+        "at": 877,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "949",
+        "at": 10708.063186236164,
+        "recovered": false,
+        "exit": null,
+        "reason": "incomplete-circle",
+        "methods": []
+      },
+      {
+        "id": "820",
+        "at": 7800,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "693",
+        "at": 10021,
+        "recovered": true,
+        "exit": 3,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
       },
       {
         "id": "95",
@@ -161,8 +963,679 @@
         ]
       },
       {
-        "id": "182",
-        "at": 17649,
+        "id": "274",
+        "at": 9941,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "727",
+        "at": 10233,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "727",
+        "at": 20413,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "727",
+        "at": 20711,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      }
+    ],
+    "samples": [
+      {
+        "id": "119",
+        "at": 706.0,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "119",
+        "at": 1298.0,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "119",
+        "at": 1740.0,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "119",
+        "at": 2071.0,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "119",
+        "at": 2645.134265864228,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "119",
+        "at": 3493.134265864228,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "119",
+        "at": 4252.134265864228,
+        "exit": null,
+        "text": "Alla rotonda, segui il percorso GPX ufficiale"
+      },
+      {
+        "id": "119",
+        "at": 7214.50288582003,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "119",
+        "at": 7717.50288582003,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "119",
+        "at": 12319.592142979876,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 2487,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "740",
+        "at": 5810,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 6109,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 6428,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 6950,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 7457,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "740",
+        "at": 7986,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 8553,
+        "exit": 4,
+        "text": "Alla rotonda, prendi la quarta uscita"
+      },
+      {
+        "id": "740",
+        "at": 9804,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "740",
+        "at": 10127,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 10668,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "740",
+        "at": 12206,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 12945,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "740",
+        "at": 13451,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 15728,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 16217,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 16653,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 17196,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 17534,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "740",
+        "at": 18239,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 18421,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "740",
+        "at": 19752,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 20900,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "740",
+        "at": 21421,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "740",
+        "at": 21489,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "740",
+        "at": 25088,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "590",
+        "at": 371,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "590",
+        "at": 1637,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "590",
+        "at": 1777,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "590",
+        "at": 2348,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "590",
+        "at": 3442,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "590",
+        "at": 8036,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "590",
+        "at": 10384,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "590",
+        "at": 10856,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "590",
+        "at": 13601,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "590",
+        "at": 13919,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "590",
+        "at": 14342,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "590",
+        "at": 14610,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "786",
+        "at": 693,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "786",
+        "at": 875,
+        "exit": 4,
+        "text": "Alla rotonda, prendi la quarta uscita"
+      },
+      {
+        "id": "786",
+        "at": 2955,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "786",
+        "at": 4187,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "786",
+        "at": 4850,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "786",
+        "at": 4935,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "786",
+        "at": 4980,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "786",
+        "at": 5283,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "786",
+        "at": 5705,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "786",
+        "at": 6273,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "855",
+        "at": 215,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "855",
+        "at": 3012,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "855",
+        "at": 6298,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "855",
+        "at": 6701,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "855",
+        "at": 7043,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "855",
+        "at": 8582,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "855",
+        "at": 8617,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "960",
+        "at": 9112,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "960",
+        "at": 10300,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "960",
+        "at": 10579,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "960",
+        "at": 10793,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "960",
+        "at": 11508,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "960",
+        "at": 12060,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "960",
+        "at": 12535,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "960",
+        "at": 12935,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "960",
+        "at": 14608,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "140",
+        "at": 12919,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "140",
+        "at": 13372,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "298",
+        "at": 705,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "298",
+        "at": 1409,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "298",
+        "at": 2261,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "298",
+        "at": 2670,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "298",
+        "at": 2922,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "298",
+        "at": 3969,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "298",
+        "at": 14332,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "298",
+        "at": 15961,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "298",
+        "at": 17971,
+        "exit": null,
+        "text": "Alla rotonda, segui il percorso GPX ufficiale"
+      },
+      {
+        "id": "298",
+        "at": 19924,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "298",
+        "at": 21350,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "298",
+        "at": 22183,
+        "exit": null,
+        "text": "Alla rotonda, segui il percorso GPX ufficiale"
+      },
+      {
+        "id": "643",
+        "at": 683,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 4134,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 5303,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 6685,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 6895,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 8141,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "643",
+        "at": 8975,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 9579,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 14249,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 15481,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "643",
+        "at": 15571,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "643",
+        "at": 17530,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      }
+    ]
+  },
+  "after": {
+    "routes": 980,
+    "maneuvers": 25000,
+    "roundaboutExitHistogram": {
+      "1": 4337,
+      "2": 6944,
+      "3": 2051,
+      "4": 366,
+      "5": 34,
+      "6": 5,
+      "9": 5
+    },
+    "roundaboutsWithoutVerifiedNumber": 342,
+    "verifiedNumberChecks": 13973,
+    "recovery": {
+      "recovered": 616,
+      "local-trace-rejected": 157,
+      "circle-deviation": 42,
+      "insufficient-arm-context": 8,
+      "arm-deviation": 116,
+      "arm-progression": 3,
+      "incomplete-circle": 12,
+      "different-local-exit-counts": 3,
+      "arm-heading": 1
+    },
+    "recoverySamples": [
+      {
+        "id": "478",
+        "at": 3447,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -172,15 +1645,42 @@
         ]
       },
       {
-        "id": "182",
-        "at": 21788,
+        "id": "619",
+        "at": 38971,
         "recovered": true,
-        "exit": 1,
+        "exit": 4,
         "reason": null,
         "methods": [
           "verified-arms",
           "verified-arms"
         ]
+      },
+      {
+        "id": "619",
+        "at": 47184,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "401",
+        "at": 3124,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "401",
+        "at": 9053,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
       },
       {
         "id": "551",
@@ -202,8 +1702,38 @@
         "methods": []
       },
       {
-        "id": "154",
-        "at": 12390,
+        "id": "534",
+        "at": 9912,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "116",
+        "at": 38079.44536937298,
+        "recovered": false,
+        "exit": null,
+        "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "116",
+        "at": 47438.69563294945,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "566",
+        "at": 6500,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -213,30 +1743,24 @@
         ]
       },
       {
-        "id": "169",
-        "at": 3417,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
+        "id": "566",
+        "at": 11806,
+        "recovered": false,
+        "exit": null,
+        "reason": "insufficient-arm-context",
+        "methods": []
       },
       {
-        "id": "120",
-        "at": 14631.302272959761,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
+        "id": "359",
+        "at": 7180,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
       },
       {
-        "id": "120",
-        "at": 16814.380708876823,
+        "id": "359",
+        "at": 31978,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -246,8 +1770,30 @@
         ]
       },
       {
-        "id": "611",
-        "at": 165,
+        "id": "359",
+        "at": 34851,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "666",
+        "at": 4542,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "93",
+        "at": 27447.896248383237,
         "recovered": true,
         "exit": 1,
         "reason": null,
@@ -257,8 +1803,142 @@
         ]
       },
       {
-        "id": "611",
-        "at": 7530,
+        "id": "93",
+        "at": 29767.288985307605,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "93",
+        "at": 33213.28179585708,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "93",
+        "at": 35396.74667507848,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "796",
+        "at": 4360,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "194",
+        "at": 419,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "349",
+        "at": 7615,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "349",
+        "at": 10507,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "721",
+        "at": 6772,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "721",
+        "at": 7057,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "96",
+        "at": 9536,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "96",
+        "at": 12995,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "96",
+        "at": 15179,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "137",
+        "at": 2263,
+        "recovered": true,
+        "exit": 3,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "234",
+        "at": 12146,
         "recovered": true,
         "exit": 1,
         "reason": null,
@@ -298,87 +1978,24 @@
         "methods": []
       },
       {
-        "id": "51",
-        "at": 1607,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "51",
-        "at": 2383,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "461",
-        "at": 15428,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "316",
-        "at": 16122,
+        "id": "347",
+        "at": 10529,
         "recovered": false,
         "exit": null,
-        "reason": "circle-deviation",
+        "reason": "arm-progression",
         "methods": []
       },
       {
-        "id": "66",
-        "at": 33143,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "66",
-        "at": 36521,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "66",
-        "at": 36816,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "133",
-        "at": 39312,
+        "id": "949",
+        "at": 10708.063186236164,
         "recovered": false,
         "exit": null,
         "reason": "incomplete-circle",
         "methods": []
       },
       {
-        "id": "181",
-        "at": 16654,
+        "id": "523",
+        "at": 47349,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -388,27 +2005,46 @@
         ]
       },
       {
-        "id": "524",
-        "at": 6498,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "524",
-        "at": 11805,
+        "id": "750",
+        "at": 4663,
         "recovered": false,
         "exit": null,
-        "reason": "circle-deviation",
+        "reason": "incomplete-circle",
         "methods": []
       },
       {
-        "id": "524",
-        "at": 38953,
+        "id": "206",
+        "at": 17523,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "638",
+        "at": 21220,
+        "recovered": true,
+        "exit": 4,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "638",
+        "at": 29433,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "20",
+        "at": 18873,
         "recovered": true,
         "exit": 1,
         "reason": null,
@@ -418,19 +2054,8 @@
         ]
       },
       {
-        "id": "191",
-        "at": 17650,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "191",
-        "at": 21790,
+        "id": "20",
+        "at": 19068,
         "recovered": true,
         "exit": 1,
         "reason": null,
@@ -440,24 +2065,43 @@
         ]
       },
       {
-        "id": "18",
-        "at": 18253,
+        "id": "20",
+        "at": 22075,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "907",
+        "at": 976.7994461845481,
         "recovered": false,
         "exit": null,
-        "reason": "circle-deviation",
+        "reason": "local-trace-rejected",
         "methods": []
       },
       {
-        "id": "18",
-        "at": 18312,
+        "id": "753",
+        "at": 6158.32006689165,
         "recovered": false,
         "exit": null,
         "reason": "arm-deviation",
         "methods": []
       },
       {
-        "id": "18",
-        "at": 20750,
+        "id": "890",
+        "at": 4220,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "890",
+        "at": 6846,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -467,8 +2111,19 @@
         ]
       },
       {
-        "id": "18",
-        "at": 20913,
+        "id": "798",
+        "at": 3022,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "117",
+        "at": 4252.747521296467,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -476,6 +2131,192 @@
           "verified-arms",
           "verified-arms"
         ]
+      },
+      {
+        "id": "27",
+        "at": 26346,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "187",
+        "at": 3415,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "187",
+        "at": 13424,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "187",
+        "at": 18321,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "689",
+        "at": 14201,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "689",
+        "at": 18907,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "14",
+        "at": 7650,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "56",
+        "at": 663,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "56",
+        "at": 1439,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "906",
+        "at": 7344.013623652225,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "199",
+        "at": 6538,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "919",
+        "at": 4451,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "919",
+        "at": 8199,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "112",
+        "at": 1589,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "497",
+        "at": 3446.9691905383515,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "497",
+        "at": 17047.80472224581,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "711",
+        "at": 14607,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "711",
+        "at": 14905,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
       },
       {
         "id": "238",
@@ -486,201 +2327,10 @@
         "methods": []
       },
       {
-        "id": "694",
-        "at": 10135,
-        "recovered": true,
-        "exit": 3,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "383",
-        "at": 8167,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "383",
-        "at": 8329,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "383",
-        "at": 11547,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "383",
-        "at": 13750,
+        "id": "826",
+        "at": 3506,
         "recovered": true,
         "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "13",
-        "at": 930,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "614",
-        "at": 10021,
-        "recovered": true,
-        "exit": 3,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "420",
-        "at": 3021,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "25",
-        "at": 3098,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "859",
-        "at": 4929,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "215",
-        "at": 9882,
-        "recovered": true,
-        "exit": 3,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "215",
-        "at": 33729,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "819",
-        "at": 7798,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "50",
-        "at": 660,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "50",
-        "at": 3014,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "50",
-        "at": 9036,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "364",
-        "at": 7172,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "364",
-        "at": 32421,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "364",
-        "at": 32858,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "364",
-        "at": 35294,
-        "recovered": true,
-        "exit": 2,
         "reason": null,
         "methods": [
           "verified-arms",
@@ -696,16 +2346,27 @@
         "methods": []
       },
       {
-        "id": "860",
-        "at": 4929,
+        "id": "931",
+        "at": 11184.025368200118,
+        "recovered": true,
+        "exit": 3,
+        "reason": null,
+        "methods": [
+          "strict-local-geometry",
+          "strict-local-geometry"
+        ]
+      },
+      {
+        "id": "279",
+        "at": 21714,
         "recovered": false,
         "exit": null,
-        "reason": "arm-deviation",
+        "reason": "local-trace-rejected",
         "methods": []
       },
       {
-        "id": "552",
-        "at": 6500.638452897948,
+        "id": "525",
+        "at": 237,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -715,11 +2376,161 @@
         ]
       },
       {
-        "id": "552",
-        "at": 11806.644070577264,
+        "id": "525",
+        "at": 5543,
         "recovered": false,
         "exit": null,
         "reason": "circle-deviation",
+        "methods": []
+      },
+      {
+        "id": "155",
+        "at": 1002,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "29",
+        "at": 6734,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "32",
+        "at": 663,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "32",
+        "at": 1439,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "621",
+        "at": 36999,
+        "recovered": true,
+        "exit": 4,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "621",
+        "at": 45211,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "19",
+        "at": 1731,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "916",
+        "at": 6218,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "916",
+        "at": 6502,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "530",
+        "at": 28450,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
+        "methods": []
+      },
+      {
+        "id": "341",
+        "at": 2452,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "498",
+        "at": 11954.920349656986,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "22",
+        "at": 17611,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "22",
+        "at": 17967,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "257",
+        "at": 28630,
+        "recovered": false,
+        "exit": null,
+        "reason": "local-trace-rejected",
         "methods": []
       },
       {
@@ -756,103 +2567,65 @@
         ]
       },
       {
-        "id": "544",
-        "at": 237,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "544",
-        "at": 5543,
-        "recovered": false,
-        "exit": null,
-        "reason": "circle-deviation",
-        "methods": []
-      },
-      {
-        "id": "496",
-        "at": 3448,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "5",
-        "at": 15282,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "5",
-        "at": 47641,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "752",
-        "at": 1949,
+        "id": "49",
+        "at": 15810,
         "recovered": false,
         "exit": null,
         "reason": "arm-deviation",
         "methods": []
       },
       {
-        "id": "254",
-        "at": 34454,
+        "id": "49",
+        "at": 18180,
+        "recovered": true,
+        "exit": 2,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "49",
+        "at": 18240,
+        "recovered": false,
+        "exit": null,
+        "reason": "arm-deviation",
+        "methods": []
+      },
+      {
+        "id": "743",
+        "at": 7151,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "743",
+        "at": 9598,
+        "recovered": true,
+        "exit": 1,
+        "reason": null,
+        "methods": [
+          "verified-arms",
+          "verified-arms"
+        ]
+      },
+      {
+        "id": "569",
+        "at": 5284,
         "recovered": false,
         "exit": null,
         "reason": "local-trace-rejected",
         "methods": []
       },
       {
-        "id": "393",
-        "at": 8167,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "393",
-        "at": 8324,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "393",
-        "at": 13750,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "393",
-        "at": 22112,
+        "id": "192",
+        "at": 29081,
         "recovered": true,
         "exit": 2,
         "reason": null,
@@ -860,781 +2633,615 @@
           "verified-arms",
           "verified-arms"
         ]
-      },
-      {
-        "id": "393",
-        "at": 26112,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "27",
-        "at": 26346,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "148",
-        "at": 70.0,
-        "recovered": false,
-        "exit": null,
-        "reason": "local-trace-rejected",
-        "methods": []
-      },
-      {
-        "id": "148",
-        "at": 1582.0,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "148",
-        "at": 1897.0,
-        "recovered": false,
-        "exit": null,
-        "reason": "circle-deviation",
-        "methods": []
-      },
-      {
-        "id": "148",
-        "at": 2340.0,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "148",
-        "at": 2518.7876963547674,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "148",
-        "at": 3301.7876963547674,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "148",
-        "at": 3859.6021437268905,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "148",
-        "at": 5115.249711766931,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "148",
-        "at": 6846.366242162547,
-        "recovered": false,
-        "exit": null,
-        "reason": "local-trace-rejected",
-        "methods": []
-      },
-      {
-        "id": "148",
-        "at": 23648.08683559257,
-        "recovered": false,
-        "exit": null,
-        "reason": "local-trace-rejected",
-        "methods": []
-      },
-      {
-        "id": "184",
-        "at": 8750,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "184",
-        "at": 21916,
-        "recovered": true,
-        "exit": 2,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "357",
-        "at": 8710,
-        "recovered": true,
-        "exit": 1,
-        "reason": null,
-        "methods": [
-          "verified-arms",
-          "verified-arms"
-        ]
-      },
-      {
-        "id": "357",
-        "at": 11602,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
-      },
-      {
-        "id": "598",
-        "at": 1423,
-        "recovered": false,
-        "exit": null,
-        "reason": "arm-deviation",
-        "methods": []
       }
     ],
     "samples": [
       {
-        "id": "881",
-        "at": 3269,
+        "id": "478",
+        "at": 314,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "881",
-        "at": 3455,
+        "id": "478",
+        "at": 3447,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "881",
-        "at": 6691,
+        "id": "478",
+        "at": 14234,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "881",
-        "at": 8726,
+        "id": "478",
+        "at": 16301,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
       {
-        "id": "881",
-        "at": 8883,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "881",
-        "at": 11195,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 130,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 346,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 4141,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 4193,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 4719,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 5876,
-        "exit": 3,
-        "text": "Alla rotonda, prendi la terza uscita"
-      },
-      {
-        "id": "733",
-        "at": 6841,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 7028,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 7727,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 8071,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 8602,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 9041,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 9546,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 11861,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 12363,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 13104,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 14634,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 14818,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 14957,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 16437,
-        "exit": 3,
-        "text": "Alla rotonda, prendi la terza uscita"
-      },
-      {
-        "id": "733",
-        "at": 16983,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "733",
-        "at": 17759,
-        "exit": null,
-        "text": "Alla rotonda, segui il percorso GPX ufficiale"
-      },
-      {
-        "id": "733",
-        "at": 17843,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "733",
-        "at": 20366,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "851",
-        "at": 2243.0,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "851",
-        "at": 3108.7078241072627,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "851",
-        "at": 5065.70171814931,
-        "exit": 3,
-        "text": "Alla rotonda, prendi la terza uscita"
-      },
-      {
-        "id": "851",
-        "at": 8350.928046797413,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "851",
-        "at": 8539.928046797413,
+        "id": "478",
+        "at": 16936,
         "exit": 4,
         "text": "Alla rotonda, prendi la quarta uscita"
       },
       {
-        "id": "851",
-        "at": 8796.928046797413,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "113",
-        "at": 7244,
+        "id": "478",
+        "at": 31202,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "113",
-        "at": 8594,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "113",
-        "at": 16130,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "113",
-        "at": 16485,
+        "id": "478",
+        "at": 31624,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "113",
-        "at": 16639,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "113",
-        "at": 18958,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "113",
-        "at": 19437,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "113",
-        "at": 22406,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "113",
-        "at": 23146,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "113",
-        "at": 24008,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "113",
-        "at": 24590,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "113",
-        "at": 24918,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "113",
-        "at": 25333,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "113",
-        "at": 25969,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "113",
-        "at": 26694,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "113",
-        "at": 26949,
+        "id": "478",
+        "at": 34551,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 1799,
+        "id": "101",
+        "at": 706,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
       {
-        "id": "624",
-        "at": 2124,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "624",
-        "at": 2453,
+        "id": "101",
+        "at": 1298,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 10491,
+        "id": "101",
+        "at": 1743,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 10659,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "624",
-        "at": 11443,
+        "id": "101",
+        "at": 2071,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 12096,
+        "id": "101",
+        "at": 2645,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 14611,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "624",
-        "at": 19630,
+        "id": "101",
+        "at": 3493,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 29588,
+        "id": "101",
+        "at": 4954,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 34464,
+        "id": "101",
+        "at": 6317,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
       {
-        "id": "624",
-        "at": 35098,
+        "id": "101",
+        "at": 7255,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 35880,
+        "id": "101",
+        "at": 9192,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 36197,
+        "id": "101",
+        "at": 9772,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 36693,
+        "id": "101",
+        "at": 22282,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "101",
+        "at": 27939,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "619",
+        "at": 442,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "619",
+        "at": 767,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "619",
+        "at": 2953,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "619",
+        "at": 3278,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "619",
+        "at": 3607,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "619",
+        "at": 11644,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "619",
+        "at": 11812,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "619",
+        "at": 12596,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "619",
+        "at": 13249,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "619",
+        "at": 15764,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "619",
+        "at": 20783,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "619",
+        "at": 30744,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "619",
+        "at": 36742,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "619",
+        "at": 37376,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "619",
+        "at": 38157,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "619",
+        "at": 38477,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "619",
+        "at": 38971,
         "exit": 4,
         "text": "Alla rotonda, prendi la quarta uscita"
       },
       {
-        "id": "624",
-        "at": 37221,
+        "id": "619",
+        "at": 39499,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 38677,
+        "id": "619",
+        "at": 40955,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
       {
-        "id": "624",
-        "at": 40966,
+        "id": "619",
+        "at": 43241,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 41999,
+        "id": "619",
+        "at": 44279,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
       {
-        "id": "624",
-        "at": 42044,
+        "id": "619",
+        "at": 44323,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 42574,
+        "id": "619",
+        "at": 44852,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
       {
-        "id": "624",
-        "at": 42863,
+        "id": "619",
+        "at": 45141,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 43633,
+        "id": "619",
+        "at": 45911,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "624",
-        "at": 44258,
+        "id": "619",
+        "at": 46536,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "624",
-        "at": 44906,
+        "id": "619",
+        "at": 47184,
         "exit": null,
         "text": "Alla rotonda, segui il percorso GPX ufficiale"
       },
       {
-        "id": "844",
-        "at": 2240.0,
+        "id": "401",
+        "at": 1079,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 2375,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 3124,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 3275,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 3812,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "844",
-        "at": 3373.3666004809497,
+        "id": "401",
+        "at": 4166,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 4986,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 5384,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 5678,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "401",
+        "at": 7909,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "401",
+        "at": 7943,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "401",
+        "at": 8407,
         "exit": 3,
         "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "844",
-        "at": 3796.3666004809497,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
+        "id": "401",
+        "at": 9053,
+        "exit": null,
+        "text": "Alla rotonda, segui il percorso GPX ufficiale"
       },
       {
-        "id": "844",
-        "at": 4227.366600480949,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "844",
-        "at": 4408.366600480949,
-        "exit": 2,
-        "text": "Alla rotonda, prendi la seconda uscita"
-      },
-      {
-        "id": "844",
-        "at": 7324.241661502998,
+        "id": "551",
+        "at": 7693.756806984382,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
       },
       {
-        "id": "844",
-        "at": 7417.241661502998,
+        "id": "551",
+        "at": 7964.756806984382,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "844",
-        "at": 7591.241661502998,
+        "id": "551",
+        "at": 9322.39575889233,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "844",
-        "at": 8043.093833850694,
+        "id": "551",
+        "at": 10853.39575889233,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "844",
-        "at": 8311.093833850693,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "844",
-        "at": 9063.023275118301,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "844",
-        "at": 9344.023275118301,
+        "id": "551",
+        "at": 11048.39575889233,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "844",
-        "at": 9886.023275118301,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
+        "id": "551",
+        "at": 12438.485385535841,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "844",
-        "at": 9933.023275118301,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
+        "id": "551",
+        "at": 13271.485385535841,
+        "exit": null,
+        "text": "Alla rotonda, segui il percorso GPX ufficiale"
       },
       {
-        "id": "844",
-        "at": 12141.96106541624,
+        "id": "551",
+        "at": 13729.461216145239,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "844",
-        "at": 13317.96106541624,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
+        "id": "551",
+        "at": 13940.461216145239,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
       },
       {
-        "id": "572",
-        "at": 569,
+        "id": "551",
+        "at": 20025.314815939506,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "572",
-        "at": 1419,
+        "id": "551",
+        "at": 23603.439490561082,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "551",
+        "at": 25117.653306010852,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "572",
-        "at": 1900,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "572",
-        "at": 2014,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "572",
-        "at": 5798,
-        "exit": 1,
-        "text": "Alla rotonda, prendi la prima uscita"
-      },
-      {
-        "id": "572",
-        "at": 7147,
+        "id": "551",
+        "at": 26734.899218324794,
         "exit": 2,
         "text": "Alla rotonda, prendi la seconda uscita"
       },
       {
-        "id": "572",
-        "at": 8023,
+        "id": "551",
+        "at": 27228.899218324794,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "551",
+        "at": 27985.899218324794,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "551",
+        "at": 28465.899218324794,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "551",
+        "at": 29447.20177432061,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "551",
+        "at": 29678.20177432061,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "551",
+        "at": 29908.20177432061,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "551",
+        "at": 29991.20177432061,
         "exit": 1,
         "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "551",
+        "at": 32855.05883613211,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "551",
+        "at": 32982.40719952562,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "534",
+        "at": 761,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 2378,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 2872,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "534",
+        "at": 3629,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 4237,
+        "exit": 3,
+        "text": "Alla rotonda, prendi la terza uscita"
+      },
+      {
+        "id": "534",
+        "at": 8735,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 9912,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "534",
+        "at": 10219,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 10517,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 10731,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "534",
+        "at": 11446,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 11998,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 12473,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 12873,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
+      },
+      {
+        "id": "534",
+        "at": 13537,
+        "exit": 4,
+        "text": "Alla rotonda, prendi la quarta uscita"
+      },
+      {
+        "id": "534",
+        "at": 14230,
+        "exit": 1,
+        "text": "Alla rotonda, prendi la prima uscita"
+      },
+      {
+        "id": "116",
+        "at": 1650.0,
+        "exit": 2,
+        "text": "Alla rotonda, prendi la seconda uscita"
       }
     ]
   },
   "baselineRecovery": {
     "initial": 823,
-    "recovered": 3,
-    "unresolved": 820,
+    "recovered": 4,
+    "unresolved": 819,
     "maneuvers": [
       {
         "id": 0,
@@ -4361,8 +5968,8 @@
         "name": "903 | Barbarano - Rovolon - Padova",
         "at": 31659.05685554111,
         "reportedExit": 2,
-        "status": "missing-or-ambiguous",
-        "text": null
+        "status": "recovered",
+        "text": "Alla rotonda, prendi la prima uscita"
       },
       {
         "id": 256,

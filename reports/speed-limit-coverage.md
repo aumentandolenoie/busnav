@@ -6,10 +6,10 @@ Fonte: OpenStreetMap (estratto Geofabrik Nord-Est), abbinato ai GPX Academy. Pol
 | --- | ---: |
 | Percorsi GPX | 980 |
 | Distanza totale | 20,422 km |
-| Distanza con limite | 9,985 km (48.9%) |
-| di cui cartello | 1,298 km |
-| di cui mappato | 5,834 km |
-| di cui legale | 2,853 km |
+| Distanza con limite | 10,002 km (49.0%) |
+| di cui cartello | 1,300 km |
+| di cui mappato | 5,842 km |
+| di cui legale | 2,860 km |
 
 ## Percorsi per copertura
 
@@ -17,9 +17,9 @@ Fonte: OpenStreetMap (estratto Geofabrik Nord-Est), abbinato ai GPX Academy. Pol
 | --- | ---: |
 | nessun limite | 7 |
 | meno del 25% | 126 |
-| 25-50% | 417 |
-| 50-75% | 332 |
-| 75-90% | 73 |
+| 25-50% | 414 |
+| 50-75% | 334 |
+| 75-90% | 74 |
 | almeno 90% | 25 |
 
 ## Valori mostrati (km)
@@ -30,10 +30,10 @@ Fonte: OpenStreetMap (estratto Geofabrik Nord-Est), abbinato ai GPX Academy. Pol
 | 20 | 0 |
 | 30 | 582 |
 | 40 | 117 |
-| 50 | 6,110 |
+| 50 | 6,127 |
 | 60 | 400 |
 | 70 | 1,265 |
-| 80 | 1,299 |
+| 80 | 1,298 |
 | 90 | 39 |
 | 100 | 155 |
 
