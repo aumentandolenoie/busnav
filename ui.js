@@ -115,7 +115,7 @@ function buildAltro(){
  // What is new in this version (v2).
  {
   const news=el('details','ui-news');news.append(el('summary','','Novità di questa versione'));
-  for(const t of ['Turni feriali non scolastici extraurbani dal 24/12/2026: scegli “Non scolastico” nella ricerca del turno.',
+  for(const t of ['Turni feriali non scolastici extraurbani dal 24/12/2026: nelle vacanze scolastiche l’app parte da “Non scolastico”, si cambia nella ricerca del turno.',
                   'Dati sempre aggiornati senza reinstallare: turni, comunicazioni, fermate, GPX e istruzioni arrivano da soli (Altro › Aggiornamenti dati).',
                   'Domande e annunci di guida uguali su iPhone, Android e web; a fine deviazione l’app dice che si torna sul percorso normale.',
                   'Pagina Comunicazioni: deviazioni raggruppate per direzione con l’elenco dei GPX, variazioni turni e fermate spostate.',

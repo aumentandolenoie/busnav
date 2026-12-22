@@ -6,7 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('sv', ROOT / 'tests' / 'safari-voice-browser.py')
 sv = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sv)
-LOOK = """async([d,s,q])=>{setShiftDate(d);$('shiftSchool').value=s;$('shiftSearch').value=q;await searchShift();
+LOOK = """async([d,s,q])=>{setShiftDate(d);if(s)setShiftSchool(s==='nonschool');$('shiftSearch').value=q;await searchShift();
   return {day:shiftShown&&shiftShown.day,legs:shiftShown&&shiftShown.legs.length,hint:$('shiftHint').textContent,
           kicker:document.querySelector('.ui-kicker')?.textContent||'',home:document.getElementById('uiHome')?.innerText||''}}"""
 
@@ -36,6 +36,17 @@ for engine in [a for a in sys.argv[1:] if not a.startswith('--')] or ['chromium'
             assert only['day'] is None and 'calendario non scolastico' in only['hint'], only
             assert look('2026-12-28', 'nonschool', 'P001')['day'] == 'weekdayns'
             assert look('2027-01-02', 'nonschool', 'P149')['day'] == 'saturday'
+            # Christmas holidays start on "Non scolastico"; a change stays among the closed days.
+            page.evaluate("localStorage.clear();shiftSchoolClosed=null")
+            assert look('2026-12-23', '', 'P004')['day'] == 'weekday'
+            assert look('2026-12-24', '', 'P004')['day'] == 'weekdayns'
+            assert look('2027-01-05', '', 'P004')['day'] == 'weekdayns'
+            assert look('2027-01-07', '', 'P004')['day'] == 'weekday'
+            assert look('2026-12-28', 'school', 'P004')['day'] == 'weekday'
+            assert look('2026-12-29', '', 'P004')['day'] == 'weekday'
+            page.evaluate("localStorage.removeItem('lineapilot-shift-school-closed')")
+            assert look('2027-01-07', 'nonschool', 'P004')['day'] == 'weekdayns'
+            assert look('2026-12-30', '', 'P004')['day'] == 'weekdayns'
             assert not errors, errors
             browser.close()
     finally:

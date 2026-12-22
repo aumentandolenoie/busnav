@@ -2653,11 +2653,27 @@ fillShiftDays();
 // Urban weekday shifts differ on school and non-school days: the driver picks the calendar
 // (remembered); it is offered only on weekdays (extraurban shifts: from 24/12/2026).
 function shiftNonSchool(){return $('shiftSchool')?.value==='nonschool'}
-function setShiftSchool(nonSchool){const s=$('shiftSchool');if(!s)return;s.value=nonSchool?'nonschool':'school';try{localStorage.setItem('lineapilot-shift-school',s.value)}catch{}}
-function syncShiftSchool(){const f=$('shiftSchoolField');if(f)f.hidden=Turni.dayFor(isoDate($('shiftDay').value))!=='weekday'}
+// School closures (Turni.schoolClosed) start on "Non scolastico", the other days on the last
+// choice. A change made on closed days is remembered apart, so it does not follow the driver
+// into the school days (and the other way round).
+let shiftSchoolClosed=null;
+const shiftClosedDay=()=>Turni.schoolClosed(turniData,$('shiftDay').value);
+const shiftSchoolKey=closed=>closed?'lineapilot-shift-school-closed':'lineapilot-shift-school';
+function setShiftSchool(nonSchool){
+ const s=$('shiftSchool');if(!s)return;
+ shiftSchoolClosed=shiftClosedDay();s.value=nonSchool?'nonschool':'school';
+ try{localStorage.setItem(shiftSchoolKey(shiftSchoolClosed),s.value)}catch{}
+}
+function syncShiftSchool(){
+ const f=$('shiftSchoolField');if(f)f.hidden=Turni.dayFor(isoDate($('shiftDay').value))!=='weekday';
+ const s=$('shiftSchool'),closed=shiftClosedDay();
+ if(!s||closed===shiftSchoolClosed)return;
+ shiftSchoolClosed=closed;let saved=null;try{saved=localStorage.getItem(shiftSchoolKey(closed))}catch{}
+ s.value=['school','nonschool'].includes(saved)?saved:closed?'nonschool':'school';
+}
 // A run of a weekday shift brings back the calendar it was found in.
 function shiftRunSchool(run){if(run&&(run.day==='weekday'||run.day==='weekdayns'))setShiftSchool(run.day==='weekdayns')}
-try{if(localStorage.getItem('lineapilot-shift-school')==='nonschool')$('shiftSchool').value='nonschool'}catch{}
+syncShiftSchool();
 $('shiftSchool')?.addEventListener('change',()=>{setShiftSchool(shiftNonSchool());searchShift()});
 function setShiftDate(iso){if(![...$('shiftDay').options].some(o=>o.value===iso))$('shiftDay').add(asOption(iso,iso.split('-').reverse().join('/')));$('shiftDay').value=iso}
 $('shiftSearch').addEventListener('input',()=>{clearTimeout(searchShift.t);searchShift.t=setTimeout(searchShift,250)});

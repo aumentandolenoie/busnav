@@ -19,6 +19,9 @@ ABBR = [(r'\bPIOVE (?:DI )?S\.?(?=\s|$|-)', 'PIOVE DI SACCO'), (r'\bCITT?\.', 'C
         (r'\bCASALE SC\.', 'CASALE DI SCODOSIA'), (r'\bBORG\.', 'BORGORICCO'), (r'\bS\.\s*', 'SAN '), (r'\bSS\.', ''), (r'\bP\.(?=\s|$|-)', '')]
 DROP = {'VIA', 'DI', 'DEL', 'DELLA', 'DA', 'E', 'DIRETTA', 'DEV', 'DIR', 'FS', 'STAZIONE', 'CENTRO', 'AUTOSTAZIONE',
         'CAPOLINEA', 'PIAZZA', 'PER'}
+# Weekdays without school (first, last): the app starts on "Non scolastico". Veneto calendar,
+# DGR 712 of 7/7/2026. Read by the app from turni.json: a new period needs no app update.
+SCHOOL_CLOSED = [['2026-12-24', '2027-01-05']]
 SERVICE_TYPES = {'', '-', 'Bis', 'Serv.Stud', 'Bus trans', 'BusTrans'}
 
 
@@ -282,7 +285,7 @@ def main():
         for shift in day.values():
             shift['legs'].sort(key=lambda l: l['dep'])
 
-    out = {'version': 1, 'documents': documents,
+    out = {'version': 1, 'documents': documents, 'schoolClosed': SCHOOL_CLOSED,
            'days': {d: {'label': DAY_LABEL[d], 'validFrom': next((x['validFrom'] for x in documents if x['day'] == d), None),
                         'documents': [{'name': x['name'], 'validFrom': x['validFrom']} for x in documents if x['day'] == d],
                         'shifts': dict(sorted(shifts[d].items()))} for d in DAY_LABEL if d in shifts},

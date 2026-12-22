@@ -37,6 +37,10 @@
   const from=nonSchoolFrom(data);
   return from&&dateISO&&dateISO>=from?'weekdayns':day;
  }
+ /** Is this day (ISO) in a school closure? Periods from turni.json, else the ones known here. */
+ function schoolClosed(data,dateISO){
+  return (data?.schoolClosed||[['2026-12-24','2027-01-05']]).some(([a,b])=>dateISO>=a&&dateISO<=b);
+ }
  /** First day (ISO) of the extraurban non-school shifts, '' when they are not in the data. */
  function nonSchoolFrom(data){
   const doc=(data?.days?.weekdayns?.documents||[]).find(d=>/EXTRAURBANO/i.test(d.name));
@@ -181,5 +185,5 @@
   }
   return out.sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.number-a.number);
  }
- return {variations,similar,places,tripText,dayFor,code,dayKey,nonSchoolFrom,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
+ return {variations,similar,places,tripText,dayFor,code,dayKey,nonSchoolFrom,schoolClosed,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
 });
