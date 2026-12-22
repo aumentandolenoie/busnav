@@ -23,7 +23,10 @@ jobs:
       - name: Web assets as in the app
         run: bash scripts/prepare-android.sh
       - name: Compile, manifest, unit tests
-        run: gradle -p android --no-daemon processDebugMainManifest compileDebugJavaWithJavac compileDebugAndroidTestJavaWithJavac testDebugUnitTest lintDebug -Dlint.abortOnError=false
+        run: gradle -p android --no-daemon processDebugMainManifest compileDebugJavaWithJavac compileDebugAndroidTestJavaWithJavac testDebugUnitTest
+      - name: Lint (extra, may fail when Maven is busy)
+        continue-on-error: true
+        run: gradle -p android --no-daemon lintDebug -Dlint.abortOnError=false
       - if: always()
         run: |
           python3 - <<'PY'

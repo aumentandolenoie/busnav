@@ -1,13 +1,19 @@
 name: iOS native navigation checks
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Mac da usare'
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-15-intel]
   push:
     paths: ['ios/**', 'tests/main.swift', 'fares/**', 'tests/fixtures/ticket-cases.json', '.github/workflows/ios-native-check.yml']
 permissions:
   contents: write
 jobs:
   native-check:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
