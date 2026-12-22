@@ -20,6 +20,14 @@ final class NavigationSession implements LocationListener {
     private final Runnable speechWatchdog=this::recoverStuckSpeech;
     private final Runnable pumpLater=this::pumpVoice;
     private final Runnable watchdog=new Runnable(){public void run(){if(!active)return;if(SystemClock.elapsedRealtime()-lastGood>8000){matched=false;flushVoice();screen.progress(along,stopIndex,false,0);screen.message("Segnale GPS non aggiornato · annunci sospesi");}handler.postDelayed(this,2000);}};
+    /** "Prossima cosa da fare": the next labelled event of the trip within 3 km (same list as iOS and web). */
+    String nextEvent(double along){
+        if(altPrompts==null)return "";
+        double best=Double.POSITIVE_INFINITY;String label=null;
+        for(int i=0;i<altPrompts.length();i++){org.json.JSONObject q=altPrompts.optJSONObject(i);if(q==null||q.isNull("label"))continue;
+            double at=q.optDouble("promptAt",Double.NaN);if(Double.isNaN(at)||at<=along+30||at-along>3000||at>=best)continue;best=at;label=q.optString("label","");}
+        return label==null||label.isEmpty()?"":"Tra "+DistanceText.display(best-along)+": "+label;
+    }
     NavigationSession(MainActivity owner,NativeRoute route,boolean voice,boolean turns,boolean demo){this.demo=demo;this.owner=owner;this.route=route;this.voice=voice;turnVoice=turns;tracker=new GPXTracker(route.points);locations=(LocationManager)owner.getSystemService(android.content.Context.LOCATION_SERVICE);screen=new DriverView(owner,this,owner.layoutTest);lastGood=SystemClock.elapsedRealtime();}
     private final Runnable demoTick=new Runnable(){public void run(){if(!active)return;double[] point=tracker.coordinate(demoProgress);Location p=new Location("simulation");p.setLatitude(point[0]);p.setLongitude(point[1]);p.setAccuracy(5);p.setSpeed(14);p.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());p.setTime(System.currentTimeMillis());onLocationChanged(p);screen.message(demoSpeed>1?"SIMULAZIONE "+Math.round(demoSpeed)+"x · posizione virtuale":"SIMULAZIONE · posizione virtuale");demoProgress+=14;if(demoProgress>tracker.total()+50){pause();screen.message("Simulazione completata");return;}handler.postDelayed(this,Math.round(1000/demoSpeed));}};
     void resume(){if(!active)return;matched=false;lastGood=SystemClock.elapsedRealtime();handler.removeCallbacks(watchdog);if(demo){handler.removeCallbacks(demoTick);handler.post(demoTick);return;}if(owner.layoutTest)return;
@@ -47,7 +55,7 @@ final class NavigationSession implements LocationListener {
         along=hit.along;maxAlong=Math.max(maxAlong,along);
         // Detour ↔ normal GPX: asked once, about 700 m before the point where they part.
         // Two detours on one trip: one question each, near its own point.
-        if(altPrompts!=null&&altPrompts.length()>0){if(hit.distance<60)for(int i=0;i<altPrompts.length();i++){org.json.JSONObject q=altPrompts.optJSONObject(i);if(q==null||altPromptsAsked.contains(i))continue;double at=q.optDouble("promptAt",Double.NaN);if(Double.isNaN(at)||along<at-700||along>=at-60)continue;altPromptsAsked.add(i);final String said=q.isNull("voice")?null:q.optString("voice",null);if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative(q);break;}}
+        if(altPrompts!=null&&altPrompts.length()>0){if(hit.distance<60)for(int i=0;i<altPrompts.length();i++){org.json.JSONObject q=altPrompts.optJSONObject(i);if(q==null||altPromptsAsked.contains(i))continue;double at=q.optDouble("promptAt",Double.NaN);if(Double.isNaN(at)||along<at-q.optDouble("before",700)||along>=at-q.optDouble("after",60))continue;altPromptsAsked.add(i);final String said=q.isNull("voice")?null:q.optString("voice",null);if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative(q);break;}}
         else if(!Double.isNaN(altPromptAt)&&!altAsked&&along>=altPromptAt-700&&along<altPromptAt-60&&hit.distance<60){altAsked=true;final String said=altVoice;if(voice&&said!=null)enqueueCue("alternative",null,left->said);screen.askAlternative();}
         // Back-to-back trips on one GPX: where the next trip begins. With a stop in the shift it is a terminus.
         if(detectTerminus&&!Double.isNaN(splitAtM)&&!splitDone&&along>=splitAtM-30&&hit.distance<60&&maxAlong>=splitAtM-30){
@@ -63,7 +71,7 @@ final class NavigationSession implements LocationListener {
         }
         while(stopIndex<route.stops.length&&along>route.offsets[stopIndex]+35)stopIndex++;
         if(stopIndex==0&&route.offsets.length>1&&route.offsets[0]<50&&Math.abs(along-route.offsets[0])<30)stopIndex=1;
-        screen.location(p,true,along);screen.progress(along,stopIndex,true,hit.distance);screen.message("GPS ±"+Math.round(p.getAccuracy())+" m · GPX ufficiale");
+        screen.location(p,true,along);screen.progress(along,stopIndex,true,hit.distance);screen.message("GPS ±"+Math.round(p.getAccuracy())+" m · GPX ufficiale");screen.nextEvent(nextEvent(along));
         announce(speed, hit.distance);
         if (voice && hit.distance < 45) {
             int index = route.nextCamera(along, Math.max(120, Math.min(250, speed * 12)), spokenCameras);

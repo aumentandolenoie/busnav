@@ -145,3 +145,20 @@ check(RouteArrows.visible(arrowRows, along: 700).isEmpty, "no fork ahead")
 let mixedArrows: [[Any]] = [[45, 11, 90, 1, 1, 0], ["x"]]
 check(RouteArrows.parse(mixedArrows).count == 1, "bad arrow rows ignored")
 print("RouteArrows: preview, next fork only, never behind the vehicle passed")
+
+// Night colours and stop times: same results as the web app (tests/plan-browser.py).
+func utcDate(_ y: Int, _ m: Int, _ d: Int, _ h: Int, _ mi: Int = 0) -> Date {
+    var c = DateComponents(); c.year = y; c.month = m; c.day = d; c.hour = h; c.minute = mi
+    var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "UTC")!
+    return cal.date(from: c)!
+}
+check(!SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 12, 18, 11)), "Noon in December is not night")
+check(SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 12, 18, 19)), "20:00 in December is night")
+check(!SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 6, 21, 6)), "08:00 in June is not night")
+check(SunClock.isNight(latitude: 45.41, longitude: 11.88, date: utcDate(2026, 6, 21, 20, 30)), "22:30 in June is night")
+check(StopClock.text(scheduled: 7*3600+48*60, delay: nil).text == "prevista 07:48", "stop time without deviation")
+check(StopClock.text(scheduled: 7*3600+48*60, delay: 20).text == "in orario · 07:48", "stop time on time")
+check(StopClock.text(scheduled: 7*3600+48*60, delay: 130).text == "2 min in ritardo · 07:48", "stop time late")
+check(StopClock.text(scheduled: 7*3600+48*60, delay: -70).text == "1 min in anticipo · 07:48", "stop time early")
+check(StopClock.clock(25*3600+5*60) == "01:05", "GTFS time after midnight")
+check(StopClock.difference(60, 86340) == 120, "difference across midnight")

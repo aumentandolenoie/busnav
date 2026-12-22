@@ -28,7 +28,7 @@ for engine in [a for a in sys.argv[1:] if not a.startswith('--')] or ['chromium'
             look = lambda *a: page.evaluate(LOOK, list(a))
             assert look('2026-12-23', 'nonschool', 'P004')['day'] == 'weekday'
             free = look('2026-12-24', 'nonschool', 'P004')
-            assert free['day'] == 'weekdayns' and 'non scolastico' in free['kicker'] and '13:54' in free['home'], free
+            assert free['day'] == 'weekdayns' and 'non scolastico' in free['kicker'] and '14:00' in free['home'], free
             page.screenshot(path=str(ROOT / 'build' / f'nonscolastico-{engine}.png'))
             school = look('2026-12-24', 'school', 'P004')
             assert school['day'] == 'weekday' and 'scolastico' in school['kicker'] and 'non scolastico' not in school['kicker'], school

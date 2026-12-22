@@ -31,7 +31,7 @@ with sync_playwright() as p:
      name=f'{engine}-{mode}-{w}x{h}-{int(large)}'
      if mode=='navigation':
       report=page.evaluate('''() => {
-       const ids=['exitNavigation','driveRepeat','driveVoiceToggle','driveRecenter'];
+       const ids=['exitNavigation','driveRepeat','driveVoiceToggle','driveStops','ticketButton'];  // recenter/compass sit in the JS-placed map row: tests/safari-voice-browser.py
        const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}};
        return {buttons:ids.map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {id,...rect(e),hit:e===hit||e.contains(hit)}}),panels:['#driveTop','#driveBottom'].map(s=>({id:s,...rect(document.querySelector(s))}))};
       }''')

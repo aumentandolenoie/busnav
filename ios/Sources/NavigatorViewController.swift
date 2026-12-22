@@ -59,6 +59,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         navigation.onArrived = { [weak self] in self?.deliverArrival() }
         navigation.onSplit = { [weak self] in self?.deliverSplit() }
         navigation.onStatus = { [weak self] message in self?.deliverStatus(message); self?.drive?.message(message) }
+        navigation.onNextEvent = { [weak self] text in self?.drive?.nextEventText(text) }
         navigation.onProgress = { [weak self] along, deviation, stop, reliable in
             self?.drive?.update(along: along, deviation: deviation, stop: stop, reliable: reliable)
         }
@@ -152,15 +153,20 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             }
             // Two detours on one trip: one question each; the answer says which one changes.
             let prompts = (alternative?["prompts"] as? [[String: Any]] ?? []).filter { ($0["promptAt"] as? Double) != nil }
-            navigation.alternativePrompts = prompts.map { (at: $0["promptAt"] as? Double ?? 0, voice: $0["voice"] as? String) }
+            navigation.alternativePrompts = prompts.map { (at: $0["promptAt"] as? Double ?? 0, voice: $0["voice"] as? String,
+                                                           before: $0["before"] as? Double ?? 700, after: $0["after"] as? Double ?? 60,
+                                                           label: $0["label"] as? String) }
             navigation.onAlternativePromptAt = { [weak self, weak screen] i in
-                guard let screen, i < prompts.count else { return }
+                guard let self, let screen, i < prompts.count else { return }
                 let p = prompts[i]
+                // "post": the message for the web layer (else the detour switch of "part")
+                let act = { if let post = p["post"] as? [String: Any] { self.post(post) } else { self.requestRouteSwitch(part: p["part"]) } }
+                if p["ask"] as? Bool == false { if p["post"] != nil { act() }; return }   // spoken only
                 screen.askAlternative(title: p["title"] as? String ?? "Deviazione",
                                       question: p["question"] as? String ?? "",
                                       stay: p["stay"] as? String ?? "Resta",
                                       change: p["change"] as? String ?? "Cambia",
-                                      onChange: { self?.requestRouteSwitch(part: p["part"]) })
+                                      onChange: act)
             }
             drive = screen
             UIApplication.shared.isIdleTimerDisabled = true
@@ -331,6 +337,14 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
                 self.deliver(event: "releases", data: ["releases": json])
             }
         }.resume()
+    }
+
+    /// A plan event's message for the web layer, with the last position.
+    private func post(_ message: [String: Any]) {
+        guard let type = message["type"] as? String else { return }
+        var data = message
+        if let c = lastLocation?.coordinate { data["lat"] = c.latitude; data["lng"] = c.longitude }
+        deliver(event: type, data: data)
     }
 
     private func requestRouteSwitch(part: Any? = nil) {

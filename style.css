@@ -253,12 +253,6 @@ body.navigating .leaflet-control-attribution{display:none}
  .drive-bottom{max-height:calc(58% - var(--safe-top) - var(--safe-bottom) - 24px)}
 }
 @media (prefers-color-scheme:dark){
- .drive-bottom{background:rgba(30,30,32,.86);color:#fff}
- .drive-label,.drive-status,.drive-attribution{color:rgba(235,235,245,.6)}
- .drive-stop-distance,.drive-icon-button{color:#0a84ff}
- .drive-end{color:#ff453a}
- .drive-compass{background:rgba(44,44,46,.92)}
- .ticket-button{background:rgba(44,44,46,.94);color:#30d158}
  .ticket-sheet{background:rgba(30,30,32,.96);color:#fff}
  .ticket-field,.ticket-note,.ticket-close{color:rgba(235,235,245,.65)}
  .ticket-field select{background:#1c1c1e;color:#fff;border-color:rgba(235,235,245,.25)}
@@ -364,12 +358,17 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 /* Drive screen: switch between detour and normal GPX */
 .drive-switch{flex:none;height:44px;min-height:44px;margin-left:6px;padding:0 8px;border:0;border-radius:12px;background:none;color:#007aff;font-size:17px;font-weight:600;white-space:nowrap;box-shadow:none}
 .drive-switch[hidden]{display:none}
-.drive-switch-prompt{left:12px;right:12px;top:calc(var(--safe-top) + 150px);display:flex;flex-direction:column;gap:8px;padding:14px;background:#fff;color:#000;border:2px solid #f08a6c;z-index:30}
+/* Detour question: compact, under the instruction panel; it goes by itself after 20 s (bar). */
+.drive-switch-prompt{left:12px;right:12px;top:calc(var(--safe-top) + 150px);display:flex;flex-direction:column;gap:6px;padding:10px 12px 8px;background:#fff;color:#0f172a;border:2px solid #ff8c00;border-radius:18px;z-index:30;max-width:520px}
+.drive-switch-prompt::after{content:"";height:3px;border-radius:2px;background:#ff8c00;transform-origin:left;animation:lp-question 20s linear forwards}
+@keyframes lp-question{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.drive-switch-prompt::after{animation:none}}
 .drive-switch-prompt[hidden]{display:none}
-.drive-switch-prompt strong{color:#8a1f00;font-size:18px}.drive-switch-prompt p{margin:0;font-size:16px;line-height:1.35}
+.drive-switch-prompt strong{color:#a34f00;font-size:15px}.drive-switch-prompt p{margin:0;font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .drive-switch-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.drive-switch-actions button{min-height:52px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid #d1d1d6;background:#f2f2f7;color:#1c1c1e;box-shadow:none}
+.drive-switch-actions button{min-height:48px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid #d1d1d6;background:#f2f2f7;color:#1c1c1e;box-shadow:none}
 .drive-switch-actions #driveSwitchChange{background:#c2410c;border-color:#c2410c;color:#fff}
+.drive-switch-actions button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Indicatore di percorso e corsia: small, next to "Prossima fermata" while driving */
 .drive-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -380,3 +379,90 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .shift-indicator span{font-weight:700;color:#007aff}
 /* Direction arrows on the GPX (route-arrows.js): white chevrons like Apple/Google Maps. */
 .route-arrow{background:none;border:0}.route-arrow span{display:block;width:18px;height:18px;transform:rotate(calc(var(--b,0deg) + var(--map-bearing,0deg)))}.route-arrow svg{display:block;width:18px;height:18px;overflow:visible}.route-arrow path{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px rgba(0,40,110,.55))}
+
+/* Beta v2: communications with many GPX, other communications */
+.detour-pick{grid-column:1/-1;min-height:44px;border-radius:10px;border:1px solid #c9c9c9;padding:0 10px;font-size:15px;background:#fff;color:#111}
+.detour-count{display:block;color:#555;margin:-4px 0 2px}
+.detour-item.comm-shift .chip{background:#e6f1fb;color:#0c447c}.detour-item.comm-stop .chip{background:#eaf3de;color:#27500a}
+
+/* ---- Guida v2: una fascia per l'indicazione, la prossima cosa da fare, pochi pulsanti grandi.
+   Di notte (dal tramonto all'alba, .drive-night) colori scuri che non abbagliano. ---- */
+.drive-view{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.drive-top{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;background:#0f172a;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:22px}
+.drive-top-row{display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:72px;box-sizing:border-box}
+.drive-symbol{width:52px;height:52px}
+.drive-distance{font-size:40px;font-weight:800;letter-spacing:-.5px}
+.drive-instruction{font-size:21px;font-weight:600}
+.drive-next{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#ff8c00;color:#1a1205;font-size:16px;font-weight:700;line-height:1.25}
+.drive-next::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M5 21h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M5 21h14'/%3E%3C/svg%3E") center/contain no-repeat}
+.drive-next[hidden]{display:none}
+.drive-switch-box{position:absolute;right:calc(var(--safe-right) + 12px);top:calc(var(--drive-top-bottom,140px) + 10px);pointer-events:none}
+.drive-switch-box>*{pointer-events:auto}
+.drive-switch{height:48px;min-height:48px;margin:0;padding:0 16px 0 14px;border:2px solid #ff8c00;border-radius:24px;background:#fff;color:#a34f00;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(15,23,42,.16)}
+.drive-switch::before{content:"⇄";font-size:18px;line-height:1}
+.drive-bottom{background:#fff;color:#0f172a;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:22px;padding:14px 14px 10px;gap:0}
+.drive-label{font-size:12px;letter-spacing:.5px;color:#475569}
+.drive-stop-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.drive-stop-name{flex:1;min-width:0;font-size:24px;font-weight:800}
+.drive-stop-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;max-width:48%}
+.drive-stop-distance{font-size:20px;font-weight:800;color:#0f172a;text-align:right}
+.drive-stop-time{font-size:14px;font-weight:600;color:#15803d;text-align:right}
+.drive-stop-time[data-state="late"]{color:#c2410c}.drive-stop-time[data-state="early"]{color:#0b63f6}
+.drive-stop-time[hidden]{display:none}
+.drive-actions{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.drive-action{min-height:60px;height:auto;padding:6px 4px;border:0;border-radius:16px;background:#eef2f7;color:#0f172a;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:auto}
+.drive-action svg{width:22px;height:22px;flex:none}
+.drive-action span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drive-action-main{background:#0b63f6;color:#fff}
+.drive-action:active{opacity:.6}
+.drive-action[aria-expanded="true"]{box-shadow:inset 0 0 0 3px #0b63f6}
+.drive-footer{gap:6px;margin-top:8px}
+.drive-footer-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.drive-status{font-size:13px;color:#475569}
+.drive-attribution{font-size:10px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drive-end{display:flex;align-items:center;gap:6px;min-width:0;height:44px;padding:0 12px;border:2px solid #f1b4b4;border-radius:14px;background:#fff;color:#b91c1c;font-size:15px;font-weight:700;white-space:nowrap}
+.drive-end svg{width:16px;height:16px;flex:none}
+.drive-icon-button{color:#0b63f6}
+.drive-tools{gap:10px}
+.drive-compass{width:48px;height:48px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.16)}
+.drive-recenter{display:grid;place-items:center;padding:12px;color:#0b63f6}
+.drive-speed{gap:8px;height:auto;padding:4px 14px 4px 4px;border-radius:30px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.16)}
+.drive-speed:not(:has(.speed-limit-sign:not([hidden]))):not(:has(.drive-speed-now:not([hidden]))){display:none}
+.drive-speed .speed-limit-sign{box-shadow:none}
+.drive-speed-now{display:flex;flex-direction:column;align-items:center;line-height:1.05;padding-left:2px}
+/* speed alone (no limit sign): a circle with the number in the middle */
+.drive-speed:not(:has(.speed-limit-sign:not([hidden]))){min-width:54px;min-height:54px;padding:4px 10px;justify-content:center;box-sizing:border-box}
+.drive-speed:not(:has(.speed-limit-sign:not([hidden]))) .drive-speed-now{padding-left:0}
+.drive-speed-now[hidden]{display:none}
+.drive-speed-now strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.drive-speed-now span{font-size:11px;font-weight:600;color:#475569}
+.drive-stops-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.drive-stops-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid #e5e7eb;font-size:16px;font-weight:600}
+.drive-stops-list li span:last-child{flex:none;color:#475569;font-variant-numeric:tabular-nums}
+.drive-stops-list li[data-state="done"]{color:#94a3b8}
+.drive-stops-list li[data-state="next"]{color:#0b63f6;font-weight:800}
+@media (orientation:landscape){.drive-distance{font-size:32px}.drive-symbol{width:44px;height:44px}.drive-switch-box{top:calc(var(--safe-top) + 8px)}
+ .drive-actions{margin-top:8px;gap:6px}.drive-action{min-height:44px;font-size:13px;padding:4px 2px}.drive-action svg{width:18px;height:18px}
+ .drive-end{padding:0 8px;font-size:14px}.drive-footer-text{display:none}.drive-stop-name{font-size:19px}.drive-stop-distance{font-size:16px}}
+.drive-attribution{white-space:normal;line-height:1.25}
+/* Notte */
+.drive-night .drive-top{background:#000}
+.drive-night .drive-next{background:#c76d00;color:#0b0a07}
+.drive-night .drive-bottom,.drive-night .drive-speed,.drive-night .drive-compass,.drive-night .drive-switch{background:#161b26;color:#eef2f8}
+.drive-night .drive-switch{color:#ffb35c;border-color:#c76d00}
+.drive-night .drive-label,.drive-night .drive-status,.drive-night .drive-speed-now span{color:#a6b0c0}
+.drive-night .drive-stop-distance{color:#eef2f8}
+.drive-night .drive-stop-time{color:#4ade80}
+.drive-night .drive-action{background:#232b3a;color:#eef2f8}
+.drive-night .drive-action-main{background:#2563eb;color:#fff}
+.drive-night .drive-end{background:#2a1517;color:#fca5a5;border-color:#7f1d1d}
+.drive-night .drive-icon-button,.drive-night .drive-recenter{color:#60a5fa}
+body.drive-night-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9)}
+
+/* Conferma di "Termina corsa": al centro, sopra la mappa, finché non si sceglie */
+.drive-end-confirm{left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 32px));display:flex;flex-direction:column;gap:8px;padding:16px;background:#fff;color:#0f172a;border-radius:18px;z-index:40;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.drive-end-confirm[hidden]{display:none}
+.drive-end-confirm strong{font-size:19px}.drive-end-confirm p{margin:0;font-size:15px;color:#475569}
+.drive-end-confirm #driveEndYes{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.drive-night .drive-end-confirm{background:#161b26;color:#eef2f8}.drive-night .drive-end-confirm p{color:#a6b0c0}
+.drive-stop-time[data-state=""]{color:#64748b}.drive-night .drive-stop-time[data-state=""]{color:#a6b0c0}

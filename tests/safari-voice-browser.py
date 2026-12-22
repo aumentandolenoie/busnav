@@ -142,6 +142,11 @@ def main():
             assert page.evaluate("driveStatus.dataset.problem") == 'no', (engine, page.evaluate("driveStatus.textContent"))
             assert not errors, (engine, errors)
             page.evaluate("exitNavigation.click()")
+            # v2: Termina asks first; "Continua la guida" keeps driving, "Termina corsa" ends.
+            assert page.evaluate("!driveEndConfirm.hidden&&navigationFullscreen"), (engine, 'no confirmation before ending')
+            page.evaluate("driveEndNo.click()")
+            assert page.evaluate("driveEndConfirm.hidden&&navigationFullscreen"), (engine, 'Continua la guida ended the navigation')
+            page.evaluate("exitNavigation.click();driveEndYes.click()")
             assert page.evaluate("navigator.audioSession.type") == 'auto', (engine, 'audio session not released after Termina')
             results.append({'engine': engine, 'spoken': len(said), 'sample': texts[:4]})
             context.close()
@@ -159,7 +164,7 @@ def main():
                 page.wait_for_timeout(2500)
                 report = page.evaluate("""() => {
                   const rect = e => { const r = e.getBoundingClientRect(); return {x:r.x, y:r.y, right:r.right, bottom:r.bottom, width:r.width, height:r.height}; };
-                  const ids = ['driveRepeat','exitNavigation','driveVoiceToggle','driveRecenter','driveCompass'];
+                  const ids = ['driveRepeat','exitNavigation','driveVoiceToggle','driveRecenter','driveCompass','driveStops','ticketButton'];
                   return {
                     buttons: ids.map(id => { const e = document.getElementById(id), r = e.getBoundingClientRect(),
                       hit = document.elementFromPoint(r.x + r.width/2, r.y + r.height/2); return {id, ...rect(e), hit: e === hit || e.contains(hit)}; }),
@@ -168,7 +173,8 @@ def main():
                 }""")
                 name = f'{engine}-drive-{w}x{h}'
                 for b in report['buttons']:
-                    assert b['width'] >= 43.9 and b['height'] >= 43.9, (name, 'small button', b)
+                    assert b['width'] >= 43.9 and b['height'] >= 43.9, (name, 'small button', b, errors,
+                        page.evaluate("({drive:!driveView.hidden,full:typeof navigationFullscreen!=='undefined'&&navigationFullscreen,cls:document.body.className,top:driveTop.hidden})"))
                     assert b['hit'], (name, 'covered button', b)
                     assert b['y'] >= top - .5 and b['bottom'] <= h - bottom + .5, (name, 'unsafe button', b)
                 t, bp, tools, arrow = report['top'], report['bottomPanel'], report['tools'], report['arrow']
@@ -186,12 +192,9 @@ def main():
                 ticket = page.evaluate("""() => { const r = ticketButton.getBoundingClientRect(), s = speedLimitSign.getBoundingClientRect();
                   const hit = document.elementFromPoint(r.x + r.width/2, r.y + r.height/2);
                   return {x:r.x, y:r.y, w:r.width, h:r.height, bottom:r.bottom, hit: ticketButton.contains(hit), signY: s.y + s.height/2, signH: s.height}; }""")
-                assert abs(ticket['w'] - 46) < .6 and abs(ticket['h'] - ticket['signH']) < .6, (name, 'ticket button not sized like the speed sign', ticket)
-                assert ticket['hit'] and abs(ticket['y'] + ticket['h']/2 - ticket['signY']) < 2, (name, 'ticket button not on the speed sign row', ticket)
-                if landscape:
-                    assert ticket['x'] > t['right'], (name, 'ticket button under the panel column', ticket, t)
-                else:
-                    assert ticket['x'] <= left + 13 and ticket['bottom'] <= bp['y'] + .5, (name, 'ticket button not bottom-left', ticket)
+                # v2: "Biglietti" is one of the three big buttons of the stop panel.
+                assert ticket['w'] >= 60 and ticket['h'] >= 44, (name, 'ticket button too small', ticket)
+                assert ticket['hit'] and ticket['y'] >= bp['y'] and ticket['bottom'] <= bp['bottom'] + .5, (name, 'ticket button not in the stop panel', ticket, bp)
                 page.click('#ticketButton')
                 page.wait_for_function("!ticketSheet.hidden && ticketLine.options.length > 5", timeout=5000)
                 sheet = page.evaluate("""() => { const r = ticketSheet.getBoundingClientRect(), line = ticketData.lines[ticketState.line];

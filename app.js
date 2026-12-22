@@ -121,11 +121,12 @@ const RELEASES_URL='https://api.github.com/repos/aumentandolenoie/busnav/release
 let availableUpdate=null,updateCheckManual=false,lastUpdateCheck=0;
 // Re-check on app resume without flooding GitHub API during GPS navigation.
 // Build tag "ios-preview-<sha>" (the app colleagues install), "ios-beta-<sha>"
-// (LineaPilot Beta, a separate app for testing) or "android-preview-<sha>": each build
+// (LineaPilot Beta, a separate app for testing), "android-preview-<sha>" or
+// "android-beta-<sha>" (LineaPilot Beta for Android): each build
 // is offered only newer builds of its own platform and channel.
 function buildChannel(tag=String(window.LINEAPILOT_BUILD_TAG||'')){
  const m=/^(ios|android)-(preview|beta)-/.exec(tag);
- return m?{platform:m[1],channel:m[2],prefix:m[0],asset:m[1]==='android'?'LineaPilot-debug.apk':m[2]==='beta'?'LineaPilot-Beta.ipa':'LineaPilot-unsigned.ipa'}:null;
+ return m?{platform:m[1],channel:m[2],prefix:m[0],asset:m[1]==='android'?(m[2]==='beta'?'LineaPilot-Beta.apk':'LineaPilot-debug.apk'):m[2]==='beta'?'LineaPilot-Beta.ipa':'LineaPilot-unsigned.ipa'}:null;
 }
 function processAppReleases(releases,manual=false){
  const tag=String(window.LINEAPILOT_BUILD_TAG||'');
@@ -276,6 +277,7 @@ async function loadRoadGuidance(chosen,dists){
   let data;
   // A detour GPX carries its own instructions (built with the same validation).
   if(chosen._detour){data=chosen._detour.guidance;if(!data)return}
+  else if(globalThis.DataStore){data=await DataStore.roadGuidance(id)}
   else if(nativeMode){
    data=await new Promise((resolve,reject)=>{
     const xhr=new XMLHttpRequest();xhr.open('GET',url,true);
@@ -308,7 +310,7 @@ async function loadRoadGuidance(chosen,dists){
  }catch(err){console.info('Nessun arricchimento stradale valido per Academy '+id,err.message)}
 }
 
-let navigationFullscreen=false,lastNavHeading=null,lastCameraAt=0,lastCameraPoint=null,lastMatchedAt=0,hasMatchedFix=false,realGpsFix=null,realGpsFixAt=0,recoveryCandidate=null,backwardCandidate=null;
+let navigationFullscreen=false,lastNavHeading=null,lastCameraAt=0,lastCameraPoint=null,lastMatchedAt=0,hasMatchedFix=false,realGpsFix=null,realGpsFixAt=0,recoveryCandidate=null;
 
 // ---- Driving view (same layout and wording as the iOS app's DriveViewController) ----
 const DRIVE_ICONS={
@@ -321,19 +323,66 @@ const DRIVE_ICONS={
  speakerOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.2h3.7L12 5v14l-4.8-4.2H3.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
  location:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 3.4 3.7 10.6c-.8.4-.7 1.5.1 1.7l6.6 1.4 1.4 6.6c.2.8 1.3.9 1.7.1z"/></svg>'
 };
-let driveVoiceProblem=false,driveVoiceText='Voce in attesa',driveNorthUp=false,driveLayoutFrame=0,driveMapBox='',wakeLock=null;
+let driveNextEvent='',driveVoiceProblem=false,driveVoiceText='Voce in attesa',driveNorthUp=false,driveLayoutFrame=0,driveMapBox='',wakeLock=null;
 function setDriveTurn(distance,text,icon){
  if(!$('driveView'))return;
  $('driveDistance').textContent=distance;$('driveInstruction').textContent=text;
  const el=$('driveSymbol');if(el.dataset.icon!==icon){el.dataset.icon=icon;el.innerHTML=DRIVE_ICONS[icon]||DRIVE_ICONS.up}
 }
-function setDriveStop(name,distance){$('driveStopName').textContent=name;$('driveStopDistance').textContent=distance}
+function setDriveStop(name,distance,time){
+ $('driveStopName').textContent=name;$('driveStopDistance').textContent=distance;
+ const t=$('driveStopTime');if(!t)return;
+ t.hidden=!time;t.textContent=time?.text||'';t.dataset.state=time?.state||'';
+}
 function renderDriveStatus(){
  const el=$('driveStatus');if(!el)return;
  const gps=$('gpsStatus')?.textContent||'';
- el.textContent=driveVoiceProblem?driveVoiceText+' · tocca 🔊 in alto per riattivare':[gps,driveVoiceText].filter(Boolean).join(' · ');
+ el.textContent=driveVoiceProblem?driveVoiceText+' · tocca Ripeti per riattivare':[gps,driveVoiceText].filter(Boolean).join(' · ');
  el.dataset.problem=driveVoiceProblem?'yes':'no';
+ // "Prossima cosa da fare": its own orange line under the instruction.
+ const next=$('driveNext');if(next){next.hidden=!driveNextEvent;next.textContent=driveNextEvent;if(next.hidden!==!!next.dataset.was){next.dataset.was=next.hidden?'1':'';globalThis.scheduleDriveLayout?.()}}
 }
+// ---- Orario della fermata (GTFS) e scostamento ----
+// The time of the next stop comes from the GTFS trip associated to the GPX. The deviation is
+// measured when the bus passes a stop (real GPS only): passing time minus scheduled time.
+let stopDelaySec=null,departureMeasured=false;
+function gtfsSeconds(t){const m=/^(\d+):(\d\d)(?::(\d\d))?/.exec(String(t||''));return m?+m[1]*3600+ +m[2]*60+(+m[3]||0):null}
+function clockText(sec){const d=((sec%86400)+86400)%86400;return String(Math.floor(d/3600)).padStart(2,'0')+':'+String(Math.floor(d%3600/60)).padStart(2,'0')}
+function nowSeconds(){const d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()}
+// Difference between two times of day, in (-12 h, 12 h]: GTFS times can pass 24:00.
+function daySecondsDiff(a,b){let d=(a-b)%86400;if(d>43200)d-=86400;if(d<=-43200)d+=86400;return d}
+function stopPassed(stop,isDemo){
+ if(isDemo){stopDelaySec=null;return}
+ const sched=gtfsSeconds(stop?.arrival||stop?.departure);if(sched===null)return;
+ stopDelaySec=daySecondsDiff(nowSeconds(),sched);
+}
+function stopTimeInfo(stop){
+ const sched=gtfsSeconds(stop?.arrival||stop?.departure);if(sched===null)return null;
+ const time=clockText(sched);
+ if(stopDelaySec===null||Math.abs(stopDelaySec)>3600)return {text:'prevista '+time,state:''};
+ const min=Math.round(stopDelaySec/60);
+ if(min===0)return {text:'in orario · '+time,state:'ok'};
+ return min>0?{text:min+' min in ritardo · '+time,state:'late'}:{text:(-min)+' min in anticipo · '+time,state:'early'};
+}
+// ---- Tema notte: dal tramonto all'alba, nel punto in cui si guida ----
+// Solar elevation (NOAA approximation): night when the sun is below -0.833°.
+function sunBelowHorizon(lat,lng,date=new Date()){
+ const rad=Math.PI/180,day=(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-Date.UTC(date.getUTCFullYear(),0,0))/864e5;
+ const hour=date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600,g=2*Math.PI/365*(day-1+(hour-12)/24);
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const solarMin=hour*60+eq+4*lng,ha=(solarMin/4-180)*rad,la=lat*rad;
+ const elev=Math.asin(Math.sin(la)*Math.sin(decl)+Math.cos(la)*Math.cos(decl)*Math.cos(ha))/rad;
+ return elev<-0.833;
+}
+let driveNight=null;
+function updateDriveNight(){
+ const p=lastFix||{lat:45.4064,lng:11.8768},night=sunBelowHorizon(p.lat,p.lng);
+ if(night===driveNight)return;
+ driveNight=night;
+ $('driveView')?.classList.toggle('drive-night',night);document.body.classList.toggle('drive-night-map',night&&navigationFullscreen);
+}
+setInterval(()=>{if(navigationFullscreen)updateDriveNight()},60000);
 // On-board ticket calculator (polimetriche Busitalia, see tickets.js). It is an
 // overlay inside the drive view: navigation, GPS and voice keep running.
 let ticketData=null,ticketDataPromise=null,ticketState={route:null,line:-1,from:-1,to:-1};
@@ -348,8 +397,8 @@ function ticketDataXHR(){
 }
 function loadTicketData(){
  if(ticketData)return Promise.resolve(ticketData);
- if(!ticketDataPromise)ticketDataPromise=fetch(TICKET_DATA_URL)
-  .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+ if(!ticketDataPromise)ticketDataPromise=(globalThis.DataStore?DataStore.get(TICKET_DATA_URL):fetch(TICKET_DATA_URL)
+  .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}))
   .catch(()=>ticketDataXHR())
   .then(d=>{if(!Array.isArray(d?.lines)||!d.labels)throw Error('formato non valido');ticketData=d;if(typeof refreshReadySummary==='function')refreshReadySummary();return d})
   .catch(e=>{ticketDataPromise=null;console.info('Polimetriche non disponibili',e.message);return null});
@@ -393,7 +442,7 @@ function renderTicketResult(){
 }
 async function openTicketSheet(){
  const sheet=$('ticketSheet');
- sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
+ closeDriveStops();sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
  $('ticketResult').textContent='Caricamento polimetriche…';$('ticketResult').dataset.empty='yes';
  const data=await loadTicketData();
  if(sheet.hidden)return;
@@ -408,6 +457,8 @@ async function openTicketSheet(){
  renderTicketLines();renderTicketStops();
 }
 function closeTicketSheet(){$('ticketSheet').hidden=true;$('ticketButton').setAttribute('aria-expanded','false')}
+// "Fermate" (ui.js, list by town) and the ticket sheet: one of the two at a time.
+function closeDriveStops(){globalThis.LineaUI?.closeStopsSheet?.()}
 $('ticketButton').addEventListener('click',()=>{$('ticketSheet').hidden?openTicketSheet():closeTicketSheet()});
 $('ticketClose').addEventListener('click',closeTicketSheet);
 $('ticketLine').addEventListener('change',e=>{
@@ -454,9 +505,10 @@ function layoutDriveView(){
  // Above the speed/compass row when it fits, otherwise over the stop panel
  // (the instruction panel stays visible: guidance goes on underneath).
  const above=bottomTop-9-(topBottom+8),fits=landscape||above>=260;
- sheet.style.left=column;
- sheet.style.bottom=landscape?'':fits?toolsBottom:(safe.bottom+8)+'px';
- sheet.style.maxHeight=landscape?'':Math.max(160,fits?above:H-safe.bottom-8-(topBottom+8))+'px';
+ for(const el of [sheet]){
+  el.style.left=column;
+  el.style.bottom=landscape?'':fits?toolsBottom:(safe.bottom+8)+'px';
+  el.style.maxHeight=landscape?'':Math.max(160,fits?above:H-safe.bottom-8-(topBottom+8))+'px';}
  const view=landscape?{left:top.offsetLeft+top.offsetWidth+8,top:safe.top+8,right:W-safe.right-8,bottom:H-safe.bottom-8}
   :{left:safe.left+8,top:topBottom+8,right:W-safe.right-8,bottom:bottomTop-8};
  const ax=(view.left+view.right)/2,ay=view.top+Math.max(0,view.bottom-view.top)*DRIVE_POSITION_ANCHOR;
@@ -533,6 +585,7 @@ function enterNavigationView(){
  navigationFullscreen=true;
  document.body.classList.add('navigating');
  $('driveView').hidden=false;
+ stopDelaySec=null;departureMeasured=false;driveNight=null;updateDriveNight();closeDriveStops();$('driveEndConfirm').hidden=true;
  driveNorthUp=false;$('driveCompass').setAttribute('aria-pressed','false');
  renderDriveVoiceButton();
  refreshRouteSwitch();
@@ -555,8 +608,8 @@ function enterNavigationView(){
 function leaveNavigationView(){
  if(!navigationFullscreen)return;
  resetRouteSplit();
- navigationFullscreen=false;document.body.classList.remove('navigating');
- closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;backwardCandidate=null;
+ navigationFullscreen=false;document.body.classList.remove('navigating','drive-night-map');closeDriveStops();$('driveEndConfirm').hidden=true;
+ closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;driveNextEvent='';routeTracker=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
  $('navigationPosition').hidden=true;
  map.dragging.enable();
  if(locationMarker)locationMarker.setStyle({opacity:1,fillOpacity:1});
@@ -649,17 +702,29 @@ function applyDriveHeading(){
  const arrow=$('navigationPosition').querySelector('svg');
  if(arrow)arrow.style.transform=driveNorthUp&&lastNavHeading!==null?'rotate('+lastNavHeading+'deg)':'';
 }
-function stableRouteMatch(p,points,dists,speed,isDemo){
+// Real GPS: the same tracker as the iOS and Android apps (gpx-tracker.js, verified on the
+// shared cases of tests/fixtures/tracker-cases.json). The simulation keeps the window below.
+let routeTracker=null,routeTrackerTime=0;
+function trackerMatch(p,points,speed,accuracy){
+ if(!routeTracker||routeTracker.source!==points){
+  try{routeTracker=new GPXTracker(points.map(q=>[q.lat,q.lng]));routeTracker.source=points}catch(e){routeTracker=null;return null}
+ }
+ const now=Math.max(performance.now()/1000,routeTrackerTime+.001);routeTrackerTime=now;
+ const hit=routeTracker.update([p.lat,p.lng],Math.max(0,speed||0),now,Math.max(0,Math.min(65,accuracy||0)));
+ if(hit)return {along:hit.along,d:hit.distance,fromTracker:true};
+ const g=routeTracker.project([p.lat,p.lng]);
+ // over 85 m from the GPX: off the route (same limit as the phones); else realigning
+ return g.distance>85?{along:g.along,d:g.distance,offRoute:true}:{along:g.along,d:g.distance,recovering:true};
+}
+function stableRouteMatch(p,points,dists,speed,isDemo,accuracy=0){
+ if(!isDemo&&globalThis.GPXTracker&&!globalThis.LINEAPILOT_OLD_MATCH){const m=trackerMatch(p,points,speed,accuracy);if(m){hasMatchedFix=true;return m}}
  const now=Date.now(),global=nearestOnShape(p,points,dists);
  // True off-route must be evaluated globally before accepting any local projection.
  if(global.d>180){recoveryCandidate=null;return {...global,offRoute:true}}
  if(!hasMatchedFix){
   if(global.d>140)return {...global,offRoute:global.d>180,waiting:true};
-  hasMatchedFix=true;lastMatchedAt=now;recoveryCandidate=null;backwardCandidate=null;
-  // A GPX that starts where it ends (circolari) or crosses its start would otherwise be
-  // matched to the end and stay stuck there. Near the start, the start wins (as on iOS/Android).
-  const e=dists.findIndex(d=>d>=1000),start=nearestOnShape(p,points,dists,0,e<0?points.length-1:Math.max(1,e));
-  return start.d<=Math.min(140,global.d+20)?start:global;
+  hasMatchedFix=true;lastMatchedAt=now;recoveryCandidate=null;
+  return global;
  }
  const elapsed=Math.max(.5,Math.min(15,(now-lastMatchedAt)/1000));
  lastMatchedAt=now;
@@ -689,12 +754,6 @@ function stableRouteMatch(p,points,dists,speed,isDemo){
   return {d:global.d,along:lastAlong,idx:global.idx,recovering:true};
  }
  recoveryCandidate=null;
- // On the GPX but behind the held position for 20 s and 3 fixes: the held position was a
- // wrong lap; the bus never drives backwards, so go back to where it really is.
- if(global.d<=125&&global.along<lastAlong-70){
-  backwardCandidate=backwardCandidate&&now-backwardCandidate.at<60000?{...backwardCandidate,count:backwardCandidate.count+1}:{at:now,count:1};
-  if(backwardCandidate.count>=3&&now-backwardCandidate.at>=20000){backwardCandidate=null;return {...global,backwards:true}}
- }else backwardCandidate=null;
  if(global.d<=180){
   return {d:global.d,along:lastAlong,idx:global.idx,recovering:true};
  }
@@ -744,7 +803,11 @@ function recenterOnRealGPS(){
  },err=>toast('Impossibile trovare la posizione GPS: '+err.message),
  {enableHighAccuracy:true,maximumAge:2000,timeout:12000});
 }
-$('exitNavigation').addEventListener('click',()=>{stopNavigation();$('navStatus').textContent='Navigazione terminata'});
+// "Termina corsa" asks first (same words as iOS and Android): a tap by mistake must not end the navigation.
+function endNavigationNow(){$('driveEndConfirm').hidden=true;stopNavigation();$('navStatus').textContent='Navigazione terminata'}
+$('exitNavigation').addEventListener('click',()=>{$('driveEndConfirm').hidden=false;$('driveEndYes').focus()});
+$('driveEndNo').addEventListener('click',()=>{$('driveEndConfirm').hidden=true;$('exitNavigation').focus()});
+$('driveEndYes').addEventListener('click',endNavigationNow);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigationFullscreen){stopNavigation();$('navStatus').textContent='Navigazione terminata'}});
 
 
@@ -804,6 +867,7 @@ function academyRouteChoices(routes,query){
 }
 // XMLHttpRequest is supported by WKURLSchemeHandler for bundled JSON.
 async function readAcademyJSON(path){
+ if(globalThis.DataStore)return DataStore.get(path);
  if(nativeMode)return new Promise((resolve,reject)=>{
   const xhr=new XMLHttpRequest();xhr.open('GET','./'+path,true);
   xhr.onload=()=>{if(xhr.status!==0&&(xhr.status<200||xhr.status>=300)){reject(Error('Academy HTTP '+xhr.status));return}try{resolve(JSON.parse(xhr.responseText))}catch(e){reject(e)}};
@@ -1317,10 +1381,11 @@ function appendOfficialFeed(base,additional){
 // bus stop of OpenStreetMap (scripts/audit_stop_positions.py: reliable cases only). A stop
 // whose GTFS position changed since the check keeps the GTFS position.
 let stopFixes=null;
-loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear()}}).catch(()=>{}).then(refreshStopFixes);
+loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(typeof renderDetourList==='function')renderDetourList();if(feed){applyStopFixes(feed);shiftStopCache.clear()}}).catch(()=>{}).then(refreshStopFixes);
 // Stops moved by a communication (stop-fixes-src) reach the app without an update, like
 // the detours: the published stop-fixes.json is used when it differs from the bundled one.
 async function refreshStopFixes(){
+ if(globalThis.DataStore)return;
  try{
   const r=await fetch('https://raw.githubusercontent.com/aumentandolenoie/busnav/main/stop-fixes.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)return;
@@ -1702,10 +1767,12 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  lastFix=p;
  if(!isDemo){realGpsFix={lat:p.lat,lng:p.lng};realGpsFixAt=Date.now();}
  const speed=speedEstimate(p,reportedSpeed,isDemo);
+ {const box=$('driveSpeed');if(box){const kmh=Math.round(speed*3.6);box.hidden=!Number.isFinite(kmh);$('driveSpeedValue').textContent=Number.isFinite(kmh)?kmh:''}}
+ updateDriveNight();
  // Keep the center on the GPS position even when the vehicle is off the Academy line.
  // Poor fixes are rejected above; the heading still comes from the GPX.
  followStableCamera(p,isDemo);
- let near=stableRouteMatch(p,points,dists,speed,isDemo);
+ let near=stableRouteMatch(p,points,dists,speed,isDemo,accuracy);
  if(near.offRoute||near.d>180){
   voicePositionOk=false;hideRoadSafety();setDriveTurn('Annunci sospesi','Fuori dal percorso ufficiale','warning');
   $('gpsStatus').textContent='GPS fuori dal GPX · '+Math.round(near.d)+' m';
@@ -1721,15 +1788,17 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
   return;
  }
  // Prevent map and stop list from moving backwards due to GPS jitter.
- if(near.along<lastAlong-30&&!near.backwards)near={...near,along:lastAlong};
+ // (the shared tracker may correct a wrong position backwards: it never jitters back)
+ if(near.along<lastAlong-30&&!near.fromTracker)near={...near,along:lastAlong};
  const along=near.along;
  // A capolinea is often also GTFS stop #1: on departure, the next alert is stop #2.
  if(firstVoiceFix){
   firstVoiceFix=false;
   if(stops.length>1&&offsets[0]<=50&&Math.abs(along-offsets[0])<30)nextStopIdx=1;
  }
- if(near.backwards){let k=0;while(k<offsets.length&&offsets[k]+35<along)k++;nextStopIdx=Math.min(nextStopIdx,k)}
- lastAlong=near.backwards?along:Math.max(lastAlong,along-30);
+ if(near.fromTracker&&along<lastAlong-60){let k=0;while(k<offsets.length&&offsets[k]+35<along)k++;nextStopIdx=Math.min(nextStopIdx,k)}
+ lastAlong=near.fromTracker?along:Math.max(lastAlong,along-30);
+ {const next=nextEventText(along);if(next!==driveNextEvent){driveNextEvent=next;renderDriveStatus()}}
  splitWebRoute(along);
  shiftTrack(along,near.d);
  switchPromptCheck(along,near.d);
@@ -1740,7 +1809,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  $('navStatus').textContent=current.trip.trip_headsign||'Corsa in corso';
  // This value must move forward only once the stop is actually passed.
  const previousStopIdx=nextStopIdx;
- while(nextStopIdx<stops.length&&along>offsets[nextStopIdx]+35)nextStopIdx++;
+ while(nextStopIdx<stops.length&&along>offsets[nextStopIdx]+35){stopPassed(stops[nextStopIdx],isDemo);nextStopIdx++}
  // Avoid rebuilding every stop DOM node on every GPS update.
  if(nextStopIdx!==previousStopIdx)renderStops();
  const done=stops.length>0&&nextStopIdx>=stops.length;
@@ -1751,7 +1820,9 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  $('progressBar').style.width=Math.min(100,Math.max(0,along/(dists.at(-1)||1)*100))+'%';
  $('progressLabel').textContent=nextStopIdx+' / '+stops.length+' fermate';
  const toEnd=Math.max(0,(dists.at(-1)||0)-along);
- if(stops.length&&!done)setDriveStop(stops[nextStopIdx].stop.stop_name,niceDistance(remaining)+' · fermata '+(nextStopIdx+1)+' di '+stops.length);
+ // Departure from the first stop (capolinea): the first measure of the deviation.
+ if(!departureMeasured&&stops.length&&offsets[0]<=50&&along>offsets[0]+35){departureMeasured=true;if(stopDelaySec===null)stopPassed(stops[0],isDemo)}
+ if(stops.length&&!done)setDriveStop(stops[nextStopIdx].stop.stop_name,niceDistance(remaining),stopTimeInfo(stops[nextStopIdx]));
  else setDriveStop(stops.length?'Capolinea raggiunto':'Solo percorso GPX',niceDistance(toEnd)+' al termine');
  if(stops.length&&!done&&near.d<100){
   planStopVoice(nextStopIdx,remaining,speed,false,isDemo);
@@ -1815,6 +1886,7 @@ async function startGPS(simulated=false){
    stops:current.stops.map(s=>s.stop?.stop_name||''),
    stopTowns:globalThis.LineaUI?.stopTowns(current)||null,
    stopsSummary:globalThis.LineaUI?.stopsSummary?.(current)||'',
+   stopTimes:current.stops.map(s=>gtfsSeconds(s.arrival||s.departure)),
    arrows:routeArrows(),
    turns:turns.filter(t=>t.verifiedRoad).map(t=>({at:t.at,side:t.side,kind:t.kind||'turn',text:t.verifiedRoad?t.text:null,verifiedRoad:!!t.verifiedRoad})),
    tickets:nativeTicketPayload(),
@@ -1916,7 +1988,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 $('driveRepeat').addEventListener('click',repeatNavigationInstruction);
 $('driveSwitch').addEventListener('click',()=>switchRouteAlternative(null));
-$('driveSwitchChange').addEventListener('click',()=>switchRouteAlternative(switchPromptPart==null?null:{part:switchPromptPart}));
+$('driveSwitchChange').addEventListener('click',()=>{if(switchPromptPost){window.lineaPilotNativeReceive?.(switchPromptPost.type,switchPromptPost);return}switchRouteAlternative(switchPromptPart==null?null:{part:switchPromptPart})});
 $('driveSwitchStay').addEventListener('click',hideSwitchPrompt);
 $('driveRecenter').addEventListener('click',recenterOnRealGPS);
 $('driveCompass').addEventListener('click',()=>{driveNorthUp=!driveNorthUp;$('driveCompass').setAttribute('aria-pressed',String(driveNorthUp));$('driveCompass').setAttribute('aria-label',driveNorthUp?'Orienta nella direzione di marcia':'Orienta a nord');applyDriveHeading()});
@@ -2075,7 +2147,13 @@ function shiftSpeedPicker(){
  return box;
 }
 function saveShiftRun(){if(shiftRun?.sim)return;try{if(shiftRun)localStorage.setItem('lineapilot-shift-run',JSON.stringify(shiftRun));else localStorage.removeItem('lineapilot-shift-run')}catch{}}
+// Every data file goes through DataStore (datastore.js): the newest copy kept on the device,
+// else the app's own. loadJSONLocalFile reads only the app's own copy.
 function loadJSONLocal(url){
+ if(globalThis.DataStore&&DataStore.DATASETS.includes(String(url).replace(/^\.\//,'')))return DataStore.get(String(url).replace(/^\.\//,''));
+ return loadJSONLocalFile(url);
+}
+function loadJSONLocalFile(url){
  return fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).catch(()=>new Promise((resolve,reject)=>{
   const x=new XMLHttpRequest();x.open('GET',url);
   x.onload=()=>{try{if(x.status&&x.status!==200)throw Error('HTTP '+x.status);resolve(JSON.parse(x.responseText))}catch(e){reject(e)}};
@@ -2084,6 +2162,7 @@ function loadJSONLocal(url){
 }
 function newerVariazioni(a,b){return !a?b:!b?a:String(b.updatedAt||'')>String(a.updatedAt||'')?b:a}
 async function loadVariazioni(){
+ if(globalThis.DataStore){try{variazioniData=await loadJSONLocal(VARIAZIONI_URL)}catch(e){variazioniData=null}if(shiftShown)renderShift();if(typeof renderDetourList==='function')renderDetourList();return}
  let cached=null;try{cached=JSON.parse(localStorage.getItem('lineapilot-turni-variazioni')||'null')}catch{}
  try{variazioniData=newerVariazioni(await loadJSONLocal(VARIAZIONI_URL),cached)}catch(e){variazioniData=cached}
  try{
@@ -2348,30 +2427,18 @@ function renderShift(){
  });
  box.append(list);
  const actions=shiftEl('div','shift-actions');
- const running=shiftRun&&!shiftRun.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date&&shiftRun.date===todayISO();
- const simulating=shiftRun?.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date;
- const resume=running||simulating;
- const first=resume?(shiftRun.done===shiftRun.index?Turni.nextDriven(shift,shiftRun.index):shiftRun.index):Turni.firstDriven(shift);
- const start=shiftEl('button','shift-start',first<0?'Nessuna corsa da guidare':running?'Riprendi turno · corsa delle '+shift.legs[first].dep:'Avvia turno · prima corsa '+shift.legs[first].dep);
- start.type='button';start.disabled=first<0;start.addEventListener('click',()=>{if(!running)shiftRun={code:shift.code,day:shift.day,date:shift.date,index:first};saveShiftRun();startShiftLeg(first)});
+ const act=shiftActions(shift),{running,simulating}=act;
+ const start=shiftEl('button','shift-start',act.start.label);
+ start.type='button';start.disabled=act.start.disabled;start.addEventListener('click',act.start.run);
  actions.append(start);
- // Later in the day (a shift stopped, the app reopened in a pause): continue from the
- // first trip not yet arrived according to the clock, or start again from the beginning.
- const nowIndex=shift.date===todayISO()?shiftIndexNow(shift):-1;
- if(nowIndex>=0&&first>=0&&nowIndex>first){
-  const leg=shift.legs[nowIndex],nowMin=shiftClockNow();
-  const label=(Turni.minutes(leg.dep)<=nowMin?'Continua da adesso · corsa in corso delle ':'Continua da adesso · prossima corsa delle ')+leg.dep;
-  const go=shiftEl('button','shift-start',label);go.type='button';
-  go.addEventListener('click',()=>{shiftRun={code:shift.code,day:shift.day,date:shift.date,index:nowIndex};saveShiftRun();startShiftLeg(nowIndex)});
-  start.className='shift-secondary';
-  start.textContent=running?'Riprendi dalla corsa delle '+shift.legs[first].dep:'Avvia dall’inizio · corsa delle '+shift.legs[first].dep;
+ if(act.now){
+  const go=shiftEl('button','shift-start',act.now.label);go.type='button';go.addEventListener('click',act.now.run);
+  start.className='shift-secondary';start.textContent=act.start.labelLater;
   actions.prepend(go);
  }
  // Simulation: smaller, purple, under the real start, so the two cannot be confused.
- const simFirst=simulating?first:Turni.firstDriven(shift);
- const sim=shiftEl('button','shift-sim',simulating?'Riprendi simulazione · corsa delle '+(shift.legs[simFirst]?.dep||''):'Simula turno');
- sim.type='button';sim.disabled=simFirst<0;
- sim.addEventListener('click',()=>{if(!simulating)shiftRun={code:shift.code,day:shift.day,date:shift.date,index:simFirst,sim:true};startShiftLeg(simFirst)});
+ const sim=shiftEl('button','shift-sim',act.sim.label);
+ sim.type='button';sim.disabled=act.sim.disabled;sim.addEventListener('click',act.sim.run);
  actions.append(sim,shiftSpeedPicker());
  if(running||simulating){const end=shiftEl('button','shift-end',simulating?'Termina simulazione':'Termina turno');end.type='button';end.addEventListener('click',endShift);actions.append(end)}
  box.append(actions);
@@ -2743,38 +2810,162 @@ function shiftDetourBox(leg,shift,rerender){
  });
  return box;
 }
+// What the shift can do now (start, continue from now, simulate): the same actions for the
+// shift list and the card of the Oggi page, which calls them directly.
+function shiftActions(shift=shiftShown){
+ if(!shift)return null;
+ const running=!!(shiftRun&&!shiftRun.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date&&shiftRun.date===todayISO());
+ const simulating=!!(shiftRun?.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date);
+ const resume=running||simulating;
+ const first=resume?(shiftRun.done===shiftRun.index?Turni.nextDriven(shift,shiftRun.index):shiftRun.index):Turni.firstDriven(shift);
+ const out={running,simulating,first,
+  start:{label:first<0?'Nessuna corsa da guidare':running?'Riprendi turno · corsa delle '+shift.legs[first].dep:'Avvia turno · prima corsa '+shift.legs[first].dep,
+   labelLater:first<0?'':running?'Riprendi dalla corsa delle '+shift.legs[first].dep:'Avvia dall’inizio · corsa delle '+shift.legs[first].dep,
+   disabled:first<0,run:()=>{if(first<0)return;if(!running)shiftRun={code:shift.code,day:shift.day,date:shift.date,index:first};saveShiftRun();startShiftLeg(first)}},
+  now:null};
+ // Later in the day (a shift stopped, the app reopened in a pause): continue from the
+ // first trip not yet arrived according to the clock, or start again from the beginning.
+ const nowIndex=shift.date===todayISO()?shiftIndexNow(shift):-1;
+ if(nowIndex>=0&&first>=0&&nowIndex>first){
+  const leg=shift.legs[nowIndex],nowMin=shiftClockNow();
+  out.now={label:(Turni.minutes(leg.dep)<=nowMin?'Continua da adesso · corsa in corso delle ':'Continua da adesso · prossima corsa delle ')+leg.dep,
+   run:()=>{shiftRun={code:shift.code,day:shift.day,date:shift.date,index:nowIndex};saveShiftRun();startShiftLeg(nowIndex)}};
+ }
+ const simFirst=simulating?first:Turni.firstDriven(shift);
+ out.sim={label:simulating?'Riprendi simulazione · corsa delle '+(shift.legs[simFirst]?.dep||''):'Simula turno',disabled:simFirst<0,
+  run:()=>{if(simFirst<0)return;if(!simulating)shiftRun={code:shift.code,day:shift.day,date:shift.date,index:simFirst,sim:true};startShiftLeg(simFirst)}};
+ return out;
+}
 // List of communications in force, planned or just replaced (step 1).
+// ---- Comunicazioni (v2): filtri, un'icona e un colore per tipo, anteprima delle deviazioni ----
+let commFilter=null;
+const COMM_ICONS={
+ detour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V9a3 3 0 0 1 3-3h7"/><path d="M11 3l3 3-3 3"/><path d="M20 6v12"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>',
+ shifts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
+function commHead(sum,kind,kicker,title,badge,badgeState){
+ const icon=shiftEl('span','comm-icon '+kind);icon.innerHTML=COMM_ICONS[kind];
+ const text=shiftEl('span','comm-text');text.append(shiftEl('span','comm-kicker',kicker),shiftEl('strong','',title));
+ sum.append(icon,text);if(badge)sum.append(shiftEl('span','chip comm-badge '+(badgeState||''),badge));
+ return text;
+}
+// Small map of a detour: the official GPX (grey, dashed) and the detour (orange) around the
+// stretch where they differ. Drawn from the GPX alone: no tiles, works offline.
+function detourThumb(r,base){
+ if(!r?.points?.length||!base?.points?.length)return null;
+ const step=(a,n)=>a.length<=n?a:a.filter((_,i)=>i%Math.ceil(a.length/n)===0);
+ const d=step(r.points,400),b=step(base.points,400);
+ const far=d.filter(p=>{let m=Infinity;for(const q of b){const dx=(p[1]-q[1])*78000,dy=(p[0]-q[0])*111000,v=dx*dx+dy*dy;if(v<m)m=v}return m>40*40});
+ if(!far.length)return null;
+ let [s,w,n,e]=[90,180,-90,-180];for(const p of far){s=Math.min(s,p[0]);n=Math.max(n,p[0]);w=Math.min(w,p[1]);e=Math.max(e,p[1])}
+ // the stretch that changes, with room around it (at least ~600 m) so the turns are readable
+ const k=Math.cos(((s+n)/2)*Math.PI/180),cx=(w+e)/2,cy=(s+n)/2;
+ let W=Math.max((e-w)*k,0.0055)*1.5,H=Math.max(n-s,0.0025)*1.5;
+ if(W/H<340/96)W=H*340/96;else H=W*96/340;
+ const scale=340/W,x=lng=>170+(lng-cx)*k*scale,y=lat=>48-(lat-cy)*scale;
+ const near=p=>Math.abs((p[1]-cx)*k)<W&&Math.abs(p[0]-cy)<H;
+ const path=pts=>{let out='',pen=false;for(const p of pts){if(!near(p)){pen=false;continue}out+=(pen?'L':'M')+x(p[1]).toFixed(1)+' '+y(p[0]).toFixed(1);pen=true}return out};
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 340 96');svg.setAttribute('class','comm-thumb');svg.setAttribute('aria-hidden','true');
+ const add=(dd,cls)=>{const el=document.createElementNS(ns,'path');el.setAttribute('d',dd);el.setAttribute('class',cls);svg.append(el)};
+ add(path(base.points),'thumb-base');add(path(r.points),'thumb-detour');
+ return svg;
+}
+// Communications on the shift shown: detours of its trips, shift changes naming its code.
+function myCommunications(){
+ const out={detours:new Map(),shifts:new Set()};const shift=shiftShown;if(!shift)return out;
+ for(const leg of shift.legs||[]){let d=null;try{d=shiftDetour(leg,shift)}catch(e){}
+  for(const p of d?.parts||[]){const n=+p.communication.number;if(!out.detours.has(n))out.detours.set(n,leg.dep)}}
+ for(const c of variazioniData?.communications||[])for(const k of ['modified','new','suppressed'])if((c[k]?.[shift.day]||[]).includes(shift.code))out.shifts.add(String(c.number));
+ return out;
+}
 function renderDetourList(){
  const box=$('detourList');if(!box||!globalThis.Deviazioni)return;
- const items=Deviazioni.list(deviazioniData,new Date());
- box.replaceChildren();box.hidden=!items.length;
- if(!items.length)return;
- const head=shiftEl('div','detour-list-head');head.append(shiftEl('strong','','Deviazioni temporanee'));box.append(head);
+ const items=Deviazioni.list(deviazioniData,new Date()),mine=myCommunications(),entries=[];
+ box.replaceChildren();
  const label={'in-corso':'In corso',programmata:'Programmata',conclusa:'Conclusa',sostituita:'Sostituita',annullata:'Annullata'};
  for(const item of items){
-  const c=item.communication,row=shiftEl('details','detour-item '+item.state);
+  const c=item.communication,row=shiftEl('details','detour-item comm-card '+item.state);
   const sum=document.createElement('summary');
-  sum.append(shiftEl('span','chip',label[item.state]||item.state),shiftEl('strong','',Deviazioni.label(c)+' · '+(c.title||'')),shiftEl('small','',(c.lines||[]).join(', ')+(item.next?' · '+Deviazioni.windowText(item.next):'')));
+  const text=commHead(sum,'detour','Deviazione · '+Deviazioni.label(c),c.title||'',label[item.state]||item.state,item.state==='in-corso'?'live':item.state==='programmata'?'planned':'old');
+  text.append(shiftEl('small','',(c.lines||[]).join(', ')+(item.next?' · '+Deviazioni.windowText(item.next):'')));
+  const myDep=mine.detours.get(+c.number);
+  if(myDep)text.append(shiftEl('small','comm-mine','Riguarda la tua corsa delle '+myDep));
   row.append(sum);
+  const first=(c.detours||[]).map(d=>(deviazioniData.routes||[]).find(x=>x.id===d.route)).find(Boolean);
+  let thumb=null;try{thumb=Deviazioni.usable(c)&&first?detourThumb(first,academy.find(x=>x.id===first.base)):null}catch(e){console.warn('anteprima deviazione',e)}
+  if(thumb)sum.append(thumb);
   if(c.replacedBy)row.append(shiftEl('p','','Annullata e sostituita dalla Com. n.'+c.replacedBy+': non viene più usata.'));
   if(c.relation)row.append(shiftEl('p','',c.relation+'.'));
   if(c.summary)row.append(shiftEl('p','',c.summary));
   if(c.windowsText)row.append(shiftEl('p','','Validità: '+c.windowsText+(c.windowsNote?' ('+c.windowsNote+')':'')));
+  // One block per direction (a communication can cover dozens of GPX: 79 for the n.704),
+  // with the GPX to look at picked from a list.
+  const groups=new Map();
   for(const d of c.detours||[]){
    const r=(deviazioniData.routes||[]).find(x=>x.id===d.route);
-   row.append(shiftEl('p','detour-dir',d.direction+': '+(r?.text||'')));
-   const base=r&&academy.find(x=>x.id===r.base);
-   if(base&&Deviazioni.usable(c)){
-    const actions=shiftEl('div','detour-actions');
-    actions.append(shiftButton('Vedi deviazione','detour-see',()=>showDetourPreview(r,base,false)),
-     shiftButton('Simula deviazione','detour-sim',()=>showDetourPreview(r,base,true)));
-    row.append(actions);
+   const key=d.direction+'|'+(r?.text||'');
+   if(!groups.has(key))groups.set(key,{direction:d.direction,text:r?.text||'',routes:[]});
+   if(r)groups.get(key).routes.push(r);
+  }
+  for(const g of groups.values()){
+   row.append(shiftEl('p','detour-dir',g.direction+': '+g.text));
+   const usable=g.routes.map(r=>({r,base:academy.find(x=>x.id===r.base)})).filter(x=>x.base);
+   if(!usable.length||!Deviazioni.usable(c))continue;
+   const actions=shiftEl('div','detour-actions');
+   let pick=()=>usable[0];
+   if(usable.length>1){
+    const sel=document.createElement('select');sel.className='detour-pick';sel.setAttribute('aria-label','GPX da vedere');
+    usable.sort((a,b)=>a.base.name.localeCompare(b.base.name,'it',{numeric:true}));
+    usable.forEach((x,i)=>sel.add(new Option(x.base.name,String(i))));
+    pick=()=>usable[+sel.value]||usable[0];
+    row.append(shiftEl('small','detour-count',usable.length+' GPX coinvolti'));
+    actions.append(sel);
    }
+   actions.append(shiftButton('Vedi deviazione','detour-see',()=>{const x=pick();showDetourPreview(x.r,x.base,false)}),
+    shiftButton('Simula deviazione','detour-sim',()=>{const x=pick();showDetourPreview(x.r,x.base,true)}));
+   row.append(actions);
   }
   if(Deviazioni.usable(c)&&(c.detours||[]).length)row.append(shiftSpeedPicker());
-  box.append(row);
+  entries.push({kind:'detour',mine:!!myDep,node:row});
  }
+ renderOtherCommunications(entries,mine);
+ box.hidden=!entries.length;
+ if(!entries.length){globalThis.LineaUI?.refresh();return}
+ // Filters: on a shift, "Il mio turno" first when something concerns it.
+ const anyMine=entries.some(e=>e.mine),filters=[['mine','Il mio turno'],['all','Tutte'],['detour','Deviazioni'],['other','Fermate e turni']].filter(([k])=>k!=='mine'||shiftShown);
+ if(!commFilter||(commFilter==='mine'&&!shiftShown))commFilter=anyMine?'mine':'all';
+ const bar=shiftEl('div','comm-filters');bar.setAttribute('role','group');bar.setAttribute('aria-label','Filtra le comunicazioni');
+ for(const [k,t] of filters){const b=shiftButton(t,'comm-filter',()=>{commFilter=k;renderDetourList()});b.setAttribute('aria-pressed',String(commFilter===k));bar.append(b)}
+ box.append(bar);
+ const shown=entries.filter(e=>commFilter==='all'||(commFilter==='mine'?e.mine:commFilter==='detour'?e.kind==='detour':e.kind!=='detour'));
+ for(const e of shown)box.append(e.node);
+ if(!shown.length)box.append(shiftEl('p','comm-empty',commFilter==='mine'?'Nessuna comunicazione riguarda il turno '+shiftShown.code+'.':'Nessuna comunicazione di questo tipo.'));
  globalThis.LineaUI?.refresh();
+}
+// The other communications in the app: shift changes and moved stops.
+function renderOtherCommunications(entries,mine){
+ const shifts=(variazioniData?.communications||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const stops=Object.entries(stopFixes?.stops||{}).filter(([,f])=>f.communication).map(([id,f])=>({id,...f}));
+ for(const c of shifts){
+  const row=shiftEl('details','detour-item comm-card comm-shift'),sum=document.createElement('summary');
+  const n=k=>Object.values(c[k]||{}).reduce((t,x)=>t+(Array.isArray(x)?x.length:Object.keys(x||{}).length),0);
+  const isMine=mine?.shifts?.has(String(c.number));
+  const text=commHead(sum,'shifts','Variazioni turni · Com. n.'+c.number,c.title||'','dal '+detourDate(c.from||c.date),'info');
+  if(isMine)text.append(shiftEl('small','comm-mine','Riguarda il turno '+shiftShown.code));
+  row.append(sum);
+  row.append(shiftEl('p','',[n('modified')&&n('modified')+' turni modificati',n('new')&&n('new')+' nuovi',n('suppressed')&&n('suppressed')+' soppressi'].filter(Boolean).join(' · ')||'Variazioni ai turni'));
+  if(c.where)row.append(shiftEl('p','','Dettagli: '+c.where));
+  entries.push({kind:'shifts',mine:!!isMine,node:row});
+ }
+ for(const f of stops){
+  const row=shiftEl('details','detour-item comm-card comm-stop'),sum=document.createElement('summary');
+  const text=commHead(sum,'stop','Fermata spostata · Com. n.'+f.communication,shiftTitle?shiftTitle(f.name):f.name,'','');
+  text.append(shiftEl('small','','spostata di circa '+Math.abs(f.shiftM)+' m'+(f.shiftM<0?', prima nel senso di marcia':f.shiftM>0?', dopo nel senso di marcia':'')));
+  row.append(sum);
+  row.append(shiftEl('p','','L’app annuncia la fermata nella nuova posizione.'));
+  entries.push({kind:'stop',mine:false,node:row});
+ }
 }
 // "Vedi deviazione" / "Simula deviazione": the detour GPX outside its hours too.
 function showDetourPreview(route,base,simulate){
@@ -2788,6 +2979,7 @@ function showDetourPreview(route,base,simulate){
  ($('detourBox')||$('map')).scrollIntoView({block:'center',behavior:'smooth'});
 }
 async function loadDeviazioni(){
+ if(globalThis.DataStore){try{deviazioniData=await loadJSONLocal(DEVIAZIONI_URL)}catch(e){console.info('Deviazioni non disponibili',e.message)}renderDetourList();return}
  let bundled=null;
  try{bundled=await loadJSONLocal(DEVIAZIONI_URL)}catch(e){console.info('Deviazioni locali non disponibili',e.message)}
  deviazioniData=Deviazioni.newer(bundled,detourCached());
@@ -2806,6 +2998,34 @@ async function loadDeviazioni(){
  }catch(e){console.info('Deviazioni online non raggiungibili',e.message)}
 }
 const deviazioniReady=globalThis.Deviazioni?loadDeviazioni():Promise.resolve();
+// Data published after the app was built (DataStore): applied on the spot where it is safe,
+// the GPX catalog at the next opening (it is the base of every screen).
+function applyDataUpdate(changed){
+ const has=p=>changed.includes(p),notes=[];
+ if(has('deviazioni.json'))DataStore.get('deviazioni.json').then(d=>{deviazioniData=d;detourRoutes.clear();renderDetourList();
+  // never while driving: the new detours apply from the next trip
+  if(!nativeActive&&!watcher&&!simulation&&!navigationFullscreen&&selectedOfficial&&$('academyRoute').value)onAcademySelected();if(shiftShown)renderShift()}).catch(()=>{});
+ if(has('turni-variazioni.json'))DataStore.get('turni-variazioni.json').then(d=>{variazioniData=d;if(shiftShown)renderShift()}).catch(()=>{});
+ if(has('turni.json'))DataStore.get('turni.json').then(d=>{if(!d?.days)return;turniData=d;turniPromise=Promise.resolve(d);if(shiftShown&&!shiftRun)searchShift()}).catch(()=>{});
+ if(has('stop-fixes.json'))DataStore.get('stop-fixes.json').then(d=>{
+  if(feed?.stopsById)for(const st of feed.stopsById.values())if(st._fixed&&st._gtfs){st.lat=st._gtfs.lat;st.lng=st._gtfs.lng;st._fixed=false}
+  stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear();resetAcademyGtfs()}}).catch(()=>{});
+ if(has('comuni.json'))DataStore.get('comuni.json').then(d=>{if(globalThis.LineaUI?.setComuni)LineaUI.setComuni(d)}).catch(()=>{});
+ if(has('fares/polimetriche-padova.json')){ticketData=null;ticketDataPromise=null}
+ if(changed.some(p=>/official-routes|academy-/.test(p)))notes.push('catalogo GPX');
+ if(has('turni.json'))notes.push('turni');
+ if(has('deviazioni.json')||has('turni-variazioni.json'))notes.push('comunicazioni');
+ if(notes.length)toast('Dati aggiornati: '+notes.join(', ')+(notes.includes('catalogo GPX')?' (il catalogo alla prossima apertura)':''));
+}
+if(globalThis.DataStore){
+ // copies of the old per-file refresh (several MB in localStorage) are no longer used
+ try{localStorage.removeItem('lineapilot-deviazioni');localStorage.removeItem('lineapilot-turni-variazioni')}catch{}
+ DataStore.onChange(applyDataUpdate);
+ // first check a few seconds after start, then on every return to the app (at most every 20 min);
+ // not in automated browser tests, which call DataStore.refresh themselves
+ if(!navigator.webdriver)setTimeout(()=>DataStore.refresh(),4000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!nativeActive)DataStore.refresh()});
+}
 // Timetable durations for manual trips: only needed while a detour is in force or planned.
 deviazioniReady.then(()=>{if(Deviazioni.list(deviazioniData).some(x=>x.state==='in-corso'||x.state==='programmata'))return loadTurni()}).catch(()=>{});
 setInterval(renderDetourList,5*60000);
@@ -2829,7 +3049,11 @@ function marketPartner(routeId){
  const pick=entries.find(m=>m.weekday===today)||entries[0];
  const onMarket=pick.route===routeId,other=onMarket?pick.normal:pick.route;
  const route=academy.find(r=>r.id===other);
- return route?{route,onMarket,market:pick}:null;
+ // Market day for this trip: in a shift the shift's date (as when the shift picks the GPX),
+ // otherwise today. On another day the market detour is not asked about (the button stays).
+ const date=leg?shiftDateOf(shift):new Date();
+ const marketDay=leg?!!Turni.marketFor(leg,shiftChoices,date):entries.some(m=>m.weekday===today);
+ return route?{route,onMarket,market:pick,marketDay}:null;
 }
 // Where two GPX part (metres along the first), or null when they never do.
 function divergenceAlong(a,b){
@@ -2870,7 +3094,7 @@ function busAlongNow(){
 }
 function detourPrompt(p,i,n){
  const label=Deviazioni.label(p.comm),head=n>1?'Deviazione '+(i+1)+' di '+n+' · ':'Deviazione ';
- return {part:+p.det.communication,promptAt:p.promptAt,
+ return {part:+p.det.communication,promptAt:p.promptAt,label:(p.on?'Deviazione ':'Punto della deviazione ')+label,
   title:head+label,
   question:(p.on?'Tra poco inizia la deviazione':'Tra poco c’è il punto della deviazione')+(n>1?' ('+label+(p.comm.title?', '+p.comm.title:'')+')':'')+(p.on?'. Continui sulla deviazione o passi al percorso normale?':'. Resti sul percorso normale o passi alla deviazione?'),
   stay:p.on?'Continua sulla deviazione':'Resta sul normale',change:p.on?'Passa al percorso normale':'Passa alla deviazione',
@@ -2894,7 +3118,8 @@ function routeAlternative(){
   const key=route.id+'>'+market.route.id;
   if(!divergenceCache.has(key))divergenceCache.set(key,divergenceAlong(route.points,market.route.points));
   const promptAt=divergenceCache.get(key);
-  return {kind:'market',onDetour:market.onMarket,promptAt,target:market.route,
+  // On the normal route on a day without market: no question, only the button.
+  return {kind:'market',onDetour:market.onMarket,promptAt,target:market.route,noAsk:!market.onMarket&&!market.marketDay,
    button:market.onMarket?'Percorso normale':'Deviazione mercatale',
    title:'Deviazione mercatale',
    question:market.onMarket?'Tra poco inizia la deviazione mercatale. Continui sulla deviazione o passi al percorso normale?':'Tra poco c’è il punto della deviazione mercatale. Resti sul percorso normale o passi alla deviazione?',
@@ -2933,41 +3158,73 @@ function gpxDetourPartner(route){
  return target?{onDetour:false,target}:null;
 }
 // Sent with 'start' to iOS/Android: button label and, when reliable, where to ask.
-function nativeAlternative(){
- const alt=routeAlternative();if(!alt)return null;
- const ask=Number.isFinite(alt.promptAt)&&alt.promptAt>300;
- // Two detours on one trip: one question each, near its own point ("part" goes back with the answer).
- const prompts=alt.prompts?alt.prompts.filter(p=>Number.isFinite(p.promptAt)&&p.promptAt>300):null;
- return {button:alt.button,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,promptAt:ask?alt.promptAt:null,prompts,
+// ---- Piano di guida: the events of a trip, the same list for web, iOS and Android ----
+// Each event fires once between promptAt-before and promptAt-after metres along the GPX
+// (defaults 700 and 60), with a fix on it: it speaks "voice", then asks its question
+// (title/question/stay/change; the answer sends "post", else the detour switch of "part")
+// or, with ask:false, is only spoken. A new kind of event needs no change in the native apps.
+function singlePrompt(alt){
+ if(!alt||alt.noAsk||!Number.isFinite(alt.promptAt)||alt.promptAt<=300)return null;
+ return {part:null,promptAt:alt.promptAt,label:alt.title,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,
   voice:alt.prompts?alt.prompts.find(p=>p.part===alt.part)?.voice:alt.newRoute?(alt.onDetour?'Tra poco inizia il nuovo percorso. Scegli sullo schermo se continuare.':'Tra poco c’è il punto del nuovo percorso. Scegli sullo schermo il percorso.'):alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'};
+}
+function planEvents(){
+ const d=current?.academy?._detour,out=[];
+ // End of each detour kept on this GPX: said when the bus is back on the official route.
+ for(const p of d?.parts||[])if(Number.isFinite(p.rejoinAtM))out.push({part:null,promptAt:p.rejoinAtM,before:60,after:-80,ask:false,label:'Fine deviazione',
+  voice:'Fine della deviazione'+((d.parts.length>1&&globalThis.Deviazioni)?' '+Deviazioni.label(Deviazioni.communication(deviazioniData,p.communication)||{number:p.communication}):'')+': si torna sul percorso normale.'});
+ return out;
+}
+// "Prossima cosa da fare": the next event of the trip within 3 km, on the driving screen of
+// every platform (the native apps compute the same line from the same list and "label").
+function nextEventText(along){
+ if(!Number.isFinite(along))return '';
+ const e=navPrompts(currentAlt).find(x=>x.label&&x.promptAt>along+30&&x.promptAt-along<=3000);
+ return e?'Tra '+niceDistance(e.promptAt-along)+': '+e.label:'';
+}
+function navPrompts(alt){
+ const asks=alt?.prompts?alt.prompts.filter(p=>Number.isFinite(p.promptAt)&&p.promptAt>300):[singlePrompt(alt)].filter(Boolean);
+ return [...asks,...planEvents()].sort((a,b)=>a.promptAt-b.promptAt);
+}
+function nativeAlternative(){
+ const alt=routeAlternative(),prompts=navPrompts(alt);
+ if(!alt)return prompts.length?{prompts}:null;
+ const one=singlePrompt(alt);
+ return {button:alt.button,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,promptAt:one?one.promptAt:null,prompts,
+  voice:alt.prompts?alt.prompts.find(p=>p.part===alt.part)?.voice:one?.voice};
 }
 function refreshRouteSwitch(){
  const button=$('driveSwitch');if(!button)return;
  const alt=currentAlt=routeAlternative();
- button.hidden=!alt;if(alt){button.textContent='⇄ '+alt.button;button.setAttribute('aria-label','Passa a: '+alt.button)}
+ button.hidden=!alt;if(alt){button.textContent=alt.button;button.setAttribute('aria-label','Passa a: '+alt.button)}
  switchPrompted=new Set();switchPromptPart=null;hideSwitchPrompt();
 }
 function hideSwitchPrompt(){clearTimeout(switchPromptTimer);const p=$('driveSwitchPrompt');if(p)p.hidden=true}
 // Web navigation: the question about 700 m before the two GPX part, once per trip.
 // With two detours on the trip, one question for each (switchPrompted holds those asked).
-let switchPromptPart=null;
+let switchPromptPart=null,switchPromptPost=null;const SWITCH_QUESTION_MS=20000;
 function switchPromptCheck(along,distance){
  if(nativeActive||!Number.isFinite(along)||!(distance<60))return;
- const alt=currentAlt;if(!alt)return;
- const prompts=alt.prompts||[{part:null,promptAt:alt.promptAt,title:alt.title,question:alt.question,stay:alt.stay,change:alt.change,
-  voice:alt.onDetour?'Tra poco inizia la deviazione. Scegli sullo schermo se continuare.':'Tra poco c’è il punto della deviazione. Scegli sullo schermo il percorso.'}];
+ const prompts=navPrompts(currentAlt);if(!prompts.length)return;
  if(!(switchPrompted instanceof Set))switchPrompted=new Set();
- const q=prompts.find(x=>!switchPrompted.has(x.part)&&Number.isFinite(x.promptAt)&&x.promptAt>300&&along>=x.promptAt-700&&along<=x.promptAt-60);
+ const key=x=>x.part+'|'+Math.round(x.promptAt)+'|'+(x.ask===false?'say':'ask');
+ const q=prompts.find(x=>!switchPrompted.has(key(x))&&Number.isFinite(x.promptAt)&&along>=x.promptAt-(x.before??700)&&along<x.promptAt-(x.after??60));
  if(!q)return;
- switchPrompted.add(q.part);switchPromptPart=q.part;
+ switchPrompted.add(key(q));
+ if(q.ask===false){
+  if($('voiceToggle').checked&&q.voice)enqueueVoice(q.voice,'normal');
+  if(q.post)window.lineaPilotNativeReceive?.(q.post.type,q.post);
+  return;
+ }
+ switchPromptPart=q.part;switchPromptPost=q.post||null;
  const p=$('driveSwitchPrompt');if(!p)return;
  $('driveSwitchTitle').textContent=q.title;$('driveSwitchQuestion').textContent=q.question;
  $('driveSwitchStay').textContent=q.stay;$('driveSwitchChange').textContent=q.change;
  p.hidden=false;
  try{navigator.vibrate?.([120,80,120])}catch{}
  if($('voiceToggle').checked&&'speechSynthesis'in window){try{const u=new SpeechSynthesisUtterance(q.voice);u.lang='it-IT';speechSynthesis.speak(u)}catch{}}
- // No answer: the current GPX stays.
- switchPromptTimer=setTimeout(hideSwitchPrompt,60000);
+ // No answer: the question goes away after 20 s and the current GPX stays (as on iOS/Android).
+ clearTimeout(switchPromptTimer);switchPromptTimer=setTimeout(hideSwitchPrompt,SWITCH_QUESTION_MS);
 }
 // The GTFS trip to keep after a switch: the one in use, or the shift trip found again
 // (the trip may have started without stops, e.g. on a detour they did not fit).

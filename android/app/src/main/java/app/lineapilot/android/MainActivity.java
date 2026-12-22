@@ -205,6 +205,12 @@ public final class MainActivity extends Activity {
         }catch(Exception e){error("Percorso nativo non valido: "+e.getMessage());}
     }
     /** Drive screen asks for the other GPX (detour ↔ normal): the web layer starts it again. */
+    /** A plan event's message for the web layer, with the last position. */
+    void postEvent(JSONObject message){
+        String type=message.optString("type","");if(type.isEmpty())return;
+        try{JSONObject d=new JSONObject(message.toString());android.location.Location f=session!=null?session.screen.currentFix():null;
+            if(f!=null){d.put("lat",f.getLatitude());d.put("lng",f.getLongitude());}send(type,d);}catch(org.json.JSONException ignored){}
+    }
     void requestRouteSwitch(){requestRouteSwitch(null);}
     /** part: which detour of the trip the answer is about (two detours on one trip), or null. */
     void requestRouteSwitch(Object part){JSONObject d=new JSONObject();try{if(part!=null)d.put("part",part);android.location.Location f=session!=null?session.screen.currentFix():null;if(f!=null){d.put("lat",f.getLatitude());d.put("lng",f.getLongitude());}}catch(org.json.JSONException ignored){}send("switchRoute",d);}

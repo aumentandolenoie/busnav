@@ -123,6 +123,7 @@ struct NativeRoute: Decodable {
     let stops: [String]           // Busitalia GTFS names only, no MOM supplements
     let stopTowns: [String]?      // Comune of each stop (comuni.json), for the stops list
     let stopsSummary: String?     // "Padova → Selvazzano Dentro (Brentelle di Sotto, Tencarola) → …"
+    let stopTimes: [Int?]?        // GTFS time of each stop (seconds of the day), for "in orario · 07:48"
     let arrows: [[Double]]?       // Direction arrows at forks (route-arrows.js), see RouteArrows
     let turns: [Turn]             // Validated road annotations only; geometry never routes
     let tickets: TicketData?      // On-board ticket calculator (polimetriche); optional
@@ -214,8 +215,20 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     var alternativeVoice: String?
     var onAlternativePrompt: (() -> Void)?
     private var alternativeAsked = false
-    /// Two detours on one trip: one question each, near its own point (index in the list).
-    var alternativePrompts: [(at: Double, voice: String?)] = []
+    /// Events of the navigation plan built by the web layer (the same list for iOS, Android
+    /// and the web app): each fires once, between `at - before` and `at - after` metres along
+    /// the GPX (defaults 700 and 60) with a fix on it, speaking `voice`; the screen then asks
+    /// its question or sends its `post` message (two detours on one trip, and future events,
+    /// need no native change).
+    var alternativePrompts: [(at: Double, voice: String?, before: Double, after: Double, label: String?)] = []
+    /// "Prossima cosa da fare": the next labelled event within 3 km, for the driving screen
+    /// (same list and labels as the web app and Android).
+    var onNextEvent: ((String?) -> Void)?
+    private var shownNextEvent: String?
+    func nextEvent(at along: Double) -> String? {
+        guard let e = alternativePrompts.filter({ $0.label != nil && $0.at > along + 30 && $0.at - along <= 3000 }).min(by: { $0.at < $1.at }) else { return nil }
+        return "Tra \(DistanceText.display(e.at - along)): \(e.label!)"
+    }
     var onAlternativePromptAt: ((Int) -> Void)?
     private var alternativePromptsAsked = Set<Int>()
     private var maxAlong = 0.0
@@ -259,7 +272,7 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     func start(route: NativeRoute, voiceEnabled: Bool, turnsEnabled: Bool, simulated: Bool = false, simulationSpeed: Double = 1, simulationStart: Double = 0) {
         stop()
         isSimulating = simulated
-        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false; alternativePromptsAsked = []; splitDone = false
+        maxAlong = 0; arrivedAnnounced = false; alternativeAsked = false; alternativePromptsAsked = []; shownNextEvent = nil; splitDone = false
         self.route = route
         self.voiceEnabled = voiceEnabled
         self.turnsEnabled = turnsEnabled
@@ -424,7 +437,6 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
             return
         }
         matched = true
-        onStatus?("GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
         if hit.along < along - 60 {
             // The tracker went back (it had held a wrong lap of a circular GPX): the stops and
             // the terminus check follow it back instead of staying at the end of the line.
@@ -433,8 +445,11 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
         }
         along = hit.along
         maxAlong = max(maxAlong, along)
+        onStatus?("GPS ±\(Int(location.horizontalAccuracy)) m · GPX ufficiale")
+        let next = nextEvent(at: along)
+        if next != shownNextEvent { shownNextEvent = next; onNextEvent?(next) }
         if !alternativePrompts.isEmpty {
-            if let i = alternativePrompts.indices.first(where: { !alternativePromptsAsked.contains($0) && along >= alternativePrompts[$0].at - 700 && along < alternativePrompts[$0].at - 60 }), hit.distance < 60 {
+            if let i = alternativePrompts.indices.first(where: { !alternativePromptsAsked.contains($0) && along >= alternativePrompts[$0].at - alternativePrompts[$0].before && along < alternativePrompts[$0].at - alternativePrompts[$0].after }), hit.distance < 60 {
                 alternativePromptsAsked.insert(i)
                 if voiceEnabled, let text = alternativePrompts[i].voice { _ = enqueueCue("alternative") { _ in text } }
                 onAlternativePromptAt?(i)

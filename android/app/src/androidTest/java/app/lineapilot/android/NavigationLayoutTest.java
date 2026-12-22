@@ -38,7 +38,7 @@ import static org.junit.Assert.*;
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             scenario.onActivity(a->{
                 assertNotNull(a.session);DriverView screen=a.session.screen;
-                List<View> controls=new ArrayList<>();collect(screen,controls);assertEquals(6,controls.size());
+                List<View> controls=new ArrayList<>();collect(screen,controls);assertEquals(7,controls.size());
                 Rect bounds=new Rect();assertTrue(screen.getGlobalVisibleRect(bounds));List<Rect> rectangles=new ArrayList<>();float d=a.getResources().getDisplayMetrics().density;
                 for(View control:controls){Rect r=new Rect();assertTrue(control.getGlobalVisibleRect(r));int[] position=new int[2];control.getLocationOnScreen(position);Rect full=new Rect(position[0],position[1],position[0]+control.getWidth(),position[1]+control.getHeight());assertEquals("Clipped control: "+control.getTag(),full,r);assertTrue("Outside safe content: "+control.getTag(),bounds.contains(full));assertTrue(control.getWidth()>=48*d-1);assertTrue(control.getHeight()>=48*d-1);assertTrue("Outside safe content: "+control.getTag(),bounds.contains(r));for(Rect other:rectangles)assertFalse("Overlapping controls",Rect.intersects(r,other));rectangles.add(r);}
                 android.widget.TextView sign=screen.findViewWithTag("nav-speed-limit");
@@ -47,18 +47,23 @@ import static org.junit.Assert.*;
                 Rect signBounds=new Rect();assertTrue(sign.getGlobalVisibleRect(signBounds));
                 assertTrue(bounds.contains(signBounds));
                 for(Rect other:rectangles)assertFalse("Speed sign overlaps a control",Rect.intersects(signBounds,other));
-                // Ticket calculator: bottom-left on the speed sign row.
+                // v2: "Biglietti" is one of the three big buttons of the stop panel; the speed row
+                // (limit and current speed) sits bottom-left on the map.
                 View ticket=screen.findViewWithTag("nav-ticket");
                 Rect ticketBounds=new Rect();assertTrue(ticket.getGlobalVisibleRect(ticketBounds));
-                assertEquals(signBounds.centerY(),ticketBounds.centerY(),2);
-                assertTrue("Ticket button not on the left",ticketBounds.right<signBounds.left&&ticketBounds.left<bounds.left+16*d);
-                // Map credit beside the button, not under it.
+                Rect panelBounds=new Rect();assertTrue(screen.getChildAt(2).getGlobalVisibleRect(panelBounds));
+                assertTrue("Ticket button outside the stop panel",panelBounds.contains(ticketBounds));
+                View speedBox=screen.findViewWithTag("nav-speed-box");
+                Rect boxBounds=new Rect();assertTrue(speedBox.getGlobalVisibleRect(boxBounds));
+                assertTrue("Speed row not on the left",boxBounds.left<bounds.left+16*d);
+                assertFalse("Speed row on the stop panel",Rect.intersects(boxBounds,panelBounds));
+                // Map credit beside the speed row, not under it.
                 View credit=null;
                 for(int i=0;i<screen.nativeMap.getChildCount();i++)if(screen.nativeMap.getChildAt(i) instanceof android.widget.TextView)credit=screen.nativeMap.getChildAt(i);
                 if(credit!=null&&credit.getHeight()>0){int[] at=new int[2];credit.getLocationOnScreen(at);
-                    assertTrue("Map credit under the ticket button",at[0]>=ticketBounds.right);}
+                    assertTrue("Map credit under the speed row",at[0]>=boxBounds.right);}
                 screen.progress(250,0,true,0);
-                assertEquals(View.INVISIBLE,sign.getVisibility());
+                assertEquals(View.GONE,sign.getVisibility());
                 screen.progress(25,0,true,0);
                 assertTrue(a.session.screen.nativeMap.mapView instanceof org.maplibre.android.maps.MapView);
             });
@@ -129,7 +134,7 @@ import static org.junit.Assert.*;
                 assertTrue("Landscape panels overlap",top.getBottom()<bottom.getTop());
                 Rect safe=new Rect();assertTrue(screen.getGlobalVisibleRect(safe));
                 List<View> controls=new ArrayList<>();collect(screen,controls);
-                assertEquals(6,controls.size());
+                assertEquals(7,controls.size());
                 controls.add(screen.findViewWithTag("nav-speed-limit"));
                 List<Rect> used=new ArrayList<>();
                 for(View control:controls){

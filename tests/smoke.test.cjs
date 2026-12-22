@@ -428,7 +428,7 @@ test('Android project preserves Academy route and handles voice and geolocation'
  assert.match(android,/void openExternal/);
  const script=fs.readFileSync('scripts/prepare-android.sh','utf8');
  assert.match(script,/official-routes\.json/);
- assert.match(script,/android-preview-/);
+ assert.match(script,/android-\$\{LINEAPILOT_CHANNEL:-preview\}-/);
 });
 
 test('automatic Italian Apple voice prefers enhanced quality and update checks resume safely',()=>{

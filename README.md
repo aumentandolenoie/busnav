@@ -1,3 +1,25 @@
+# LineaPilot (v2)
+
+App di navigazione per autisti Busitalia Veneto: web app (Vercel), iOS e Android. Ramo `main` = app dei colleghi, ramo `beta` = LineaPilot Beta (app separata per le prove). La v2, provata nella Beta, è la versione stabile dal 22/12/2026.
+
+## Tornare indietro
+- App ufficiale subito prima della v2 (turni non scolastici compresi): ramo `backup/pre-v2-stabile`.
+- App ufficiale del 17/12/2026: ramo `backup/pre-v2`. Beta prima della v2: ramo `backup/pre-v2-beta`.
+- Per annullare la v2 nell’app dei colleghi: riportare su `main` il codice di `backup/pre-v2-stabile` con un nuovo commit, tenendo i dati aggiornati.
+
+## Cosa cambia nella v2
+1. **Canale dati unico** (`datastore.js`): turni, variazioni, deviazioni, fermate spostate, catalogo GPX, verifiche, località, polimetriche e istruzioni stradali si aggiornano da soli all’avvio (copia pubblicata su `main`, verificata con lo SHA-1 git e conservata sul telefono). La reinstallazione serve solo quando cambia il codice. Ogni build scrive `data-bundle.json` (SHA-1 dei dati inclusi).
+2. **Piano di guida unico**: domande e annunci di una corsa sono una lista di eventi costruita dalla web app (`navPrompts` in `app.js`) e riprodotta uguale da web, iOS e Android (`promptAt`, `before`, `after`, `voice`, `ask`, `post`). Un evento nuovo non richiede modifiche native.
+3. **Comunicazioni**: pagina unica (deviazioni per direzione con l’elenco dei GPX, variazioni turni, fermate spostate). Le fermate spostate da una comunicazione stanno in `stop-fixes-src/comunicazioni.json` e restano anche dopo il controllo settimanale con OpenStreetMap.
+4. **Deviazioni in pochi minuti**: il workflow settimanale *Mappa Veneto* pubblica la release `osm-veneto` (OSM del Veneto, confini, grafo Valhalla); *Deviazioni temporanee* la scarica e avvia subito Valhalla (circa 3 minuti invece di fino a un’ora).
+5. **Beta per tutti**: iOS (`ios-beta.yml`), Android (`android-beta.yml`, app `app.lineapilot.android.beta`) e web (anteprima Vercel del ramo `beta`).
+6. **Stesso tracker GPX** su web (`gpx-tracker.js`), iOS e Android, verificato sugli stessi 998 punti GPS (`tests/fixtures/tracker-cases.json`).
+7. **Nuova grafica** (bozze: artifact "LineaPilot v2 - bozze grafiche"): in guida fascia scura con l'indicazione, riga arancione "prossima cosa da fare" (`nextEventText` / `nextEvent`), pulsante deviazione sulla mappa, pannello fermata con orario GTFS e scostamento (`stopTimes`, `StopClock`), Fermate / Ripeti / Biglietti grandi, "Termina corsa" in rosso, tema notte dal tramonto all'alba (`sunBelowHorizon` / `SunClock`). La domanda sulla deviazione è una striscia che sparisce dopo 20 s senza cambiare nulla; la mercatale viene chiesta solo nei giorni di mercato. Oggi con conto alla rovescia e linea del tempo del turno; Comunicazioni con filtri, icone e anteprima della deviazione.
+
+Test: `node --test tests/*.test.cjs`, più `tests/datastore-browser.py` e `tests/plan-browser.py` (canale dati e piano di guida).
+
+---
+
 > **GPX aggiornati (20 novembre 2026):** il catalogo è stato sostituito dalla cartella OneDrive **Mappe Busitalia Veneto**: **966 GPX** (708 extraurbani, 34 Colli, 208 urbani, 6 Navette Concerti, 10 Padova Marathon). Rispetto al catalogo Academy precedente: 332 tracciati identici, 263 aggiornati, 194 non più presenti. Dettaglio in `reports/gpx-import.json`. Versione precedente conservata nel ramo `backup/pre-nuovi-gpx`.
 
 ## Il mio turno
