@@ -29,9 +29,18 @@
  }
  const urban=key=>/^G[LNP]\d{3}[MPS]$/.test(key);
  /** Day of turni.json to look in: on a weekday the driver picks school or non-school
-     days, which changes only the urban shifts (codes G…; the extraurban ones are the same). */
- function dayKey(data,day,query,nonSchool=false){
-  return day==='weekday'&&nonSchool&&data?.days?.weekdayns&&(urban(code(query))||/^\s*g/i.test(String(query||'')))?'weekdayns':day;
+     days. Urban shifts (codes G…) always have both calendars; the extraurban ones only
+     from the date of their non-school document (24/12/2026): before it, the only one. */
+ function dayKey(data,day,query,nonSchool=false,dateISO=''){
+  if(day!=='weekday'||!nonSchool||!data?.days?.weekdayns)return day;
+  if(urban(code(query))||/^\s*g/i.test(String(query||'')))return 'weekdayns';
+  const from=nonSchoolFrom(data);
+  return from&&dateISO&&dateISO>=from?'weekdayns':day;
+ }
+ /** First day (ISO) of the extraurban non-school shifts, '' when they are not in the data. */
+ function nonSchoolFrom(data){
+  const doc=(data?.days?.weekdayns?.documents||[]).find(d=>/EXTRAURBANO/i.test(d.name));
+  return doc?.validFrom?doc.validFrom.split('/').reverse().join('-'):'';
  }
  function find(data,day,query){
   const shifts=data?.days?.[day]?.shifts||{},key=code(query);
@@ -172,5 +181,5 @@
   }
   return out.sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.number-a.number);
  }
- return {variations,similar,places,tripText,dayFor,code,dayKey,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
+ return {variations,similar,places,tripText,dayFor,code,dayKey,nonSchoolFrom,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
 });
