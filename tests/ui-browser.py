@@ -51,7 +51,7 @@ def run(engine):
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(base + '/index.html')
-            page.wait_for_function("academy.length>0&&window.LineaUI", timeout=30000)
+            page.wait_for_function("Catalog.ready&&window.LineaUI", timeout=30000)
             # Oggi: four tabs, shift search on the home page.
             assert page.locator('.ui-tab').count() == 4
             assert page.get_attribute('.ui-tab[data-view=oggi]', 'aria-current') == 'page'

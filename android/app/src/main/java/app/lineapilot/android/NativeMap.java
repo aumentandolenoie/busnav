@@ -159,7 +159,7 @@ final class NativeMap extends FrameLayout {
     private double[][] arrows=new double[0][];
     void arrows(double[][] list){arrows=list==null?new double[0][]:list;drawRoute();}
     private void drawRoute(){
-        if(map==null||map.getStyle()==null)return;Style style=map.getStyle();GeoJsonSource source=style.getSourceAs("gpx"),stopSource=style.getSourceAs("stops");if(source==null||stopSource==null)return;
+        if(background||map==null||map.getStyle()==null)return;Style style=map.getStyle();GeoJsonSource source=style.getSourceAs("gpx"),stopSource=style.getSourceAs("stops");if(source==null||stopSource==null)return;
         List<Point> ps=new ArrayList<>(),done=new ArrayList<>();
         int from=splitIndex>0&&splitPoint!=null&&splitIndex<route.length?splitIndex:0;
         for(int i=0;i<from;i++)done.add(Point.fromLngLat(route[i][1],route[i][0]));
@@ -183,7 +183,7 @@ final class NativeMap extends FrameLayout {
     /** With a finite bearing (degrees from north) the position is drawn as a navigation arrow. */
     void location(double lat,double lon,double bearing){fix=new double[]{lat,lon};fixBearing=bearing;drawFix();}
     private void drawFix(){
-        if(map==null||map.getStyle()==null||fix==null)return;Style style=map.getStyle();
+        if(background||map==null||map.getStyle()==null||fix==null)return;Style style=map.getStyle();
         GeoJsonSource dot=style.getSourceAs("gps"),heading=style.getSourceAs("gps-heading");
         Feature here=Feature.fromGeometry(Point.fromLngLat(fix[1],fix[0]));
         FeatureCollection none=FeatureCollection.fromFeatures(new Feature[0]);
@@ -236,5 +236,9 @@ final class NativeMap extends FrameLayout {
             attribution.setLayoutParams(p);
         }
     }
-    void start(){if(started||destroyed)return;mapView.onStart();mapView.onResume();started=true;}void pause(){if(!started||destroyed)return;mapView.onPause();mapView.onStop();started=false;}void destroy(){if(destroyed)return;pause();destroyed=true;removeCallbacks(fallback);mapView.onDestroy();}void lowMemory(){mapView.onLowMemory();}
+    /** Not on the screen: positions are kept and drawn on return (nothing is drawn meanwhile). */
+    boolean background;
+    void start(){if(started||destroyed)return;mapView.onStart();mapView.onResume();started=true;if(background){background=false;drawRoute();drawFix();}}
+    void pause(){if(!started||destroyed)return;mapView.onPause();mapView.onStop();started=false;background=true;}
+    void destroy(){if(destroyed)return;pause();destroyed=true;removeCallbacks(fallback);mapView.onDestroy();}void lowMemory(){mapView.onLowMemory();}
 }

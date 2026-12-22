@@ -29,7 +29,7 @@ def run(engine):
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(base + '/index.html')
-            page.wait_for_function('academy.length>0&&window.LineaUI', timeout=30000)
+            page.wait_for_function('Catalog.ready&&window.LineaUI', timeout=30000)
             page.evaluate("LineaUI.show&&LineaUI.show('turno')")
 
             def search(day, code):

@@ -14,6 +14,7 @@ window.lineaPilotNativeReceive=(type,data)=>{
  if(type==='previewReady'){document.body.classList.add('native-preview');const notice=$('toast');if(notice&&notice.parentElement!==document.body)document.body.appendChild(notice);return}
  if(type==='ended'){nativeActive=false;stopNavigation();return}
  if(type==='error'){nativeActive=false;stopNavigation();toast(data?.message||'Navigazione nativa non disponibile');return}
+ if(type==='resume'){resumeFromNative(data?.run);return}
  if(type==='voices'){applyVoiceOptions(data?.voices||[],window.LineaPilotAndroid?'android':'ios');return}
  if(type==='releases'){processAppReleases(data?.releases||[],updateCheckManual);return}
  if(type==='updateError'){$('updateStatus').textContent='Verifica aggiornamenti non riuscita: '+(data?.message||'Errore rete');return}
@@ -144,22 +145,42 @@ function processAppReleases(releases,manual=false){
  }
  const asset=newest.assets.find(a=>a.name===assetName);
  if(!asset)return;
- availableUpdate={tag:newest.tag_name,url:asset.browser_download_url};
- try{if(!manual&&localStorage.getItem('lineapilot-dismissed-update')===newest.tag_name)return}catch{}
+ offerAppUpdate(newest.tag_name,asset.browser_download_url,manual);
+}
+function offerAppUpdate(tag,url,manual){
+ availableUpdate={tag,url};
+ try{if(!manual&&localStorage.getItem('lineapilot-dismissed-update')===tag)return}catch{}
  $('appUpdateTitle').textContent='Aggiornamento LineaPilot disponibile';
- $('appUpdateDetail').textContent='Nuova build '+newest.tag_name.split('-').at(-1)+' · installazione manuale richiesta';
+ $('appUpdateDetail').textContent='Nuova build '+tag.split('-').at(-1)+' · installazione manuale richiesta';
  $('appUpdateBanner').hidden=false;
  $('updateStatus').textContent='Nuova versione disponibile.';
+}
+// app-versions.json (main, written when a build is published): the newest build of every
+// channel. The list of GitHub releases mixes tests and betas and only its first 40 entries
+// were read, so an app a few versions old was never told about the new one.
+const VERSIONS_URL='https://raw.githubusercontent.com/aumentandolenoie/busnav/main/app-versions.json';
+async function newestFromVersions(manual){
+ const tag=String(window.LINEAPILOT_BUILD_TAG||''),build=buildChannel(tag);
+ const c=typeof AbortController==='function'?new AbortController():null,timer=setTimeout(()=>c?.abort(),15000);
+ let entry;
+ try{const r=await fetch(VERSIONS_URL+'?t='+Date.now(),{cache:'no-store',...(c?{signal:c.signal}:{})});if(!r.ok)throw Error('HTTP '+r.status);entry=(await r.json())?.[build.platform+'-'+build.channel]}
+ finally{clearTimeout(timer)}
+ if(!entry?.tag?.startsWith(build.prefix)||!String(entry.url).startsWith('https://github.com/aumentandolenoie/busnav/releases/download/'))throw Error('elenco versioni non valido');
+ const mine=globalThis.DataStore?await DataStore.builtAt():null;
+ // The installed build can be newer than the list for a few minutes.
+ if(entry.tag===tag||mine&&Date.parse(entry.published)<=Date.parse(mine)){if(manual)$('updateStatus').textContent='LineaPilot è aggiornato.';return}
+ offerAppUpdate(entry.tag,entry.url,manual);
 }
 async function checkForAppUpdates(manual=false){
  lastUpdateCheck=Date.now();
  if(!buildChannel()){
-  if(manual)$('updateStatus').textContent='La versione web si aggiorna al ricaricamento della pagina.';
+  if(manual)$('updateStatus').textContent='La versione web si aggiorna da sola: la nuova versione si usa alla riapertura della pagina.';
   return;
  }
  try{
   updateCheckManual=manual;
   if(manual)$('updateStatus').textContent='Controllo nuove versioni…';
+  try{await newestFromVersions(manual);return}catch(e){console.info('Elenco versioni:',e.message)}
   if(nativeMode){nativePost({type:'checkUpdates'});return}
   const response=await fetch(RELEASES_URL,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
   if(!response.ok)throw Error('HTTP '+response.status);
@@ -273,22 +294,13 @@ async function loadRoadGuidance(chosen,dists){
  const id=String(chosen.id);
  if(!/^[a-zA-Z0-9_-]+$/.test(id))return;
  try{
-  const url='./road-guidance/'+encodeURIComponent(id)+'.json';
   let data;
   // A detour GPX carries its own instructions (built with the same validation).
   if(chosen._detour){data=chosen._detour.guidance;if(!data)return}
-  else if(globalThis.DataStore){data=await DataStore.roadGuidance(id)}
-  else if(nativeMode){
-   data=await new Promise((resolve,reject)=>{
-    const xhr=new XMLHttpRequest();xhr.open('GET',url,true);
-    xhr.onload=()=>{if(xhr.status!==0&&(xhr.status<200||xhr.status>=300)){reject(Error('HTTP '+xhr.status));return}
-     try{resolve(JSON.parse(xhr.responseText))}catch(err){reject(err)}};
-    xhr.onerror=()=>reject(Error('Risorsa non presente'));xhr.send();
-   });
-  }else{
-   const response=await fetch(url);
-   if(!response.ok)return;
-   data=await response.json();
+  else{
+   data=await DataStore.roadGuidance(id);
+   // Copy of an earlier GPX with the same number: the one of the app or site.
+   if(!validRoadGuidance(data,chosen,dists))data=await DataStore.getOwn('road-guidance/'+id+'.json').catch(()=>data);
   }
   // Re-check the official Academy object: a delayed network reply must never
   // apply road instructions to another route or a subsequent selection.
@@ -374,6 +386,48 @@ function sunBelowHorizon(lat,lng,date=new Date()){
  const solarMin=hour*60+eq+4*lng,ha=(solarMin/4-180)*rad,la=lat*rad;
  const elev=Math.asin(Math.sin(la)*Math.sin(decl)+Math.cos(la)*Math.cos(decl)*Math.cos(ha))/rad;
  return elev<-0.833;
+}
+// ---- GPS del browser: posizioni vecchie, segnale perso ----
+// The browser says nothing when positions stop: after 8 s without one a new position is
+// asked for (standing still can also mean no updates); with no answer the panel says so,
+// instead of leaving the last distance on the screen, and the reception is started again.
+const GPS_ASK_MS=8000,GPS_LOST_MS=14000,GPS_OLD_MS=8000;
+let gpsLastAt=0,gpsAsked=0,gpsLost=false,gpsTimer=null,offRouteSaidAt=0;
+function onWebFix(pos){
+ if(!navigationFullscreen||simulation||nativeActive)return;
+ // Positions kept while the page was asleep: directions for a place already passed.
+ const age=Date.now()-pos.timestamp;
+ if(age>GPS_OLD_MS&&age<864e5)return;
+ gpsLastAt=Date.now();gpsAsked=0;gpsLost=false;
+ const c=pos.coords;updatePosition({lat:c.latitude,lng:c.longitude},c.accuracy,c.speed,false,c.heading);
+}
+function onWebFixError(err){
+ if(err.code!==1)return;                         // no signal: gpsTick says it
+ stopNavigation();$('navStatus').textContent='GPS non autorizzato';toast('GPS non autorizzato: '+(err.message||''));
+}
+function watchWebGps(){
+ if(watcher!==null)navigator.geolocation.clearWatch(watcher);
+ watcher=navigator.geolocation.watchPosition(onWebFix,onWebFixError,{enableHighAccuracy:true,maximumAge:1000,timeout:15000});
+}
+function showGpsLost(){
+ gpsLost=true;voicePositionOk=false;hideRoadSafety();lastPositionSample=null;
+ setDriveTurn('Segnale GPS assente','Annunci sospesi: segui il percorso ufficiale','warning');
+ const next=current?.stops?.[nextStopIdx];setDriveStop(next?next.stop.stop_name:current?.stops?.length?'Capolinea raggiunto':'Solo percorso GPX','');
+ $('driveSpeed').hidden=true;$('gpsStatus').textContent='GPS assente';driveNextEvent='';renderDriveStatus();
+}
+function gpsTick(){
+ if(watcher===null||simulation||nativeActive||!navigationFullscreen){clearInterval(gpsTimer);gpsTimer=null;return}
+ if(document.hidden)return;
+ const quiet=Date.now()-gpsLastAt;
+ if(quiet>GPS_ASK_MS&&!gpsAsked){gpsAsked=Date.now();navigator.geolocation.getCurrentPosition(onWebFix,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:GPS_LOST_MS-GPS_ASK_MS})}
+ if(quiet>GPS_LOST_MS){if(!gpsLost)showGpsLost();if(Date.now()-gpsAsked>20000){gpsAsked=0;watchWebGps()}}
+}
+function startWebGps(){gpsLastAt=Date.now();gpsAsked=0;gpsLost=false;offRouteSaidAt=0;watchWebGps();clearInterval(gpsTimer);gpsTimer=setInterval(gpsTick,1000)}
+// Off the official route: said like the iPhone and Android apps, at most every 45 s.
+function sayOffRoute(distance){
+ if(nativeActive||!(distance>85)||Date.now()-offRouteSaidAt<45000)return;
+ offRouteSaidAt=Date.now();voiceQueue=[]; // queued directions refer to a position no longer valid
+ enqueueVoice('Sei fuori dal percorso ufficiale. Controlla la posizione sul GPX.','normal',{key:'offroute'});
 }
 let driveNight=null;
 function updateDriveNight(){
@@ -821,12 +875,8 @@ const sortIt=(a,b)=>String(a).localeCompare(String(b),'it',{numeric:true,sensiti
 function academyGroupName(r){return String(r.line||'Altri percorsi').trim();}
 // Market-day detours: the folder ("…/DEVIAZIONI MERCATALI/VENERDÌ/…") gives the day.
 function academyMarketDay(route){
- if(route?._evidence?.marketDay)return route._evidence.marketDay;
- for(const path of route?._evidence?.sourcePaths||[]){
-  const m=/deviazioni mercatali\s*\/\s*\d+\s+([^/]+?)\s*\//i.exec(path);
-  if(m)return m[1].trim();
- }
- return '';
+ // (also from the folder name, scripts/build_catalog.py)
+ return route?._evidence?.marketDay||'';
 }
 // Town and hours of the market from the folder name: "PIAZZOLA (fino alle ore 15)" → "Piazzola, fino alle ore 15".
 function academyMarketPlace(route){
@@ -865,32 +915,24 @@ function academyRouteChoices(routes,query){
  }
  return choices.sort((a,b)=>sortIt(a[1],b[1]));
 }
-// XMLHttpRequest is supported by WKURLSchemeHandler for bundled JSON.
-async function readAcademyJSON(path){
- if(globalThis.DataStore)return DataStore.get(path);
- if(nativeMode)return new Promise((resolve,reject)=>{
-  const xhr=new XMLHttpRequest();xhr.open('GET','./'+path,true);
-  xhr.onload=()=>{if(xhr.status!==0&&(xhr.status<200||xhr.status>=300)){reject(Error('Academy HTTP '+xhr.status));return}try{resolve(JSON.parse(xhr.responseText))}catch(e){reject(e)}};
-  xhr.onerror=()=>reject(Error('Dati Academy locali non accessibili'));xhr.send();
- });
- const response=await fetch('./'+path);if(!response.ok)throw Error('HTTP '+response.status);return response.json();
-}
 async function loadAcademy(){try{
- const [original,supplemental,evidence]=await Promise.all(['official-routes.json','academy-supplemental-routes.json','academy-evidence.json'].map(readAcademyJSON));
- const expected=evidence?.catalog?.categories||{},total=Number(evidence?.catalog?.total)||0;
- if(!Array.isArray(original)||!Array.isArray(supplemental)||original.length+supplemental.length!==total||!total)throw Error('Catalogo non valido');
- const data=[...original,...supplemental].map(r=>({...r,_evidence:evidence.routes[String(r.id)]}));
- academy=data;const ids=new Set(data.map(r=>r.id)),stats={};
- ACADEMY_ROUTE_ALIASES=new Map(data.filter(r=>Number.isInteger(r._evidence?.sameGeometryAs)).map(r=>[r.id,r._evidence.sameGeometryAs]));
- const categories=Object.keys(expected).sort((a,b)=>(ACADEMY_CATEGORY_ORDER.indexOf(a)+1||99)-(ACADEMY_CATEGORY_ORDER.indexOf(b)+1||99));
- for(const category of categories)stats[category]=data.filter(r=>r.category===category).length;
- const complete=data.length===total&&ids.size===total&&categories.every(k=>stats[k]===expected[k])&&data.every(r=>Array.isArray(r.points)&&r.points.length>=2);
- const select=$('academyCategory');
- for(const category of categories)if(![...select.options].some(o=>o.value===category))select.add(new Option(category,category));
- $('academyCount').textContent=complete?'Catalogo completo: '+total+'/'+total+' GPX ('+categories.map(c=>stats[c]+' '+c).join(', ')+').':'ATTENZIONE: catalogo incompleto o non valido ('+data.length+'/'+total+').';
- $('officialInfo').textContent=complete?'Seleziona categoria, linea e variante.':'Controllare official-routes.json prima della navigazione.';
- filterAcademy();
-}catch(e){$('academyCount').textContent='Catalogo GPX non disponibile';$('officialInfo').textContent='Errore caricamento GPX: '+e.message}}
+ let index=null;
+ await Catalog.load(DataStore,(found,routes)=>{
+  index=found;academy=routes;
+  ACADEMY_ROUTE_ALIASES=new Map(routes.filter(r=>Number.isInteger(r._evidence?.sameGeometryAs)).map(r=>[r.id,r._evidence.sameGeometryAs]));
+  const categories=Object.keys(index.categories).sort((a,b)=>(ACADEMY_CATEGORY_ORDER.indexOf(a)+1||99)-(ACADEMY_CATEGORY_ORDER.indexOf(b)+1||99)),select=$('academyCategory');
+  for(const category of categories)if(![...select.options].some(o=>o.value===category))select.add(new Option(category,category));
+  $('officialInfo').textContent='Seleziona categoria, linea e variante.';
+  // Lists and searches work already; the lines on the map a moment later.
+  if(!$('academyRoute').value)filterAcademy();
+  if($('academySearch')?.value&&typeof renderAcademySearch==='function')renderAcademySearch();
+  globalThis.LineaUI?.refresh?.();
+ });
+ if($('academyRoute').value&&!current)onAcademySelected();
+ if(typeof renderDetourList==='function')renderDetourList();
+}catch(e){console.error(e);$('academyCount').textContent='Catalogo GPX non disponibile';$('officialInfo').textContent='Errore caricamento GPX: '+e.message;
+ // No data yet and no network (first opening): try again when the connection is back.
+ addEventListener('online',()=>loadAcademy(),{once:true})}}
 function filterAcademy(){
  const category=$('academyCategory').value;
  const previousLine=$('academyLine').value;
@@ -1256,6 +1298,8 @@ function onAcademySelected(){
  const detour=detourFor(selectedOfficial);
  renderDetourBox(selectedOfficial,detour);
  if(detour&&!detour.off)selectedOfficial=detour.route;
+ // The lists open before the GPX lines: the choice is completed as soon as they are read.
+ if(selectedOfficial&&!selectedOfficial.points.length){$('officialInfo').textContent='Caricamento del percorso…';return}
  if(selectedOfficial){$('officialInfo').textContent=selectedOfficial.category+', linea '+selectedOfficial.line+', variante '+(selectedOfficial.variant||'—')+': '+selectedOfficial.name+'. Puoi avviare il GPS direttamente su questo GPX.';showAcademyRoute(false);}
  else $('officialInfo').textContent='Scegli categoria, linea e percorso effettivo.';
 }
@@ -1778,6 +1822,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
   $('gpsStatus').textContent='GPS fuori dal GPX · '+Math.round(near.d)+' m';
   $('navStatus').textContent='Posizione distante dal percorso Academy';
   $('turnHint').textContent='Avvisi sospesi finché la posizione non torna affidabile';
+  if(!isDemo)sayOffRoute(near.d);
   return;
  }
  if(near.recovering||near.waiting){
@@ -1785,6 +1830,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
   $('gpsStatus').textContent='GPS · riallineamento al GPX';
   $('navStatus').textContent='Verifica avanzamento sul percorso';
   $('turnHint').textContent='Ricalcolo posizione: avvisi in attesa';
+  if(!isDemo)sayOffRoute(near.d);
   return;
  }
  // Prevent map and stop list from moving backwards due to GPS jitter.
@@ -1859,9 +1905,60 @@ function stopNavigation(){
  // Immediately stop browser position updates and speech on manual exit.
  if(watcher!==null){navigator.geolocation.clearWatch(watcher);watcher=null}
  if(simulation){clearInterval(simulation);simulation=null}
+ clearInterval(gpsTimer);gpsTimer=null;saveNavRun(null);
  resetVoiceGuidance();leaveNavigationView();
  $('stopNav').disabled=true;$('startNav').disabled=!current;$('demoBtn').disabled=!current;
  $('gpsStatus').textContent='GPS inattivo';
+}
+// ---- Corsa interrotta (pagina ricaricata, app chiusa dal telefono) ----
+// The trip being driven is written on the device and erased when it ends: found at the next
+// opening, it is offered with one button. A shift has its own ("Riprendi").
+const NAV_RUN_KEY='lineapilot-nav-run',interruptedRun=(()=>{try{const r=JSON.parse(localStorage.getItem(NAV_RUN_KEY)||'null');return r&&Number.isFinite(+r.id)&&Date.now()-r.at<3*3600e3?r:null}catch{return null}})();
+function saveNavRun(run){try{if(run)localStorage.setItem(NAV_RUN_KEY,JSON.stringify(run));else localStorage.removeItem(NAV_RUN_KEY)}catch{}}
+function navRunNow(demo){
+ const r=current?.academy;if(!r)return null;
+ return {id:r._detour?.base??r.id,name:r.name,at:Date.now(),trip:current.trip?.trip_id||null,detours:(r._detour?.parts||[]).map(p=>+p.communication),demo:!!demo,shift:!!(shiftRun&&!shiftRun.sim)};
+}
+let resumeOffered=interruptedRun&&!interruptedRun.demo&&!interruptedRun.shift?interruptedRun:null;
+// Same GPX (with the same detours) and same stops as before.
+async function reopenRun(run){
+ await academyReady;await deviazioniReady;
+ const base=academy.find(r=>r.id===+run.id);if(!base)return false;
+ const parts=(run.detours||[]).map(n=>{const route=(deviazioniData?.routes||[]).find(r=>+r.base===base.id&&!r.combined&&+r.communication===n),communication=route&&Deviazioni.communication(deviazioniData,n);
+  return route&&Deviazioni.usable(communication)?{route,communication,window:Deviazioni.windows(communication).at(-1)||null}:null}).filter(Boolean);
+ detourContext={parts,offs:new Set()};
+ try{pickAcademyRoute(base,false)}finally{detourContext=null}
+ if(!current)return false;
+ if(run.trip){
+  if(!feed)await Promise.race([feedReady,new Promise(r=>setTimeout(r,6000))]);
+  const trip=feed&&[...feed.tripsByRoute.values()].flat().find(t=>t.trip_id===run.trip),kept=trip?stopsAfterSwitch(current.academy,trip,[]):null;
+  if(kept)showAcademyRoute(true,kept.trip,kept.stops);
+ }
+ return true;
+}
+async function resumeInterrupted(){
+ const run=resumeOffered;resumeOffered=null;if(!run)return;
+ primeSpeech(); // inside the tap
+ globalThis.LineaUI?.show('linee');
+ if(!await reopenRun(run)){toast('Percorso non più disponibile');return}
+ showWizardStep(2);startGPS();
+}
+// iPhone/Android: the phone closed the web page to free memory while the native guide went
+// on. The page finds its trip (and its shift) again and tells the app that it can go on.
+async function resumeFromNative(run){
+ if(!run)return;
+ try{
+  if(run.shift){
+   const saved=savedShiftRun();
+   if(saved){shiftRun=saved;setShiftDate(saved.date);shiftRunSchool(saved);$('shiftSearch').value=saved.code;$('shiftResume').hidden=true;await searchShift()}
+  }
+  await reopenRun(run);
+  if(shiftRun&&shiftRun.routeId==null)shiftRun.routeId=current?.academy?.id;
+  if(shiftRun)showWizardStep(2);
+  navDemo=!!run.demo;enterNavigationView();nativeActive=true;saveNavRun(run);
+  $('stopNav').disabled=false;$('startNav').disabled=true;$('demoBtn').disabled=true;
+ }catch(e){console.error('Ripresa',e)}
+ nativePost({type:'webResumed'});
 }
 async function startGPS(simulated=false){
  const demo=simulated===true;navDemo=demo;
@@ -1896,7 +1993,8 @@ async function startGPS(simulated=false){
   setupVoice();lastAlong=0;lastSpokenStop=-1;lastSpokenTurn=-1;nextStopIdx=0;renderStops();
   enterNavigationView();
   nativeActive=true;
-  const ok=nativePost({type:'start',route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftSplitM:shiftRun&&current?.academy?.id===shiftRun.routeId?shiftRun.split??null:null,shiftSplitPause:!!shiftRun?.splitPause,shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
+  const run=navRunNow(demo);saveNavRun(run);
+  const ok=nativePost({type:'start',resume:run,route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftSplitM:shiftRun&&current?.academy?.id===shiftRun.routeId?shiftRun.split??null:null,shiftSplitPause:!!shiftRun?.splitPause,shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
   if(!ok){nativeActive=false;leaveNavigationView();toast('Impossibile avviare il GPS nativo');return}
   $('gpsStatus').textContent='GPS nativo in avvio…';
   setVoiceStatus(demo?'SIMULAZIONE · posizione virtuale':'Voce italiana nativa · mantieni l’app in primo piano');
@@ -1908,15 +2006,7 @@ async function startGPS(simulated=false){
  if(!window.isSecureContext){toast('Per il GPS occorre HTTPS oppure localhost');return}
  lastAlong=0;lastSpokenStop=-1;lastSpokenTurn=-1;nextStopIdx=0;renderStops();
  enterNavigationView();activateNavigationVoice();$('gpsStatus').textContent='Ricerca GPS…';
- watcher=navigator.geolocation.watchPosition(pos=>{
-  const p={lat:pos.coords.latitude,lng:pos.coords.longitude};
-  updatePosition(p,pos.coords.accuracy,pos.coords.speed,false,pos.coords.heading);
- },err=>{
-  const reason=err.message||'Errore di localizzazione',wasWatching=watcher!==null;
-  if(err.code===1){stopNavigation();$('navStatus').textContent='GPS non autorizzato'}
-  else{$('gpsStatus').textContent='GPS temporaneamente non disponibile';if(wasWatching)toast('Segnale GPS non disponibile: '+reason)}
-  if(err.code===1)toast('GPS non autorizzato: '+reason);
- },{enableHighAccuracy:true,maximumAge:1000,timeout:15000});
+ saveNavRun(navRunNow(false));startWebGps();
  $('stopNav').disabled=false;$('startNav').disabled=true;$('demoBtn').disabled=true;
 }
 async function startDemo(){if(!current)return;primeSpeech();if(nativeMode){await startGPS(true);return}stopNavigation();setupVoice();enterNavigationView();activateNavigationVoice();simIndex=takeDemoStart(true);lastAlong=simIndex;navDemo=true;lastSpokenStop=-1;lastSpokenTurn=-1;nextStopIdx=0;renderStops();const dist=current.dists.at(-1);const advance=Math.max(12,Math.min(40,dist/180));function tick(){const point=pointAt(current.points,current.dists,simIndex);updatePosition(point,0,null,true);simIndex+=advance;if(simIndex>dist+90){stopNavigation();$('navStatus').textContent='Simulazione completata';toast('Simulazione completata')}}tick();simulation=setInterval(tick,700/demoSpeed());$('stopNav').disabled=false;$('startNav').disabled=true;$('demoBtn').disabled=true;toast('Simulazione attiva: non è la tua posizione reale');}
@@ -1950,7 +2040,7 @@ window.lineaPilotGTFSReceive=(id,type,payload)=>{
 };
 async function downloadGTFSBlob(forceDownload=false){
  if(!window.webkit?.messageHandlers?.lineaPilot){
-  const res=await fetch(FEED);
+  const res=await fetch(FEED,forceDownload?{cache:'no-store'}:{});
   if(!res.ok)throw Error('HTTP '+res.status);
   return await res.blob();
  }
@@ -1977,6 +2067,7 @@ document.addEventListener('visibilitychange',()=>{
  else{
   setVoiceStatus('App riaperta · verifica gli annunci');
   keepScreenOn();
+  if(watcher!==null){gpsLastAt=Date.now();gpsAsked=0;watchWebGps()}
   try{
    if('speechSynthesis'in window&&!window.LineaPilotAndroid){
     if(speechSynthesis.paused)speechSynthesis.resume();
@@ -2005,19 +2096,19 @@ function openDB(){return new Promise((resolve,reject)=>{
  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('feeds'))req.result.createObjectStore('feeds')};
  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('Database GTFS non accessibile'));
 })}
-async function saveZip(blob){
+async function saveZip(blob,key='biv'){
  const db=await openDB();
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('feeds','readwrite');
-  tx.objectStore('feeds').put(blob,'biv');
+  tx.objectStore('feeds').put(blob,key);
   tx.oncomplete=()=>{db.close();resolve()};
   tx.onerror=()=>{db.close();reject(tx.error||Error('Salvataggio GTFS fallito'))};
  });
 }
-async function readCachedZip(){
+async function readCachedZip(key='biv'){
  const db=await openDB();
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction('feeds','readonly'),req=tx.objectStore('feeds').get('biv');
+  const tx=db.transaction('feeds','readonly'),req=tx.objectStore('feeds').get(key);
   req.onsuccess=()=>{db.close();resolve(req.result||null)};
   req.onerror=()=>{db.close();reject(req.error||Error('Lettura GTFS salvato fallita'))};
  });
@@ -2047,7 +2138,10 @@ async function initializeGTFS(forceDownload=false){
       handleFeed(parsed);
       setFeedState('ready','Fermate disponibili','GTFS Busitalia già presente sul dispositivo: nessun download necessario.');
       return true;
-     }catch(err){needsRefresh=true;console.warn('GTFS in cache non valido, recupero nuovi dati:',err)}
+     }catch(err){needsRefresh=true;console.warn('GTFS in cache non valido, recupero nuovi dati:',err);
+      // The timetable used before the last update.
+      try{const prev=await readCachedZip('biv-prev');if(prev){handleFeed(await getGTFS(prev));await saveZip(prev);saveGtfsMeta({checked:0});setFeedState('ready','Fermate disponibili','Orari Busitalia della versione precedente.');return true}}catch(e){console.warn(e)}
+     }
     }
    }
    setFeedState('loading','Caricamento fermate…','Download GTFS Busitalia automatico in corso.');
@@ -2056,7 +2150,7 @@ async function initializeGTFS(forceDownload=false){
    const parsed=await getGTFS(zip);
    handleFeed(parsed);
    let cached=true;
-   try{await saveZip(zip)}catch(err){cached=false;console.warn('GTFS non salvabile:',err)}
+   try{await saveZip(zip);saveGtfsMeta({at:Date.now(),checked:Date.now()})}catch(err){cached=false;console.warn('GTFS non salvabile:',err)}
    setFeedState('ready','Fermate disponibili',cached
     ?'GTFS Busitalia pronto e conservato per i prossimi avvii.'
     :'GTFS Busitalia pronto; la memoria locale non è disponibile e potrebbe essere necessario riscaricarlo.');
@@ -2070,12 +2164,70 @@ async function initializeGTFS(forceDownload=false){
  })();
  return feedInitialization;
 }
+// ---- Orari Busitalia: un controllo al giorno ----
+// The timetable was downloaded once and never again. Now, once a day and never while driving,
+// it is downloaded in the background; it replaces the one kept only when it is complete and
+// still valid. The previous one stays on the device as a reserve.
+const GTFS_META='lineapilot-gtfs-meta',GTFS_DAY_MS=24*3600e3,GTFS_RETRY_MS=3*3600e3;
+function gtfsMeta(){try{return JSON.parse(localStorage.getItem(GTFS_META)||'{}')||{}}catch{return {}}}
+function saveGtfsMeta(change){try{localStorage.setItem(GTFS_META,JSON.stringify({...gtfsMeta(),...change}))}catch{}}
+function gtfsLastDay(calendar,dates){
+ const days=[...(calendar||[]).map(c=>c.end_date),...(dates||[]).filter(d=>d.exception_type==='1').map(d=>d.date)].filter(d=>/^\d{8}$/.test(d||''));
+ return days.reduce((a,b)=>a>b?a:b,'');
+}
+// Quick check of a downloaded file, without building the whole timetable in memory.
+async function gtfsOutline(blob){
+ const zip=await JSZip.loadAsync(blob),files=Object.values(zip.files),of=n=>files.find(f=>f.name.split('/').pop().toLowerCase()===n+'.txt');
+ const read=async n=>{const f=of(n);return f?parseCSV(await f.async('string')):[]};
+ if(!of('stop_times'))throw Error('orari mancanti');
+ const [routes,trips,stops,calendar,dates]=await Promise.all(['routes','trips','stops','calendar','calendar_dates'].map(read));
+ return {routes:routes.length,trips:trips.length,stops:stops.length,last:gtfsLastDay(calendar,dates)};
+}
+const gtfsIdle=()=>!navigationFullscreen&&!nativeActive;
+let gtfsChecking=null;
+function refreshGTFSDaily(){
+ const m=gtfsMeta(),now=Date.now();
+ if(gtfsChecking||!feed||!gtfsIdle()||navigator.onLine===false||now-(m.checked||0)<GTFS_DAY_MS||now-(m.tried||0)<GTFS_RETRY_MS)return gtfsChecking||Promise.resolve(false);
+ saveGtfsMeta({tried:now});
+ return gtfsChecking=(async()=>{
+  const zip=await downloadGTFSBlob(true);if(!zip||zip.size<1000)throw Error('file vuoto');
+  if(!gtfsIdle())return false;                     // a trip started: tried again later
+  const old=await readCachedZip().catch(()=>null),bytes=b=>b.arrayBuffer().then(x=>new Uint8Array(x));
+  if(old&&old.size===zip.size&&(await DataStore.gitSha(await bytes(old)))===(await DataStore.gitSha(await bytes(zip)))){saveGtfsMeta({checked:Date.now(),at:m.at||Date.now()});return false}
+  const fresh=await gtfsOutline(zip),count=map=>[...map.values()].reduce((n,x)=>n+x.length,0),today=todayISO().replace(/-/g,'');
+  const usedLast=gtfsLastDay(feed.calendar,feed.calendarDates);
+  if(fresh.routes<feed.routes.length*.5||fresh.trips<count(feed.tripsByRoute)*.5||fresh.stops<feed.stopsById.size*.5)throw Error('file incompleto');
+  if(fresh.last&&fresh.last<today&&!(usedLast&&usedLast<today))throw Error('orari già scaduti');
+  if(old)await saveZip(old,'biv-prev').catch(()=>{});
+  await saveZip(zip);saveGtfsMeta({checked:Date.now(),at:Date.now()});
+  // Used at once only when nothing is being prepared or driven, else from the next opening.
+  if(gtfsIdle()&&!shiftRun&&!current){handleFeed(await getGTFS(zip));if(shiftShown)renderShift()}
+  return true;
+ })().catch(e=>{console.info('Orari Busitalia non aggiornati:',e.message);return false}).finally(()=>{gtfsChecking=null;globalThis.LineaUI?.refresh?.()});
+}
+/** "Scaricati il 22/12/2026 · validi fino al 31/01/2027" (page Altro). */
+function gtfsDateText(){
+ if(!feed)return 'Non disponibili';
+ const m=gtfsMeta(),last=gtfsLastDay(feed.calendar,feed.calendarDates),day=t=>new Date(t).toLocaleDateString('it-IT');
+ return [m.at?'Scaricati il '+day(m.at):'Data di scaricamento non nota',last?'validi fino al '+last.slice(6)+'/'+last.slice(4,6)+'/'+last.slice(0,4):'',m.checked?'controllati il '+day(m.checked):''].filter(Boolean).join(' · ');
+}
 $('retryFeed').addEventListener('click',()=>initializeGTFS(true));
-if(!nativeMode&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
+if(!nativeMode&&'serviceWorker'in navigator){
+ // The new version is prepared in the background; it is opened when the page is not being
+ // looked at and nothing is running, else at the next opening.
+ const had=!!navigator.serviceWorker.controller;let fresh=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)fresh=true});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){r.update().catch(()=>{});return}if(fresh&&!navigationFullscreen&&!shiftRun&&!current)location.reload()});
+ }).catch(console.warn);
+ navigator.storage?.persist?.().catch(()=>{});
+}
 const academyReady=loadAcademy();
 syncNativeRoutePreview();
 loadTicketData();
-initializeGTFS();
+const feedReady=initializeGTFS();
+feedReady.then(ok=>{if(ok&&!navigator.webdriver)setTimeout(refreshGTFSDaily,15000)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!navigator.webdriver)setTimeout(refreshGTFSDaily,5000)});
 
 
 // Three explicit steps; stop variants are confirmed by the driver.
@@ -2448,7 +2600,7 @@ async function searchShift(){
  const query=$('shiftSearch').value;
  if(!query.trim()){shiftShown=null;renderShift();$('shiftHint').textContent='Scrivi il numero del turno, es. P085 o GL016M.';return}
  const data=await loadTurni();if(!data)return;
- await variazioniReady;
+ await variazioniReady;await academyReady;
  const date=$('shiftDay').value,day=Turni.dayFor(isoDate(date));
  syncShiftSchool();
  const key=Turni.dayKey(data,day,query,shiftNonSchool(),date);
@@ -2553,19 +2705,25 @@ function setShiftAwake(on){
 }
 // Real clock in minutes (not the simulation's), and the first driven trip not yet arrived.
 function shiftClockNow(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+// A shift belongs to the day it starts: after midnight the clock goes on (00:10 = 24:10)
+// until its last trip, plus two hours.
+function yesterdayISO(){const d=new Date();d.setDate(d.getDate()-1);return todayISO(d)}
+function dayClock(dateISO){return shiftClockNow()+(dateISO===yesterdayISO()?1440:0)}
+function shiftDayOpen(dateISO,end){return dateISO===todayISO()||dateISO===yesterdayISO()&&end>1440&&dayClock(dateISO)<end+120}
+function shiftIsNow(shift){return !!shift&&shiftDayOpen(shift.date,Turni.endClock(shift))}
 function shiftIndexNow(shift){
- const now=shiftClockNow();
- return shift.legs.findIndex(l=>Turni.driven(l)&&Turni.minutes(l.arr)>now);
+ const now=dayClock(shift.date);
+ return shift.legs.findIndex(l=>Turni.driven(l)&&Turni.clock(shift,l.arr)>now);
 }
 function shiftNow(){
  if(shiftRun?.sim&&shiftClock)return shiftClock.base+(Date.now()-shiftClock.at)/60000*shiftSimSpeed;
- const d=new Date();return d.getHours()*60+d.getMinutes();
+ return shiftRun?dayClock(shiftRun.date):shiftClockNow();
 }
 function closeShiftSheet(){if(!$('shiftSheet').hidden)setShiftAwake(false);$('shiftSheet').hidden=true;shiftSheetState=null;clearInterval(shiftTimer);shiftTimer=null}
 function shiftButton(text,cls,onClick){const b=shiftEl('button',cls,text);b.type='button';b.addEventListener('click',onClick);return b}
 function shiftNextCard(shift,next){
  const leg=shift.legs[next],route=shiftRoute(leg),card=shiftEl('div','shift-next');
- const wait=Turni.minutes(leg.dep)-shiftNow();
+ const wait=Turni.clock(shift,leg.dep)-shiftNow();
  card.append(shiftEl('small','','PROSSIMA CORSA'+(wait>0?' · tra '+Turni.duration(wait):'')));
  card.append(shiftEl('strong','',leg.dep+' '+shiftTitle(leg.desc)));
  const indicator=route?routeIndicator(route):'';
@@ -2602,7 +2760,7 @@ function openShiftSheet(state){
   if(state==='arrived'){
    box.append(kicker,progress,shiftEl('h2','','Capolinea raggiunto'),shiftEl('p','shift-place',place+' · arrivo previsto '+leg.arr));
   }else{
-   const target=next>=0?Turni.minutes(shift.legs[next].dep):null;
+   const target=next>=0?Turni.clock(shift,shift.legs[next].dep):null;
    const clock=shiftEl('div','shift-clock');
    const tick=()=>{
     const left=target===null?null:target-shiftNow();
@@ -2621,7 +2779,7 @@ function openShiftSheet(state){
   shiftBetween(shift,index,next,box);
   box.append(shiftNextCard(shift,next));
   box.append(shiftButton(state==='pause'?'Riprendi: corsa delle '+shift.legs[next].dep:'Avvia la prossima corsa','shift-start',()=>startShiftLeg(next)));
-  const wait=Turni.minutes(shift.legs[next].dep)-shiftNow();
+  const wait=Turni.clock(shift,shift.legs[next].dep)-shiftNow();
   if(state==='arrived'&&wait>0)box.append(shiftButton('Pausa fino alle '+shift.legs[next].dep,'shift-secondary',()=>openShiftSheet('pause')));
  }else{
   box.append(kicker,progress,shiftEl('h2','',leg.dep+' '+shiftTitle(leg.desc)));
@@ -2684,14 +2842,14 @@ $('shiftSheetClose').addEventListener('click',closeShiftSheet);
 function restoreShiftRun(){
  try{
   const saved=JSON.parse(localStorage.getItem('lineapilot-shift-run')||'null');
-  if(saved?.date!==todayISO()||!saved.code)return false;
+  if(!saved?.code||!shiftDayOpen(saved.date,saved.end||0))return false;
   shiftRun=saved;setShiftDate(saved.date);shiftRunSchool(saved);$('shiftSearch').value=saved.code;
   Promise.resolve(academyReady).then(()=>searchShift());
   return true;
  }catch{return false}
 }
 function savedShiftRun(){
- try{const saved=JSON.parse(localStorage.getItem('lineapilot-shift-run')||'null');return saved?.date===todayISO()&&saved.code?saved:null}catch{return null}
+ try{const saved=JSON.parse(localStorage.getItem('lineapilot-shift-run')||'null');return saved?.code&&shiftDayOpen(saved.date,saved.end||0)?saved:null}catch{return null}
 }
 // On start: empty search; a shift left running today is offered with one button.
 function offerShiftResume(){
@@ -2830,22 +2988,22 @@ function shiftDetourBox(leg,shift,rerender){
 // shift list and the card of the Oggi page, which calls them directly.
 function shiftActions(shift=shiftShown){
  if(!shift)return null;
- const running=!!(shiftRun&&!shiftRun.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date&&shiftRun.date===todayISO());
+ const running=!!(shiftRun&&!shiftRun.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date&&shiftIsNow(shift));
  const simulating=!!(shiftRun?.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date);
  const resume=running||simulating;
  const first=resume?(shiftRun.done===shiftRun.index?Turni.nextDriven(shift,shiftRun.index):shiftRun.index):Turni.firstDriven(shift);
  const out={running,simulating,first,
   start:{label:first<0?'Nessuna corsa da guidare':running?'Riprendi turno · corsa delle '+shift.legs[first].dep:'Avvia turno · prima corsa '+shift.legs[first].dep,
    labelLater:first<0?'':running?'Riprendi dalla corsa delle '+shift.legs[first].dep:'Avvia dall’inizio · corsa delle '+shift.legs[first].dep,
-   disabled:first<0,run:()=>{if(first<0)return;if(!running)shiftRun={code:shift.code,day:shift.day,date:shift.date,index:first};saveShiftRun();startShiftLeg(first)}},
+   disabled:first<0,run:()=>{if(first<0)return;if(!running)shiftRun={code:shift.code,day:shift.day,date:shift.date,index:first,end:Turni.endClock(shift)};saveShiftRun();startShiftLeg(first)}},
   now:null};
  // Later in the day (a shift stopped, the app reopened in a pause): continue from the
  // first trip not yet arrived according to the clock, or start again from the beginning.
- const nowIndex=shift.date===todayISO()?shiftIndexNow(shift):-1;
+ const nowIndex=shiftIsNow(shift)?shiftIndexNow(shift):-1;
  if(nowIndex>=0&&first>=0&&nowIndex>first){
-  const leg=shift.legs[nowIndex],nowMin=shiftClockNow();
-  out.now={label:(Turni.minutes(leg.dep)<=nowMin?'Continua da adesso · corsa in corso delle ':'Continua da adesso · prossima corsa delle ')+leg.dep,
-   run:()=>{shiftRun={code:shift.code,day:shift.day,date:shift.date,index:nowIndex};saveShiftRun();startShiftLeg(nowIndex)}};
+  const leg=shift.legs[nowIndex],nowMin=dayClock(shift.date);
+  out.now={label:(Turni.clock(shift,leg.dep)<=nowMin?'Continua da adesso · corsa in corso delle ':'Continua da adesso · prossima corsa delle ')+leg.dep,
+   run:()=>{shiftRun={code:shift.code,day:shift.day,date:shift.date,index:nowIndex,end:Turni.endClock(shift)};saveShiftRun();startShiftLeg(nowIndex)}};
  }
  const simFirst=simulating?first:Turni.firstDriven(shift);
  out.sim={label:simulating?'Riprendi simulazione · corsa delle '+(shift.legs[simFirst]?.dep||''):'Simula turno',disabled:simFirst<0,
@@ -2895,10 +3053,25 @@ function myCommunications(){
  for(const c of variazioniData?.communications||[])for(const k of ['modified','new','suppressed'])if((c[k]?.[shift.day]||[]).includes(shift.code))out.shifts.add(String(c.number));
  return out;
 }
+// The list is prepared apart and replaces the one shown only when something changed; what the
+// driver has open and the GPX picked in the menus stay as they are.
+function commKey(d){return [...d.querySelectorAll('summary .comm-kicker,summary strong')].map(x=>x.textContent).join('|')}
 function renderDetourList(){
- const box=$('detourList');if(!box||!globalThis.Deviazioni)return;
+ const shown=$('detourList');if(!shown||!globalThis.Deviazioni)return;
+ const box=shiftEl('div','');buildDetourList(box);
+ const old=new Map([...shown.querySelectorAll('details')].map(d=>[commKey(d),d]));
+ for(const d of box.querySelectorAll('details')){
+  const was=old.get(commKey(d));if(!was)continue;
+  d.open=was.open;
+  const menus=was.querySelectorAll('select');
+  d.querySelectorAll('select').forEach((m,i)=>{const v=menus[i]?.selectedOptions[0]?.textContent,o=[...m.options].find(x=>x.textContent===v);if(o)m.value=o.value});
+ }
+ const data=[deviazioniData,variazioniData,stopFixes,academy,shiftShown,Catalog.ready];
+ const same=data.every((x,i)=>x===renderDetourList.data?.[i])&&shown.hidden===box.hidden&&shown.innerHTML===box.innerHTML;
+ if(!same){renderDetourList.data=data;shown.hidden=box.hidden;shown.replaceChildren(...box.childNodes);globalThis.LineaUI?.refresh()}
+}
+function buildDetourList(box){
  const items=Deviazioni.list(deviazioniData,new Date()),mine=myCommunications(),entries=[];
- box.replaceChildren();
  const label={'in-corso':'In corso',programmata:'Programmata',conclusa:'Conclusa',sostituita:'Sostituita',annullata:'Annullata'};
  for(const item of items){
   const c=item.communication,row=shiftEl('details','detour-item comm-card '+item.state);
@@ -2947,7 +3120,7 @@ function renderDetourList(){
  }
  renderOtherCommunications(entries,mine);
  box.hidden=!entries.length;
- if(!entries.length){globalThis.LineaUI?.refresh();return}
+ if(!entries.length)return;
  // Filters: on a shift, "Il mio turno" first when something concerns it.
  const anyMine=entries.some(e=>e.mine),filters=[['mine','Il mio turno'],['all','Tutte'],['detour','Deviazioni'],['other','Fermate e turni']].filter(([k])=>k!=='mine'||shiftShown);
  if(!commFilter||(commFilter==='mine'&&!shiftShown))commFilter=anyMine?'mine':'all';
@@ -2957,7 +3130,6 @@ function renderDetourList(){
  const shown=entries.filter(e=>commFilter==='all'||(commFilter==='mine'?e.mine:commFilter==='detour'?e.kind==='detour':e.kind!=='detour'));
  for(const e of shown)box.append(e.node);
  if(!shown.length)box.append(shiftEl('p','comm-empty',commFilter==='mine'?'Nessuna comunicazione riguarda il turno '+shiftShown.code+'.':'Nessuna comunicazione di questo tipo.'));
- globalThis.LineaUI?.refresh();
 }
 // The other communications in the app: shift changes and moved stops.
 function renderOtherCommunications(entries,mine){
@@ -3028,7 +3200,7 @@ function applyDataUpdate(changed){
   stopFixes=d;if(feed){applyStopFixes(feed);shiftStopCache.clear();resetAcademyGtfs()}}).catch(()=>{});
  if(has('comuni.json'))DataStore.get('comuni.json').then(d=>{if(globalThis.LineaUI?.setComuni)LineaUI.setComuni(d)}).catch(()=>{});
  if(has('fares/polimetriche-padova.json')){ticketData=null;ticketDataPromise=null}
- if(changed.some(p=>/official-routes|academy-/.test(p)))notes.push('catalogo GPX');
+ if(changed.some(p=>/^catalog-/.test(p)))notes.push('catalogo GPX');
  if(has('turni.json'))notes.push('turni');
  if(has('deviazioni.json')||has('turni-variazioni.json'))notes.push('comunicazioni');
  if(notes.length)toast('Dati aggiornati: '+notes.join(', ')+(notes.includes('catalogo GPX')?' (il catalogo alla prossima apertura)':''));
@@ -3037,6 +3209,7 @@ if(globalThis.DataStore){
  // copies of the old per-file refresh (several MB in localStorage) are no longer used
  try{localStorage.removeItem('lineapilot-deviazioni');localStorage.removeItem('lineapilot-turni-variazioni')}catch{}
  DataStore.onChange(applyDataUpdate);
+ DataStore.setBusy(()=>navigationFullscreen||nativeActive);
  // first check a few seconds after start, then on every return to the app (at most every 20 min);
  // not in automated browser tests, which call DataStore.refresh themselves
  if(!navigator.webdriver)setTimeout(()=>DataStore.refresh(),4000);
@@ -3045,6 +3218,8 @@ if(globalThis.DataStore){
 // Timetable durations for manual trips: only needed while a detour is in force or planned.
 deviazioniReady.then(()=>{if(Deviazioni.list(deviazioniData).some(x=>x.state==='in-corso'||x.state==='programmata'))return loadTurni()}).catch(()=>{});
 setInterval(renderDetourList,5*60000);
+// Last: every function of the page exists (iPhone/Android ask it to pick up a trip under way).
+if(nativeMode)setTimeout(()=>nativePost({type:'webReady'}),0);
 
 // ---- Cambio percorso durante la navigazione (deviazione ↔ percorso normale) ----
 // On lines with a temporary detour (communications) or a market-day detour, a button in

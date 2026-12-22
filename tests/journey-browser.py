@@ -43,7 +43,7 @@ def run(engine):
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(base + '/index.html')
             sv.all_views(page)
-            page.wait_for_function("academy.length>0", timeout=30000)
+            page.wait_for_function("Catalog.ready", timeout=30000)
             open_shift(page, base, 'P034')
             listing = page.inner_text('#shiftResult')
             # Noale → Treviso has two GPX (with or without Hub Madonnina): until one is chosen

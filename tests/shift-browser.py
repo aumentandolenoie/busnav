@@ -38,7 +38,7 @@ def run(engine):
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(base + '/index.html')
             sv.all_views(page)
-            page.wait_for_function("academy.length>0", timeout=30000)
+            page.wait_for_function("Catalog.ready", timeout=30000)
             assert page.evaluate("shiftDay.value") == '2026-11-23'
             assert page.evaluate("shiftDay.options[0].textContent") == 'Oggi · Lun 23/11 · Feriale'
             page.fill('#shiftSearch', 'p85')
@@ -148,7 +148,7 @@ def run(engine):
             assert page.evaluate("shiftRun&&!shiftRun.sim&&shiftRun.code") == 'P085', 'the real shift is back'
             # Reopen the app: the search is empty; the shift left running today is offered with "Riprendi".
             page.reload()
-            page.wait_for_function("academy.length>0", timeout=30000)
+            page.wait_for_function("Catalog.ready", timeout=30000)
             assert page.evaluate("shiftSearch.value") == '' and page.evaluate("shiftResult.hidden")
             # (the fake clock may start after the first script run: offer again under it)
             page.evaluate("offerShiftResume()")
@@ -159,7 +159,7 @@ def run(engine):
             # Ending the shift: next time nothing is offered.
             page.get_by_role('button', name='Termina turno').click()
             page.reload()
-            page.wait_for_function("academy.length>0", timeout=30000)
+            page.wait_for_function("Catalog.ready", timeout=30000)
             page.evaluate("offerShiftResume()")
             assert page.evaluate("shiftResume.hidden") and page.evaluate("shiftSearch.value") == ''
             # 10:35, in the pause of P085: continue from the next trip by the clock, or from the beginning.

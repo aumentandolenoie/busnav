@@ -13,7 +13,7 @@ xcodebuild -project ios/LineaPilot.xcodeproj \
   }
 APP="$PWD/build/ios/DerivedData/Build/Products/Release-iphoneos/LineaPilot.app"
 test -f "$APP/Info.plist"
-test -s "$APP/Web/official-routes.json"
+test -s "$APP/Web/catalog-geometry.json"
 test -s "$APP/Web/route-stops.js"
 test -s "$APP/Web/route-arrows.js"
 test -s "$APP/Web/tickets.js"
@@ -40,7 +40,7 @@ with zipfile.ZipFile(p) as z:
         info['UISupportedInterfaceOrientations']
     )
     assert z.getinfo('Payload/LineaPilot.app/LineaPilot').file_size>0
-    assert z.getinfo('Payload/LineaPilot.app/Web/official-routes.json').file_size>1000000
+    assert z.getinfo('Payload/LineaPilot.app/Web/catalog-geometry.json').file_size>1000000
     primary=info['CFBundleIcons']['CFBundlePrimaryIcon']
     assert primary['CFBundleIconName']=='AppIcon'
     assert primary['CFBundleIconFiles']
@@ -51,12 +51,13 @@ with zipfile.ZipFile(p) as z:
     assert z.getinfo(prefix+'apple-touch-icon.png').file_size>0
     assert z.getinfo(prefix+'icons/icon-192.png').file_size>0
     assert z.getinfo(prefix+'icons/icon-512.png').file_size>0
-    original=z.read(prefix+'official-routes.json')
-    extra=z.read(prefix+'academy-supplemental-routes.json')
-    evidence=json.loads(z.read(prefix+'academy-evidence.json'))
-    total=evidence['catalog']['total']
+    original=open('official-routes.json','rb').read()
+    extra=open('academy-supplemental-routes.json','rb').read()
+    index=json.loads(z.read(prefix+'catalog-index.json'))
+    total=index['total']
     assert len(json.loads(original))+len(json.loads(extra))==total
-    assert hashlib.sha256(original).hexdigest()==evidence['originalCatalogSHA256']
+    # the points are compared one by one with the source by scripts/build_catalog.py --check
+    assert index['source']==json.loads(z.read(prefix+'catalog-geometry.json'))['source']==hashlib.sha256(original+b'\0'+extra).hexdigest()
     coverage=json.loads(z.read(prefix+'road-guidance/coverage.json'))
     assert len(coverage['routes'])==total
     assert coverage['gpxSHA256']==hashlib.sha256(original+b'\0'+extra).hexdigest()

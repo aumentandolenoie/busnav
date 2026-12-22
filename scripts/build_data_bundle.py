@@ -10,8 +10,8 @@ import pathlib
 import sys
 from datetime import datetime, timezone
 
-DATASETS = ['turni.json', 'turni-variazioni.json', 'deviazioni.json', 'stop-fixes.json', 'official-routes.json',
-            'academy-supplemental-routes.json', 'academy-evidence.json', 'comuni.json', 'fares/polimetriche-padova.json']
+DATASETS = ['turni.json', 'turni-variazioni.json', 'deviazioni.json', 'stop-fixes.json', 'catalog-index.json',
+            'catalog-geometry.json', 'comuni.json', 'fares/polimetriche-padova.json']
 
 
 def git_sha(path):

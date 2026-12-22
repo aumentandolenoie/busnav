@@ -65,3 +65,5 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "LineaPilot Beta · ${GITHUB_SHA:0:12}" \
             --notes "Versione Beta, solo per prova. App separata (LineaPilot Beta): si installa accanto a quella ufficiale e riceve solo aggiornamenti Beta. Gli altri autisti non la ricevono."
           gh release upload "$TAG" build/ios/LineaPilot-Beta.ipa --clobber
+      - name: Tell the installed apps about the new version
+        run: bash scripts/publish_version.sh ios-beta "ios-beta-${GITHUB_SHA:0:12}" LineaPilot-Beta.ipa

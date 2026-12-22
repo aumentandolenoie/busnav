@@ -9,6 +9,8 @@ on:
       - 'tests/**'
       - 'app.js'
       - 'datastore.js'
+      - 'catalog.js'
+      - 'vendor/**'
       - 'gpx-tracker.js'
       - 'route-stops.js'
       - 'route-arrows.js'
@@ -39,6 +41,8 @@ on:
       - 'tests/**'
       - 'app.js'
       - 'datastore.js'
+      - 'catalog.js'
+      - 'vendor/**'
       - 'gpx-tracker.js'
       - 'route-stops.js'
       - 'route-arrows.js'
@@ -163,6 +167,9 @@ jobs:
             --notes "APK con anteprima e navigazione native MapLibre/OSM, GPS e voce Android nativi, GPX ufficiali immutati e copertura vocale identica alla build iOS. Test nativi e controlli di layout su emulatore Android eseguiti. Se non è configurata una chiave Android stabile, serve disinstallare la precedente build per installare la nuova. Installazione sempre manuale. GPX Academy obbligatori e immutati." \
             --prerelease --target main
 
+      - name: Tell the installed apps about the new version
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        run: bash scripts/publish_version.sh android-preview "android-preview-$(git rev-parse --short=12 HEAD)" LineaPilot-debug.apk
       - name: Preserve native Android layout previews
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         run: |

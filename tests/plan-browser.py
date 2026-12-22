@@ -56,7 +56,7 @@ def main():
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(base + '/index.html')
         sv.all_views(page)
-        page.wait_for_function('academy.length>0&&deviazioniData', timeout=30000)
+        page.wait_for_function('Catalog.ready&&deviazioniData', timeout=30000)
         assert page.evaluate(SETUP) == 900006459
         plan = page.evaluate("nativeAlternative().prompts.map(p=>[p.ask===false?'say':'ask',Math.round(p.promptAt),p.part])")
         assert plan == [['ask', 900, 9704], ['say', 3150, None], ['ask', 20150, 9705], ['say', 22250, None]], plan

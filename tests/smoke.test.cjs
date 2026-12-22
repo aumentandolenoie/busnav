@@ -51,7 +51,11 @@ test('voice and Academy matching remain present',()=>{
  assert.match(html, /id="navigationPosition"/);
 });
 test('no removal of PWA offline fallback',()=>{
- assert.match(sw, /caches\.match/);
+ // the app files are served whole from the installed version, scripts and libraries included
+ assert.match(sw,/c\.match\(url\.pathname\)/);
+ const core=JSON.parse(/const CORE=(\[[^\]]*\])/.exec(sw)[1].replace(/'/g,'"'));
+ for(const [,f] of html.matchAll(/<(?:script src|link rel="stylesheet" href)="([^"]+)"/g)){assert.ok(core.includes('./'+f),f);assert.ok(!/^https?:/.test(f),f)}
+ require('node:child_process').execFileSync(process.execPath,['scripts/build_sw.cjs','--check']);
  assert.match(html, /manifest\.webmanifest/);
 });
 
@@ -181,7 +185,7 @@ test('native iOS bridge does not replace web PWA GPS',()=>{
  assert.match(js,/navigator\.geolocation\.watchPosition/);
  assert.match(js,/if\(nativeActive\)return false; \/\/ Swift owns stop\/turn audio/);
  assert.match(js,/window\.lineaPilotNativeReceive/);
- assert.match(js,/XMLHttpRequest is supported by WKURLSchemeHandler/);
+ assert.match(fs.readFileSync('datastore.js','utf8'),/XHR for native custom schemes/);
  assert.match(js,/function downloadGTFSBlob/);
  assert.match(js,/!nativeMode&&'serviceWorker'in navigator/);
 });
@@ -426,6 +430,13 @@ test('Android project preserves Academy route and handles voice and geolocation'
  assert.match(android,/TextToSpeech/);
  assert.match(android,/setVoice/);
  assert.match(android,/void openExternal/);
+ // change of theme, text size, window: the activity (and the trip) must not be restarted
+ const manifest=fs.readFileSync('android/app/src/main/AndroidManifest.xml','utf8');
+ for(const c of ['uiMode','fontScale','smallestScreenSize','screenLayout','density'])assert.ok(new RegExp('configChanges="[^"]*\\b'+c+'\\b').test(manifest),c);
+ assert.match(manifest,/foregroundServiceType="location"/);
+ assert.match(android,/onBackPressed\(\) \{\s*if\(session!=null\)\{session\.screen\.confirmEnd\(\);return;\}/);
+ assert.match(android,/onRenderProcessGone/);
+ assert.match(fs.readFileSync('ios/Sources/NavigatorViewController.swift','utf8'),/webViewWebContentProcessDidTerminate/);
  const script=fs.readFileSync('scripts/prepare-android.sh','utf8');
  assert.match(script,/official-routes\.json/);
  assert.match(script,/android-\$\{LINEAPILOT_CHANNEL:-preview\}-/);
@@ -508,15 +519,12 @@ test('native preview keeps feedback visible outside the hidden web map',()=>{
 
 
 test('market-day detours show the day of their Academy folder',()=>{
- const evidence=JSON.parse(fs.readFileSync('academy-evidence.json','utf8'));
- const routes=JSON.parse(fs.readFileSync('official-routes.json','utf8')).map(r=>({...r,_evidence:evidence.routes[String(r.id)]}));
+ const routes=JSON.parse(fs.readFileSync('catalog-index.json','utf8')).routes;
  const {academyMarketDay,academySearchLabel}=vm.runInNewContext([sourceOf('academyGroupName'),sourceOf('academyMarketDay'),sourceOf('academyLineLabel'),sourceOf('academySearchLabel')].join('\n')+';({academyMarketDay,academySearchLabel})');
  const piazzola=routes.find(r=>/mercat/i.test(r.line)&&r.variant==='225');
  assert.equal(academySearchLabel(piazzola),'Extraurbano · linea Deviazioni mercatali (Venerdì) · cod. 225 · GPX '+piazzola.id);
  // Folder "DEVIAZIONI MERCATALI/<GIORNO>/<luogo>" of Mappe Busitalia Veneto (2026-11-20).
  const days=new Set(routes.filter(r=>/mercat/i.test(r.line)).map(academyMarketDay));
  assert.deepEqual([...days].sort(),['Lunedì','Martedì','Sabato','Venerdì']);
- // Older catalogs ("…/Deviazioni mercatali /5 Venerdì /…") still work.
- assert.equal(academyMarketDay({_evidence:{sourcePaths:['Mappe Academy /01 Extraurbano /Deviazioni mercatali /3 Mercoledì /x/y.gpx']}}),'Mercoledì');
  assert.equal(routes.filter(r=>!/mercat/i.test(r.line)&&academyMarketDay(r)).length,0);
 });

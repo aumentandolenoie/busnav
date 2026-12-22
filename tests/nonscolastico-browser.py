@@ -24,7 +24,7 @@ for engine in [a for a in sys.argv[1:] if not a.startswith('--')] or ['chromium'
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(base + '/index.html')
-            page.wait_for_function('academy.length>0&&window.LineaUI', timeout=60000)
+            page.wait_for_function('Catalog.ready&&window.LineaUI', timeout=60000)
             look = lambda *a: page.evaluate(LOOK, list(a))
             assert look('2026-12-23', 'nonschool', 'P004')['day'] == 'weekday'
             free = look('2026-12-24', 'nonschool', 'P004')

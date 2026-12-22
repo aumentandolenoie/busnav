@@ -76,8 +76,7 @@ final class DriverView extends FrameLayout {
         LinearLayout.LayoutParams atp=new LinearLayout.LayoutParams(0,-2,1);atp.setMargins(dp(6),0,dp(6),0);controls.addView(attribution,atp);
         spacer=attribution;
         // "Termina corsa" asks first: a tap by mistake must not end the navigation.
-        end=button(c,"✕  Termina corsa","Termina corsa","nav-end",()->new android.app.AlertDialog.Builder(c).setTitle("Terminare la corsa?").setMessage("La navigazione si chiude e torni alle linee.")
-            .setNegativeButton("Continua la guida",null).setPositiveButton("Termina corsa",(d,w)->c.endNavigation()).show());end.setTypeface(Typeface.DEFAULT_BOLD);end.setTextSize(15);end.setSingleLine(true);end.setPadding(dp(14),0,dp(14),0);
+        end=button(c,"✕  Termina corsa","Termina corsa","nav-end",this::confirmEnd);end.setTypeface(Typeface.DEFAULT_BOLD);end.setTextSize(15);end.setSingleLine(true);end.setPadding(dp(14),0,dp(14),0);
         controls.addView(end,new LinearLayout.LayoutParams(-2,dp(48)));
         bottom.addView(controls);
         LayoutParams bp=new LayoutParams(-1,-2,Gravity.BOTTOM);bp.setMargins(dp(12),0,dp(12),dp(8));addView(bottom,bp);
@@ -272,6 +271,16 @@ final class DriverView extends FrameLayout {
         try{performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);}catch(RuntimeException ignored){}
         postDelayed(()->{if(question==box)closeQuestion();},QUESTION_MS);
     }
+    private android.app.AlertDialog ending;
+    /** "Termina corsa" and the Back key: the same question. */
+    void confirmEnd(){
+        if(ending!=null&&ending.isShowing())return;
+        MainActivity c=(MainActivity)getContext();
+        ending=new android.app.AlertDialog.Builder(c).setTitle("Terminare la corsa?").setMessage("La navigazione si chiude e torni alle linee.")
+            .setNegativeButton("Continua la guida",null).setPositiveButton("Termina corsa",(d,w)->c.endNavigation()).show();
+    }
+    boolean askingEnd(){return ending!=null&&ending.isShowing();}
+    void dismissEnd(){if(ending!=null)ending.dismiss();ending=null;}
     void closeQuestion(){if(question!=null){removeView(question);question=null;}}
     Location currentFix(){return lastFix;}
     private void openTickets(MainActivity c){
@@ -399,6 +408,12 @@ final class DriverView extends FrameLayout {
         boolean any=speedSign.getVisibility()==VISIBLE||speedTextBox.getVisibility()==VISIBLE;
         if((speedBox.getVisibility()==VISIBLE)!=any){speedBox.setVisibility(any?VISIBLE:GONE);requestLayout();}
     }
+    /** Position from the network while the GPS is starting: only a dot on the map. */
+    void roughLocation(Location p){
+        if(lastFix!=null)return;
+        nativeMap.location(p.getLatitude(),p.getLongitude());message("Posizione approssimativa · in attesa del GPS");
+        if(following&&nativeMap.map!=null&&!nativeMap.background)nativeMap.map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(p.getLatitude(),p.getLongitude()),14));
+    }
     void location(Location p,boolean reliable,double along){lastFix=p;
         if(p.hasSpeed()){speedNow.setText(Integer.toString(Math.round(p.getSpeed()*3.6f)));speedNow.setContentDescription("Velocità "+Math.round(p.getSpeed()*3.6f)+" chilometri orari");speedTextBox.setVisibility(VISIBLE);}
         else speedTextBox.setVisibility(GONE);
@@ -407,7 +422,7 @@ final class DriverView extends FrameLayout {
         if(reliable){double[] a=session.tracker.coordinate(along),b=session.tracker.coordinate(along+40);double r=Math.PI/180,d=(b[1]-a[1])*r;if(GPXTracker.metres(a,b)>10)heading=Math.atan2(Math.sin(d)*Math.cos(b[0]*r),Math.cos(a[0]*r)*Math.sin(b[0]*r)-Math.sin(a[0]*r)*Math.cos(b[0]*r)*Math.cos(d))/r;}
         else if(p.hasBearing()&&p.getSpeed()>3)heading=p.getBearing();
         nativeMap.location(p.getLatitude(),p.getLongitude(),heading);
-        if(!following||nativeMap.map==null)return;
+        if(!following||nativeMap.map==null||nativeMap.background)return;
         // Near a turn or a roundabout the map goes flat (55° to 0°, 2D) and zooms out a little
         // (17 to 16.4) to keep the road ahead in view, as on iOS; the bearing still follows the road.
         double target=reliable?maneuverPitch(session.route.turns,along):cameraPitch;

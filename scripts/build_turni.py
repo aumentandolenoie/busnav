@@ -284,6 +284,11 @@ def main():
     for day in shifts.values():
         for shift in day.values():
             shift['legs'].sort(key=lambda l: l['dep'])
+            # Trips after midnight close the shift started the evening before.
+            pre = next((e['time'] for e in shift.get('events', []) if e['what'].startswith('Pre turno')), None)
+            if pre:
+                late = [l for l in shift['legs'] if int(l['dep'][:2]) * 60 + int(l['dep'][3:]) < int(pre[:2]) * 60 + int(pre[3:]) - 60]
+                shift['legs'] = [l for l in shift['legs'] if l not in late] + late
 
     out = {'version': 1, 'documents': documents, 'schoolClosed': SCHOOL_CLOSED,
            'days': {d: {'label': DAY_LABEL[d], 'validFrom': next((x['validFrom'] for x in documents if x['day'] == d), None),

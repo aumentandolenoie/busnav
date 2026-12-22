@@ -65,7 +65,9 @@ public final class MainActivity extends Activity {
         });
         if(Build.VERSION.SDK_INT>=30&&getWindow().getInsetsController()!=null)getWindow().getInsetsController().setSystemBarsAppearance(WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
         root.requestApplyInsets();
-        web = new WebView(this);root.addView(web,new FrameLayout.LayoutParams(-1,-1));
+        assetLoader = new WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        createWeb();
         // Touches reach the map only while it is shown; otherwise they go to the page below.
         preview=new FrameLayout(this){@Override public boolean dispatchTouchEvent(android.view.MotionEvent e){return previewVisible&&super.dispatchTouchEvent(e);}};previewMap=new NativeMap(this,savedInstanceState,layoutTest);preview.addView(previewMap,new FrameLayout.LayoutParams(-1,-1));
         TextView caption=new TextView(this);caption.setText("Anteprima · GPX ufficiale");caption.setTextSize(12);caption.setTextColor(Color.DKGRAY);caption.setPadding(dp(8),dp(6),dp(8),dp(6));caption.setBackgroundColor(0xeeffffff);FrameLayout.LayoutParams cp=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.START);cp.setMargins(dp(12),dp(8),dp(64),0);preview.addView(caption,cp);
@@ -74,8 +76,27 @@ public final class MainActivity extends Activity {
         root.addView(preview,new FrameLayout.LayoutParams(-1,dp(240),Gravity.TOP));preview.setAlpha(0f);root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->layoutPreparation());
         audio=(AudioManager)getSystemService(AUDIO_SERVICE);
         focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).setOnAudioFocusChangeListener(change->{if(change==AudioManager.AUDIOFOCUS_LOSS||change==AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)stopNativeSpeech();}).build();
-        assetLoader = new WebViewAssetLoader.Builder()
-            .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        tts = new TextToSpeech(this, status -> {
+            ttsReady = status == TextToSpeech.SUCCESS;
+            if (ttsReady) {
+                int language=tts.setLanguage(Locale.ITALIAN);
+                ttsReady=language!=TextToSpeech.LANG_MISSING_DATA&&language!=TextToSpeech.LANG_NOT_SUPPORTED;
+                tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { speechEvent(id,true,true); }
+                    @Override public void onDone(String id) { speechEvent(id,false,true); }
+                    @Override public void onError(String id) { speechEvent(id,false,false); }
+                    @Override public void onStop(String id,boolean interrupted){speechEvent(id,false,false);}
+                });
+                web.post(() -> web.evaluateJavascript("window.loadItalianVoices && window.loadItalianVoices()", null));
+            }
+        });
+        web.loadUrl(ORIGIN + "/assets/index.html");
+    }
+
+    /** The page with every screen but the native ones; rebuilt when Android closes it. */
+    private void createWeb(){
+        web = new WebView(this);root.addView(web,0,new FrameLayout.LayoutParams(-1,-1));
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -84,6 +105,15 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         web.addJavascriptInterface(new Bridge(this), "LineaPilotAndroid");
         web.setWebViewClient(new WebViewClient() {
+            // Closed by the phone to free memory: without this the whole app would be closed too.
+            @Override public boolean onRenderProcessGone(WebView view,android.webkit.RenderProcessGoneDetail detail){
+                if(view!=web)return true;
+                android.util.Log.w("LineaPilot","Pagina chiusa da Android: la ricarico");
+                webReady=false;root.removeView(view);view.destroy();
+                createWeb();web.setVisibility(session!=null?View.INVISIBLE:View.VISIBLE);layoutPreparation();
+                web.loadUrl(ORIGIN+"/assets/index.html");
+                return true;
+            }
             @Override public void onPageFinished(WebView view,String url){send("previewReady",new JSONObject());}
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return assetLoader.shouldInterceptRequest(request.getUrl());
@@ -112,22 +142,17 @@ public final class MainActivity extends Activity {
                 }
             }
         });
-        tts = new TextToSpeech(this, status -> {
-            ttsReady = status == TextToSpeech.SUCCESS;
-            if (ttsReady) {
-                int language=tts.setLanguage(Locale.ITALIAN);
-                ttsReady=language!=TextToSpeech.LANG_MISSING_DATA&&language!=TextToSpeech.LANG_NOT_SUPPORTED;
-                tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-                    @Override public void onStart(String id) { speechEvent(id,true,true); }
-                    @Override public void onDone(String id) { speechEvent(id,false,true); }
-                    @Override public void onError(String id) { speechEvent(id,false,false); }
-                    @Override public void onStop(String id,boolean interrupted){speechEvent(id,false,false);}
-                });
-                web.post(() -> web.evaluateJavascript("window.loadItalianVoices && window.loadItalianVoices()", null));
-            }
-        });
-        web.loadUrl(ORIGIN + "/assets/index.html");
+    }
+    // ---- Page reloaded during a trip: the guide goes on here, the page finds the trip again.
+    private boolean webReady=true;private JSONObject resumeRun;
+    private final List<String> pendingEvents=new ArrayList<>();
+    private void onWebReady(){
+        if(session==null||resumeRun==null){onWebResumed();return;}
+        try{send("resume",new JSONObject().put("run",resumeRun));}catch(org.json.JSONException e){onWebResumed();}
+    }
+    private void onWebResumed(){
+        webReady=true;List<String> events=new ArrayList<>(pendingEvents);pendingEvents.clear();
+        for(String event:events)send(event,new JSONObject());
     }
 
     private void notifySpeech(String token, boolean ok) {
@@ -150,20 +175,31 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if(previewMap!=null&&session==null)previewMap.start();
-        if(session!=null){session.screen.nativeMap.start();session.resume();}
+        if(session!=null){session.screen.nativeMap.start();if(session.paused)session.resume();else session.shown();}
         // Only when returning to foreground, with JS-side throttling.
         if (web != null) web.post(() -> web.evaluateJavascript(
             "window.lineaPilotCheckUpdatesOnResume && window.lineaPilotCheckUpdatesOnResume()", null));
     }
 
     @Override public void onBackPressed() {
-        if(session!=null){endNavigation();return;}
+        if(session!=null){session.screen.confirmEnd();return;}
         if (web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
 
-    @Override protected void onPause(){if(previewLocation!=null)previewLocation.cancel();if(session!=null){session.pause();session.screen.nativeMap.pause();}if(previewMap!=null)previewMap.pause();super.onPause();}
+    @Override protected void onPause(){if(previewLocation!=null)previewLocation.cancel();if(session!=null){if(session.demo||!NavigationService.running)session.pause();session.screen.nativeMap.pause();}if(previewMap!=null)previewMap.pause();super.onPause();}
     @Override public void onLowMemory(){super.onLowMemory();if(previewMap!=null)previewMap.lowMemory();if(session!=null)session.screen.nativeMap.lowMemory();}
+    /** Called once the GPS is allowed and on: notification and permission to go on in the background. */
+    void keepGuideAlive(){
+        if(session==null||session.demo||layoutTest)return;
+        if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED&&!getPreferences(MODE_PRIVATE).getBoolean("notificationsAsked",false)){
+            // Asked once; without it the guide goes on anyway, only the notification is hidden.
+            getPreferences(MODE_PRIVATE).edit().putBoolean("notificationsAsked",true).apply();
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},45);
+        }
+        if(!NavigationService.running)NavigationService.start(this,session.route.name);
+    }
     @Override protected void onDestroy() {
+        NavigationService.stop(this);
         if(session!=null){session.stop();session.screen.nativeMap.destroy();session=null;}
         if(previewMap!=null)previewMap.destroy();
         if (tts != null) { tts.stop(); tts.shutdown(); }
@@ -193,14 +229,17 @@ public final class MainActivity extends Activity {
         FrameLayout.LayoutParams wp=(FrameLayout.LayoutParams)web.getLayoutParams();if(wp.height!=wh){wp.height=wh;wp.gravity=Gravity.TOP;web.setLayoutParams(wp);}
         FrameLayout.LayoutParams pp=(FrameLayout.LayoutParams)preview.getLayoutParams();if(pp.height!=ph){pp.height=ph;preview.setLayoutParams(pp);}
     }
-    void send(String event,JSONObject data){if(web!=null)web.post(()->web.evaluateJavascript("window.lineaPilotNativeReceive && window.lineaPilotNativeReceive("+JSONObject.quote(event)+","+data.toString()+")",null));}
+    void send(String event,JSONObject data){
+        // Terminus or change of trip while the page is being reloaded: told as soon as it is back.
+        if(!webReady&&("arrived".equals(event)||"split".equals(event))){if(!pendingEvents.contains(event))pendingEvents.add(event);return;}
+        if(web!=null)web.post(()->web.evaluateJavascript("window.lineaPilotNativeReceive && window.lineaPilotNativeReceive("+JSONObject.quote(event)+","+data.toString()+")",null));}
     private void error(String text){JSONObject data=new JSONObject();try{data.put("message",text);}catch(Exception ignored){}send("error",data);}
     void startNavigation(JSONObject body){
         try{
             NativeRoute route=new NativeRoute(body.getJSONObject("route"));route.tickets=TicketData.resolve(this,body.getJSONObject("route").optJSONObject("tickets"),route.ticketRoute);endNavigation(false);
             ((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(web.getWindowToken(),0);web.clearFocus();
             previewLocation.cancel();configureVoice(body);previewMap.pause();preview.setVisibility(View.INVISIBLE);web.setVisibility(View.INVISIBLE);
-            session=new NavigationSession(this,route,body.optBoolean("voice",true),body.optBoolean("turnVoice",true),body.optBoolean("demo",false));session.demoSpeed=Math.max(1,Math.min(10,body.optDouble("demoSpeed",1)));session.demoProgress=Math.max(0,body.optDouble("demoStartM",0));session.detectTerminus=body.optBoolean("shiftTerminus",false);session.splitAtM=body.isNull("shiftSplitM")?Double.NaN:body.optDouble("shiftSplitM",Double.NaN);session.splitIsTerminus=body.optBoolean("shiftSplitPause",false);session.screen.setRouteInfo(body.isNull("routeInfo")?null:body.optString("routeInfo",null));JSONObject alt=body.optJSONObject("alternative");if(alt!=null){session.altPromptAt=alt.isNull("promptAt")?Double.NaN:alt.optDouble("promptAt",Double.NaN);session.altVoice=alt.isNull("voice")?null:alt.optString("voice",null);session.altPrompts=alt.optJSONArray("prompts");session.screen.setAlternative(alt);}
+            resumeRun=body.optJSONObject("resume");session=new NavigationSession(this,route,body.optBoolean("voice",true),body.optBoolean("turnVoice",true),body.optBoolean("demo",false));session.demoSpeed=Math.max(1,Math.min(10,body.optDouble("demoSpeed",1)));session.demoProgress=Math.max(0,body.optDouble("demoStartM",0));session.detectTerminus=body.optBoolean("shiftTerminus",false);session.splitAtM=body.isNull("shiftSplitM")?Double.NaN:body.optDouble("shiftSplitM",Double.NaN);session.splitIsTerminus=body.optBoolean("shiftSplitPause",false);session.screen.setRouteInfo(body.isNull("routeInfo")?null:body.optString("routeInfo",null));JSONObject alt=body.optJSONObject("alternative");if(alt!=null){session.altPromptAt=alt.isNull("promptAt")?Double.NaN:alt.optDouble("promptAt",Double.NaN);session.altVoice=alt.isNull("voice")?null:alt.optString("voice",null);session.altPrompts=alt.optJSONArray("prompts");session.screen.setAlternative(alt);}
             root.addView(session.screen,new FrameLayout.LayoutParams(-1,-1));getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);session.screen.nativeMap.start();session.resume();
         }catch(Exception e){error("Percorso nativo non valido: "+e.getMessage());}
     }
@@ -216,9 +255,9 @@ public final class MainActivity extends Activity {
     void requestRouteSwitch(Object part){JSONObject d=new JSONObject();try{if(part!=null)d.put("part",part);android.location.Location f=session!=null?session.screen.currentFix():null;if(f!=null){d.put("lat",f.getLatitude());d.put("lng",f.getLongitude());}}catch(org.json.JSONException ignored){}send("switchRoute",d);}
     void endNavigation(){endNavigation(true);}
     private void endNavigation(boolean notify){
-        if(session!=null){session.screen.dismissTickets();session.stop();root.removeView(session.screen);session.screen.nativeMap.destroy();session=null;}
+        if(session!=null){session.screen.dismissTickets();session.screen.dismissEnd();session.stop();root.removeView(session.screen);session.screen.nativeMap.destroy();session=null;}
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);if(web!=null)web.setVisibility(View.VISIBLE);if(preview!=null){preview.setVisibility(View.VISIBLE);preview.setAlpha(previewVisible?1f:0f);}if(previewMap!=null)previewMap.start();
-        if(notify)send("ended",new JSONObject());
+        if(notify){NavigationService.stop(this);resumeRun=null;send("ended",new JSONObject());}
     }
     private void configureVoice(JSONObject body){voiceIdentifier=body.optString("voiceId",voiceIdentifier);double rate=body.optDouble("rate",voiceRate);if(Double.isFinite(rate))voiceRate=Math.max(.75,Math.min(1.25,rate));}
     private void selectVoice(String wanted){
@@ -266,7 +305,9 @@ public final class MainActivity extends Activity {
             case "previewRoute":try{JSONObject r=body.optJSONObject("route");double[][] points=r==null?new double[0][2]:NativeRoute.coordinates(r.getJSONArray("points"));if(points.length>0)new GPXTracker(points);double[][] stops=r==null?new double[0][2]:NativeRoute.coordinates(r.optJSONArray("stopCoordinates"));JSONArray ss=r==null?null:r.optJSONArray("stops");String[] names=new String[ss==null?0:ss.length()];for(int i=0;i<names.length;i++)names[i]=ss.getString(i);double[][] focus=r==null?new double[0][2]:NativeRoute.coordinates(r.optJSONArray("focus"));previewMap.show(points,stops,names,focus);previewMap.arrows(RouteArrows.visible(RouteArrows.parse(r==null?null:r.optJSONArray("arrows")),Double.NaN));send("previewReady",new JSONObject());}catch(Exception ignored){}break;
             case "previewLayout":setPreviewVisible(body.optBoolean("visible",false));break;
             case "start":startNavigation(body);break;
-            case "stop":endNavigation(false);break;
+            case "stop":endNavigation(false);NavigationService.stop(this);resumeRun=null;break;
+            case "webReady":onWebReady();break;
+            case "webResumed":onWebResumed();break;
             // The shift sheet (terminus, next trip) keeps the screen on until the driver chooses.
             case "keepAwake":if(body.optBoolean("on")||session!=null)getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);break;
             case "settings":configureVoice(body);if(session!=null){session.voice=body.optBoolean("voice",session.voice);session.turnVoice=body.optBoolean("turnVoice",session.turnVoice);if(!session.voice)stopNativeSpeech();}break;

@@ -94,3 +94,5 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "LineaPilot Beta Android · ${GITHUB_SHA:0:12}" \
             --notes "Versione Beta per Android, solo per prova. App separata (LineaPilot Beta): si installa accanto a quella ufficiale e riceve solo aggiornamenti Beta."
           gh release upload "$TAG" LineaPilot-Beta.apk build/android-native-navigation.png build/android-native-large-text.png --clobber
+      - name: Tell the installed apps about the new version
+        run: bash scripts/publish_version.sh android-beta "android-beta-${GITHUB_SHA:0:12}" LineaPilot-Beta.apk

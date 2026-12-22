@@ -30,21 +30,36 @@ final class NavigationSession implements LocationListener {
     }
     NavigationSession(MainActivity owner,NativeRoute route,boolean voice,boolean turns,boolean demo){this.demo=demo;this.owner=owner;this.route=route;this.voice=voice;turnVoice=turns;tracker=new GPXTracker(route.points);locations=(LocationManager)owner.getSystemService(android.content.Context.LOCATION_SERVICE);screen=new DriverView(owner,this,owner.layoutTest);lastGood=SystemClock.elapsedRealtime();}
     private final Runnable demoTick=new Runnable(){public void run(){if(!active)return;double[] point=tracker.coordinate(demoProgress);Location p=new Location("simulation");p.setLatitude(point[0]);p.setLongitude(point[1]);p.setAccuracy(5);p.setSpeed(14);p.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());p.setTime(System.currentTimeMillis());onLocationChanged(p);screen.message(demoSpeed>1?"SIMULAZIONE "+Math.round(demoSpeed)+"x · posizione virtuale":"SIMULAZIONE · posizione virtuale");demoProgress+=14;if(demoProgress>tracker.total()+50){pause();screen.message("Simulazione completata");return;}handler.postDelayed(this,Math.round(1000/demoSpeed));}};
-    void resume(){if(!active)return;matched=false;lastGood=SystemClock.elapsedRealtime();handler.removeCallbacks(watchdog);if(demo){handler.removeCallbacks(demoTick);handler.post(demoTick);return;}if(owner.layoutTest)return;
+    // ---- Reception: GPS only. The position from the network (mobile cells, Wi-Fi) is off by
+    // tens or hundreds of metres: mixed with the GPS it suspended the announcements. Until the
+    // first GPS fix it only shows roughly where the bus is on the map.
+    boolean paused=true;private boolean gpsSeen;
+    /** Back on the screen: map and panels at the last position. */
+    void shown(){Location p=screen.currentFix();if(p!=null)screen.location(p,matched,along);screen.progress(along,stopIndex,matched,0);}
+    private void onRoughLocation(Location p){
+        if(gpsSeen||!p.hasAccuracy()||p.getAccuracy()>1500)return;
+        screen.roughLocation(p);
+    }
+    void resume(){if(!active)return;paused=false;matched=false;lastGood=SystemClock.elapsedRealtime();handler.removeCallbacks(watchdog);if(demo){handler.removeCallbacks(demoTick);handler.post(demoTick);return;}if(owner.layoutTest)return;
         boolean fine=owner.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED,coarse=owner.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;
         if(!fine&&!coarse){owner.requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},43);return;}
         handler.postDelayed(watchdog,2000);
         try{
-            locations.removeUpdates(this);boolean enabled=false;
+            locations.removeUpdates(this);boolean enabled=false;gpsSeen=false;
             if(fine&&locations.isProviderEnabled(LocationManager.GPS_PROVIDER)){locations.requestLocationUpdates(LocationManager.GPS_PROVIDER,1000,0,this);enabled=true;}
-            if(locations.isProviderEnabled(LocationManager.NETWORK_PROVIDER)){locations.requestLocationUpdates(LocationManager.NETWORK_PROVIDER,1000,0,this);enabled=true;}
+            if(locations.isProviderEnabled(LocationManager.NETWORK_PROVIDER))locations.requestLocationUpdates(LocationManager.NETWORK_PROVIDER,5000,0,this);
             screen.message(!fine?"Attiva Posizione precisa nelle impostazioni Android":enabled?"Ricerca GPS · GPX ufficiale":"Attiva la posizione di Android");
+            // The guide goes on with the screen off or behind another app.
+            if(fine&&enabled)owner.keepGuideAlive();
         }catch(SecurityException|IllegalArgumentException e){screen.message("GPS non disponibile: "+e.getMessage());}
     }
-    void pause(){handler.removeCallbacks(demoTick);handler.removeCallbacks(watchdog);locations.removeUpdates(this);matched=false;flushVoice();}
+    void pause(){paused=true;handler.removeCallbacks(demoTick);handler.removeCallbacks(watchdog);locations.removeUpdates(this);matched=false;flushVoice();}
     void stop(){active=false;pause();}
     @Override public void onLocationChanged(Location p){
-        if(!active)return;long age=(SystemClock.elapsedRealtimeNanos()-p.getElapsedRealtimeNanos())/1000000;
+        if(!active)return;
+        if(LocationManager.NETWORK_PROVIDER.equals(p.getProvider())){onRoughLocation(p);return;}
+        if(!gpsSeen&&!demo){gpsSeen=true;try{locations.removeUpdates(this);locations.requestLocationUpdates(LocationManager.GPS_PROVIDER,1000,0,this);}catch(SecurityException ignored){}}
+        long age=(SystemClock.elapsedRealtimeNanos()-p.getElapsedRealtimeNanos())/1000000;
         if(!p.hasAccuracy()||p.getAccuracy()>65||p.getAccuracy()<0||age>8000||age< -2000){matched=false;/* positional cues wait; the current sentence is not cut */screen.progress(along,stopIndex,false,0);screen.message("GPS poco preciso · annunci sospesi");return;}
         lastGood=SystemClock.elapsedRealtime();
         double speed=p.hasSpeed()?Math.max(0,p.getSpeed()):0;double[] point={p.getLatitude(),p.getLongitude()};GPXTracker.Hit hit=tracker.update(point,speed,p.getElapsedRealtimeNanos()/1e9,p.getAccuracy());
@@ -277,7 +292,7 @@ final class NavigationSession implements LocationListener {
         if (wasSpeaking) { owner.cancelNavigationUtterance(); lastStopRequest = SystemClock.elapsedRealtime(); }
         owner.releaseNavigationAudio();
     }
-    @Override public void onProviderDisabled(String provider){matched=false;flushVoice();screen.message("Segnale GPS non disponibile");}
-    @Override public void onProviderEnabled(String provider){}
+    @Override public void onProviderDisabled(String provider){if(!LocationManager.GPS_PROVIDER.equals(provider))return;matched=false;flushVoice();screen.message("Segnale GPS non disponibile");}
+    @Override public void onProviderEnabled(String provider){if(active&&!paused&&LocationManager.GPS_PROVIDER.equals(provider))resume();}
     @Override public void onStatusChanged(String provider,int status,Bundle extras){}
 }

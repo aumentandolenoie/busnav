@@ -95,7 +95,7 @@ def open_route(page, base):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base + '/index.html')
     all_views(page)
-    page.wait_for_function("academyCount.textContent.includes('percorsi')", timeout=20000)
+    page.wait_for_function("typeof Catalog!=='undefined'&&Catalog.ready", timeout=20000)
     page.evaluate(f"pickAcademyRoute(academy.find(r=>r.id==={CAMERA_ROUTE}))")
     page.wait_for_function("current&&turns.some(t=>t.verifiedRoad)&&current.roadCameras.length>0", timeout=20000)
     return errors

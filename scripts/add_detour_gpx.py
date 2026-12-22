@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -90,6 +91,7 @@ def main():
     evidence['originalCatalogSHA256'] = write_catalog(catalog)
     (ROOT / 'academy-evidence.json').write_text(json.dumps(evidence, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'added {rid}: {name} ({len(points)} points)')
+    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_catalog.py')], check=True)   # the form the app reads
     print('shift trips with the new GPX in their menu:', add_detour_alternatives())
 
 

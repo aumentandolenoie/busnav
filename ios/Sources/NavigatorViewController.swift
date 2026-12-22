@@ -3,7 +3,7 @@ import WebKit
 import CoreLocation
 import AVFoundation
 
-final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
+final class NavigatorViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
     private var webView: WKWebView!
     let routePreview = RoutePreviewView()
     private var previewHeight: NSLayoutConstraint!
@@ -63,11 +63,46 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         navigation.onProgress = { [weak self] along, deviation, stop, reliable in
             self?.drive?.update(along: along, deviation: deviation, stop: stop, reliable: reliable)
         }
-        webView.load(URLRequest(url: URL(string: "lineapilot://app/index.html")!))
+        webView.navigationDelegate = self
+        loadPage()
         if #available(iOS 17.0, *) {
             NotificationCenter.default.addObserver(self, selector: #selector(refreshVoiceCatalog), name: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil)
         }
         NotificationCenter.default.addObserver(self, selector: #selector(didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    // MARK: - Page reloaded during a trip
+    // iOS can close the web page to free memory: it was left blank and the shift did not go on.
+    // The guide (GPS, voice, drive screen) goes on here; the page is loaded again, finds its
+    // trip ("resume") and only then receives what happened meanwhile.
+    private var pageReady = true
+    private var resumeRun: [String: Any]?
+
+    private func loadPage() {
+        webView.load(URLRequest(url: URL(string: "lineapilot://app/index.html")!))
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        NSLog("LineaPilot: web page closed by iOS, loading it again")
+        pageReady = false
+        loadPage()
+    }
+
+    private func pageLoaded() {
+        guard drive != nil, let resumeRun else { pageResumed(); return }
+        deliver(event: "resume", data: ["run": resumeRun])
+    }
+
+    private func pageResumed() {
+        pageReady = true
+        flushPending()
+    }
+
+    /// Terminus or change of trip that happened with the phone locked or the page closed.
+    private func flushPending() {
+        guard pageReady, UIApplication.shared.applicationState == .active else { return }
+        if pendingSplit { pendingSplit = false; deliver(event: "split", data: [:]) }
+        if pendingArrival { pendingArrival = false; deliver(event: "arrived", data: [:]) }
     }
 
     private func setPreviewVisible(_ visible: Bool) {
@@ -92,8 +127,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
         refreshVoiceCatalog()
         if let lastLocation { deliverLocation(lastLocation) }
         // Terminus reached while the phone was locked: the shift sheet opens now.
-        if pendingSplit { pendingSplit = false; deliver(event: "split", data: [:]) }
-        if pendingArrival { pendingArrival = false; deliver(event: "arrived", data: [:]) }
+        flushPending()
         // Recheck published IPA updates after a return from the background.
         // The JS side throttles network requests to once per 10 minutes.
         webView.evaluateJavaScript("window.lineaPilotCheckUpdatesOnResume && window.lineaPilotCheckUpdatesOnResume()", completionHandler: nil)
@@ -114,7 +148,8 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
                   let route = try? JSONDecoder().decode(NativeRoute.self, from: data),
                   GPXTracker(points: route.points) != nil,
                   route.offsets.count == route.stops.count else {
-                deliverStatus("Percorso nativo non valido")
+                // The page already believes it is driving: tell it that the guide did not start.
+                deliver(event: "error", data: ["message": "Percorso nativo non valido"])
                 return
             }
             navigation.configureVoice(identifier: body["voiceId"] as? String, rate: body["rate"] as? Double)
@@ -129,9 +164,10 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             navigation.splitAtM = body["shiftSplitM"] as? Double
             navigation.splitIsTerminus = body["shiftSplitPause"] as? Bool ?? false
             pendingArrival = false; pendingSplit = false
+            resumeRun = body["resume"] as? [String: Any]
             let screen = DriveViewController(route: route, voiceEnabled: voice, simulated:simulated)
             screen.onEnd = { [weak self] in
-                self?.navigation.stop(); self?.drive = nil
+                self?.navigation.stop(); self?.drive = nil; self?.resumeRun = nil
                 UIApplication.shared.isIdleTimerDisabled = false
                 self?.webView.evaluateJavaScript("stopNavigation()", completionHandler: nil)
             }
@@ -173,7 +209,12 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
             presentDrive(screen) { [weak self] in
                 self?.navigation.start(route: route, voiceEnabled: voice, turnsEnabled: turnVoice, simulated:simulated, simulationSpeed: simulationSpeed, simulationStart: simulationStart)
             }
+        case "webReady":
+            pageLoaded()
+        case "webResumed":
+            pageResumed()
         case "stop":
+            resumeRun = nil
             navigation.stop()
             drive?.dismiss(animated: true); drive = nil
             UIApplication.shared.isIdleTimerDisabled = false
@@ -372,12 +413,12 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler {
     private var pendingSplit = false
     /// Next trip of the same journey: the web layer moves the shift on (later if in background).
     private func deliverSplit() {
-        guard UIApplication.shared.applicationState == .active else { pendingSplit = true; return }
+        guard pageReady, UIApplication.shared.applicationState == .active else { pendingSplit = true; return }
         deliver(event: "split", data: [:])
     }
     private func deliverArrival() {
         UIApplication.shared.isIdleTimerDisabled = true
-        guard UIApplication.shared.applicationState == .active else { pendingArrival = true; return }
+        guard pageReady, UIApplication.shared.applicationState == .active else { pendingArrival = true; return }
         deliver(event: "arrived", data: [:])
     }
 

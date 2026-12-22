@@ -104,7 +104,7 @@ function buildAltro(){
  toolsCard.append(row('Comunicazioni','',()=>{UI.back='altro';show('deviazioni')},'uiAltroDetours'));
  const [data,dataCard]=section('Dati');
  const net=document.querySelector('.network-status');if(net)dataCard.append(net);
- dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'));
+ dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'),row('Orari delle fermate','Caricamento…',null,'uiAltroOrari'));
  // Data channel: which files arrived after the app was installed (no reinstall needed).
  if(typeof DataStore!=='undefined')dataCard.append(row('Aggiornamenti dati','Tocca per controllare adesso',()=>{
   const d=$('uiAltroData')?.querySelector('small');if(d)d.textContent='Controllo…';
@@ -115,7 +115,12 @@ function buildAltro(){
  // What is new in this version (v2).
  {
   const news=el('details','ui-news');news.append(el('summary','','Novità di questa versione'));
-  for(const t of ['Turni feriali non scolastici extraurbani dal 24/12/2026: nelle vacanze scolastiche l’app parte da “Non scolastico”, si cambia nella ricerca del turno.',
+  for(const t of ['Avvio più veloce e uso senza rete: percorsi, turni e mappa del GPX restano salvati sul dispositivo.',
+                  'Web: se il GPS si ferma l’app lo dice subito e avvisa a voce quando sei fuori percorso.',
+                  'Orari delle fermate controllati una volta al giorno, mai durante la guida.',
+                  'Android: la guida continua anche a schermo spento, con la notifica “Navigazione in corso”; il tasto Indietro chiede conferma.',
+                  'Turni oltre la mezzanotte riconosciuti fino all’ultima corsa; una corsa interrotta dal telefono si può riprendere da Oggi.',
+                  'Turni feriali non scolastici extraurbani dal 24/12/2026: nelle vacanze scolastiche l’app parte da “Non scolastico”, si cambia nella ricerca del turno.',
                   'Dati sempre aggiornati senza reinstallare: turni, comunicazioni, fermate, GPX e istruzioni arrivano da soli (Altro › Aggiornamenti dati).',
                   'Domande e annunci di guida uguali su iPhone, Android e web; a fine deviazione l’app dice che si torna sul percorso normale.',
                   'Pagina Comunicazioni: deviazioni raggruppate per direzione con l’elenco dei GPX, variazioni turni e fermate spostate.',
@@ -187,7 +192,7 @@ function nextLegOf(shift){
   return {index:i,label:shiftRun.sim?'SIMULAZIONE':'CORSA IN CORSO'};
  }
  if(first<0)return {index:-1};
- if(shift.date===todayISO()){const now=shiftIndexNow(shift);if(now>first)return {index:now,label:'PROSSIMA CORSA'}}
+ if(shiftIsNow(shift)){const now=shiftIndexNow(shift);if(now>first)return {index:now,label:'PROSSIMA CORSA'}}
  return {index:first,label:'PRIMA CORSA'};
 }
 // Route indicator as on the bus display: number on the first line, place below.
@@ -243,7 +248,7 @@ function renderShiftCard(home){
  // Which weekday calendar the shift comes from (school / non-school), when there are two.
  const cal=/ · (?:non )?scolastico$/.exec(kicker.textContent)?.[0]||'';
  kicker.textContent='Il mio turno · '+shift.code+' · '+shortDate(shift.date)+cal;
- const today=shift.date===todayISO(),nowMin=today&&typeof shiftClockNow==='function'?shiftClockNow():null;
+ const nowMin=shiftIsNow(shift)?dayClock(shift.date):null;
  const {index,label}=nextLegOf(shift);
  // A communication on a trip still to drive: said at the top, it opens Comunicazioni.
  let warn='';try{warn=shiftDetourWarning(shift,Math.max(0,index))}catch(e){console.warn('avviso turno',e)}
@@ -257,7 +262,7 @@ function renderShiftCard(home){
   const leg=shift.legs[index],route=shiftRoute(leg),journey=shiftJourney(index,shift);
   const hero=el('div','ui-hero');
   const head=el('div','ui-hero-head'),words=el('div','ui-hero-words');
-  const dep=Turni.minutes(leg.dep),diff=nowMin===null?null:dep-nowMin;
+  const dep=Turni.clock(shift,leg.dep),diff=nowMin===null?null:dep-nowMin;
   words.append(el('small','',label));
   words.append(el('strong','',label==='CORSA IN CORSO'||label==='SIMULAZIONE'?'partita alle '+leg.dep:diff!==null&&diff>0&&diff<=180?'parte tra '+(diff<60?diff+' min':Math.floor(diff/60)+' h '+String(diff%60).padStart(2,'0')):diff!==null&&diff<=0&&diff>-30?'in partenza':'alle '+leg.dep));
   head.append(words);
@@ -308,15 +313,15 @@ function shiftTimeline(shift,current,nowMin){
  const row=(time,text,sub,state,dot)=>{const r=el('div','ui-tl-row'+(state?' '+state:''));r.append(el('span','ui-tl-time',time),el('span','ui-tl-dot '+(dot||'')));
   const t=el('div','ui-tl-text');t.append(el('span','',text));if(sub)t.append(el('small','',sub));r.append(t);box.append(r)};
  const ev=(shift.events||[]).find(e=>/^pre turno/i.test(e.what)),endEv=[...(shift.events||[])].reverse().find(e=>/^post turno/i.test(e.what));
- if(ev)row(ev.time,'Inizio turno'+(shift.depot?' · '+shiftTitle(shift.depot):''),'',nowMin!==null&&Turni.minutes(ev.time)<=nowMin?'past':'','start');
+ if(ev)row(ev.time,'Inizio turno'+(shift.depot?' · '+shiftTitle(shift.depot):''),'',nowMin!==null&&Turni.clock(shift,ev.time)<=nowMin?'past':'','start');
  let prev=null;
  shift.legs.forEach((leg,i)=>{
   if(prev){
-   const gap=Turni.minutes(leg.dep)-Turni.minutes(prev.arr);
-   if(gap>=20)row(prev.arr,'Pausa · '+(gap<60?gap+' min':Math.floor(gap/60)+' h '+String(gap%60).padStart(2,'0')),'',nowMin!==null&&Turni.minutes(leg.dep)<=nowMin?'past':'','pause');
+   const gap=Turni.clock(shift,leg.dep)-Turni.clock(shift,prev.arr);
+   if(gap>=20)row(prev.arr,'Pausa · '+(gap<60?gap+' min':Math.floor(gap/60)+' h '+String(gap%60).padStart(2,'0')),'',nowMin!==null&&Turni.clock(shift,leg.dep)<=nowMin?'past':'','pause');
   }
   const change=prev&&leg.vehicle&&prev.vehicle&&leg.vehicle!==prev.vehicle;
-  const past=nowMin!==null&&Turni.minutes(leg.arr)<=nowMin&&i<current;
+  const past=nowMin!==null&&Turni.clock(shift,leg.arr)<=nowMin&&i<current;
   let sub=[change?'cambio vettura '+leg.vehicle:''];
   if(leg.kind==='service'){
    let d=null;try{d=typeof shiftDetour==='function'?shiftDetour(leg,shift):null}catch(e){}
@@ -325,7 +330,7 @@ function shiftTimeline(shift,current,nowMin){
   }else row(leg.dep,'Trasferimento'+(leg.note?' · '+leg.note.toLowerCase():''),sub.filter(Boolean).join(' · '),i===current?'now':past?'past':'','move');
   prev=leg;
  });
- if(endEv)row(endEv.time,'Fine turno','',nowMin!==null&&Turni.minutes(endEv.time)<=nowMin?'past':'','end');
+ if(endEv)row(endEv.time,'Fine turno','',nowMin!==null&&Turni.clock(shift,endEv.time)<=nowMin?'past':'','end');
  return box;
 }
 function recentRoutes(){
@@ -337,6 +342,15 @@ UI.picked=function(route){
  const ids=store.get('lineapilot-ui-recent',[]).filter(id=>id!==route.id);
  ids.unshift(route.id);store.set('lineapilot-ui-recent',ids.slice(0,6));
 };
+// A single trip interrupted by the phone (page reloaded, app closed): one tap to go on.
+function renderInterrupted(home){
+ if(typeof resumeOffered==='undefined'||!resumeOffered)return;
+ const card=el('article','ui-card ui-interrupted'),r=el('div','ui-resume');
+ card.append(el('div','ui-kicker','Corsa interrotta'));
+ r.append(el('span','',resumeOffered.name),button('Riprendi','ui-primary small',resumeInterrupted));
+ card.append(r,button('Chiudi','ui-link quiet',()=>{resumeOffered=null;saveNavRun(null);renderHome()}));
+ home.append(card);
+}
 function renderSingleCard(home){
  const card=el('article','ui-card ui-single');
  card.append(el('div','ui-kicker','Corsa singola'));
@@ -373,6 +387,7 @@ function renderHome(){
  const d=new Date();$('uiDate').textContent=DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()];
  home.replaceChildren();
  if(typeof Turni!=='undefined')renderShiftCard(home);
+ renderInterrupted(home);
  renderSingleCard(home);
  const [text,state]=detourText();
  const r=button('','ui-card ui-detour-row '+state,()=>{UI.back='oggi';show('deviazioni')});
@@ -380,7 +395,7 @@ function renderHome(){
  home.append(r);
 }
 const DATA_NAMES={'turni.json':'turni','turni-variazioni.json':'variazioni turni','deviazioni.json':'deviazioni','stop-fixes.json':'fermate spostate',
- 'official-routes.json':'catalogo GPX','academy-supplemental-routes.json':'GPX aggiuntivi','academy-evidence.json':'verifiche GPX','comuni.json':'località',
+ 'catalog-index.json':'elenco percorsi','catalog-geometry.json':'catalogo GPX','comuni.json':'località',
  'fares/polimetriche-padova.json':'biglietteria','road-guidance':'istruzioni stradali'};
 function renderDataStatus(prefix){
  const d=$('uiAltroData')?.querySelector('small');if(!d||typeof DataStore==='undefined')return;
@@ -393,6 +408,7 @@ function renderAltro(){
  renderDataStatus();
  const [text]=detourText();
  const d=$('uiAltroDetours');if(d)d.querySelector('small').textContent=text;
+ const o=$('uiAltroOrari');if(o&&typeof gtfsDateText==='function')o.querySelector('small').textContent=gtfsDateText();
  const t=$('uiAltroTurni');
  if(t&&typeof turniData!=='undefined'&&turniData){
   const days=Object.values(turniData.days||{});
@@ -410,13 +426,13 @@ function rememberShift(){
  if(!shiftShown)return;
  const old=store.get('lineapilot-ui-shift',null);
  if(old&&old.code===shiftShown.code&&old.date===shiftShown.date)return;
- store.set('lineapilot-ui-shift',{code:shiftShown.code,date:shiftShown.date});
+ store.set('lineapilot-ui-shift',{code:shiftShown.code,date:shiftShown.date,end:Turni.endClock(shiftShown)});
 }
 UI.forgetShift=function(){if(shiftShown)store.set('lineapilot-ui-shift',{code:shiftShown.code,date:shiftShown.date,ended:true})};
 function restoreRememberedShift(){
  if(shiftRun||$('shiftSearch').value||(typeof savedShiftRun==='function'&&savedShiftRun()))return;
  const saved=store.get('lineapilot-ui-shift',null);
- if(!saved?.code||!saved.date||saved.ended||saved.date<todayISO())return;
+ if(!saved?.code||!saved.date||saved.ended||saved.date<todayISO()&&!shiftDayOpen(saved.date,saved.end||0))return;
  if(typeof setShiftDate==='function')setShiftDate(saved.date);
  $('shiftSearch').value=saved.code;
  Promise.resolve(typeof academyReady!=='undefined'?academyReady:null).then(()=>searchShift());

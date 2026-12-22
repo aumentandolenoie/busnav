@@ -36,6 +36,12 @@ import static org.junit.Assert.*;
                 a.session.screen.progress(25,0,true,0);
             });
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            // Back asks the same question as "Termina corsa": it does not end the trip.
+            scenario.onActivity(a->{
+                a.onBackPressed();
+                assertNotNull("Back ended the trip",a.session);assertTrue(a.session.screen.askingEnd());a.session.screen.dismissEnd();
+            });
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             scenario.onActivity(a->{
                 assertNotNull(a.session);DriverView screen=a.session.screen;
                 List<View> controls=new ArrayList<>();collect(screen,controls);assertEquals(7,controls.size());

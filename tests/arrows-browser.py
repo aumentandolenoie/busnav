@@ -31,7 +31,7 @@ def run(engine):
             # the town data must still load (XHR fallback), or the stops are not grouped.
             page.add_init_script("const f=window.fetch;window.fetch=(u,...a)=>String(u).includes('comuni.json')?Promise.reject(new TypeError('Load failed')):f(u,...a)")
             page.goto(base + '/index.html')
-            page.wait_for_function('academy.length>0&&window.RouteArrows', timeout=30000)
+            page.wait_for_function('Catalog.ready&&window.RouteArrows', timeout=30000)
             got = page.evaluate("""()=>{
               const r=academy.find(x=>x.id===719);pickAcademyRoute(r,false);showAcademyRoute(false);
               const all=routeArrows(),preview=RouteArrows.visible(all,null).length,layer=!!arrowLayer;

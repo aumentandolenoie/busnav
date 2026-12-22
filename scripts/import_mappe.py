@@ -10,7 +10,7 @@ the indicator records and shift legs already extracted from the Academy PDFs,
 which are kept in academy-evidence.json. The coordinates of every GPX are
 stored as read (rounded to 1e-6°, consecutive duplicates removed).
 """
-import argparse, collections, difflib, hashlib, json, pathlib, re, sys, unicodedata, zipfile
+import argparse, collections, difflib, hashlib, json, pathlib, re, subprocess, sys, unicodedata, zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -231,6 +231,7 @@ def main():
     (ROOT / 'official-routes.json').write_text(official)
     supplemental_path.write_text('[]\n')
     (ROOT / 'academy-evidence.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
+    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_catalog.py')], check=True)   # the form the app reads
     # Previous routes: same coordinates, same title with new coordinates, or gone.
     titles = {(r['category'], route_title(r['name'], strip_code=True)) for r in catalog}
     new_geometry = {key[-1] for key in first_by_geometry}

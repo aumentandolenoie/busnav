@@ -46,9 +46,17 @@
   const doc=(data?.days?.weekdayns?.documents||[]).find(d=>/EXTRAURBANO/i.test(d.name));
   return doc?.validFrom?doc.validFrom.split('/').reverse().join('-'):'';
  }
+ /** Trips in the order they are driven: those after midnight (00:15) close the shift that
+     started the evening before, they do not open it. */
+ function inOrder(shift){
+  const legs=shift?.legs||[],pre=minutes((shift?.events||[]).find(e=>/^pre turno/i.test(e.what))?.time);
+  if(pre===null)return legs;
+  const next=l=>minutes(l.dep)<pre-60;
+  return legs.some(next)?[...legs.filter(l=>!next(l)),...legs.filter(next)]:legs;
+ }
  function find(data,day,query){
   const shifts=data?.days?.[day]?.shifts||{},key=code(query);
-  return shifts[key]?{code:key,day,...shifts[key]}:null;
+  return shifts[key]?{code:key,day,...shifts[key],legs:inOrder(shifts[key])}:null;
  }
  /** Shift codes starting like the query, for suggestions. */
  function suggest(data,day,query,limit=6){
@@ -139,6 +147,15 @@
   return out.slice(0,limit).map(x=>x.id);
  }
  function minutes(hhmm){const m=/^(\d{1,2})[:.](\d{2})/.exec(String(hhmm||''));return m?+m[1]*60+ +m[2]:null}
+ /** Minutes of a time from midnight of the shift's day: a trip at 23:50 arrives at 00:35 = 1475. */
+ function clock(shift,hhmm){
+  const m=minutes(hhmm),first=minutes(shift?.legs?.[0]?.dep);
+  return m===null?null:m+(first!==null&&m<first-180?1440:0);
+ }
+ /** End of the shift (last arrival or post-shift time), in the same minutes. */
+ function endClock(shift){
+  return Math.max(0,...(shift?.legs||[]).map(l=>clock(shift,l.arr)??0),...(shift?.events||[]).map(e=>/^post/i.test(e.what)?clock(shift,e.time)??0:0));
+ }
  function duration(min){
   if(!Number.isFinite(min))return '';
   const h=Math.floor(min/60),m=Math.round(min%60);
@@ -154,7 +171,7 @@
   const legs=shift.legs,trips=legs.filter(driven);
   const vehicles=[...new Set(legs.map(l=>l.vehicle).filter(Boolean))];
   let pause=0;
-  for(let i=1;i<legs.length;i++){const gap=minutes(legs[i].dep)-minutes(legs[i-1].arr);if(gap>pause)pause=gap}
+  for(let i=1;i<legs.length;i++){const gap=clock(shift,legs[i].dep)-clock(shift,legs[i-1].arr);if(gap>pause)pause=gap}
   return {start:legs[0]?.dep||'',end:legs.at(-1)?.arr||'',trips:trips.length,vehicles,pause};
  }
  /** Things to do between two driven trips: transfers, vehicle change, standby. */
@@ -185,5 +202,5 @@
   }
   return out.sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.number-a.number);
  }
- return {variations,similar,places,tripText,dayFor,code,dayKey,nonSchoolFrom,schoolClosed,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,duration,nextDriven,firstDriven,summary,between,pickByStops};
+ return {variations,similar,places,tripText,dayFor,code,dayKey,nonSchoolFrom,schoolClosed,find,suggest,driven,legKey,tripKey,routeFor,marketFor,marketKey,routeOn,legState,minutes,clock,endClock,inOrder,duration,nextDriven,firstDriven,summary,between,pickByStops};
 });

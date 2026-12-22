@@ -70,7 +70,7 @@ def main():
         state['raw'] = good[:-2] + b'  '
         page.goto(base + '/index.html')
         sv.all_views(page)
-        page.wait_for_function('academy.length>0', timeout=30000)
+        page.wait_for_function('Catalog.ready', timeout=30000)
         assert page.evaluate("DataStore.refresh(true)") == []
         assert page.evaluate("variazioniData&&variazioniData.note") is None
 
