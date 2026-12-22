@@ -2097,10 +2097,12 @@ function openDB(){return new Promise((resolve,reject)=>{
  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('Database GTFS non accessibile'));
 })}
 async function saveZip(blob,key='biv'){
+ // Bytes, not a Blob: Safari can refuse to keep a Blob, and the file was downloaded every time.
+ const bytes=blob instanceof ArrayBuffer?blob:await blob.arrayBuffer();
  const db=await openDB();
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('feeds','readwrite');
-  tx.objectStore('feeds').put(blob,key);
+  tx.objectStore('feeds').put(bytes,key);
   tx.oncomplete=()=>{db.close();resolve()};
   tx.onerror=()=>{db.close();reject(tx.error||Error('Salvataggio GTFS fallito'))};
  });
@@ -2109,7 +2111,7 @@ async function readCachedZip(key='biv'){
  const db=await openDB();
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('feeds','readonly'),req=tx.objectStore('feeds').get(key);
-  req.onsuccess=()=>{db.close();resolve(req.result||null)};
+  req.onsuccess=()=>{db.close();const r=req.result;resolve(!r?null:r instanceof Blob?r:new Blob([r],{type:'application/zip'}))};
   req.onerror=()=>{db.close();reject(req.error||Error('Lettura GTFS salvato fallita'))};
  });
 }

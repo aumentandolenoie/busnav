@@ -1,6 +1,11 @@
 name: iPhone web layout checks
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Solo questa prova (es. reliability), vuoto = tutte'
+        required: false
+        default: ''
   push:
     paths: ['style.css', 'index.html', 'app.js', 'route-arrows.js', 'tickets.js', 'corsie.js', 'turni.js', 'turni.json', 'turni-variazioni.json', 'deviazioni.js', 'deviazioni.json', 'ui.js', 'ui.css', 'comuni.js', 'fares/**', 'tests/layout-browser.py', 'tests/safari-voice-browser.py', 'tests/shift-browser.py', 'tests/deviazioni-browser.py', 'tests/shift-stops-browser.py', 'tests/journey-browser.py', 'tests/ui-browser.py', 'tests/nonscolastico-browser.py', 'tests/arrows-browser.py', 'tests/variazioni-browser.py', 'tests/datastore-browser.py', 'tests/plan-browser.py', 'datastore.js', 'catalog.js', 'vendor/**', 'comuni.json', '.github/workflows/layout-check.yml']
 permissions:
@@ -14,24 +19,39 @@ jobs:
       - run: python3 -m pip install playwright
       - run: python3 -m playwright install --with-deps chromium webkit
       - run: python3 tests/layout-browser.py
+        if: ${{ !inputs.only || inputs.only == 'layout' }}
       # Web app on iPhone Safari: voice unlock rule and driving view with the real JS (WebKit + Chromium).
       - run: python3 tests/safari-voice-browser.py
+        if: ${{ !inputs.only || inputs.only == 'safari-voice' }}
       # Shift mode: search a shift, terminus, pause and resume (WebKit + Chromium).
       - run: python3 tests/shift-browser.py
+        if: ${{ !inputs.only || inputs.only == 'shift' }}
       - run: python3 tests/deviazioni-browser.py
+        if: ${{ !inputs.only || inputs.only == 'deviazioni' }}
       - run: python3 tests/shift-stops-browser.py
+        if: ${{ !inputs.only || inputs.only == 'shift-stops' }}
       - run: python3 tests/journey-browser.py
+        if: ${{ !inputs.only || inputs.only == 'journey' }}
       # Tabbed interface: Oggi, Turno, Linee, Altro, Deviazioni, stops list by town.
       - run: python3 tests/ui-browser.py
+        if: ${{ !inputs.only || inputs.only == 'ui' }}
       - run: python3 tests/nonscolastico-browser.py
+        if: ${{ !inputs.only || inputs.only == 'nonscolastico' }}
       - run: python3 tests/arrows-browser.py
+        if: ${{ !inputs.only || inputs.only == 'arrows' }}
       - run: python3 tests/variazioni-browser.py
+        if: ${{ !inputs.only || inputs.only == 'variazioni' }}
       - run: python3 tests/datastore-browser.py
+        if: ${{ !inputs.only || inputs.only == 'datastore' }}
       - run: python3 tests/datastore-browser.py webkit
+        if: ${{ !inputs.only || inputs.only == 'datastore' }}
       - run: python3 tests/plan-browser.py
+        if: ${{ !inputs.only || inputs.only == 'plan' }}
       # Lost GPS, offline start, shifts after midnight, interrupted trips.
       - run: python3 tests/reliability-browser.py
+        if: ${{ !inputs.only || inputs.only == 'reliability' }}
       - run: python3 tests/reliability-browser.py webkit
+        if: ${{ !inputs.only || inputs.only == 'reliability' }}
       - name: Save browser screenshots without Actions artifact storage
         if: always()
         env:
