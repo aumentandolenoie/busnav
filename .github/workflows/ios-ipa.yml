@@ -1,6 +1,12 @@
 name: LineaPilot iOS unsigned IPA
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Mac da usare'
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-15-intel]
   push:
     branches: [main]
     paths: ['ios/**', 'scripts/**', 'tests/test_road_guidance.py', 'tests/fixtures/roundabout-*.json', 'app.js', 'datastore.js', 'gpx-tracker.js', 'route-stops.js', 'route-arrows.js', 'tickets.js', 'corsie.js', 'turni.js', 'turni.json', 'turni-variazioni.json', 'deviazioni.js', 'deviazioni.json', 'fares/**', 'index.html', 'style.css', 'ui.js', 'ui.css', 'comuni.js', 'comuni.json', 'stop-fixes.json', 'sw.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'icons/**', 'official-routes.json', 'academy-supplemental-routes.json', 'academy-evidence.json', 'road-guidance/**', '.github/workflows/ios-ipa.yml']
@@ -82,7 +88,8 @@ jobs:
   build-ios:
     needs: road-data
     if: always() && (needs.road-data.result == 'success' || github.event_name == 'pull_request')
-    runs-on: macos-15
+    # When no macos-15 machine is free, start by hand with macos-15-intel (same system and Xcode).
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
