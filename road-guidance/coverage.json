@@ -1,6 +1,6 @@
 {
   "validatorSHA256": "a5471eca79b32892fe59809394f8b5777ef229196031e12e37bb1d1071ef5e5d",
-  "generatedAt": "2026-12-12T19:22:07.238287+00:00",
+  "generatedAt": "2026-12-22T15:00:38.310077+00:00",
   "speedLimitPolicy": 3,
   "gpxSHA256": "33da7b101e978c41bcb50e8742b0b1e982825734b39990b6aedc9f7eace938ee",
   "routes": [
@@ -286,7 +286,7 @@
         "percent": 54.3,
         "metresByTier": {
           "sign": 667,
-          "mapped": 7279,
+          "mapped": 7278,
           "legal": 4127
         }
       },
@@ -564,7 +564,7 @@
         "percent": 68.5,
         "metresByTier": {
           "sign": 1585,
-          "mapped": 27034,
+          "mapped": 27033,
           "legal": 4550
         }
       },
@@ -608,11 +608,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 61.5,
+        "percent": 62.6,
         "metresByTier": {
           "sign": 2895,
           "mapped": 8659,
-          "legal": 3769
+          "legal": 4021
         }
       },
       "hasSpeedLimits": true,
@@ -649,7 +649,7 @@
         "percent": 69.9,
         "metresByTier": {
           "sign": 3162,
-          "mapped": 23784,
+          "mapped": 23783,
           "legal": 11470
         }
       },
@@ -915,7 +915,7 @@
         "percent": 67.3,
         "metresByTier": {
           "sign": 4975,
-          "mapped": 12216,
+          "mapped": 12215,
           "legal": 11031
         }
       },
@@ -953,7 +953,7 @@
         "percent": 59.4,
         "metresByTier": {
           "sign": 2221,
-          "mapped": 10583,
+          "mapped": 10581,
           "legal": 11070
         }
       },
@@ -1029,7 +1029,7 @@
         "percent": 61.2,
         "metresByTier": {
           "sign": 2094,
-          "mapped": 10800,
+          "mapped": 10799,
           "legal": 11194
         }
       },
@@ -1105,7 +1105,7 @@
         "percent": 46.2,
         "metresByTier": {
           "sign": 0,
-          "mapped": 5999,
+          "mapped": 5998,
           "legal": 3024
         }
       },
@@ -1216,11 +1216,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 74.2,
+        "percent": 75.1,
         "metresByTier": {
           "sign": 3129,
           "mapped": 6105,
-          "legal": 12251
+          "legal": 12500
         }
       },
       "hasSpeedLimits": true,
@@ -1295,7 +1295,7 @@
         "percent": 76.9,
         "metresByTier": {
           "sign": 3254,
-          "mapped": 5970,
+          "mapped": 5966,
           "legal": 12512
         }
       },
@@ -1330,11 +1330,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 73.5,
+        "percent": 74.4,
         "metresByTier": {
           "sign": 2847,
           "mapped": 6715,
-          "legal": 12518
+          "legal": 12771
         }
       },
       "hasSpeedLimits": true,
@@ -1444,10 +1444,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 78.8,
+        "percent": 78.7,
         "metresByTier": {
           "sign": 398,
-          "mapped": 4020,
+          "mapped": 4016,
           "legal": 73
         }
       },
@@ -1523,7 +1523,7 @@
         "percent": 92.8,
         "metresByTier": {
           "sign": 1434,
-          "mapped": 3281,
+          "mapped": 3280,
           "legal": 2847
         }
       },
@@ -1599,7 +1599,7 @@
         "percent": 66.4,
         "metresByTier": {
           "sign": 3513,
-          "mapped": 11757,
+          "mapped": 11755,
           "legal": 15808
         }
       },
@@ -1675,7 +1675,7 @@
         "percent": 66.0,
         "metresByTier": {
           "sign": 3517,
-          "mapped": 11921,
+          "mapped": 11917,
           "legal": 15779
         }
       },
@@ -1713,7 +1713,7 @@
         "percent": 65.5,
         "metresByTier": {
           "sign": 3393,
-          "mapped": 11852,
+          "mapped": 11849,
           "legal": 15244
         }
       },
@@ -1751,7 +1751,7 @@
         "percent": 66.1,
         "metresByTier": {
           "sign": 3388,
-          "mapped": 11986,
+          "mapped": 11985,
           "legal": 15673
         }
       },
@@ -1789,7 +1789,7 @@
         "percent": 62.0,
         "metresByTier": {
           "sign": 1293,
-          "mapped": 7475,
+          "mapped": 7474,
           "legal": 8732
         }
       },
@@ -1827,7 +1827,7 @@
         "percent": 50.1,
         "metresByTier": {
           "sign": 1126,
-          "mapped": 6992,
+          "mapped": 6991,
           "legal": 2776
         }
       },
@@ -2055,7 +2055,7 @@
         "percent": 64.4,
         "metresByTier": {
           "sign": 3221,
-          "mapped": 11387,
+          "mapped": 11386,
           "legal": 8312
         }
       },
@@ -2131,7 +2131,7 @@
         "percent": 71.7,
         "metresByTier": {
           "sign": 2227,
-          "mapped": 4606,
+          "mapped": 4602,
           "legal": 6874
         }
       },
@@ -2204,11 +2204,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 67.1,
+        "percent": 68.4,
         "metresByTier": {
           "sign": 2100,
           "mapped": 4928,
-          "legal": 6196
+          "legal": 6448
         }
       },
       "hasSpeedLimits": true,
@@ -2318,10 +2318,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 94.3,
+        "percent": 94.2,
         "metresByTier": {
           "sign": 1799,
-          "mapped": 3155,
+          "mapped": 3151,
           "legal": 2340
         }
       },
@@ -2432,11 +2432,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 70.7,
+        "percent": 71.2,
         "metresByTier": {
           "sign": 2285,
           "mapped": 26237,
-          "legal": 6915
+          "legal": 7167
         }
       },
       "hasSpeedLimits": true,
@@ -2470,11 +2470,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 70.7,
+        "percent": 71.2,
         "metresByTier": {
           "sign": 2410,
-          "mapped": 26174,
-          "legal": 7112
+          "mapped": 26173,
+          "legal": 7366
         }
       },
       "hasSpeedLimits": true,
@@ -2511,7 +2511,7 @@
         "percent": 94.3,
         "metresByTier": {
           "sign": 1803,
-          "mapped": 3157,
+          "mapped": 3156,
           "legal": 2338
         }
       },
@@ -3112,7 +3112,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 10
+          "turns": 9
         }
       ],
       "speedLimitCoverage": {
@@ -3125,7 +3125,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 10,
+      "turns": 9,
       "coverage": {
         "complete": true,
         "coveredM": 18065.4,
@@ -3150,7 +3150,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 21
+          "turns": 20
         }
       ],
       "speedLimitCoverage": {
@@ -3163,7 +3163,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 21,
+      "turns": 20,
       "coverage": {
         "complete": true,
         "coveredM": 35521.5,
@@ -3188,12 +3188,12 @@
         {
           "strategy": "whole-default",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=9.6m reverse=370.6m"
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=13.0m reverse=370.6m"
         },
         {
           "strategy": "whole-precise",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=9.6m reverse=370.6m"
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=13.0m reverse=370.6m"
         },
         {
           "strategy": "window-0-118-precise",
@@ -3213,7 +3213,7 @@
         {
           "strategy": "window-292-405-precise",
           "accepted": true,
-          "turns": 2
+          "turns": 1
         },
         {
           "strategy": "window-390-475-precise",
@@ -3511,7 +3511,7 @@
       },
       "hasSpeedLimits": true,
       "status": "partial",
-      "turns": 22,
+      "turns": 21,
       "coverage": {
         "complete": false,
         "coveredM": 35308.2,
@@ -12513,7 +12513,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 35
+          "turns": 36
         }
       ],
       "speedLimitCoverage": {
@@ -12526,7 +12526,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 35,
+      "turns": 36,
       "coverage": {
         "complete": true,
         "coveredM": 31172.7,
@@ -13425,7 +13425,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 60
+          "turns": 61
         }
       ],
       "speedLimitCoverage": {
@@ -13438,7 +13438,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 60,
+      "turns": 61,
       "coverage": {
         "complete": true,
         "coveredM": 48574.8,
@@ -13463,7 +13463,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 70
+          "turns": 71
         }
       ],
       "speedLimitCoverage": {
@@ -13476,7 +13476,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 70,
+      "turns": 71,
       "coverage": {
         "complete": true,
         "coveredM": 50572.0,
@@ -13539,7 +13539,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 36
+          "turns": 37
         }
       ],
       "speedLimitCoverage": {
@@ -13552,7 +13552,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 36,
+      "turns": 37,
       "coverage": {
         "complete": true,
         "coveredM": 32376.1,
@@ -13615,7 +13615,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 38
+          "turns": 39
         }
       ],
       "speedLimitCoverage": {
@@ -13628,7 +13628,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 38,
+      "turns": 39,
       "coverage": {
         "complete": true,
         "coveredM": 32532.8,
@@ -13660,7 +13660,7 @@
         "percent": 61.5,
         "metresByTier": {
           "sign": 1525,
-          "mapped": 26859,
+          "mapped": 26864,
           "legal": 2264
         }
       },
@@ -13919,7 +13919,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 32
+          "turns": 33
         }
       ],
       "speedLimitCoverage": {
@@ -13932,7 +13932,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 32,
+      "turns": 33,
       "coverage": {
         "complete": true,
         "coveredM": 18610.2,
@@ -13999,10 +13999,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 84.8,
+        "percent": 84.9,
         "metresByTier": {
           "sign": 1063,
-          "mapped": 11839,
+          "mapped": 11840,
           "legal": 0
         }
       },
@@ -14192,7 +14192,7 @@
         "percent": 82.3,
         "metresByTier": {
           "sign": 360,
-          "mapped": 11979,
+          "mapped": 11980,
           "legal": 0
         }
       },
@@ -14261,7 +14261,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 13
+          "turns": 14
         }
       ],
       "speedLimitCoverage": {
@@ -14274,7 +14274,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 13,
+      "turns": 14,
       "coverage": {
         "complete": true,
         "coveredM": 3949.8,
@@ -14645,11 +14645,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 57.4,
+        "percent": 57.0,
         "metresByTier": {
           "sign": 980,
           "mapped": 9109,
-          "legal": 4041
+          "legal": 3960
         }
       },
       "hasSpeedLimits": true,
@@ -14868,35 +14868,309 @@
       "attempts": [
         {
           "strategy": "whole-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=25796.3m matched=21610.5m"
+        },
+        {
+          "strategy": "whole-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=25796.3m matched=21610.5m"
+        },
+        {
+          "strategy": "window-0-101-precise",
           "accepted": true,
-          "turns": 39
+          "turns": 1
+        },
+        {
+          "strategy": "window-92-187-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-174-299-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-286-378-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-370-471-precise",
+          "accepted": true,
+          "turns": 7
+        },
+        {
+          "strategy": "window-462-558-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-536-657-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-638-746-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-734-830-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-820-947-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2512.4m matched=1772.0m"
+        },
+        {
+          "strategy": "window-820-947-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2512.4m matched=1772.0m"
+        },
+        {
+          "strategy": "window-820-871-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-867-947-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1311.2m matched=570.9m"
+        },
+        {
+          "strategy": "window-867-947-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1311.2m matched=570.9m"
+        },
+        {
+          "strategy": "window-867-904-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=720.8m matched=570.9m"
+        },
+        {
+          "strategy": "window-867-904-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=720.8m matched=570.9m"
+        },
+        {
+          "strategy": "window-867-891-precise-strict",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-880-904-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=390.5m matched=240.5m"
+        },
+        {
+          "strategy": "window-880-904-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=390.5m matched=240.5m"
+        },
+        {
+          "strategy": "window-880-901-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=270.4m matched=240.5m"
+        },
+        {
+          "strategy": "window-880-901-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=270.4m matched=240.5m"
+        },
+        {
+          "strategy": "window-880-895-precise-strict",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-892-901-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=174.0m matched=145.0m"
+        },
+        {
+          "strategy": "window-892-901-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=174.0m matched=145.0m"
+        },
+        {
+          "strategy": "window-894-904-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=240.3m matched=91.0m"
+        },
+        {
+          "strategy": "window-894-904-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=240.3m matched=91.0m"
+        },
+        {
+          "strategy": "window-894-902-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=180.2m matched=91.0m"
+        },
+        {
+          "strategy": "window-894-902-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=180.2m matched=91.0m"
+        },
+        {
+          "strategy": "window-894-901-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=120.2m matched=91.0m"
+        },
+        {
+          "strategy": "window-894-901-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=120.2m matched=91.0m"
+        },
+        {
+          "strategy": "window-899-902-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=89.3m matched=0.0m"
+        },
+        {
+          "strategy": "window-899-902-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=89.3m matched=0.0m"
+        },
+        {
+          "strategy": "window-899-904-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=149.4m matched=0.0m"
+        },
+        {
+          "strategy": "window-899-904-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=149.4m matched=0.0m"
+        },
+        {
+          "strategy": "window-901-947-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=710.5m matched=22.9m"
+        },
+        {
+          "strategy": "window-901-947-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=710.5m matched=37.7m"
+        },
+        {
+          "strategy": "window-901-918-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=420.4m matched=22.9m"
+        },
+        {
+          "strategy": "window-901-918-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=420.4m matched=37.7m"
+        },
+        {
+          "strategy": "window-901-911-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=270.2m matched=22.9m"
+        },
+        {
+          "strategy": "window-901-911-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=270.2m matched=37.7m"
+        },
+        {
+          "strategy": "window-901-907-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=180.2m matched=22.9m"
+        },
+        {
+          "strategy": "window-901-907-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=180.2m matched=37.7m"
+        },
+        {
+          "strategy": "window-901-904-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=120.1m matched=22.9m"
+        },
+        {
+          "strategy": "window-901-904-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=120.1m matched=37.7m"
+        },
+        {
+          "strategy": "window-903-907-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=90.1m matched=22.9m"
+        },
+        {
+          "strategy": "window-903-907-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=90.1m matched=49.6m"
+        },
+        {
+          "strategy": "window-904-911-precise-strict",
+          "accepted": false,
+          "reason": "Matched trace does not cover Academy endpoints"
+        },
+        {
+          "strategy": "window-904-911-default-strict",
+          "accepted": false,
+          "reason": "Matched trace does not cover Academy endpoints"
+        },
+        {
+          "strategy": "window-907-918-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-912-947-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-916-1061-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-1040-1163-precise",
+          "accepted": true,
+          "turns": 6
         }
       ],
       "speedLimitCoverage": {
         "percent": 55.5,
         "metresByTier": {
-          "sign": 1351,
-          "mapped": 9257,
-          "legal": 3713
+          "sign": 1695,
+          "mapped": 10879,
+          "legal": 4056
         }
       },
       "hasSpeedLimits": true,
-      "status": "validated",
-      "turns": 39,
+      "status": "partial",
+      "turns": 38,
       "coverage": {
-        "complete": true,
-        "coveredM": 25796.3,
+        "complete": false,
+        "coveredM": 25501.9,
         "totalM": 25796.3,
-        "percent": 100.0,
+        "percent": 98.86,
         "ranges": [
           [
             0.0,
+            21462.78777187245
+          ],
+          [
+            21757.252358051745,
             25796.33711955152
           ]
         ],
-        "gaps": []
+        "gaps": [
+          [
+            21462.78777187245,
+            21757.252358051745
+          ]
+        ]
       },
-      "solution": "whole-default"
+      "solution": "validated-windows"
     },
     {
       "id": 254,
@@ -14906,35 +15180,329 @@
       "attempts": [
         {
           "strategy": "whole-default",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=24.6m reverse=1907.9m"
+        },
+        {
+          "strategy": "whole-precise",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=24.6m reverse=1907.9m"
+        },
+        {
+          "strategy": "window-0-153-precise",
           "accepted": true,
-          "turns": 62
+          "turns": 7
+        },
+        {
+          "strategy": "window-134-275-precise",
+          "accepted": true,
+          "turns": 7
+        },
+        {
+          "strategy": "window-265-357-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-350-444-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-423-506-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-497-580-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-567-650-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-637-718-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-705-778-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-771-851-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-846-916-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-909-988-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-966-1062-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-1054-1129-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1104-1201-precise",
+          "accepted": true,
+          "turns": 6
+        },
+        {
+          "strategy": "window-1196-1272-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-1266-1344-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1337-1407-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1401-1498-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-1486-1587-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2516.5m matched=831.5m"
+        },
+        {
+          "strategy": "window-1486-1587-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2516.5m matched=831.5m"
+        },
+        {
+          "strategy": "window-1486-1539-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1323.2m matched=831.5m"
+        },
+        {
+          "strategy": "window-1486-1539-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1323.2m matched=831.5m"
+        },
+        {
+          "strategy": "window-1486-1515-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1505-1539-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=697.4m matched=205.8m"
+        },
+        {
+          "strategy": "window-1505-1539-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=697.4m matched=205.8m"
+        },
+        {
+          "strategy": "window-1505-1528-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=427.2m matched=205.8m"
+        },
+        {
+          "strategy": "window-1505-1528-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=427.2m matched=205.8m"
+        },
+        {
+          "strategy": "window-1505-1524-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=289.9m matched=205.8m"
+        },
+        {
+          "strategy": "window-1505-1524-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=289.9m matched=205.8m"
+        },
+        {
+          "strategy": "window-1505-1520-precise-strict",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1515-1524-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=182.9m matched=99.4m"
+        },
+        {
+          "strategy": "window-1515-1524-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=182.9m matched=99.4m"
+        },
+        {
+          "strategy": "window-1515-1523-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=137.2m matched=99.4m"
+        },
+        {
+          "strategy": "window-1515-1523-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=137.2m matched=99.4m"
+        },
+        {
+          "strategy": "window-1519-1524-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=113.4m matched=30.1m"
+        },
+        {
+          "strategy": "window-1519-1524-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=113.4m matched=0.0m"
+        },
+        {
+          "strategy": "window-1518-1528-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=264.6m matched=44.0m"
+        },
+        {
+          "strategy": "window-1518-1528-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=264.6m matched=44.0m"
+        },
+        {
+          "strategy": "window-1518-1525-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=173.2m matched=44.0m"
+        },
+        {
+          "strategy": "window-1518-1525-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=173.2m matched=44.0m"
+        },
+        {
+          "strategy": "window-1524-1528-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=137.3m matched=15.1m"
+        },
+        {
+          "strategy": "window-1524-1528-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=137.3m matched=61.1m"
+        },
+        {
+          "strategy": "window-1524-1539-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=407.4m matched=15.1m"
+        },
+        {
+          "strategy": "window-1524-1539-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=407.4m matched=331.7m"
+        },
+        {
+          "strategy": "window-1524-1531-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=274.4m matched=15.1m"
+        },
+        {
+          "strategy": "window-1524-1531-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=274.4m matched=198.4m"
+        },
+        {
+          "strategy": "window-1524-1529-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=190.7m matched=15.1m"
+        },
+        {
+          "strategy": "window-1524-1529-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=190.7m matched=114.6m"
+        },
+        {
+          "strategy": "window-1524-1528-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=137.3m matched=15.1m"
+        },
+        {
+          "strategy": "window-1524-1528-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=137.3m matched=61.1m"
+        },
+        {
+          "strategy": "window-1526-1529-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1528-1531-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1529-1539-precise-strict",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1532-1587-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1576-1658-precise",
+          "accepted": true,
+          "turns": 4
         }
       ],
       "speedLimitCoverage": {
         "percent": 43.6,
         "metresByTier": {
-          "sign": 5629,
-          "mapped": 9201,
-          "legal": 5105
+          "sign": 6380,
+          "mapped": 10272,
+          "legal": 5799
         }
       },
       "hasSpeedLimits": true,
-      "status": "validated",
-      "turns": 62,
+      "status": "partial",
+      "turns": 63,
       "coverage": {
-        "complete": true,
-        "coveredM": 45735.4,
+        "complete": false,
+        "coveredM": 45536.4,
         "totalM": 45735.4,
-        "percent": 100.0,
+        "percent": 99.57,
         "ranges": [
           [
             0.0,
+            42661.08417663803
+          ],
+          [
+            42860.031363045004,
             45735.3843675287
           ]
         ],
-        "gaps": []
+        "gaps": [
+          [
+            42661.08417663803,
+            42860.031363045004
+          ]
+        ]
       },
-      "solution": "whole-default"
+      "solution": "validated-windows"
     },
     {
       "id": 255,
@@ -14944,35 +15512,344 @@
       "attempts": [
         {
           "strategy": "whole-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=46937.1m matched=42744.9m"
+        },
+        {
+          "strategy": "whole-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=46937.1m matched=42744.9m"
+        },
+        {
+          "strategy": "window-0-148-precise",
           "accepted": true,
-          "turns": 67
+          "turns": 7
+        },
+        {
+          "strategy": "window-131-270-precise",
+          "accepted": true,
+          "turns": 6
+        },
+        {
+          "strategy": "window-260-356-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-345-443-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-427-505-precise",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-497-582-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-571-660-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-644-729-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-723-795-precise",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-785-871-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-864-939-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-930-1009-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-997-1081-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1076-1159-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1134-1223-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-1213-1299-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-1289-1366-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1358-1435-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1421-1520-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1513-1612-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2534.6m matched=576.2m"
+        },
+        {
+          "strategy": "window-1513-1612-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2534.6m matched=576.2m"
+        },
+        {
+          "strategy": "window-1513-1576-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1361.2m matched=576.2m"
+        },
+        {
+          "strategy": "window-1513-1576-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1361.2m matched=576.2m"
+        },
+        {
+          "strategy": "window-1513-1539-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=742.7m matched=576.2m"
+        },
+        {
+          "strategy": "window-1513-1539-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=742.7m matched=576.2m"
+        },
+        {
+          "strategy": "window-1513-1529-precise-strict",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1520-1539-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=414.2m matched=247.6m"
+        },
+        {
+          "strategy": "window-1520-1539-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=414.2m matched=247.6m"
+        },
+        {
+          "strategy": "window-1520-1536-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=281.6m matched=247.6m"
+        },
+        {
+          "strategy": "window-1520-1536-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=281.6m matched=247.6m"
+        },
+        {
+          "strategy": "window-1520-1530-precise-strict",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1529-1536-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=178.3m matched=145.0m"
+        },
+        {
+          "strategy": "window-1529-1536-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=178.3m matched=145.0m"
+        },
+        {
+          "strategy": "window-1530-1539-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=226.1m matched=60.5m"
+        },
+        {
+          "strategy": "window-1530-1539-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=226.1m matched=60.5m"
+        },
+        {
+          "strategy": "window-1530-1538-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=187.5m matched=60.5m"
+        },
+        {
+          "strategy": "window-1530-1538-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=187.5m matched=60.5m"
+        },
+        {
+          "strategy": "window-1530-1537-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=140.5m matched=60.5m"
+        },
+        {
+          "strategy": "window-1530-1537-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=140.5m matched=60.5m"
+        },
+        {
+          "strategy": "window-1535-1538-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=116.6m matched=0.0m"
+        },
+        {
+          "strategy": "window-1535-1538-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=116.6m matched=0.0m"
+        },
+        {
+          "strategy": "window-1536-1539-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=132.5m matched=16.6m"
+        },
+        {
+          "strategy": "window-1536-1539-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=132.5m matched=16.6m"
+        },
+        {
+          "strategy": "window-1537-1576-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=704.0m matched=16.6m"
+        },
+        {
+          "strategy": "window-1537-1576-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=704.0m matched=624.9m"
+        },
+        {
+          "strategy": "window-1537-1553-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=418.3m matched=16.6m"
+        },
+        {
+          "strategy": "window-1537-1553-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=418.3m matched=339.1m"
+        },
+        {
+          "strategy": "window-1537-1545-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=281.6m matched=16.6m"
+        },
+        {
+          "strategy": "window-1537-1545-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=281.6m matched=202.4m"
+        },
+        {
+          "strategy": "window-1537-1542-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=187.7m matched=16.6m"
+        },
+        {
+          "strategy": "window-1537-1542-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=187.7m matched=108.5m"
+        },
+        {
+          "strategy": "window-1537-1541-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=140.8m matched=16.6m"
+        },
+        {
+          "strategy": "window-1537-1541-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=140.8m matched=61.6m"
+        },
+        {
+          "strategy": "window-1539-1542-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1541-1545-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1542-1553-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1546-1576-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1571-1612-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1597-1747-precise",
+          "accepted": true,
+          "turns": 8
         }
       ],
       "speedLimitCoverage": {
         "percent": 43.5,
         "metresByTier": {
-          "sign": 5696,
-          "mapped": 9611,
-          "legal": 5106
+          "sign": 6809,
+          "mapped": 11368,
+          "legal": 5457
         }
       },
       "hasSpeedLimits": true,
-      "status": "validated",
+      "status": "partial",
       "turns": 67,
       "coverage": {
-        "complete": true,
-        "coveredM": 46937.1,
+        "complete": false,
+        "coveredM": 46686.0,
         "totalM": 46937.1,
-        "percent": 100.0,
+        "percent": 99.47,
         "ranges": [
           [
             0.0,
+            42609.21994878117
+          ],
+          [
+            42860.30213944193,
             46937.06718161863
           ]
         ],
-        "gaps": []
+        "gaps": [
+          [
+            42609.21994878117,
+            42860.30213944193
+          ]
+        ]
       },
-      "solution": "whole-default"
+      "solution": "validated-windows"
     },
     {
       "id": 256,
@@ -14983,7 +15860,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 50
+          "turns": 49
         }
       ],
       "speedLimitCoverage": {
@@ -14996,7 +15873,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 50,
+      "turns": 49,
       "coverage": {
         "complete": true,
         "coveredM": 45297.5,
@@ -15059,7 +15936,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 48
+          "turns": 47
         }
       ],
       "speedLimitCoverage": {
@@ -15072,7 +15949,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 48,
+      "turns": 47,
       "coverage": {
         "complete": true,
         "coveredM": 42724.9,
@@ -15097,7 +15974,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 56
+          "turns": 55
         }
       ],
       "speedLimitCoverage": {
@@ -15110,7 +15987,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 56,
+      "turns": 55,
       "coverage": {
         "complete": true,
         "coveredM": 44707.5,
@@ -15135,7 +16012,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 53
+          "turns": 52
         }
       ],
       "speedLimitCoverage": {
@@ -15148,7 +16025,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 53,
+      "turns": 52,
       "coverage": {
         "complete": true,
         "coveredM": 43879.9,
@@ -15173,7 +16050,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 36
+          "turns": 37
         }
       ],
       "speedLimitCoverage": {
@@ -15186,7 +16063,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 36,
+      "turns": 37,
       "coverage": {
         "complete": true,
         "coveredM": 31047.8,
@@ -15210,35 +16087,339 @@
       "attempts": [
         {
           "strategy": "whole-default",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=24.5m reverse=1907.9m"
+        },
+        {
+          "strategy": "whole-precise",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=24.5m reverse=1914.2m"
+        },
+        {
+          "strategy": "window-0-153-precise",
           "accepted": true,
-          "turns": 64
+          "turns": 7
+        },
+        {
+          "strategy": "window-135-271-precise",
+          "accepted": true,
+          "turns": 7
+        },
+        {
+          "strategy": "window-261-349-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-343-434-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-411-494-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-487-566-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-555-633-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-619-699-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-685-753-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-743-803-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-793-875-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-865-932-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-920-989-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-979-1071-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1066-1118-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1116-1208-precise",
+          "accepted": true,
+          "turns": 7
+        },
+        {
+          "strategy": "window-1200-1281-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-1268-1352-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1342-1416-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1410-1495-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1481-1588-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2512.1m matched=1477.5m"
+        },
+        {
+          "strategy": "window-1481-1588-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2512.1m matched=1483.9m"
+        },
+        {
+          "strategy": "window-1481-1533-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1526-1588-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1256.0m matched=221.7m"
+        },
+        {
+          "strategy": "window-1526-1588-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1256.0m matched=228.1m"
+        },
+        {
+          "strategy": "window-1526-1557-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=699.4m matched=221.7m"
+        },
+        {
+          "strategy": "window-1526-1557-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=699.4m matched=228.1m"
+        },
+        {
+          "strategy": "window-1526-1549-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=434.8m matched=221.7m"
+        },
+        {
+          "strategy": "window-1526-1549-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=434.8m matched=228.1m"
+        },
+        {
+          "strategy": "window-1526-1546-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=338.2m matched=221.7m"
+        },
+        {
+          "strategy": "window-1526-1546-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=338.2m matched=228.1m"
+        },
+        {
+          "strategy": "window-1526-1543-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1538-1546-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=193.3m matched=77.3m"
+        },
+        {
+          "strategy": "window-1538-1546-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=193.3m matched=83.7m"
+        },
+        {
+          "strategy": "window-1538-1545-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=96.6m matched=77.3m"
+        },
+        {
+          "strategy": "window-1538-1545-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=96.6m matched=77.3m"
+        },
+        {
+          "strategy": "window-1543-1546-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=109.8m matched=0.0m"
+        },
+        {
+          "strategy": "window-1543-1546-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=109.8m matched=0.0m"
+        },
+        {
+          "strategy": "window-1539-1549-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=266.3m matched=54.1m"
+        },
+        {
+          "strategy": "window-1539-1549-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=266.3m matched=60.5m"
+        },
+        {
+          "strategy": "window-1539-1547-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=217.9m matched=54.1m"
+        },
+        {
+          "strategy": "window-1539-1547-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=217.9m matched=60.5m"
+        },
+        {
+          "strategy": "window-1539-1546-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=169.7m matched=54.1m"
+        },
+        {
+          "strategy": "window-1539-1546-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=169.7m matched=60.5m"
+        },
+        {
+          "strategy": "window-1546-1547-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=48.3m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1547-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=48.3m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1549-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=96.7m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1549-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=96.7m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1557-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=361.2m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1557-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=361.2m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1552-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=241.6m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1552-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=241.6m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1550-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=164.7m matched=30.1m"
+        },
+        {
+          "strategy": "window-1546-1550-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=164.7m matched=30.1m"
+        },
+        {
+          "strategy": "window-1549-1552-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1550-1557-precise-strict",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1552-1588-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1580-1679-precise",
+          "accepted": true,
+          "turns": 4
         }
       ],
       "speedLimitCoverage": {
         "percent": 42.2,
         "metresByTier": {
-          "sign": 5301,
-          "mapped": 9779,
-          "legal": 5311
+          "sign": 6245,
+          "mapped": 11132,
+          "legal": 6288
         }
       },
       "hasSpeedLimits": true,
-      "status": "validated",
-      "turns": 64,
+      "status": "partial",
+      "turns": 65,
       "coverage": {
-        "complete": true,
-        "coveredM": 48308.1,
+        "complete": false,
+        "coveredM": 48076.6,
         "totalM": 48308.1,
-        "percent": 100.0,
+        "percent": 99.52,
         "ranges": [
           [
             0.0,
+            45241.46321609336
+          ],
+          [
+            45472.96973059685,
             48308.073314089226
           ]
         ],
-        "gaps": []
+        "gaps": [
+          [
+            45241.46321609336,
+            45472.96973059685
+          ]
+        ]
       },
-      "solution": "whole-default"
+      "solution": "validated-windows"
     },
     {
       "id": 263,
@@ -15287,7 +16468,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 25
+          "turns": 24
         }
       ],
       "speedLimitCoverage": {
@@ -15300,7 +16481,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 25,
+      "turns": 24,
       "coverage": {
         "complete": true,
         "coveredM": 15195.3,
@@ -15367,11 +16548,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 58.2,
+        "percent": 58.4,
         "metresByTier": {
           "sign": 797,
           "mapped": 8420,
-          "legal": 2243
+          "legal": 2293
         }
       },
       "hasSpeedLimits": true,
@@ -15606,7 +16787,7 @@
         "metresByTier": {
           "sign": 1408,
           "mapped": 7520,
-          "legal": 3152
+          "legal": 3159
         }
       },
       "hasSpeedLimits": true,
@@ -18427,7 +19608,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 28
+          "turns": 27
         }
       ],
       "speedLimitCoverage": {
@@ -18440,7 +19621,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 28,
+      "turns": 27,
       "coverage": {
         "complete": true,
         "coveredM": 32636.8,
@@ -18845,7 +20026,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 31
+          "turns": 30
         }
       ],
       "speedLimitCoverage": {
@@ -18858,7 +20039,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 31,
+      "turns": 30,
       "coverage": {
         "complete": true,
         "coveredM": 35291.4,
@@ -20169,11 +21350,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 75.4,
+        "percent": 76.0,
         "metresByTier": {
           "sign": 6029,
           "mapped": 8219,
-          "legal": 14982
+          "legal": 15234
         }
       },
       "hasSpeedLimits": true,
@@ -20598,11 +21779,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 75.1,
+        "percent": 75.7,
         "metresByTier": {
           "sign": 5976,
           "mapped": 8815,
-          "legal": 15022
+          "legal": 15274
         }
       },
       "hasSpeedLimits": true,
@@ -20708,7 +21889,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 34
+          "turns": 35
         }
       ],
       "speedLimitCoverage": {
@@ -20721,7 +21902,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 34,
+      "turns": 35,
       "coverage": {
         "complete": true,
         "coveredM": 22696.1,
@@ -20746,7 +21927,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 31
+          "turns": 32
         }
       ],
       "speedLimitCoverage": {
@@ -20759,7 +21940,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 31,
+      "turns": 32,
       "coverage": {
         "complete": true,
         "coveredM": 18941.5,
@@ -20784,7 +21965,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 35
+          "turns": 36
         }
       ],
       "speedLimitCoverage": {
@@ -20797,7 +21978,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 35,
+      "turns": 36,
       "coverage": {
         "complete": true,
         "coveredM": 23156.3,
@@ -20822,7 +22003,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 13
+          "turns": 14
         }
       ],
       "speedLimitCoverage": {
@@ -20835,7 +22016,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 13,
+      "turns": 14,
       "coverage": {
         "complete": true,
         "coveredM": 3877.5,
@@ -21088,7 +22269,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 42
+          "turns": 43
         }
       ],
       "speedLimitCoverage": {
@@ -21101,7 +22282,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 42,
+      "turns": 43,
       "coverage": {
         "complete": true,
         "coveredM": 35772.8,
@@ -21126,7 +22307,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 46
+          "turns": 47
         }
       ],
       "speedLimitCoverage": {
@@ -21139,7 +22320,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 46,
+      "turns": 47,
       "coverage": {
         "complete": true,
         "coveredM": 39561.0,
@@ -21164,7 +22345,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 47
+          "turns": 48
         }
       ],
       "speedLimitCoverage": {
@@ -21177,7 +22358,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 47,
+      "turns": 48,
       "coverage": {
         "complete": true,
         "coveredM": 40020.4,
@@ -21278,7 +22459,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 26
+          "turns": 27
         }
       ],
       "speedLimitCoverage": {
@@ -21291,7 +22472,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 26,
+      "turns": 27,
       "coverage": {
         "complete": true,
         "coveredM": 12189.7,
@@ -21506,7 +22687,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 22
+          "turns": 23
         }
       ],
       "speedLimitCoverage": {
@@ -21519,7 +22700,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 22,
+      "turns": 23,
       "coverage": {
         "complete": true,
         "coveredM": 8553.5,
@@ -21810,7 +22991,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 29
+          "turns": 30
         }
       ],
       "speedLimitCoverage": {
@@ -21823,7 +23004,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 29,
+      "turns": 30,
       "coverage": {
         "complete": true,
         "coveredM": 21206.9,
@@ -21885,35 +23066,349 @@
       "attempts": [
         {
           "strategy": "whole-default",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=31.2m reverse=1130.8m"
+        },
+        {
+          "strategy": "whole-precise",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=31.2m reverse=1130.8m"
+        },
+        {
+          "strategy": "window-0-164-precise",
           "accepted": true,
-          "turns": 55
+          "turns": 8
+        },
+        {
+          "strategy": "window-144-289-precise",
+          "accepted": true,
+          "turns": 7
+        },
+        {
+          "strategy": "window-279-372-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-362-488-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-463-567-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-557-648-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-634-726-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-711-796-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-784-857-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-848-906-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-902-983-precise",
+          "accepted": true,
+          "turns": 5
+        },
+        {
+          "strategy": "window-973-1065-precise",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1055-1133-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1119-1203-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1194-1266-precise",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1258-1341-precise",
+          "accepted": true,
+          "turns": 3
+        },
+        {
+          "strategy": "window-1329-1413-precise",
+          "accepted": true,
+          "turns": 4
+        },
+        {
+          "strategy": "window-1406-1466-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1458-1533-precise",
+          "accepted": true,
+          "turns": 1
+        },
+        {
+          "strategy": "window-1526-1619-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2506.5m matched=1913.7m"
+        },
+        {
+          "strategy": "window-1526-1619-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=2506.5m matched=1913.7m"
+        },
+        {
+          "strategy": "window-1526-1560-precise",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1558-1619-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1273.4m matched=680.6m"
+        },
+        {
+          "strategy": "window-1558-1619-default",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1273.4m matched=680.6m"
+        },
+        {
+          "strategy": "window-1558-1590-precise-strict",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=31.2m reverse=100.2m"
+        },
+        {
+          "strategy": "window-1558-1590-default-strict",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=31.2m reverse=100.2m"
+        },
+        {
+          "strategy": "window-1558-1579-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1570-1590-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=425.2m matched=374.5m"
+        },
+        {
+          "strategy": "window-1570-1590-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=425.2m matched=374.5m"
+        },
+        {
+          "strategy": "window-1570-1583-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1579-1590-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=228.4m matched=177.6m"
+        },
+        {
+          "strategy": "window-1579-1590-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=228.4m matched=177.6m"
+        },
+        {
+          "strategy": "window-1579-1588-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=152.7m matched=177.6m"
+        },
+        {
+          "strategy": "window-1579-1588-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=152.7m matched=177.6m"
+        },
+        {
+          "strategy": "window-1583-1590-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=138.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1590-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=138.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1619-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=681.7m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1619-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=681.7m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1596-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=412.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1596-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=412.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1593-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=275.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1593-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=275.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1591-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=184.6m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1591-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=184.6m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1590-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=138.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1583-1590-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=138.9m matched=87.9m"
+        },
+        {
+          "strategy": "window-1589-1591-precise-strict",
+          "accepted": false,
+          "reason": "HTTP Error 400: Bad Request"
+        },
+        {
+          "strategy": "window-1589-1591-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=82.8m matched=26.1m"
+        },
+        {
+          "strategy": "window-1589-1593-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=174.0m matched=63.8m"
+        },
+        {
+          "strategy": "window-1589-1593-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=174.0m matched=39.2m"
+        },
+        {
+          "strategy": "window-1591-1596-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=228.3m matched=200.9m"
+        },
+        {
+          "strategy": "window-1591-1596-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=228.3m matched=200.9m"
+        },
+        {
+          "strategy": "window-1591-1595-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=182.6m matched=155.3m"
+        },
+        {
+          "strategy": "window-1591-1595-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=182.6m matched=155.3m"
+        },
+        {
+          "strategy": "window-1591-1594-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=99.3m matched=71.8m"
+        },
+        {
+          "strategy": "window-1591-1594-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=99.3m matched=71.8m"
+        },
+        {
+          "strategy": "window-1593-1595-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1593-1596-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1594-1619-precise-strict",
+          "accepted": true,
+          "turns": 2
+        },
+        {
+          "strategy": "window-1595-1666-precise",
+          "accepted": true,
+          "turns": 5
         }
       ],
       "speedLimitCoverage": {
         "percent": 23.5,
         "metresByTier": {
-          "sign": 3192,
-          "mapped": 5093,
+          "sign": 3841,
+          "mapped": 6057,
           "legal": 2441
         }
       },
       "hasSpeedLimits": true,
-      "status": "validated",
+      "status": "partial",
       "turns": 55,
       "coverage": {
-        "complete": true,
-        "coveredM": 45666.1,
+        "complete": false,
+        "coveredM": 45365.3,
         "totalM": 45666.1,
-        "percent": 100.0,
+        "percent": 99.34,
         "ranges": [
           [
             0.0,
+            43644.94101040015
+          ],
+          [
+            43945.79385010828,
             45666.125478948255
           ]
         ],
-        "gaps": []
+        "gaps": [
+          [
+            43644.94101040015,
+            43945.79385010828
+          ]
+        ]
       },
-      "solution": "whole-default"
+      "solution": "validated-windows"
     },
     {
       "id": 413,
@@ -21962,7 +23457,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 49
+          "turns": 50
         }
       ],
       "speedLimitCoverage": {
@@ -21975,7 +23470,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 49,
+      "turns": 50,
       "coverage": {
         "complete": true,
         "coveredM": 43521.5,
@@ -22038,7 +23533,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 37
+          "turns": 38
         }
       ],
       "speedLimitCoverage": {
@@ -22051,7 +23546,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 37,
+      "turns": 38,
       "coverage": {
         "complete": true,
         "coveredM": 30673.8,
@@ -22836,7 +24331,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 24
+          "turns": 25
         }
       ],
       "speedLimitCoverage": {
@@ -22849,7 +24344,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 24,
+      "turns": 25,
       "coverage": {
         "complete": true,
         "coveredM": 18384.1,
@@ -23034,7 +24529,7 @@
         "metresByTier": {
           "sign": 542,
           "mapped": 5816,
-          "legal": 4795
+          "legal": 4794
         }
       },
       "hasSpeedLimits": true,
@@ -23186,7 +24681,7 @@
         "metresByTier": {
           "sign": 649,
           "mapped": 9896,
-          "legal": 4230
+          "legal": 4229
         }
       },
       "hasSpeedLimits": true,
@@ -27951,10 +29446,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 48.6,
+        "percent": 55.1,
         "metresByTier": {
           "sign": 1547,
-          "mapped": 9763,
+          "mapped": 11795,
           "legal": 3665
         }
       },
@@ -27998,10 +29493,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 49.7,
+        "percent": 56.1,
         "metresByTier": {
           "sign": 2152,
-          "mapped": 7897,
+          "mapped": 9590,
           "legal": 3095
         }
       },
@@ -28276,10 +29771,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 50.2,
+        "percent": 55.7,
         "metresByTier": {
           "sign": 2630,
-          "mapped": 8302,
+          "mapped": 9997,
           "legal": 4650
         }
       },
@@ -28819,10 +30314,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 49.5,
+        "percent": 52.7,
         "metresByTier": {
           "sign": 2852,
-          "mapped": 18468,
+          "mapped": 20163,
           "legal": 4768
         }
       },
@@ -29112,10 +30607,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 44.3,
+        "percent": 47.8,
         "metresByTier": {
           "sign": 2009,
-          "mapped": 18523,
+          "mapped": 20579,
           "legal": 5367
         }
       },
@@ -29159,10 +30654,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 46.2,
+        "percent": 49.5,
         "metresByTier": {
           "sign": 2272,
-          "mapped": 16582,
+          "mapped": 18278,
           "legal": 4486
         }
       },
@@ -33325,7 +34820,7 @@
         "percent": 61.9,
         "metresByTier": {
           "sign": 3666,
-          "mapped": 16619,
+          "mapped": 16617,
           "legal": 10933
         }
       },
@@ -33401,7 +34896,7 @@
         "percent": 50.7,
         "metresByTier": {
           "sign": 2660,
-          "mapped": 14816,
+          "mapped": 14815,
           "legal": 11028
         }
       },
@@ -33866,11 +35361,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 43.2,
+        "percent": 46.6,
         "metresByTier": {
           "sign": 0,
           "mapped": 574,
-          "legal": 2561
+          "legal": 2814
         }
       },
       "hasSpeedLimits": true,
@@ -33904,11 +35399,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 55.6,
+        "percent": 57.4,
         "metresByTier": {
           "sign": 1415,
           "mapped": 3979,
-          "legal": 2809
+          "legal": 3061
         }
       },
       "hasSpeedLimits": true,
@@ -34056,11 +35551,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 39.8,
+        "percent": 41.6,
         "metresByTier": {
           "sign": 1398,
-          "mapped": 6140,
-          "legal": 3551
+          "mapped": 6139,
+          "legal": 4052
         }
       },
       "hasSpeedLimits": true,
@@ -34094,11 +35589,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 38.9,
+        "percent": 40.7,
         "metresByTier": {
           "sign": 1485,
           "mapped": 5771,
-          "legal": 3305
+          "legal": 3804
         }
       },
       "hasSpeedLimits": true,
@@ -34246,11 +35741,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 60.4,
+        "percent": 74.3,
         "metresByTier": {
           "sign": 643,
-          "mapped": 400,
-          "legal": 1125
+          "mapped": 399,
+          "legal": 1627
         }
       },
       "hasSpeedLimits": true,
@@ -34284,11 +35779,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 63.8,
+        "percent": 71.2,
         "metresByTier": {
           "sign": 3368,
-          "mapped": 400,
-          "legal": 573
+          "mapped": 399,
+          "legal": 1078
         }
       },
       "hasSpeedLimits": true,
@@ -34633,11 +36128,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 53.6,
+        "percent": 55.6,
         "metresByTier": {
           "sign": 1849,
           "mapped": 6236,
-          "legal": 5166
+          "legal": 5666
         }
       },
       "hasSpeedLimits": true,
@@ -34712,7 +36207,7 @@
         "percent": 92.1,
         "metresByTier": {
           "sign": 1342,
-          "mapped": 4745,
+          "mapped": 4744,
           "legal": 605
         }
       },
@@ -34785,11 +36280,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 45.4,
+        "percent": 48.7,
         "metresByTier": {
           "sign": 1205,
-          "mapped": 3507,
-          "legal": 2090
+          "mapped": 3506,
+          "legal": 2592
         }
       },
       "hasSpeedLimits": true,
@@ -35047,7 +36542,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 45
+          "turns": 46
         }
       ],
       "speedLimitCoverage": {
@@ -35060,7 +36555,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 45,
+      "turns": 46,
       "coverage": {
         "complete": true,
         "coveredM": 34398.6,
@@ -35085,7 +36580,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 58
+          "turns": 59
         }
       ],
       "speedLimitCoverage": {
@@ -35098,7 +36593,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 58,
+      "turns": 59,
       "coverage": {
         "complete": true,
         "coveredM": 43877.6,
@@ -35123,7 +36618,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 72
+          "turns": 73
         }
       ],
       "speedLimitCoverage": {
@@ -35136,7 +36631,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 72,
+      "turns": 73,
       "coverage": {
         "complete": true,
         "coveredM": 51980.0,
@@ -35161,7 +36656,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 44
+          "turns": 45
         }
       ],
       "speedLimitCoverage": {
@@ -35174,7 +36669,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 44,
+      "turns": 45,
       "coverage": {
         "complete": true,
         "coveredM": 34704.9,
@@ -35199,7 +36694,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 58
+          "turns": 59
         }
       ],
       "speedLimitCoverage": {
@@ -35212,7 +36707,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 58,
+      "turns": 59,
       "coverage": {
         "complete": true,
         "coveredM": 44999.6,
@@ -35237,7 +36732,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 55
+          "turns": 56
         }
       ],
       "speedLimitCoverage": {
@@ -35250,7 +36745,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 55,
+      "turns": 56,
       "coverage": {
         "complete": true,
         "coveredM": 44371.8,
@@ -36030,7 +37525,7 @@
         {
           "strategy": "window-119-150-default-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=246.8m matched=45.1m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=246.8m matched=0.0m"
         },
         {
           "strategy": "window-119-143-precise-strict",
@@ -36040,7 +37535,7 @@
         {
           "strategy": "window-119-143-default-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=187.9m matched=45.1m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=187.9m matched=0.0m"
         },
         {
           "strategy": "window-119-140-precise-strict",
@@ -36050,7 +37545,7 @@
         {
           "strategy": "window-119-140-default-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=127.9m matched=45.1m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=127.9m matched=0.0m"
         },
         {
           "strategy": "window-132-143-precise-strict",
@@ -36688,7 +38183,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 30
+          "turns": 31
         }
       ],
       "speedLimitCoverage": {
@@ -36701,7 +38196,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 30,
+      "turns": 31,
       "coverage": {
         "complete": true,
         "coveredM": 20287.1,
@@ -36726,7 +38221,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 49
+          "turns": 50
         }
       ],
       "speedLimitCoverage": {
@@ -36739,7 +38234,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 49,
+      "turns": 50,
       "coverage": {
         "complete": true,
         "coveredM": 35829.2,
@@ -37232,7 +38727,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 24
+          "turns": 25
         }
       ],
       "speedLimitCoverage": {
@@ -37245,7 +38740,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 24,
+      "turns": 25,
       "coverage": {
         "complete": true,
         "coveredM": 20749.2,
@@ -37314,8 +38809,8 @@
       "speedLimitCoverage": {
         "percent": 88.3,
         "metresByTier": {
-          "sign": 1340,
-          "mapped": 4532,
+          "sign": 1931,
+          "mapped": 3940,
           "legal": 605
         }
       },
@@ -37352,8 +38847,8 @@
       "speedLimitCoverage": {
         "percent": 91.9,
         "metresByTier": {
-          "sign": 1342,
-          "mapped": 4815,
+          "sign": 1935,
+          "mapped": 4220,
           "legal": 605
         }
       },
@@ -37390,8 +38885,8 @@
       "speedLimitCoverage": {
         "percent": 94.4,
         "metresByTier": {
-          "sign": 0,
-          "mapped": 5681,
+          "sign": 591,
+          "mapped": 5090,
           "legal": 0
         }
       },
@@ -37426,11 +38921,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 72.8,
+        "percent": 73.2,
         "metresByTier": {
           "sign": 1592,
           "mapped": 9308,
-          "legal": 1981
+          "legal": 2061
         }
       },
       "hasSpeedLimits": true,
@@ -37464,11 +38959,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 74.4,
+        "percent": 73.9,
         "metresByTier": {
           "sign": 1803,
           "mapped": 9030,
-          "legal": 2281
+          "legal": 2201
         }
       },
       "hasSpeedLimits": true,
@@ -37540,11 +39035,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 70.4,
+        "percent": 70.5,
         "metresByTier": {
           "sign": 4939,
           "mapped": 18408,
-          "legal": 2239
+          "legal": 2290
         }
       },
       "hasSpeedLimits": true,
@@ -37581,8 +39076,8 @@
         "percent": 43.8,
         "metresByTier": {
           "sign": 2348,
-          "mapped": 303,
-          "legal": 2137
+          "mapped": 302,
+          "legal": 2130
         }
       },
       "hasSpeedLimits": true,
@@ -38210,11 +39705,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 43.1,
+        "percent": 43.0,
         "metresByTier": {
           "sign": 3311,
-          "mapped": 1440,
-          "legal": 5893
+          "mapped": 1439,
+          "legal": 5886
         }
       },
       "hasSpeedLimits": true,
@@ -38688,7 +40183,7 @@
         "metresByTier": {
           "sign": 4064,
           "mapped": 8559,
-          "legal": 9371
+          "legal": 9369
         }
       },
       "hasSpeedLimits": true,
@@ -38885,7 +40380,7 @@
         "metresByTier": {
           "sign": 3863,
           "mapped": 4310,
-          "legal": 9110
+          "legal": 9109
         }
       },
       "hasSpeedLimits": true,
@@ -39087,7 +40582,7 @@
         "metresByTier": {
           "sign": 3160,
           "mapped": 1133,
-          "legal": 6461
+          "legal": 6470
         }
       },
       "hasSpeedLimits": true,
@@ -39130,11 +40625,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 44.0,
+        "percent": 44.1,
         "metresByTier": {
           "sign": 2347,
-          "mapped": 238,
-          "legal": 2100
+          "mapped": 237,
+          "legal": 2109
         }
       },
       "hasSpeedLimits": true,
@@ -39594,7 +41089,7 @@
         "metresByTier": {
           "sign": 0,
           "mapped": 2189,
-          "legal": 2664
+          "legal": 2663
         }
       },
       "hasSpeedLimits": true,
@@ -39784,7 +41279,7 @@
         "metresByTier": {
           "sign": 3704,
           "mapped": 134,
-          "legal": 2177
+          "legal": 2186
         }
       },
       "hasSpeedLimits": true,
@@ -40122,7 +41617,7 @@
         "metresByTier": {
           "sign": 4051,
           "mapped": 132,
-          "legal": 2210
+          "legal": 2203
         }
       },
       "hasSpeedLimits": true,
@@ -40161,11 +41656,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 55.2,
+        "percent": 55.1,
         "metresByTier": {
           "sign": 4047,
           "mapped": 132,
-          "legal": 2348
+          "legal": 2341
         }
       },
       "hasSpeedLimits": true,
@@ -41069,7 +42564,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 44
+          "turns": 45
         }
       ],
       "speedLimitCoverage": {
@@ -41082,7 +42577,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 44,
+      "turns": 45,
       "coverage": {
         "complete": true,
         "coveredM": 34469.6,
@@ -41107,7 +42602,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 56
+          "turns": 57
         }
       ],
       "speedLimitCoverage": {
@@ -41120,7 +42615,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 56,
+      "turns": 57,
       "coverage": {
         "complete": true,
         "coveredM": 43835.0,
@@ -41145,7 +42640,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 44
+          "turns": 45
         }
       ],
       "speedLimitCoverage": {
@@ -41158,7 +42653,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 44,
+      "turns": 45,
       "coverage": {
         "complete": true,
         "coveredM": 34662.3,
@@ -41183,7 +42678,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 59
+          "turns": 60
         }
       ],
       "speedLimitCoverage": {
@@ -41196,7 +42691,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 59,
+      "turns": 60,
       "coverage": {
         "complete": true,
         "coveredM": 45074.7,
@@ -41491,11 +42986,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 43.3,
+        "percent": 45.0,
         "metresByTier": {
           "sign": 1398,
-          "mapped": 6621,
-          "legal": 4200
+          "mapped": 6620,
+          "legal": 4701
         }
       },
       "hasSpeedLimits": true,
@@ -41525,7 +43020,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 39
+          "turns": 40
         }
       ],
       "speedLimitCoverage": {
@@ -41538,7 +43033,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 39,
+      "turns": 40,
       "coverage": {
         "complete": true,
         "coveredM": 35087.3,
@@ -42067,11 +43562,11 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 39.5,
+        "percent": 41.3,
         "metresByTier": {
           "sign": 1813,
           "mapped": 6919,
-          "legal": 4122
+          "legal": 4621
         }
       },
       "hasSpeedLimits": true,
@@ -50372,12 +51867,12 @@
         {
           "strategy": "whole-default",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=11265.4m matched=3942.0m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=11265.4m matched=3942.6m"
         },
         {
           "strategy": "whole-precise",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=11265.4m matched=3942.0m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=11265.4m matched=3942.6m"
         },
         {
           "strategy": "window-0-175-precise",
@@ -51576,12 +53071,12 @@
         {
           "strategy": "whole-default",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=4357.2m matched=3942.0m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=4357.2m matched=3942.6m"
         },
         {
           "strategy": "whole-precise",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=4357.2m matched=3942.0m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=4357.2m matched=3942.6m"
         },
         {
           "strategy": "window-0-173-precise",
@@ -68964,7 +70459,7 @@
         {
           "strategy": "whole-default",
           "accepted": true,
-          "turns": 18
+          "turns": 19
         }
       ],
       "speedLimitCoverage": {
@@ -68977,7 +70472,7 @@
       },
       "hasSpeedLimits": true,
       "status": "validated",
-      "turns": 18,
+      "turns": 19,
       "coverage": {
         "complete": true,
         "coveredM": 6974.4,
@@ -69120,10 +70615,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 52.1,
+        "percent": 53.4,
         "metresByTier": {
           "sign": 598,
-          "mapped": 1183,
+          "mapped": 1231,
           "legal": 143
         }
       },
@@ -69234,10 +70729,10 @@
         }
       ],
       "speedLimitCoverage": {
-        "percent": 84.4,
+        "percent": 83.9,
         "metresByTier": {
           "sign": 3559,
-          "mapped": 8079,
+          "mapped": 8010,
           "legal": 728
         }
       },
@@ -70910,17 +72405,17 @@
         {
           "strategy": "window-897-904-precise-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=150.7m matched=34.7m"
         },
         {
           "strategy": "window-897-904-default-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=150.7m matched=132.8m"
         },
         {
           "strategy": "window-898-946-precise-strict",
           "accepted": true,
-          "turns": 2
+          "turns": 3
         },
         {
           "strategy": "window-918-1061-precise",
@@ -70943,7 +72438,7 @@
       },
       "hasSpeedLimits": true,
       "status": "partial",
-      "turns": 37,
+      "turns": 38,
       "coverage": {
         "complete": false,
         "coveredM": 25574.0,
@@ -70995,7 +72490,7 @@
         {
           "strategy": "window-0-153-precise",
           "accepted": true,
-          "turns": 6
+          "turns": 7
         },
         {
           "strategy": "window-134-275-precise",
@@ -71225,22 +72720,22 @@
         {
           "strategy": "window-1521-1528-precise-strict",
           "accepted": false,
-          "reason": "Matched trace does not cover Academy endpoints"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=193.7m matched=34.7m"
         },
         {
           "strategy": "window-1521-1528-default-strict",
           "accepted": false,
-          "reason": "Matched trace does not cover Academy endpoints"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=193.7m matched=175.9m"
         },
         {
           "strategy": "window-1521-1527-precise-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=155.7m matched=34.7m"
         },
         {
           "strategy": "window-1521-1527-default-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=155.7m matched=137.9m"
         },
         {
           "strategy": "window-1526-1528-precise-strict",
@@ -71273,7 +72768,7 @@
       },
       "hasSpeedLimits": true,
       "status": "partial",
-      "turns": 61,
+      "turns": 62,
       "coverage": {
         "complete": false,
         "coveredM": 45515.0,
@@ -71325,7 +72820,7 @@
         {
           "strategy": "window-0-148-precise",
           "accepted": true,
-          "turns": 6
+          "turns": 7
         },
         {
           "strategy": "window-131-270-precise",
@@ -71550,27 +73045,92 @@
         {
           "strategy": "window-1537-1541-precise-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=55.8m matched=46.3m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=55.8m matched=34.7m"
         },
         {
           "strategy": "window-1537-1541-default-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=55.8m matched=46.3m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=55.8m matched=37.9m"
         },
         {
           "strategy": "window-1537-1543-precise-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=149.6m matched=34.7m"
         },
         {
           "strategy": "window-1537-1543-default-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=149.6m matched=131.8m"
         },
         {
           "strategy": "window-1537-1578-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=712.9m matched=34.7m"
+        },
+        {
+          "strategy": "window-1537-1578-default-strict",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=25.3m reverse=36.7m"
+        },
+        {
+          "strategy": "window-1537-1560-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=418.9m matched=34.7m"
+        },
+        {
+          "strategy": "window-1537-1560-default-strict",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=25.3m reverse=36.7m"
+        },
+        {
+          "strategy": "window-1537-1548-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=290.4m matched=34.7m"
+        },
+        {
+          "strategy": "window-1537-1548-default-strict",
+          "accepted": false,
+          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=25.3m reverse=36.7m"
+        },
+        {
+          "strategy": "window-1537-1545-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=196.5m matched=34.7m"
+        },
+        {
+          "strategy": "window-1537-1545-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=196.5m matched=178.7m"
+        },
+        {
+          "strategy": "window-1537-1543-precise-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=149.6m matched=34.7m"
+        },
+        {
+          "strategy": "window-1537-1543-default-strict",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=149.6m matched=131.8m"
+        },
+        {
+          "strategy": "window-1542-1545-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1542-1548-precise-strict",
+          "accepted": true,
+          "turns": 0
+        },
+        {
+          "strategy": "window-1543-1560-precise-strict",
           "accepted": true,
           "turns": 2
+        },
+        {
+          "strategy": "window-1549-1578-precise-strict",
+          "accepted": true,
+          "turns": 1
         },
         {
           "strategy": "window-1575-1615-precise",
@@ -71593,12 +73153,12 @@
       },
       "hasSpeedLimits": true,
       "status": "partial",
-      "turns": 65,
+      "turns": 66,
       "coverage": {
         "complete": false,
-        "coveredM": 46715.5,
+        "coveredM": 46612.8,
         "totalM": 46850.6,
-        "percent": 99.71,
+        "percent": 99.49,
         "ranges": [
           [
             0.0,
@@ -71609,7 +73169,7 @@
             42701.42600426322
           ],
           [
-            42726.42600426322,
+            42829.11944687608,
             46850.64576624304
           ]
         ],
@@ -71620,7 +73180,7 @@
           ],
           [
             42701.42600426322,
-            42726.42600426322
+            42829.11944687608
           ]
         ]
       },
@@ -71645,7 +73205,7 @@
         {
           "strategy": "window-0-153-precise",
           "accepted": true,
-          "turns": 6
+          "turns": 7
         },
         {
           "strategy": "window-135-271-precise",
@@ -71830,12 +73390,12 @@
         {
           "strategy": "window-1543-1548-precise-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=155.7m matched=34.7m"
         },
         {
           "strategy": "window-1543-1548-default-strict",
           "accepted": false,
-          "reason": "Road trace skips or leaves an obligatory GPX segment: forward=21.6m reverse=28.6m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=155.7m matched=137.9m"
         },
         {
           "strategy": "window-1545-1567-precise-strict",
@@ -71863,7 +73423,7 @@
       },
       "hasSpeedLimits": true,
       "status": "partial",
-      "turns": 62,
+      "turns": 63,
       "coverage": {
         "complete": false,
         "coveredM": 48138.9,
@@ -73764,7 +75324,7 @@
         {
           "strategy": "window-0-164-precise",
           "accepted": true,
-          "turns": 7
+          "turns": 8
         },
         {
           "strategy": "window-144-289-precise",
@@ -73984,42 +75544,42 @@
         {
           "strategy": "window-1618-1623-precise-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=103.4m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=34.7m"
         },
         {
           "strategy": "window-1618-1623-default-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=103.4m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=95.1m"
         },
         {
           "strategy": "window-1618-1625-precise-strict",
           "accepted": false,
-          "reason": "Matched trace does not cover Academy endpoints"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=241.9m matched=34.7m"
         },
         {
           "strategy": "window-1618-1625-default-strict",
           "accepted": false,
-          "reason": "Matched trace does not cover Academy endpoints"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=241.9m matched=224.1m"
         },
         {
           "strategy": "window-1618-1624-precise-strict",
           "accepted": false,
-          "reason": "Matched trace does not cover Academy endpoints"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=196.3m matched=34.7m"
         },
         {
           "strategy": "window-1618-1624-default-strict",
           "accepted": false,
-          "reason": "Matched trace does not cover Academy endpoints"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=196.3m matched=178.5m"
         },
         {
           "strategy": "window-1618-1623-precise-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=103.4m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=34.7m"
         },
         {
           "strategy": "window-1618-1623-default-strict",
           "accepted": false,
-          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=103.4m"
+          "reason": "Road shape length differs from obligatory Academy GPX: official=112.9m matched=95.1m"
         },
         {
           "strategy": "window-1622-1624-precise-strict",
@@ -74033,6 +75593,11 @@
         },
         {
           "strategy": "window-1618-1695-precise",
+          "accepted": false,
+          "reason": "Road shape length differs from obligatory Academy GPX: official=1840.2m matched=34.7m"
+        },
+        {
+          "strategy": "window-1618-1695-default",
           "accepted": true,
           "turns": 5
         }
@@ -74047,7 +75612,7 @@
       },
       "hasSpeedLimits": true,
       "status": "partial",
-      "turns": 55,
+      "turns": 56,
       "coverage": {
         "complete": false,
         "coveredM": 45826.4,
@@ -74079,14 +75644,14 @@
     "speed": 947,
     "redLight": 160,
     "routeKm": 20421.7,
-    "limitKm": 9985.4,
+    "limitKm": 10002.1,
     "limitKmByTier": {
-      "sign": 1326.8,
-      "mapped": 5953.1,
-      "legal": 2924.2
+      "sign": 1332.4,
+      "mapped": 5968.9,
+      "legal": 2933.1
     }
   },
-  "validated": 832,
-  "partial": 148,
+  "validated": 827,
+  "partial": 153,
   "unavailable": 0
 }
