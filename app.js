@@ -147,9 +147,12 @@ function processAppReleases(releases,manual=false){
  if(!asset)return;
  offerAppUpdate(newest.tag_name,asset.browser_download_url,manual);
 }
+// "Più tardi" hides the notice for this opening only (or 6 hours, for an app left open):
+// it was hidden for good and the update forgotten.
+const NOTICE_PAUSE_MS=6*3600e3;let updateLater={tag:'',until:0};
 function offerAppUpdate(tag,url,manual){
  availableUpdate={tag,url};
- try{if(!manual&&localStorage.getItem('lineapilot-dismissed-update')===tag)return}catch{}
+ if(!manual&&updateLater.tag===tag&&Date.now()<updateLater.until)return;
  $('appUpdateTitle').textContent='Aggiornamento LineaPilot disponibile';
  $('appUpdateDetail').textContent='Nuova build '+tag.split('-').at(-1)+' · installazione manuale richiesta';
  $('appUpdateBanner').hidden=false;
@@ -200,7 +203,7 @@ function openAppUpdate(){
 }
 $('appUpdateDismiss').addEventListener('click',()=>{
  $('appUpdateBanner').hidden=true;
- if(availableUpdate)try{localStorage.setItem('lineapilot-dismissed-update',availableUpdate.tag)}catch{}
+ if(availableUpdate)updateLater={tag:availableUpdate.tag,until:Date.now()+NOTICE_PAUSE_MS};
 });
 window.lineaPilotCheckUpdatesOnResume=()=>{
  if(window.LINEAPILOT_BUILD_TAG&&Date.now()-lastUpdateCheck>10*60*1000)

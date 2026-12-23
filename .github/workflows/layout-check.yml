@@ -66,7 +66,7 @@ jobs:
           [ "$GITHUB_REF_NAME" = main ] || TAG="layout-audit-${GITHUB_SHA:0:12}"
           gh release view "$TAG" >/dev/null 2>&1 || TAG="layout-audit-${GITHUB_SHA:0:12}"
           zip -qr layout-screenshots.zip build/layout-browser
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "Verifica layout iPhone · $TAG" --notes "Screenshot e risultati dei controlli su safe area, sovrapposizioni e dimensioni dei pulsanti. Non contiene una IPA."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --prerelease --target "$GITHUB_SHA" --title "Verifica layout iPhone · $TAG" --notes "Screenshot e risultati dei controlli su safe area, sovrapposizioni e dimensioni dei pulsanti. Non contiene una IPA."
           gh release upload "$TAG" layout-screenshots.zip --clobber
       - name: Preserve representative browser layout previews
         # Only main keeps evidence on main: other branches (beta) never push there.

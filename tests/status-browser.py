@@ -78,16 +78,18 @@ def main():
         assert page.locator('#appGate,#appNotice').count() == 0
         page.evaluate("LineaUI.show('altro')")
         assert 'Attiva' in page.locator('#uiAltroStato').inner_text()
-        # Closing: a notice, dismissed until tomorrow.
+        # Closing: a notice on the first page at every opening; "Ho capito" hides it for this one.
         state['channel'] = {'state': 'closing', 'closesOn': '2099-06-30', 'message': 'Grazie a tutti.'}
         again(page)
         page.wait_for_selector('#appNotice')
         assert '30/06/2099' in page.locator('#appNotice').inner_text() and 'Grazie a tutti.' in page.locator('#appNotice').inner_text()
         shot(page, 'in-chiusura')
+        assert page.is_visible('#view-oggi') and page.locator('#appNotice').bounding_box()['y'] < 100
         page.click('#appNotice button')
-        again(page)
-        page.wait_for_timeout(500)
+        assert page.evaluate('LineaStatus.check()') is True
         assert page.locator('#appNotice').count() == 0
+        again(page)
+        page.wait_for_selector('#appNotice')
         # Closed: only the message; not over a trip under way, but right after it.
         state['channel'] = {'state': 'active', 'message': ''}
         again(page)
@@ -122,6 +124,21 @@ def main():
         state['raw'] = True
         page.click('#appGate button:text-is("Riprova")')
         page.wait_for_function("!document.getElementById('appGate')")
+        assert not page.errors, page.errors
+        context.close()
+
+        # A simple update: same place, at every opening.
+        state['channel'] = {'state': 'active', 'message': ''}
+        context, page = new_page(NATIVE)
+        page.wait_for_selector('#appUpdateBanner:not([hidden])', timeout=10000)
+        assert page.is_visible('#view-oggi') and page.locator('#appUpdateBanner').bounding_box()['y'] < 100
+        shot(page, 'aggiornamento')
+        page.click('#appUpdateDismiss')
+        page.evaluate('checkForAppUpdates()')
+        page.wait_for_timeout(500)
+        assert not page.is_visible('#appUpdateBanner')
+        again(page)
+        page.wait_for_selector('#appUpdateBanner:not([hidden])', timeout=10000)
         assert not page.errors, page.errors
         context.close()
 

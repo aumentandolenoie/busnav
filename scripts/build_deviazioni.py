@@ -550,7 +550,7 @@ def main():
                     except Exception as error:  # the map picture is only a check aid
                         print('Anteprima non creata:', error, flush=True)
         communications.append({k: s[k] for k in ('number', 'label', 'date', 'title', 'lines', 'summary', 'windowsText', 'windows',
-                                                  'replaces', 'relation', 'windowsNote', 'extends') if k in s}
+                                                  'replaces', 'relation', 'windowsNote', 'extends', 'oldAppsOnly') if k in s}
                               | st | {'detours': detours})
     # Detours of different communications on the same official GPX, in force together:
     # one more GPX with all of them, so the driver can keep each one or not.

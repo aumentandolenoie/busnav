@@ -39,7 +39,9 @@
  }
 
  // ---- device and page
- const KEY='lineapilot-app-status',DISMISS='lineapilot-app-notice';
+ const KEY='lineapilot-app-status',PAUSE_MS=6*3600e3;
+ // "Più tardi": hidden for this opening, or 6 hours for an app left open; back at the next start.
+ let later={key:'',until:0};
  let saved=null,options=null,shown='',checking=null,lastTry=0;
  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
  function load(){
@@ -100,18 +102,17 @@
   // Under way: what is on the screen stays, a new block waits.
   if(v.waiting&&!Status.blocked){document.getElementById('appNotice')?.remove();shown='';return}
   if(v.waiting)return;
-  const today=dayOf(Date.now());let dismissed='';try{dismissed=localStorage.getItem(DISMISS)||''}catch{}
-  const hiddenToday=v.kind==='notice'&&dismissed===today+v.why+v.date,key=JSON.stringify([v,hiddenToday]);
+  const hidden=v.kind==='notice'&&later.key===v.why+v.date&&Date.now()<later.until,key=JSON.stringify([v,hidden]);
   if(key===shown)return;shown=key;
   document.getElementById('appGate')?.remove();document.getElementById('appNotice')?.remove();
   const was=Status.blocked;Status.blocked=v.kind==='block';
   for(const e of document.body.children)if(e.tagName!=='SCRIPT')e.inert=Status.blocked;
   if(Status.blocked){document.body.append(gate(v));document.querySelector('#appGate button').focus()}
-  else if(v.kind==='notice'&&!hiddenToday){
+  else if(v.kind==='notice'&&!hidden){
    const n=el('div','app-update-banner app-notice');n.id='appNotice';n.dataset.why=v.why;n.setAttribute('role','status');
    const t=el('div'),row=el('div','button-row');t.append(el('strong','',v.title),el('p','',v.text));
    if(v.why==='update')row.append(button('Scarica aggiornamento','app-notice-main',()=>options.update()));
-   row.append(button(v.why==='update'?'Più tardi':'Ho capito','',()=>{try{localStorage.setItem(DISMISS,today+v.why+v.date)}catch{}shown='';n.remove();apply()}));
+   row.append(button(v.why==='update'?'Più tardi':'Ho capito','',()=>{later={key:v.why+v.date,until:Date.now()+PAUSE_MS};shown='';n.remove();apply()}));
    n.append(t,row);document.getElementById('appUpdateBanner')?.after(n);
   }
   if(was!==Status.blocked)options.changed?.(Status.blocked);
