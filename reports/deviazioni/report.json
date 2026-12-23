@@ -426,8 +426,7 @@
    "Corso Stati Uniti",
    "Corso Argentina",
    "Viale dell'Industria",
-   "Via San Marco",
-   "Via Venezia"
+   "Via San Marco"
   ],
   "order": [
    {
@@ -444,6 +443,10 @@
    },
    {
     "street": "Viale dell'Industria",
+    "found": true
+   },
+   {
+    "street": "Via San Marco",
     "found": true
    }
   ],
@@ -471,16 +474,14 @@
    "Entra nella rotonda e prendi la 4a uscita per Via San Marco.",
    "Esci dalla rotatoria verso Via San Marco.",
    "Mantieni la sinistra per rimanere su Via San Marco.",
-   "Entra nella rotonda e prendi la 2a uscita per Via Venezia.",
-   "Esci dalla rotatoria verso Via Venezia.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 37594,
-  "rejoinAtM": 42358,
+  "rejoinAtM": 41963,
   "baseLengthM": 45615,
   "routedFrom": 9,
-  "routedTo": 318,
-  "detourLengthM": 51430,
+  "routedTo": 338,
+  "detourLengthM": 52210,
   "roundaboutsBySign": [
    [
     43462,
@@ -501,14 +502,9 @@
     47323,
     "Alla rotonda, prendi la seconda uscita",
     "Alla rotonda, prendi l'uscita per Viale dell'Industria"
-   ],
-   [
-    48685,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Via Venezia"
    ]
   ],
-  "guidance": "partial 99.86%",
+  "guidance": "partial 99.74%",
   "turns": [
    [
     37509,
@@ -563,31 +559,31 @@
     "Mantieni la destra su Via San Marco."
    ],
    [
-    48685,
-    "Alla rotonda, prendi l'uscita per Via Venezia"
-   ],
-   [
-    49338,
+    49466,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    49884,
+    50118,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    50301,
+    50665,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    50695,
+    51081,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    51474,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    50993,
+    51772,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    51355,
+    52134,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
