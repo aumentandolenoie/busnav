@@ -66,7 +66,7 @@ jobs:
         run: |
           TAG="ios-preview-${GITHUB_SHA:0:12}"
           git fetch origin main
-          git diff --exit-code "$GITHUB_SHA" origin/main -- . ':(exclude)reports/**' ':(exclude)road-guidance/*.json'
+          git diff --exit-code "$GITHUB_SHA" origin/main -- . ':(exclude)reports/**' ':(exclude)road-guidance/*.json' ':(exclude)app-versions.json' ':(exclude)app-status.json'
           zip -qr navigation-data.zip road-guidance
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target main --title "LineaPilot · $TAG" --notes "Build in preparazione. GPX Academy intatti. Vedi coverage.json per le istruzioni stradali disponibili."
           gh release upload "$TAG" navigation-data.zip road-guidance/coverage.json --clobber
