@@ -153,6 +153,7 @@ function show(view,opts={}){
  const tab=view==='deviazioni'?UI.back:view;
  document.querySelectorAll('.ui-tab').forEach(b=>{if(b.dataset.view===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(view==='oggi')renderHome();
+ if(view==='turno'&&typeof refreshShiftView==='function')refreshShiftView();
  if(view==='altro')renderAltro();
  if(view==='deviazioni'){if(typeof renderDetourList==='function')renderDetourList();renderDetours()}
  syncMap();
@@ -188,8 +189,9 @@ function longPause(shift){
 function nextLegOf(shift){
  const first=Turni.firstDriven(shift);
  if(shiftRun&&shiftRun.code===shift.code&&shiftRun.date===shift.date){
-  const i=shiftRun.done===shiftRun.index?Turni.nextDriven(shift,shiftRun.index):shiftRun.index;
-  return {index:i,label:shiftRun.sim?'SIMULAZIONE':'CORSA IN CORSO'};
+  const done=shiftRun.done===shiftRun.index,act=shiftRun.sim?null:shiftActions(shift);
+  if(act?.now)return {index:act.nowIndex,label:'PROSSIMA CORSA'};
+  return {index:done?Turni.nextDriven(shift,shiftRun.index):shiftRun.index,label:shiftRun.sim?'SIMULAZIONE':done?'PROSSIMA CORSA':'CORSA IN CORSO'};
  }
  if(first<0)return {index:-1};
  if(shiftIsNow(shift)){const now=shiftIndexNow(shift);if(now>first)return {index:now,label:'PROSSIMA CORSA'}}

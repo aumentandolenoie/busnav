@@ -2500,12 +2500,12 @@ function renderShift(){
  if(count('needs-choice'))chips.append(shiftEl('span','chip warn',count('needs-choice')+' da scegliere'));
  if(count('missing'))chips.append(shiftEl('span','chip bad',count('missing')+' senza GPX'));
  card.append(chips);box.append(card);
- const list=shiftEl('ol','shift-legs');
+ const list=shiftEl('ol','shift-legs'),marked=shiftMarkedLeg(shift);
  shift.legs.forEach((leg,i)=>{
   const prev=shift.legs[i-1],gap=prev?Turni.minutes(leg.dep)-Turni.minutes(prev.arr):0;
   if(gap>=20){const p=shiftEl('li','shift-pause','Pausa '+prev.arr+' – '+leg.dep+' · '+Turni.duration(gap));list.append(p)}
   const item=shiftEl('li','shift-leg '+(Turni.driven(leg)?'driven':'info'));
-  if(shiftRun&&shiftRun.code===shift.code&&shiftRun.date===shift.date&&shiftRun.index===i)item.classList.add('current');
+  if(i===marked){item.classList.add('current');item.setAttribute('aria-current','step')}
   item.append(shiftEl('span','shift-time',leg.dep));
   const body=shiftEl('div','shift-body');
   if(!Turni.driven(leg)){body.append(shiftEl('strong','',shiftInfoText(leg)),shiftEl('small','','fino alle '+leg.arr+' · senza navigazione'))}
@@ -2600,9 +2600,14 @@ function renderShift(){
  sim.type='button';sim.disabled=act.sim.disabled;sim.addEventListener('click',act.sim.run);
  actions.append(sim,shiftSpeedPicker());
  if(running||simulating){const end=shiftEl('button','shift-end',simulating?'Termina simulazione':'Termina turno');end.type='button';end.addEventListener('click',endShift);actions.append(end)}
- box.append(actions);
+ box.append(actions);renderShift.key=shiftViewKey(shift);
  globalThis.LineaUI?.refresh();
 }
+// The list was drawn once: after a trip, a pause or simply time passing, its frame and its
+// buttons still spoke of the trip before. Drawn again when it is looked at, only if changed.
+function shiftViewKey(shift){const act=shiftActions(shift);return [shift.code,shift.date,shift.day,shiftMarkedLeg(shift),act.start.label,act.now?.label,act.sim.label].join('|')}
+function refreshShiftView(){if(shiftShown&&!navigationFullscreen&&!$('shiftResult').hidden&&renderShift.key!==shiftViewKey(shiftShown))renderShift()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshShiftView()});
 async function searchShift(){
  const query=$('shiftSearch').value;
  if(!query.trim()){shiftShown=null;renderShift();$('shiftHint').textContent='Scrivi il numero del turno, es. P085 o GL016M.';return}
@@ -2993,6 +2998,15 @@ function shiftDetourBox(leg,shift,rerender){
 }
 // What the shift can do now (start, continue from now, simulate): the same actions for the
 // shift list and the card of the Oggi page, which calls them directly.
+// The trip framed in blue is the one of the main button: the one being driven, and after its
+// terminus the next to drive (it stayed on the last one driven through the whole pause).
+function shiftMarkedLeg(shift){
+ const act=shiftActions(shift);if(!act)return -1;
+ if(act.simulating)return act.first;
+ if(act.now)return act.nowIndex;
+ if(act.running)return act.first;
+ return shiftIsNow(shift)?shiftIndexNow(shift):-1;
+}
 function shiftActions(shift=shiftShown){
  if(!shift)return null;
  const running=!!(shiftRun&&!shiftRun.sim&&shiftRun.code===shift.code&&shiftRun.date===shift.date&&shiftIsNow(shift));
@@ -3009,6 +3023,7 @@ function shiftActions(shift=shiftShown){
  const nowIndex=shiftIsNow(shift)?shiftIndexNow(shift):-1;
  if(nowIndex>=0&&first>=0&&nowIndex>first){
   const leg=shift.legs[nowIndex],nowMin=dayClock(shift.date);
+  out.nowIndex=nowIndex;
   out.now={label:(Turni.clock(shift,leg.dep)<=nowMin?'Continua da adesso · corsa in corso delle ':'Continua da adesso · prossima corsa delle ')+leg.dep,
    run:()=>{shiftRun={code:shift.code,day:shift.day,date:shift.date,index:nowIndex,end:Turni.endClock(shift)};saveShiftRun();startShiftLeg(nowIndex)}};
  }

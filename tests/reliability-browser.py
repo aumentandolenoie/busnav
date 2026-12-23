@@ -159,6 +159,27 @@ def main():
         assert not page.errors, page.errors
         context.close()
 
+        # 5b. The frame and Oggi point to the trip to drive, like the main button: in the pause
+        #     after the 07:25 of P096 it is the 14:35, not the trip just finished.
+        context, page = new_page(init=clock % '2026,11,23,7,30')
+        page.evaluate("async()=>{setShiftDate('2026-12-23');$('shiftSchool').value='school';shiftSearch.value='P096';await searchShift()}")
+        framed = "[...document.querySelectorAll('#shiftResult .shift-leg.current .shift-time')].map(e=>e.textContent.slice(0,5))"
+        page.evaluate("LineaUI.show('turno')")
+        assert page.evaluate(framed) == ['07:25'], page.evaluate(framed)
+        page.evaluate("async()=>{navigator.geolocation.watchPosition=()=>7;navigator.geolocation.clearWatch=()=>{};shiftActions().now.run();await new Promise(r=>setTimeout(r,2500))}")
+        assert page.evaluate(framed) == ['07:25'], 'the trip being driven'
+        page.evaluate("()=>{shiftArrived()}")
+        page.wait_for_timeout(500)
+        page.evaluate("()=>{pauseShift?.()}") if page.evaluate("typeof pauseShift==='function'") else page.evaluate("()=>{closeShiftSheet()}")
+        page.evaluate("LineaUI.show('turno')")
+        assert page.evaluate(framed) == ['14:35'], page.evaluate(framed)
+        assert '14:35' in page.evaluate("shiftActions().start.label")
+        page.evaluate("LineaUI.show('oggi')")
+        home = page.inner_text('#uiHome')
+        assert 'PROSSIMA CORSA' in home and 'partita alle' not in home, home
+        assert not page.errors, page.errors
+        context.close()
+
         # 6. Inside the native apps: the page closed by the phone finds the trip again.
         native = """window.__posted=[];window.webkit={messageHandlers:{lineaPilot:{postMessage:m=>__posted.push(JSON.parse(JSON.stringify(m)))}}};"""
         context, page = new_page(init=native)
