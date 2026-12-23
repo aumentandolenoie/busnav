@@ -107,30 +107,15 @@ jobs:
           node scripts/audit_stops.cjs build/android-audit-feed.json build/android-stop-coverage.json
       - name: Prepara web app offline e GPX Academy originali
         run: bash scripts/prepare-android.sh
-      - name: Firma stabile se configurata
+      - name: Firma fissa
         env:
-          KEY_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          if [ -n "$KEY_B64" ] && [ -n "$KEY_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
-            echo "$KEY_B64" | base64 --decode > android/lineapilot-signing.jks
-            echo "ANDROID_SIGNING_STORE_FILE=$GITHUB_WORKSPACE/android/lineapilot-signing.jks" >> "$GITHUB_ENV"
-            echo "ANDROID_SIGNING_STORE_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
-            echo "ANDROID_SIGNING_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
-            echo "ANDROID_SIGNING_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
-          else
-            echo "::warning::APK firmata con chiave debug temporanea: le versioni successive potrebbero richiedere disinstallazione prima di aggiornare."
-          fi
-      - uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: lineapilot-android-debug-signing-v1
+          ANDROID_SIGNING: ${{ secrets.ANDROID_SIGNING }}
+        run: bash scripts/android_signing.sh prepare
       - name: Compile APK and test native GPX tracker
         run: |
           gradle -p android --no-daemon testDebugUnitTest assembleDebug
           python3 scripts/verify-android-apk.py
+          bash scripts/android_signing.sh check android/app/build/outputs/apk/debug/app-debug.apk
       - name: Enable Android emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -166,7 +151,7 @@ jobs:
           cp android/app/build/outputs/apk/debug/app-debug.apk LineaPilot-debug.apk
           gh release create "$TAG" LineaPilot-debug.apk build/android-stop-coverage.csv build/android-native-navigation.png build/android-native-large-text.png \
             --title "LineaPilot Android APK - $TAG" \
-            --notes "APK con anteprima e navigazione native MapLibre/OSM, GPS e voce Android nativi, GPX ufficiali immutati e copertura vocale identica alla build iOS. Test nativi e controlli di layout su emulatore Android eseguiti. Se non è configurata una chiave Android stabile, serve disinstallare la precedente build per installare la nuova. Installazione sempre manuale. GPX Academy obbligatori e immutati." \
+            --notes "APK con anteprima e navigazione native MapLibre/OSM, GPS e voce Android nativi, GPX ufficiali immutati e copertura vocale identica alla build iOS. Test nativi e controlli di layout su emulatore Android eseguiti. Le versioni con la firma fissa si aggiornano senza disinstallare; dalle precedenti al 23/12/2026 va prima disinstallata l'app. Installazione sempre manuale. GPX Academy obbligatori e immutati." \
             --prerelease --target main
 
       - name: Tell the installed apps about the new version
