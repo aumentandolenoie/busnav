@@ -22,7 +22,7 @@
    "text": "In autostrada uscire a \"Padova Z.I. - Bologna (A13)\" e al successivo svincolo Padova Zona Industriale. Corso Stati Uniti, tangenziale corso Argentina, uscita 16 (Peroni), poi normale percorso in via Venezia.",
    "cut": {
     "from": 887,
-    "to": 1097
+    "to": 1060
    },
    "closed": [
     919,
@@ -63,6 +63,13 @@
      "near": [
       45.41096,
       11.931
+     ]
+    },
+    {
+     "street": "Via San Marco",
+     "near": [
+      45.4152,
+      11.91949
      ]
     }
    ],
