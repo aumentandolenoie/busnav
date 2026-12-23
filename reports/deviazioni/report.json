@@ -426,7 +426,8 @@
    "Corso Stati Uniti",
    "Corso Argentina",
    "Viale dell'Industria",
-   "Via San Marco"
+   "Via San Marco",
+   "Via Venezia"
   ],
   "order": [
    {
@@ -474,14 +475,17 @@
    "Entra nella rotonda e prendi la 4a uscita per Via San Marco.",
    "Esci dalla rotatoria verso Via San Marco.",
    "Mantieni la sinistra per rimanere su Via San Marco.",
+   "Entra nella rotonda e prendi la 6a uscita per Via Venezia.",
+   "Esci dalla rotatoria verso Via Venezia.",
+   "Entra nella rotonda e prendi la 4a uscita.",
    "Sei arrivato a destinazione."
   ],
   "leaveAtM": 37594,
-  "rejoinAtM": 41963,
+  "rejoinAtM": 41699,
   "baseLengthM": 45615,
   "routedFrom": 9,
-  "routedTo": 338,
-  "detourLengthM": 52210,
+  "routedTo": 447,
+  "detourLengthM": 55464,
   "roundaboutsBySign": [
    [
     43462,
@@ -502,9 +506,19 @@
     47323,
     "Alla rotonda, prendi la seconda uscita",
     "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+   ],
+   [
+    48766,
+    "Alla rotonda, prendi la quarta uscita",
+    "Alla rotonda, prendi l'uscita per Via San Marco"
+   ],
+   [
+    49984,
+    "Alla rotonda, prendi la sesta uscita",
+    "Alla rotonda, prendi l'uscita per Via Venezia"
    ]
   ],
-  "guidance": "partial 99.74%",
+  "guidance": "complete",
   "turns": [
    [
     37509,
@@ -559,31 +573,51 @@
     "Mantieni la destra su Via San Marco."
    ],
    [
-    49466,
-    "Alla rotonda, prendi la seconda uscita"
+    48766,
+    "Alla rotonda, prendi l'uscita per Via San Marco"
    ],
    [
-    50118,
-    "Alla rotonda, prendi la seconda uscita"
+    49009,
+    "Mantieni la sinistra per rimanere su Via San Marco."
    ],
    [
-    50665,
-    "Alla rotonda, prendi la seconda uscita"
+    49984,
+    "Alla rotonda, prendi l'uscita per Via Venezia"
    ],
    [
-    51081,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    51474,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    51772,
+    51504,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    52134,
+    51744,
+    "Mantieni la sinistra per rimanere su Via San Marco."
+   ],
+   [
+    52720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    53373,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    53919,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    54336,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    54729,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    55027,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    55389,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
