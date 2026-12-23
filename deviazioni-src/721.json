@@ -1,0 +1,19 @@
+{
+ "number": 721,
+ "date": "2026-12-22",
+ "title": "Autostazione di Treviso chiusa ai mezzi",
+ "lines": [
+  "E060 Padova - Noale - Treviso"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti.",
+ "summary": "Giovedì 24 dicembre, per la Messa di Natale delle 18:30 all'autostazione di Lungo Sile Mattei, dalle 16:30 a fine servizio nessun mezzo può entrare nelle corsie dell'autostazione. Corse in arrivo a Treviso: ultima fermata di scarico a Lungosile Mattei, Stallo 10, fronte parcheggio corriere. Soste inoperose in viale De Gasperi e via Roma; tornare al capolinea provvisorio \"Stallo 10\" qualche minuto prima della partenza. Massima attenzione in entrata e in uscita dall'autostazione, procedere a passo d'uomo. Sul posto c'è personale MOM: seguire le sue indicazioni.",
+ "windowsText": "Giovedì 24 dicembre 2026, dalle 16:30 a fine servizio",
+ "windows": [
+  {
+   "from": "2026-12-24T16:30",
+   "to": "2026-12-24T23:59"
+  }
+ ],
+ "detours": []
+}
