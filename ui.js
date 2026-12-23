@@ -213,6 +213,7 @@ function renderShiftCard(home){
   input.value=$('shiftSearch').value||'';
   const go=el('button','ui-primary small','Cerca');go.type='submit';
   form.append(input,go);
+  input.addEventListener('input',()=>{$('shiftSearch').value=input.value});
   form.addEventListener('submit',e=>{e.preventDefault();input.blur();$('shiftSearch').value=input.value;searchShift().then(renderHome)});
   card.append(form);
   const day=$('shiftDay'),opt=day?.selectedOptions?.[0];
@@ -441,9 +442,19 @@ function restoreRememberedShift(){
 UI.stopsChanged=()=>renderStopsSheet();
 function pillState(){const p=$('dataStatus');if(p)p.classList.toggle('warn',/non |errore|offline|scadut|non disponibil/i.test(p.textContent))}
 if(window.MutationObserver&&$('dataStatus'))new MutationObserver(pillState).observe($('dataStatus'),{childList:true,characterData:true,subtree:true});
+// Data arriving in the first seconds redraws Oggi: not under the finger nor while the shift
+// number is being typed (the tap or the text would be lost), but right after.
+let touching=false,homeWaiting=false,touchTimer=null;
+const typingHome=()=>{const a=document.activeElement;return !!a&&/^(INPUT|SELECT)$/.test(a.tagName)&&!!$('uiHome')?.contains(a)};
+function redrawHome(){if(touching||typingHome()){homeWaiting=true;return}homeWaiting=false;renderHome()}
+function homeFree(){clearTimeout(touchTimer);touching=false;if(homeWaiting&&UI.view==='oggi')redrawHome()}
+document.addEventListener('pointerdown',()=>{touching=true;clearTimeout(touchTimer);touchTimer=setTimeout(homeFree,3000)},true);
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{clearTimeout(touchTimer);touchTimer=setTimeout(homeFree,350)},true);
+document.addEventListener('click',()=>{clearTimeout(touchTimer);touchTimer=setTimeout(homeFree,0)});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!touching)homeFree()},0));
 UI.refresh=function(){
  rememberShift();
- if(UI.view==='oggi')renderHome();
+ if(UI.view==='oggi')redrawHome();
  if(UI.view==='deviazioni')renderDetours();
  if(UI.view==='altro')renderAltro();
  renderStopsSheet();

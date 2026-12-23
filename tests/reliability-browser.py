@@ -80,6 +80,24 @@ def main():
           const n=[...document.querySelectorAll('#detourList details')].find(x=>commKey(x)===key);
           return {quiet,open:n.open,pick:n.querySelector('select')?.value??null,had:!!s}}""")
         assert got['quiet'] and got['open'] and (not got['had'] or got['pick'] == '1'), got
+
+        # 2b. Oggi redrawn by data that arrives: the text being typed and the tap are not lost.
+        page.evaluate("LineaUI.show('oggi')")
+        page.focus('.ui-shift-form input')
+        page.keyboard.type('P0')
+        page.evaluate('LineaUI.refresh()')
+        page.keyboard.type('85')
+        assert page.input_value('.ui-shift-form input') == 'P085'
+        box = page.locator('.ui-detour-row').bounding_box()
+        page.mouse.move(box['x'] + 40, box['y'] + box['height'] / 2)
+        page.mouse.down()
+        page.evaluate('LineaUI.refresh()')
+        page.mouse.up()
+        page.wait_for_function("LineaUI.view==='deviazioni'", timeout=3000)
+        page.evaluate("LineaUI.show('oggi');document.querySelector('#uiHome').dataset.x='1';document.querySelector('.ui-detour-row').id='old'")
+        page.wait_for_timeout(400)
+        page.evaluate('LineaUI.refresh()')
+        assert page.locator('#old').count() == 0, 'with no finger on it the page is redrawn at once'
         context.close()
 
         # 3. GPS: old positions ignored, silence announced, standing still is not a lost signal,
