@@ -272,8 +272,39 @@ def stops_beside(candidates, path, max_m=30):
     return [s for _, _, s in kept]
 
 
+def build_trim(source, detour, base, endpoint, safety, report):
+    """"trim": {"to": i} or {"from": i}: the trip ends (or starts) earlier on the official
+    GPX, at its point i, because the terminus cannot be entered. No new road: the points
+    are the official ones without the closed end."""
+    pts = base['points']
+    a, b = detour['trim'].get('from', 0), detour['trim'].get('to', len(pts) - 1)
+    if not (0 <= a < b < len(pts)) or (a == 0) == (b == len(pts) - 1):
+        raise SystemExit(f"{source['number']}/{base['id']}: trim non coerente")
+    base_d, points = road.cumulative(pts), pts[a:b + 1]
+    rid = int(source['number']) * 1000 + base['id']
+    route = {'id': rid, 'category': base['category'], 'line': base['line'], 'variant': base['variant'],
+             'name': base['name'] + ' Deviazione',
+             'filename': base['filename'].rsplit('.', 1)[0] + ' Deviazione.gpx', 'points': points}
+    guidance, _ = guidance_for(route, endpoint, safety)
+    length = road.cumulative(points)[-1]
+    row = {'id': rid, 'base': base['id'], 'name': base['name'], 'trim': detour['trim'],
+           'baseLengthM': round(base_d[-1]), 'detourLengthM': round(length),
+           'guidance': 'none' if not guidance else f"{guidance['coverage']['percent']}%",
+           'turns': [[round(t['at']), t['text']] for t in (guidance or {}).get('turns', []) if t['at'] < 800 or t['at'] > length - 800]}
+    report.append(row)
+    print(json.dumps(row, ensure_ascii=False, indent=1), flush=True)
+    # No "rejoinAtM": the bus does not go back to the official route (nothing to announce).
+    return {**route, 'base': base['id'], 'communication': int(source['number']),
+            'direction': detour['direction'], 'text': detour['text'],
+            'leaveAtM': round(length) if a == 0 else 0, 'baseLengthM': round(base_d[-1]),
+            'offsetM': round(length - base_d[-1]), 'guidance': guidance,
+            **{k: detour[k] for k in ('suspendedStops', 'temporaryStops') if detour.get(k)}}
+
+
 def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     base = next(r for r in catalog if r['id'] == detour['base'])
+    if detour.get('trim'):
+        return build_trim(source, detour, base, endpoint, safety, report)
     pts = base['points']
     a, b = detour['cut']['from'], detour['cut']['to']
     closed = detour['closed']
@@ -500,7 +531,7 @@ def main():
     safety = road_safety.index_catalog(json.loads(args.road_safety.read_text())) if args.road_safety else None
     sources = load_sources()
     catalog = road.load_catalog()
-    names = {v['street'] for s in sources for d in s.get('detours', []) for v in d['via'] if v.get('street')}
+    names = {v['street'] for s in sources for d in s.get('detours', []) for v in d.get('via', []) if v.get('street')}
     ways = street_index(args.pbf, names)
     for name, lines in ways.items():
         print(f'Strada "{name}": {len(lines)} tratti OSM ({sum(1 for w in lines if w["oneway"])} a senso unico)', flush=True)
@@ -546,7 +577,9 @@ def main():
                 if not args.no_preview:
                     base = next(r for r in catalog if r['id'] == d['base'])['points']
                     try:
-                        preview(route, base, base[d['closed'][0]:d['closed'][1] + 1], REPORTS / f"{route['id']}.png")
+                        t = d.get('trim')
+                        shut = [t.get('to', 0), t.get('from', len(base) - 1)] if t else d['closed']
+                        preview(route, base, base[shut[0]:shut[1] + 1], REPORTS / f"{route['id']}.png")
                     except Exception as error:  # the map picture is only a check aid
                         print('Anteprima non creata:', error, flush=True)
         communications.append({k: s[k] for k in ('number', 'label', 'date', 'title', 'lines', 'summary', 'windowsText', 'windows',

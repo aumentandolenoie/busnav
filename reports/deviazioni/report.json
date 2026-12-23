@@ -591,6 +591,117 @@
   ]
  },
  {
+  "id": 721516,
+  "base": 516,
+  "name": "1344 | Padova - Noale - Treviso",
+  "trim": {
+   "to": 1591
+  },
+  "baseLengthM": 49711,
+  "detourLengthM": 49640,
+  "guidance": "99.75%",
+  "turns": [
+   [
+    179,
+    "Svolta a destra."
+   ],
+   [
+    195,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    559,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    49275,
+    "Mantieni la sinistra su Piazzale Duca d'Aosta."
+   ],
+   [
+    49287,
+    "Mantieni la sinistra per rimanere su Piazzale Duca d'Aosta."
+   ],
+   [
+    49545,
+    "Svolta a sinistra su Lungosile Antonio Mattei."
+   ]
+  ]
+ },
+ {
+  "id": 721517,
+  "base": 517,
+  "name": "1344 | Padova - Noale - Treviso via Hub “La Madonnina”",
+  "trim": {
+   "to": 1638
+  },
+  "baseLengthM": 50546,
+  "detourLengthM": 50474,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    179,
+    "Svolta a destra."
+   ],
+   [
+    195,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    559,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    50109,
+    "Mantieni la sinistra su Piazzale Duca d'Aosta."
+   ],
+   [
+    50121,
+    "Mantieni la sinistra per rimanere su Piazzale Duca d'Aosta."
+   ],
+   [
+    50379,
+    "Svolta a sinistra su Lungosile Antonio Mattei."
+   ]
+  ]
+ },
+ {
+  "id": 721515,
+  "base": 515,
+  "name": "1326 | Treviso - Noale - Padova",
+  "trim": {
+   "from": 3
+  },
+  "baseLengthM": 52751,
+  "detourLengthM": 52720,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    204,
+    "Svolta a sinistra su Viale Alcide De Gasperi."
+   ],
+   [
+    409,
+    "Mantieni la sinistra su Viale Trento e Trieste."
+   ],
+   [
+    430,
+    "Mantieni la destra su Piazzale Duca d'Aosta."
+   ],
+   [
+    51989,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    52288,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    52649,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
   "id": 9001645,
   "base": 645,
   "name": "813 | Padova - Vicenza",

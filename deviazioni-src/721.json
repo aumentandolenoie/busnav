@@ -15,5 +15,72 @@
    "to": "2026-12-24T23:59"
   }
  ],
- "detours": []
+ "detours": [
+  {
+   "base": 516,
+   "trim": {
+    "to": 1591
+   },
+   "direction": "In arrivo a Treviso",
+   "text": "Non entrare nelle corsie dell'autostazione: ultima fermata di scarico in Lungosile Mattei, Stallo 10, fronte parcheggio corriere. Procedere a passo d'uomo e seguire le indicazioni del personale MOM.",
+   "suspendedStops": [
+    "6844",
+    "10656",
+    "TREVISO - AUTOSTAZIONE"
+   ],
+   "temporaryStops": [
+    {
+     "name": "TREVISO LUNGOSILE MATTEI STALLO 10",
+     "near": [
+      45.6619,
+      12.24422
+     ]
+    }
+   ]
+  },
+  {
+   "base": 517,
+   "trim": {
+    "to": 1638
+   },
+   "direction": "In arrivo a Treviso",
+   "text": "Non entrare nelle corsie dell'autostazione: ultima fermata di scarico in Lungosile Mattei, Stallo 10, fronte parcheggio corriere. Procedere a passo d'uomo e seguire le indicazioni del personale MOM.",
+   "suspendedStops": [
+    "6844",
+    "10656",
+    "TREVISO - AUTOSTAZIONE"
+   ],
+   "temporaryStops": [
+    {
+     "name": "TREVISO LUNGOSILE MATTEI STALLO 10",
+     "near": [
+      45.6619,
+      12.24422
+     ]
+    }
+   ]
+  },
+  {
+   "base": 515,
+   "trim": {
+    "from": 3
+   },
+   "direction": "In partenza da Treviso",
+   "text": "Non entrare nelle corsie dell'autostazione: si parte da Lungosile Mattei, Stallo 10 (capolinea provvisorio), fronte parcheggio corriere. Procedere a passo d'uomo e seguire le indicazioni del personale MOM.",
+   "suspendedStops": [
+    "6844",
+    "10656",
+    "TREVISO - AUTOSTAZIONE"
+   ],
+   "temporaryStops": [
+    {
+     "name": "TREVISO LUNGOSILE MATTEI STALLO 10",
+     "near": [
+      45.6619,
+      12.24422
+     ]
+    }
+   ]
+  }
+ ]
 }
