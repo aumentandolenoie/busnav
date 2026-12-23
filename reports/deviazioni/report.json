@@ -426,8 +426,7 @@
    "Corso Stati Uniti",
    "Corso Argentina",
    "Viale dell'Industria",
-   "Via San Marco",
-   "Via Venezia"
+   "Via San Marco"
   ],
   "order": [
    {
@@ -444,10 +443,6 @@
    },
    {
     "street": "Viale dell'Industria",
-    "found": true
-   },
-   {
-    "street": "Via San Marco",
     "found": true
    }
   ],
@@ -472,11 +467,6 @@
    "Entra nella rotonda e prendi la 2a uscita per Viale dell'Industria.",
    "Esci dalla rotatoria verso Viale dell'Industria.",
    "Mantieni la destra su Via San Marco.",
-   "Entra nella rotonda e prendi la 4a uscita per Via San Marco.",
-   "Esci dalla rotatoria verso Via San Marco.",
-   "Mantieni la sinistra per rimanere su Via San Marco.",
-   "Entra nella rotonda e prendi la 6a uscita per Via Venezia.",
-   "Esci dalla rotatoria verso Via Venezia.",
    "Entra nella rotonda e prendi la 4a uscita.",
    "Sei arrivato a destinazione."
   ],
@@ -484,8 +474,8 @@
   "rejoinAtM": 41699,
   "baseLengthM": 45615,
   "routedFrom": 9,
-  "routedTo": 447,
-  "detourLengthM": 55464,
+  "routedTo": 356,
+  "detourLengthM": 52727,
   "roundaboutsBySign": [
    [
     43462,
@@ -498,42 +488,32 @@
     "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
    ],
    [
-    47178,
+    47179,
     "Alla rotonda, prendi la prima uscita",
     "Alla rotonda, prendi l'uscita per Viale dell'Industria"
    ],
    [
-    47323,
+    47324,
     "Alla rotonda, prendi la seconda uscita",
     "Alla rotonda, prendi l'uscita per Viale dell'Industria"
-   ],
-   [
-    48766,
-    "Alla rotonda, prendi la quarta uscita",
-    "Alla rotonda, prendi l'uscita per Via San Marco"
-   ],
-   [
-    49984,
-    "Alla rotonda, prendi la sesta uscita",
-    "Alla rotonda, prendi l'uscita per Via Venezia"
    ]
   ],
   "guidance": "complete",
   "turns": [
    [
-    37509,
+    37510,
     "Prendi l'uscita A13 Padova Bologna per A13 verso Bologna/Padova zona industriale/ interporto."
    ],
    [
-    41858,
+    41859,
     "Prendi l'uscita Padova Zona Industriale verso Padova zona industriale."
    ],
    [
-    42574,
+    42573,
     "Mantieni la sinistra per prendere Corso Stati Uniti verso Padova Centro,Zona industriale."
    ],
    [
-    42725,
+    42724,
     "Mantieni la destra per rimanere su Corso Stati Uniti."
    ],
    [
@@ -545,7 +525,7 @@
     "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
    ],
    [
-    44747,
+    44748,
     "Prendi l'uscita verso Corso Argentina."
    ],
    [
@@ -553,19 +533,19 @@
     "Prendi l'uscita 16 verso Viale dell'Industria."
    ],
    [
-    46505,
+    46506,
     "Mantieni la destra su Viale dell'Industria."
    ],
    [
-    46572,
+    46573,
     "Svolta a sinistra per rimanere su Viale dell'Industria."
    ],
    [
-    47178,
+    47179,
     "Alla rotonda, prendi l'uscita per Viale dell'Industria"
    ],
    [
-    47323,
+    47324,
     "Alla rotonda, prendi l'uscita per Viale dell'Industria"
    ],
    [
@@ -574,50 +554,38 @@
    ],
    [
     48766,
-    "Alla rotonda, prendi l'uscita per Via San Marco"
-   ],
-   [
-    49009,
-    "Mantieni la sinistra per rimanere su Via San Marco."
-   ],
-   [
-    49984,
-    "Alla rotonda, prendi l'uscita per Via Venezia"
-   ],
-   [
-    51504,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    51744,
+    49007,
     "Mantieni la sinistra per rimanere su Via San Marco."
    ],
    [
-    52720,
+    49982,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    53373,
+    50635,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    53919,
+    51182,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    54336,
+    51598,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    54729,
+    51992,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    55027,
+    52290,
     "Alla rotonda, prendi la quarta uscita"
    ],
    [
-    55389,
+    52652,
     "Alla rotonda, prendi la prima uscita"
    ]
   ]
