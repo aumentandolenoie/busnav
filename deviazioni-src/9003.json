@@ -1,0 +1,21 @@
+{
+  "number": 9003,
+  "label": "Avviso",
+  "date": "2026-12-23",
+  "title": "Aggiorna LineaPilot entro il 22 gennaio",
+  "lines": [
+    "Tutti gli autisti"
+  ],
+  "replaces": [],
+  "oldAppsOnly": true,
+  "relation": "Avviso dell'app, non è una comunicazione aziendale",
+  "summary": "È uscita una nuova versione di LineaPilot. Installala entro il 22 gennaio 2027: chiedi il link a chi ti ha dato l’app. Su Android disinstalla prima la versione vecchia.",
+  "windowsText": "Entro il 22 gennaio 2027",
+  "windows": [
+    {
+      "from": "2026-12-23T00:00",
+      "to": null
+    }
+  ],
+  "detours": []
+}
