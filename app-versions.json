@@ -1,8 +1,8 @@
 {
  "android-beta": {
-  "published": "2026-12-22T18:20:52Z",
-  "tag": "android-beta-65e19764ce1f",
-  "url": "https://github.com/aumentandolenoie/busnav/releases/download/android-beta-65e19764ce1f/LineaPilot-Beta.apk"
+  "published": "2026-12-23T09:15:28Z",
+  "tag": "android-beta-fa11a8c4f97c",
+  "url": "https://github.com/aumentandolenoie/busnav/releases/download/android-beta-fa11a8c4f97c/LineaPilot-Beta.apk"
  },
  "android-preview": {
   "published": "2026-12-23T09:10:03Z",
@@ -10,9 +10,9 @@
   "url": "https://github.com/aumentandolenoie/busnav/releases/download/android-preview-d885cb25fa1b/LineaPilot-debug.apk"
  },
  "ios-beta": {
-  "published": "2026-12-22T18:28:36Z",
-  "tag": "ios-beta-65e19764ce1f",
-  "url": "https://github.com/aumentandolenoie/busnav/releases/download/ios-beta-65e19764ce1f/LineaPilot-Beta.ipa"
+  "published": "2026-12-23T09:13:11Z",
+  "tag": "ios-beta-fa11a8c4f97c",
+  "url": "https://github.com/aumentandolenoie/busnav/releases/download/ios-beta-fa11a8c4f97c/LineaPilot-Beta.ipa"
  },
  "ios-preview": {
   "published": "2026-12-23T08:43:15Z",
