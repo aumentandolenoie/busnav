@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-23T05:45:00Z",
+ "channels": {
+  "web": {
+   "state": "active",
+   "message": ""
+  },
+  "ios-preview": {
+   "state": "active",
+   "message": ""
+  },
+  "android-preview": {
+   "state": "active",
+   "message": ""
+  },
+  "ios-beta": {
+   "state": "active",
+   "message": ""
+  },
+  "android-beta": {
+   "state": "active",
+   "message": ""
+  }
+ }
+}

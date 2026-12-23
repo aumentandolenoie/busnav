@@ -191,12 +191,13 @@ async function checkForAppUpdates(manual=false){
  }
 }
 $('checkUpdates').addEventListener('click',()=>checkForAppUpdates(true));
-$('appUpdateOpen').addEventListener('click',()=>{
+$('appUpdateOpen').addEventListener('click',openAppUpdate);
+function openAppUpdate(){
  if(!availableUpdate)return;
  if(nativeMode)nativePost({type:'openUpdate',url:availableUpdate.url});
  else if(window.LineaPilotAndroid)window.LineaPilotAndroid.openExternal(availableUpdate.url);
  else window.open(availableUpdate.url,'_blank','noopener');
-});
+}
 $('appUpdateDismiss').addEventListener('click',()=>{
  $('appUpdateBanner').hidden=true;
  if(availableUpdate)try{localStorage.setItem('lineapilot-dismissed-update',availableUpdate.tag)}catch{}
@@ -1961,6 +1962,7 @@ async function resumeFromNative(run){
  nativePost({type:'webResumed'});
 }
 async function startGPS(simulated=false){
+ if(globalThis.LineaStatus&&!LineaStatus.allows())return;
  const demo=simulated===true;navDemo=demo;
  if(!current?.academy){toast('Seleziona un GPX ufficiale');return}
  primeSpeech(); // still inside the tap: Safari needs it before the await below
@@ -3220,6 +3222,21 @@ if(globalThis.DataStore){
 // Timetable durations for manual trips: only needed while a detour is in force or planned.
 deviazioniReady.then(()=>{if(Deviazioni.list(deviazioniData).some(x=>x.state==='in-corso'||x.state==='programmata'))return loadTurni()}).catch(()=>{});
 setInterval(renderDetourList,5*60000);
+// ---- Stato dell'app (status.js): chiusura, versione minima ----
+// Never over a trip or a shift under way, a page reloaded during a trip included.
+function appBusy(){
+ if(navigationFullscreen||nativeActive||shiftRun&&!shiftRun.sim||savedShiftRun())return true;
+ try{const r=JSON.parse(localStorage.getItem(NAV_RUN_KEY)||'null');return !!r&&!r.demo&&Date.now()-r.at<3*3600e3}catch{return false}
+}
+if(globalThis.LineaStatus){
+ const build=buildChannel();
+ LineaStatus.start({channel:build?build.platform+'-'+build.channel:'web',builtAt:build&&globalThis.DataStore?DataStore.builtAt():null,busy:appBusy,
+  async update(){
+   if(!availableUpdate)try{await newestFromVersions(true)}catch(e){console.info(e.message)}
+   if(availableUpdate)openAppUpdate();else toast('Link non disponibile: controlla la connessione e riprova');
+  },
+  changed(){globalThis.LineaUI?.show?.(LineaUI.view,{keepScroll:true})}});
+}
 // Last: every function of the page exists (iPhone/Android ask it to pick up a trip under way).
 if(nativeMode)setTimeout(()=>nativePost({type:'webReady'}),0);
 

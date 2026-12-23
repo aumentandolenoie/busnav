@@ -1,0 +1,57 @@
+name: Stato dell'app (chiusura e versione minima)
+# From the GitHub app or site: Actions > this workflow > Run workflow. The installed apps read
+# the change at the next opening (or within an hour), never during a trip or a shift.
+on:
+  workflow_dispatch:
+    inputs:
+      azione:
+        description: 'Cosa fare'
+        type: choice
+        options: [attiva, in-chiusura, chiusa, versione-minima, togli-versione-minima]
+      dove:
+        description: 'Per chi'
+        type: choice
+        options: [tutte, colleghi, beta, web, iphone, android]
+      data:
+        description: 'Data (2027-01-31): per in-chiusura e versione-minima'
+        required: false
+        default: ''
+      messaggio:
+        description: 'Messaggio da mostrare (facoltativo)'
+        required: false
+        default: ''
+      conferma:
+        description: 'Solo per chiusa: scrivi CHIUDI'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: app-status
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Change and publish
+        env:
+          AZIONE: ${{ inputs.azione }}
+          DOVE: ${{ inputs.dove }}
+          DATA: ${{ inputs.data }}
+          MESSAGGIO: ${{ inputs.messaggio }}
+          CONFERMA: ${{ inputs.conferma }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/app_status.py "$AZIONE" "$DOVE" --data "$DATA" --messaggio "$MESSAGGIO" --conferma "$CONFERMA"
+            git commit -qam "Stato dell'app: $AZIONE ($DOVE) [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

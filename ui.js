@@ -104,7 +104,7 @@ function buildAltro(){
  toolsCard.append(row('Comunicazioni','',()=>{UI.back='altro';show('deviazioni')},'uiAltroDetours'));
  const [data,dataCard]=section('Dati');
  const net=document.querySelector('.network-status');if(net)dataCard.append(net);
- dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'),row('Orari delle fermate','Caricamento…',null,'uiAltroOrari'));
+ dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'),row('Orari delle fermate','Caricamento…',null,'uiAltroOrari'),row('Stato dell’app','Verifica…',null,'uiAltroStato'));
  // Data channel: which files arrived after the app was installed (no reinstall needed).
  if(typeof DataStore!=='undefined')dataCard.append(row('Aggiornamenti dati','Tocca per controllare adesso',()=>{
   const d=$('uiAltroData')?.querySelector('small');if(d)d.textContent='Controllo…';
@@ -162,7 +162,7 @@ UI.show=show;
 // The map is part of "Linee" (the route being prepared). On the iPhone app it is the
 // native map above the page; on the web, the Leaflet map above the controls.
 function syncMap(){
- const visible=UI.view==='linee';
+ const visible=UI.view==='linee'&&!globalThis.LineaStatus?.blocked;
  document.body.classList.toggle('ui-map',visible);
  if(typeof nativeMode!=='undefined'&&nativeMode)nativePost({type:'previewLayout',visible});
  else if(visible&&typeof map!=='undefined'&&map)setTimeout(()=>{try{map.invalidateSize()}catch{}},60);
@@ -408,6 +408,7 @@ function renderAltro(){
  renderDataStatus();
  const [text]=detourText();
  const d=$('uiAltroDetours');if(d)d.querySelector('small').textContent=text;
+ const st=$('uiAltroStato');if(st&&globalThis.LineaStatus)st.querySelector('small').textContent=LineaStatus.text();
  const o=$('uiAltroOrari');if(o&&typeof gtfsDateText==='function')o.querySelector('small').textContent=gtfsDateText();
  const t=$('uiAltroTurni');
  if(t&&typeof turniData!=='undefined'&&turniData){

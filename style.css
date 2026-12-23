@@ -466,3 +466,14 @@ body.drive-night-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brig
 .drive-end-confirm #driveEndYes{background:#b91c1c;border-color:#b91c1c;color:#fff}
 .drive-night .drive-end-confirm{background:#161b26;color:#eef2f8}.drive-night .drive-end-confirm p{color:#a6b0c0}
 .drive-stop-time[data-state=""]{color:#64748b}.drive-night .drive-stop-time[data-state=""]{color:#a6b0c0}
+/* Stato dell'app (status.js): chiusura, versione minima, verifica dopo 30 giorni */
+body:has(.app-notice[data-why="update"]) #appUpdateBanner{display:none}
+.app-notice strong{font-size:15px}.app-notice p{font-size:13px}.app-notice .app-notice-main{background:#0b63f6;color:#fff}
+.app-gate{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);background:#0b0f17;color:#eef2f8}
+.app-gate-card{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.app-gate h1{margin:0;font-size:28px;line-height:1.15;color:#fff}
+.app-gate p{margin:0;font-size:17px;line-height:1.5;color:#c9d2e0;white-space:pre-line;overflow-wrap:anywhere}
+.app-gate button{min-height:54px;border-radius:14px;font-size:17px;font-weight:700;box-shadow:none}
+.app-gate .app-gate-main,.app-gate .app-gate-main:hover,.app-gate .app-gate-main:active{border:0;background:#0b63f6;color:#fff;margin-top:8px}
+.app-gate .app-gate-second,.app-gate .app-gate-second:hover,.app-gate .app-gate-second:active{border:1px solid #3a4558;background:none;color:#eef2f8}
+.app-gate .app-gate-info{min-height:24px;font-size:15px;text-align:center}

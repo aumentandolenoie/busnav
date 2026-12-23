@@ -6,7 +6,7 @@ mkdir -p ios/Web
 # (official-routes.json, 17 MB, stays the source: the app reads the same points, checked here,
 # from catalog-index.json and catalog-geometry.json.)
 python3 scripts/build_catalog.py --check
-cp index.html datastore.js catalog.js gpx-tracker.js app.js route-stops.js route-arrows.js tickets.js corsie.js turni.js turni.json turni-variazioni.json deviazioni.js deviazioni.json comuni.js comuni.json stop-fixes.json ui.js ui.css style.css sw.js manifest.webmanifest icon.svg catalog-index.json catalog-geometry.json ios/Web/
+cp index.html datastore.js catalog.js status.js gpx-tracker.js app.js route-stops.js route-arrows.js tickets.js corsie.js turni.js turni.json turni-variazioni.json deviazioni.js deviazioni.json comuni.js comuni.json stop-fixes.json ui.js ui.css style.css sw.js manifest.webmanifest icon.svg catalog-index.json catalog-geometry.json ios/Web/
 cp apple-touch-icon.png "ios/Web/"
 # On-board ticket calculator data (polimetriche), read by the web layer.
 mkdir -p "ios/Web/fares"

@@ -108,7 +108,8 @@
      still in force or planned (so the driver sees what no longer applies). Expired ones are not shown. */
  function list(data,now=new Date()){
   const order={'in-corso':0,programmata:1,sostituita:2,annullata:2,conclusa:3};
-  return (data?.communications||[]).map(c=>{
+  // "Aggiorna LineaPilot": written for the versions without status.js, which show it here.
+  return (data?.communications||[]).filter(c=>!c.oldAppsOnly).map(c=>{
    const w=windows(c),st=state(c,now),last=w.length?Math.max(...w.map(x=>+x.to)):null;
    const next=w.find(x=>x.to>now)||null;
    return {communication:c,state:st,next,last:last?new Date(last):null};
