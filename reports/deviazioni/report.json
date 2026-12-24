@@ -5299,6 +5299,4509 @@
   ]
  },
  {
+  "id": 722743,
+  "base": 743,
+  "name": "3 | Ferrovia - Lion - Albignasego",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 0,
+  "rejoinAtM": 3285,
+  "baseLengthM": 13101,
+  "detourLengthM": 13390,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    168,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    257,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    294,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    485,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    995,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1486,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1876,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2193,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2603,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2782,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3572,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722744,
+  "base": 744,
+  "name": "3A | Via Orlandini - Lion",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 2161,
+  "rejoinAtM": 5502,
+  "baseLengthM": 13595,
+  "detourLengthM": 13887,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    2013,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2389,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    2479,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2515,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    2706,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    3216,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    3707,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    4097,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4414,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    4825,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5003,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5793,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722745,
+  "base": 745,
+  "name": "3B | Ferrovia - San Giacomo",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 0,
+  "rejoinAtM": 3285,
+  "baseLengthM": 9451,
+  "detourLengthM": 9740,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    168,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    257,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    294,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    485,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    995,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1486,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1876,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2193,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2603,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2782,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3572,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722746,
+  "base": 746,
+  "name": "3D | Albignasego - Lion - Ferrovia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 9093,
+  "rejoinAtM": 13197,
+  "baseLengthM": 13197,
+  "detourLengthM": 13553,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    9884,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10669,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10831,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11247,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    11591,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    12895,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    13127,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    13162,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722747,
+  "base": 747,
+  "name": "3D | San Giacomo - Ferrovia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 5330,
+  "rejoinAtM": 9434,
+  "baseLengthM": 9434,
+  "detourLengthM": 9790,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    6121,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6905,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    7068,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    7484,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    7827,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9132,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    9363,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9399,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722748,
+  "base": 748,
+  "name": "3F | Lion - Via Orlandini",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 7145,
+  "rejoinAtM": 11167,
+  "baseLengthM": 13569,
+  "detourLengthM": 13937,
+  "guidance": "99.73%",
+  "turns": [
+   [
+    7914,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8698,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8861,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9278,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    9621,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10926,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    11157,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11193,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11590,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    11680,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11916,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ]
+  ]
+ },
+ {
+  "id": 722820,
+  "base": 820,
+  "name": "11A | Taggì - Sant’Osvaldo",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 7823,
+  "rejoinAtM": 10437,
+  "baseLengthM": 11230,
+  "detourLengthM": 12177,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    7607,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    7800,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    7839,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    7938,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    8310,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    8653,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    8839,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    9330,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    9720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10037,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10448,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10626,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11129,
+    "Svolta a sinistra su Via Jacopo Crescini."
+   ]
+  ]
+ },
+ {
+  "id": 722825,
+  "base": 825,
+  "name": "11D | Taggì - Via De Lazara",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 7823,
+  "rejoinAtM": 10437,
+  "baseLengthM": 12697,
+  "detourLengthM": 13644,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    7607,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    7800,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    7839,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    7938,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    8310,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    8653,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    8839,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    9330,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    9720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10037,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10448,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10626,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11129,
+    "Svolta a sinistra su Via Jacopo Crescini."
+   ]
+  ]
+ },
+ {
+  "id": 722822,
+  "base": 822,
+  "name": "11C | Sant’Osvaldo - Taggì",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 917,
+  "rejoinAtM": 3783,
+  "baseLengthM": 11723,
+  "detourLengthM": 13327,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    973,
+    "Svolta a destra su Via Todesco."
+   ],
+   [
+    1215,
+    "Svolta a sinistra su Via Giacomo Leopardi."
+   ],
+   [
+    1438,
+    "Svolta a destra su Via Alessandro Manzoni."
+   ],
+   [
+    1699,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    1861,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2277,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    2621,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3925,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    4157,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    4192,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    4276,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4541,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    4997,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    5127,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    5669,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722823,
+  "base": 823,
+  "name": "11C | Via De Lazara - Taggì",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 2026,
+  "rejoinAtM": 4892,
+  "baseLengthM": 12831,
+  "detourLengthM": 14436,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    2083,
+    "Svolta a destra su Via Todesco."
+   ],
+   [
+    2324,
+    "Svolta a sinistra su Via Giacomo Leopardi."
+   ],
+   [
+    2547,
+    "Svolta a destra su Via Alessandro Manzoni."
+   ],
+   [
+    2808,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2970,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3386,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    3730,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5035,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    5266,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5301,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    5386,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5650,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    6107,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    6237,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    6778,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722845,
+  "base": 845,
+  "name": "13B | Altichiero - Via Boccaccio",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 7100,
+  "rejoinAtM": 10755,
+  "baseLengthM": 14166,
+  "detourLengthM": 13484,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    6884,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    7077,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    7116,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    7215,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    7587,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    7930,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    8116,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    8607,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    8997,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9314,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9473,
+    "Svolta a sinistra."
+   ],
+   [
+    9544,
+    "Svolta a destra su Via Gattamelata."
+   ],
+   [
+    9641,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10064,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10466,
+    "Svolta a sinistra su Via Nazareth."
+   ]
+  ]
+ },
+ {
+  "id": 722846,
+  "base": 846,
+  "name": "13B | Limena - Via Boccaccio",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 12256,
+  "rejoinAtM": 15911,
+  "baseLengthM": 19322,
+  "detourLengthM": 18640,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    12039,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    12232,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    12271,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    12370,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    12743,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    13086,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    13272,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    13762,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    14152,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14470,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    14629,
+    "Svolta a sinistra."
+   ],
+   [
+    14699,
+    "Svolta a destra su Via Gattamelata."
+   ],
+   [
+    14797,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15219,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    15621,
+    "Svolta a sinistra su Via Nazareth."
+   ]
+  ]
+ },
+ {
+  "id": 722848,
+  "base": 848,
+  "name": "13G | Limena - Voltabarozzo",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 12253,
+  "rejoinAtM": 15388,
+  "baseLengthM": 18328,
+  "detourLengthM": 18178,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    12036,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    12229,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    12268,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    12367,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    12740,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    13083,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    13269,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    13759,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    14149,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14467,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    14877,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722844,
+  "base": 844,
+  "name": "13A | Via Boccaccio - Altichiero",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 2973,
+  "rejoinAtM": 7043,
+  "baseLengthM": 14203,
+  "detourLengthM": 14947,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    2641,
+    "Svolta a destra su Via San Camillo de Lellis."
+   ],
+   [
+    2931,
+    "Svolta a sinistra su Via Nazareth."
+   ],
+   [
+    2984,
+    "Svolta a destra su Via Bernardino Scardeone."
+   ],
+   [
+    3374,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    3797,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4228,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    4676,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    5020,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6325,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    6556,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6591,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    6676,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6940,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    7397,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    7527,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    8068,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8161,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722847,
+  "base": 847,
+  "name": "13C | Via Boccaccio - Limena",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 2972,
+  "rejoinAtM": 7043,
+  "baseLengthM": 19361,
+  "detourLengthM": 20105,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    2641,
+    "Svolta a destra su Via San Camillo de Lellis."
+   ],
+   [
+    2931,
+    "Svolta a sinistra su Via Nazareth."
+   ],
+   [
+    2984,
+    "Svolta a destra su Via Bernardino Scardeone."
+   ],
+   [
+    3374,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    3797,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4228,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    4676,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    5020,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6325,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    6556,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6591,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    6676,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6940,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    7397,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    7527,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    8068,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8163,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722911,
+  "base": 911,
+  "name": "22C | Codalunga - Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 782,
+  "rejoinAtM": 4334,
+  "baseLengthM": 11105,
+  "detourLengthM": 12358,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    565,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    759,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    798,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    896,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    1269,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    1612,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1798,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2289,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2679,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2996,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3406,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3585,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4375,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4922,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5580,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5631,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5909,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722912,
+  "base": 912,
+  "name": "22C | Torre - Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 8222,
+  "rejoinAtM": 11774,
+  "baseLengthM": 18546,
+  "detourLengthM": 19798,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    8006,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    8199,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    8238,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    8337,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    8709,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    9052,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    9239,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    9729,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    10119,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10436,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10847,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11025,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11816,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12363,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13020,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    13071,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    13349,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722915,
+  "base": 915,
+  "name": "22G | Torre - Mandria via Monselice",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 8222,
+  "rejoinAtM": 11770,
+  "baseLengthM": 15914,
+  "detourLengthM": 17166,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    8006,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    8197,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    8238,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    8337,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    8709,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    9052,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    9238,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    9729,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    10119,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10436,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10847,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11025,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11816,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12362,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13020,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    13071,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    13349,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722917,
+  "base": 917,
+  "name": "22H | Torre - Mandria via Carnia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 8222,
+  "rejoinAtM": 11774,
+  "baseLengthM": 17032,
+  "detourLengthM": 18284,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    8006,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    8199,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    8238,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    8337,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    8709,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    9052,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    9239,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    9729,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    10119,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10436,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10847,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11025,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11816,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12363,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13020,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    13071,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    13349,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722916,
+  "base": 916,
+  "name": "22H | Ferrovia - Mandria via Carnia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 0,
+  "rejoinAtM": 4191,
+  "baseLengthM": 9450,
+  "detourLengthM": 10041,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    168,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    258,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    294,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    485,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    995,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1486,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1876,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2193,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2604,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2782,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3573,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4119,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4777,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    4828,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5106,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722908,
+  "base": 908,
+  "name": "22A | Giarre - Torre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 7230,
+  "rejoinAtM": 10710,
+  "baseLengthM": 18301,
+  "detourLengthM": 20065,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    7435,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    7981,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8783,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8945,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9361,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    9705,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11010,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    11241,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11276,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    11361,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11625,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    12082,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    12212,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    12753,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    12848,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722909,
+  "base": 909,
+  "name": "22A | Mandria via Carnia - Torre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 5608,
+  "rejoinAtM": 9112,
+  "baseLengthM": 16673,
+  "detourLengthM": 18437,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    5809,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6355,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    7156,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    7319,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    7735,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    8078,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9383,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    9615,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9650,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    9734,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9999,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    10455,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    10585,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    11127,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11221,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722910,
+  "base": 910,
+  "name": "22A | Mandria via Monselice - Torre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 4441,
+  "rejoinAtM": 7922,
+  "baseLengthM": 15513,
+  "detourLengthM": 17278,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    4648,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5194,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5996,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6158,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6574,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    6918,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8223,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    8454,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8489,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    8573,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8838,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    9294,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    9424,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    9966,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10061,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722913,
+  "base": 913,
+  "name": "22E | Giarre - Ferrovia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 7228,
+  "rejoinAtM": 11187,
+  "baseLengthM": 11187,
+  "detourLengthM": 11668,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    7435,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    7981,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8783,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8945,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9361,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    9705,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11010,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    11241,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11276,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722850,
+  "base": 850,
+  "name": "14A | Ferrovia - Ponte San Nicolò via Riviere",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 0,
+  "rejoinAtM": 3789,
+  "baseLengthM": 9410,
+  "detourLengthM": 8600,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    199,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    289,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    325,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    516,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1026,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1517,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1907,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2224,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2635,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722879,
+  "base": 879,
+  "name": "16B | Ferrovia - Rio",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 0,
+  "rejoinAtM": 3659,
+  "baseLengthM": 9837,
+  "detourLengthM": 9027,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    195,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    284,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    321,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    512,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1022,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1513,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1903,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2220,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2630,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722881,
+  "base": 881,
+  "name": "16F | Ferrovia - Roncajette",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 0,
+  "rejoinAtM": 3655,
+  "baseLengthM": 11623,
+  "detourLengthM": 10813,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    194,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    284,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    321,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    512,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1022,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1512,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1902,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2220,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2630,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722888,
+  "base": 888,
+  "name": "16LD | Ferrovia - Piovese Park",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 0,
+  "rejoinAtM": 3684,
+  "baseLengthM": 6739,
+  "detourLengthM": 5929,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    194,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    284,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    321,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    512,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1022,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1512,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1902,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2220,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2630,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722880,
+  "base": 880,
+  "name": "16F | Codalunga - Roncajette",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 781,
+  "rejoinAtM": 3873,
+  "baseLengthM": 11739,
+  "detourLengthM": 11589,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    565,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    758,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    797,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    896,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    1268,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    1611,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1797,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2288,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2678,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2995,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3406,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722882,
+  "base": 882,
+  "name": "16F | Plebiscito - Roncajette",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 4243,
+  "rejoinAtM": 7346,
+  "baseLengthM": 15200,
+  "detourLengthM": 15051,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    4027,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    4220,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    4259,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    4358,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    4730,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    5073,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    5259,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    5750,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    6140,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6457,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6868,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722889,
+  "base": 889,
+  "name": "16LD | Largo Europa - Piovese Park",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 30,
+  "rejoinAtM": 3022,
+  "baseLengthM": 6103,
+  "detourLengthM": 5954,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    144,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    517,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    860,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1046,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1537,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1927,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2244,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2655,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722890,
+  "base": 890,
+  "name": "16LD | Plebiscito - Piovese Park",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 4243,
+  "rejoinAtM": 7263,
+  "baseLengthM": 10319,
+  "detourLengthM": 10170,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    4027,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    4220,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    4259,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    4358,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    4730,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    5073,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    5259,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    5750,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    6140,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6457,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6868,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722891,
+  "base": 891,
+  "name": "16LD | Via Giotto - Piovese Park",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 259,
+  "rejoinAtM": 3273,
+  "baseLengthM": 6335,
+  "detourLengthM": 6185,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    236,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    275,
+    "Mantieni la destra per imboccare Largo Europa."
+   ],
+   [
+    373,
+    "Svolta a sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    746,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    1089,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1275,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1766,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2155,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2473,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2883,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722851,
+  "base": 851,
+  "name": "14B | Granze - Ferrovia via Riviere",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 8152,
+  "rejoinAtM": 12048,
+  "baseLengthM": 12048,
+  "detourLengthM": 10869,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    8352,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8754,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    9098,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10403,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    10634,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10669,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722852,
+  "base": 852,
+  "name": "14B | Ponte San Nicolò - Ferrovia via Riviere",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 6358,
+  "rejoinAtM": 10256,
+  "baseLengthM": 10256,
+  "detourLengthM": 9078,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    6561,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6963,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    7307,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8612,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    8843,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8878,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722876,
+  "base": 876,
+  "name": "16A | Piovese Park - Ferrovia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 2933,
+  "rejoinAtM": 6764,
+  "baseLengthM": 6764,
+  "detourLengthM": 5933,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    3224,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3627,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    3971,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5276,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    5507,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5542,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722877,
+  "base": 877,
+  "name": "16A | Rio - Ferrovia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 6053,
+  "rejoinAtM": 9799,
+  "baseLengthM": 9979,
+  "detourLengthM": 9148,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    6294,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6697,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    7041,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8346,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    8577,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8612,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9011,
+    "Mantieni la sinistra per imboccare Entrata Bus per Capolinea Ferrovia."
+   ],
+   [
+    9049,
+    "Svolta a sinistra su Piazzale della Stazione."
+   ]
+  ]
+ },
+ {
+  "id": 722878,
+  "base": 878,
+  "name": "16A | Roncajette - Ferrovia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 7973,
+  "rejoinAtM": 11780,
+  "baseLengthM": 11780,
+  "detourLengthM": 10949,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    8241,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8643,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    8987,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10292,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    10523,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10558,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722884,
+  "base": 884,
+  "name": "16G | Piovese Park - Plebiscito",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 2878,
+  "rejoinAtM": 6296,
+  "baseLengthM": 10134,
+  "detourLengthM": 10587,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    3224,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3627,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    3971,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5276,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    5507,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5542,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    5626,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5891,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    6347,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    6477,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    7019,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    7114,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722887,
+  "base": 887,
+  "name": "16LC | Roncajette - Codalunga",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 8048,
+  "rejoinAtM": 11351,
+  "baseLengthM": 11922,
+  "detourLengthM": 12375,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    8241,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8643,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    8987,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10292,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    10523,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10558,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    10643,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10907,
+    "Svolta a sinistra su Corso del Popolo."
+   ],
+   [
+    11364,
+    "Svolta a destra su Largo Europa."
+   ],
+   [
+    11493,
+    "Svolta a destra su Via Giacomo Matteotti."
+   ],
+   [
+    12035,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    12130,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722830,
+  "base": 830,
+  "name": "12 | Ferrovia - Caselle",
+  "splice": {
+   "route": 161,
+   "from": 58,
+   "to": 179
+  },
+  "joinM": [
+   5,
+   1
+  ],
+  "leaveAtM": 583,
+  "rejoinAtM": 4594,
+  "baseLengthM": 11559,
+  "detourLengthM": 10387,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    819,
+    "Mantieni la sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    2052,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2090,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    2129,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    2720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3076,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722837,
+  "base": 837,
+  "name": "12B | Ferrovia - Tencarola",
+  "splice": {
+   "route": 161,
+   "from": 58,
+   "to": 179
+  },
+  "joinM": [
+   5,
+   1
+  ],
+  "leaveAtM": 583,
+  "rejoinAtM": 4594,
+  "baseLengthM": 9691,
+  "detourLengthM": 8520,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    819,
+    "Mantieni la sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    2052,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2090,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    2129,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    2720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3076,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722838,
+  "base": 838,
+  "name": "12C | Ferrovia - Selvazzano",
+  "splice": {
+   "route": 161,
+   "from": 58,
+   "to": 179
+  },
+  "joinM": [
+   5,
+   1
+  ],
+  "leaveAtM": 583,
+  "rejoinAtM": 4588,
+  "baseLengthM": 12506,
+  "detourLengthM": 11335,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    819,
+    "Mantieni la sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    2052,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2090,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    2129,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    2720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3076,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722839,
+  "base": 839,
+  "name": "12E | Ferrovia - Duca Degli Abruzzi",
+  "splice": {
+   "route": 161,
+   "from": 58,
+   "to": 179
+  },
+  "joinM": [
+   5,
+   1
+  ],
+  "leaveAtM": 583,
+  "rejoinAtM": 4594,
+  "baseLengthM": 6974,
+  "detourLengthM": 5803,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    819,
+    "Mantieni la sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    2052,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2090,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    2129,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    2720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3076,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722840,
+  "base": 840,
+  "name": "12LA | Largo Europa - Lagrange",
+  "splice": {
+   "route": 161,
+   "from": 65,
+   "to": 179
+  },
+  "joinM": [
+   7,
+   1
+  ],
+  "leaveAtM": 133,
+  "rejoinAtM": 3933,
+  "baseLengthM": 7115,
+  "detourLengthM": 5951,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    153,
+    "Svolta a destra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    1386,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    1424,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    1463,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    2054,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2411,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722831,
+  "base": 831,
+  "name": "12A | Caselle - Ferrovia",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   0,
+   4
+  ],
+  "leaveAtM": 7357,
+  "rejoinAtM": 11229,
+  "baseLengthM": 12102,
+  "detourLengthM": 10853,
+  "guidance": "98.74%",
+  "turns": [
+   [
+    7698,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8067,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8610,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    8675,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722832,
+  "base": 832,
+  "name": "12A | Lagrange - Ferrovia",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   0,
+   4
+  ],
+  "leaveAtM": 3028,
+  "rejoinAtM": 6865,
+  "baseLengthM": 7645,
+  "detourLengthM": 6397,
+  "guidance": "98.01%",
+  "turns": [
+   [
+    3353,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3722,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    4265,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    4330,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722833,
+  "base": 833,
+  "name": "12A | Park Colli - Ferrovia",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   0,
+   4
+  ],
+  "leaveAtM": 2063,
+  "rejoinAtM": 5920,
+  "baseLengthM": 6698,
+  "detourLengthM": 5450,
+  "guidance": "97.73%",
+  "turns": [
+   [
+    2407,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2776,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3319,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3383,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722834,
+  "base": 834,
+  "name": "12A | Selvazzano - Ferrovia",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   0,
+   4
+  ],
+  "leaveAtM": 8332,
+  "rejoinAtM": 12194,
+  "baseLengthM": 13068,
+  "detourLengthM": 11819,
+  "guidance": "98.7%",
+  "turns": [
+   [
+    8665,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9033,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9577,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9641,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722835,
+  "base": 835,
+  "name": "12A | Selvazzano - Ferrovia via San Domenico",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   0,
+   4
+  ],
+  "leaveAtM": 8936,
+  "rejoinAtM": 12801,
+  "baseLengthM": 13674,
+  "detourLengthM": 12425,
+  "guidance": "98.79%",
+  "turns": [
+   [
+    9271,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9639,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10183,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10247,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722836,
+  "base": 836,
+  "name": "12A | Tencarola - Ferrovia",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   0,
+   4
+  ],
+  "leaveAtM": 5554,
+  "rejoinAtM": 9424,
+  "baseLengthM": 10297,
+  "detourLengthM": 9048,
+  "guidance": "98.2%",
+  "turns": [
+   [
+    5894,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6262,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6806,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6871,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722712,
+  "base": 712,
+  "name": "A | Padova - Abano - Monteortone via Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 485,
+  "rejoinAtM": 4741,
+  "baseLengthM": 20703,
+  "detourLengthM": 21295,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3159,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3337,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5383,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722713,
+  "base": 713,
+  "name": "A | Padova - Abano - Monteortone via Giarre (transita per Parcheggio Fidia)",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 489,
+  "rejoinAtM": 4741,
+  "baseLengthM": 21741,
+  "detourLengthM": 22333,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3159,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3337,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5383,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722714,
+  "base": 714,
+  "name": "A | Padova - Abano Configliachi via Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 488,
+  "rejoinAtM": 4741,
+  "baseLengthM": 17773,
+  "detourLengthM": 18365,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    722,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2430,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3158,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3336,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5382,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5660,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722715,
+  "base": 715,
+  "name": "A | Padova - Abano Sacro Cuore via Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 485,
+  "rejoinAtM": 4741,
+  "baseLengthM": 16470,
+  "detourLengthM": 17062,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3159,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3337,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5383,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722718,
+  "base": 718,
+  "name": "AT | Padova - Torreglia",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 485,
+  "rejoinAtM": 4742,
+  "baseLengthM": 23240,
+  "detourLengthM": 23831,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3159,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3337,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5383,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722721,
+  "base": 721,
+  "name": "ATL | Padova - Torreglia - Luvignano",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 485,
+  "rejoinAtM": 4741,
+  "baseLengthM": 25163,
+  "detourLengthM": 25755,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3159,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3337,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5383,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722737,
+  "base": 737,
+  "name": "T | Padova - Torreglia via Mandria",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 485,
+  "rejoinAtM": 4742,
+  "baseLengthM": 22782,
+  "detourLengthM": 23373,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3159,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3337,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5383,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722708,
+  "base": 708,
+  "name": "A | Abano Configliachi - Padova via Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 13013,
+  "rejoinAtM": 16959,
+  "baseLengthM": 16993,
+  "detourLengthM": 17120,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    13241,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    13787,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14589,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    14751,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15167,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    15511,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    16816,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    17047,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722710,
+  "base": 710,
+  "name": "A | Monteortone - Abano - Padova via Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 16225,
+  "rejoinAtM": 20148,
+  "baseLengthM": 20180,
+  "detourLengthM": 20307,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    16427,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    16973,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    17775,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    17937,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18353,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    18697,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20002,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    20233,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722711,
+  "base": 711,
+  "name": "A | Monteortone - Abano - Padova via Giarre (transita per Parcheggio Fidia)",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 17248,
+  "rejoinAtM": 21186,
+  "baseLengthM": 21216,
+  "detourLengthM": 21344,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    17465,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18011,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18813,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18975,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    19391,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    19735,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21040,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    21271,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722716,
+  "base": 716,
+  "name": "A | Scuola Alberghiera - Padova via Giarre",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 14919,
+  "rejoinAtM": 18839,
+  "baseLengthM": 18882,
+  "detourLengthM": 19009,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    15129,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    15675,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16477,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    16639,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    17055,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    17399,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18704,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    18935,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722719,
+  "base": 719,
+  "name": "AT | Torreglia - Padova",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 20313,
+  "rejoinAtM": 24208,
+  "baseLengthM": 24251,
+  "detourLengthM": 24376,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    20497,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21042,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    21844,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    22007,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    22422,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    22766,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    24071,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    24302,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722720,
+  "base": 720,
+  "name": "ATL | Luvignano - Torreglia - Padova",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 21010,
+  "rejoinAtM": 24929,
+  "baseLengthM": 24972,
+  "detourLengthM": 25101,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    21221,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21767,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    22569,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    22731,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    23147,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    23491,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    24796,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    25027,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722739,
+  "base": 739,
+  "name": "T | Torreglia - Padova via Mandria",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 19290,
+  "rejoinAtM": 23218,
+  "baseLengthM": 23250,
+  "detourLengthM": 23377,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    19498,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20044,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    20846,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21008,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    21424,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    21768,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    23073,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    23304,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722733,
+  "base": 733,
+  "name": "M | Padova - Turri",
+  "splice": {
+   "route": 161,
+   "from": 58,
+   "to": 179
+  },
+  "joinM": [
+   5,
+   1
+  ],
+  "leaveAtM": 1076,
+  "rejoinAtM": 5123,
+  "baseLengthM": 20996,
+  "detourLengthM": 19825,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    1312,
+    "Mantieni la sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    2545,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2583,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    2622,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    3213,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3570,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722736,
+  "base": 736,
+  "name": "T | Padova - Torreglia",
+  "splice": {
+   "route": 161,
+   "from": 58,
+   "to": 179
+  },
+  "joinM": [
+   5,
+   1
+  ],
+  "leaveAtM": 1081,
+  "rejoinAtM": 5105,
+  "baseLengthM": 23693,
+  "detourLengthM": 22523,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    1313,
+    "Mantieni la sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    2546,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2584,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    2623,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    3214,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3570,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722741,
+  "base": 741,
+  "name": "TL | Padova - Torreglia - Luvignano",
+  "splice": {
+   "route": 161,
+   "from": 58,
+   "to": 179
+  },
+  "joinM": [
+   5,
+   1
+  ],
+  "leaveAtM": 1078,
+  "rejoinAtM": 5107,
+  "baseLengthM": 25663,
+  "detourLengthM": 24486,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    1312,
+    "Mantieni la sinistra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    2545,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2583,
+    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
+   ],
+   [
+    2622,
+    "Alla rotonda, prendi la quarta uscita"
+   ],
+   [
+    3213,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3570,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 722734,
+  "base": 734,
+  "name": "M | Turri - Padova",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 17588,
+  "rejoinAtM": 21425,
+  "baseLengthM": 22206,
+  "detourLengthM": 20956,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    17915,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18283,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18827,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18891,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20509,
+    "Svolta a destra su Via Trieste."
+   ]
+  ]
+ },
+ {
+  "id": 722735,
+  "base": 735,
+  "name": "T | Abano Previtali - Padova",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 12964,
+  "rejoinAtM": 16835,
+  "baseLengthM": 17616,
+  "detourLengthM": 16365,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    13325,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13693,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    14237,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    14301,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    15919,
+    "Svolta a destra su Via Trieste."
+   ]
+  ]
+ },
+ {
+  "id": 722738,
+  "base": 738,
+  "name": "T | Torreglia - Padova",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 19813,
+  "rejoinAtM": 23684,
+  "baseLengthM": 24466,
+  "detourLengthM": 23215,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    20174,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    20542,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21085,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21150,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    22768,
+    "Svolta a destra su Via Trieste."
+   ]
+  ]
+ },
+ {
+  "id": 722740,
+  "base": 740,
+  "name": "TL | Luvignano - Torreglia - Padova",
+  "splice": {
+   "route": 156,
+   "from": 933,
+   "to": 1066
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 20532,
+  "rejoinAtM": 24410,
+  "baseLengthM": 25192,
+  "detourLengthM": 23942,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    20900,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    21268,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21876,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    23494,
+    "Svolta a destra su Via Trieste."
+   ]
+  ]
+ },
+ {
+  "id": 722948,
+  "base": 948,
+  "name": "TRAMA | Capolinea Nord Tram - Capolinea Sud Tram",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 4279,
+  "rejoinAtM": 8470,
+  "baseLengthM": 11505,
+  "detourLengthM": 12489,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    4288,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    4525,
+    "Svolta a destra su Piazzale della Stazione."
+   ],
+   [
+    4839,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    4929,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    4966,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    5157,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    5667,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    6157,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    6547,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    6865,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    7275,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    7453,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8244,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8791,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9448,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    9498,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    9777,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ],
+   [
+    9847,
+    "Svolta a sinistra su Via Vittorio Veneto."
+   ]
+  ]
+ },
+ {
+  "id": 722949,
+  "base": 949,
+  "name": "TRAMA | Capolinea Sud Tram - Capolinea Nord Tram",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 2613,
+  "rejoinAtM": 6681,
+  "baseLengthM": 10756,
+  "detourLengthM": 11701,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    2351,
+    "Svolta a destra su Ponte Scaricatore."
+   ],
+   [
+    3066,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3612,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4414,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    4576,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4992,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    5336,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6641,
+    "Mantieni la sinistra per rimanere su Via Gaspare Gozzi."
+   ],
+   [
+    6872,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6907,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    7266,
+    "Svolta a destra su Via Niccolò Tommaseo."
+   ],
+   [
+    7467,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    7901,
+    "Svolta a destra su Via Tiziano Aspetti."
+   ]
+  ]
+ },
+ {
+  "id": 722526,
+  "base": 526,
+  "name": "17 | Padova - Bagnoli - Agna via Riviere",
+  "splice": {
+   "route": 529,
+   "from": 13,
+   "to": 165
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 81,
+  "rejoinAtM": 3210,
+  "baseLengthM": 36899,
+  "detourLengthM": 36775,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    71,
+    "Svolta a sinistra."
+   ],
+   [
+    93,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    152,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    346,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    863,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    1353,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    1743,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2060,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    2470,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2652,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3443,
+    "Alla rotonda, prendi la seconda uscita"
+   ]
+  ]
+ },
+ {
   "id": 9001645,
   "base": 645,
   "name": "813 | Padova - Vicenza",
