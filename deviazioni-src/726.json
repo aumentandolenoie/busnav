@@ -1,0 +1,165 @@
+{
+ "number": 726,
+ "date": "2026-12-24",
+ "title": "Uscita dell'autostazione di Vicenza chiusa",
+ "lines": [
+  "E080 Padova - Vicenza"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti.",
+ "summary": "Per lavori stradali è chiuso il varco 4, l'uscita dei bus su piazzale FS dalla stazione centrale SVT di Vicenza, salvo condizioni meteo avverse. Corse in arrivo a Vicenza: capolinea 50 metri prima. Ripartenza per Padova: inversione di marcia, corsia esterna, poi a destra fino all'uscita dal cancello del varco 3, su viale Milano.",
+ "windowsText": "Da inizio servizio di lunedì 28 a fine servizio di mercoledì 30 dicembre 2026",
+ "windows": [
+  {
+   "from": "2026-12-28T04:00",
+   "to": "2026-12-30T23:59"
+  }
+ ],
+ "detours": [
+  {
+   "base": 644,
+   "splice": {
+    "path": [
+     [
+      45.54195,
+      11.53896
+     ],
+     [
+      45.54188,
+      11.53901
+     ],
+     [
+      45.54183,
+      11.539
+     ],
+     [
+      45.54186,
+      11.53881
+     ],
+     [
+      45.54183,
+      11.53876
+     ],
+     [
+      45.54181,
+      11.53867
+     ],
+     [
+      45.54181,
+      11.53856
+     ],
+     [
+      45.54181,
+      11.53843
+     ],
+     [
+      45.54182,
+      11.53827
+     ],
+     [
+      45.54187,
+      11.5378
+     ],
+     [
+      45.54191,
+      11.53741
+     ],
+     [
+      45.54193,
+      11.53713
+     ],
+     [
+      45.54195,
+      11.53695
+     ],
+     [
+      45.54205,
+      11.53687
+     ],
+     [
+      45.54215,
+      11.53687
+     ],
+     [
+      45.54224,
+      11.53694
+     ],
+     [
+      45.54226,
+      11.5371
+     ],
+     [
+      45.54223,
+      11.53723
+     ],
+     [
+      45.54218,
+      11.53746
+     ],
+     [
+      45.54217,
+      11.53753
+     ],
+     [
+      45.54216,
+      11.53762
+     ],
+     [
+      45.54215,
+      11.53771
+     ],
+     [
+      45.54216,
+      11.53791
+     ],
+     [
+      45.54215,
+      11.53817
+     ],
+     [
+      45.54215,
+      11.53839
+     ],
+     [
+      45.54234,
+      11.53851
+     ],
+     [
+      45.54243,
+      11.53858
+     ],
+     [
+      45.54239,
+      11.53875
+     ],
+     [
+      45.54234,
+      11.53894
+     ],
+     [
+      45.54226,
+      11.53922
+     ],
+     [
+      45.5422,
+      11.53938
+     ],
+     [
+      45.54211,
+      11.53964
+     ],
+     [
+      45.54202,
+      11.53978
+     ],
+     [
+      45.54195,
+      11.53999
+     ]
+    ]
+   },
+   "direction": "Da Vicenza per Padova",
+   "text": "Varco 4 (piazzale FS) chiuso. In partenza: inversione di marcia, corsia esterna, poi a destra fino all'uscita dal cancello del varco 3 su viale Milano."
+  }
+ ]
+}
