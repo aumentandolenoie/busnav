@@ -1,0 +1,19 @@
+{
+ "number": 718,
+ "date": "2026-12-21",
+ "title": "Lavori in viale della Pace a Padova",
+ "lines": [
+  "Linee urbane ed extraurbane"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti.",
+ "summary": "Per la posa di una tubatura dell'acqua è vietato ai bus l'ingresso in viale della Pace (corsia in direzione via Goldoni). Da via Goldoni: normale percorso, con particolare attenzione nel tratto di corsia che costeggia l'autostazione, che diventa a doppio senso per le sole auto. Da via Valeri - via Gozzi - Ferrovia: tutti i bus che passano per viale della Pace, in linea o in rientro al deposito, devono entrare in autostazione, percorrere la corsia più esterna (lato Park FS) e riportarsi su viale della Pace all'uscita dell'autostazione. Moderare la velocità e usare la massima prudenza, soprattutto in autostazione, per la presenza di pedoni e veicoli.",
+ "windowsText": "Da inizio servizio di lunedì 28 a mercoledì 30 dicembre 2026",
+ "windows": [
+  {
+   "from": "2026-12-28T04:00",
+   "to": "2026-12-30T23:59"
+  }
+ ],
+ "detours": []
+}

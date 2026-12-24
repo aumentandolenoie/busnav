@@ -1,0 +1,19 @@
+{
+ "number": 695,
+ "date": "2026-12-10",
+ "title": "Fermate Ca' Zen scuola arretrate di 600 metri",
+ "lines": [
+  "E603/1 Adria - Tombine - Taglio di Po"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione: non annulla, sostituisce o proroga comunicazioni precedenti.",
+ "summary": "Sulla linea E603/1 (Adria - Tombine - Taglio di Po) le fermate \"Ca' Zen scuola\" e \"Ca' Zen scuola R\", sulla S.P. 46 in direzione Taglio di Po, sono state arretrate di 600 metri. Sono operative da subito.",
+ "windowsText": "Con effetto immediato, dal 10 dicembre 2026",
+ "windows": [
+  {
+   "from": "2026-12-10T00:00",
+   "to": null
+  }
+ ],
+ "detours": []
+}

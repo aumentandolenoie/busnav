@@ -1,0 +1,510 @@
+{
+ "number": 717,
+ "date": "2026-12-21",
+ "title": "Mercato di Piazzola anticipato al giovedì",
+ "lines": [
+  "E074 Padova - Carmignano - Cittadella"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti.",
+ "summary": "Per le festività il mercato del venerdì a Piazzola è anticipato a giovedì 24 e giovedì 31 dicembre 2026. In questi giorni, da inizio servizio alle 15:00, le corse della linea E074 fanno il percorso mercatale. La linea E040 fa il normale percorso. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+ "windowsText": "Giovedì 24 e giovedì 31 dicembre 2026, da inizio servizio alle 15:00",
+ "windows": [
+  {
+   "from": "2026-12-24T04:00",
+   "to": "2026-12-24T15:00"
+  },
+  {
+   "from": "2026-12-31T04:00",
+   "to": "2026-12-31T15:00"
+  }
+ ],
+ "detours": [
+  {
+   "base": 613,
+   "splice": {
+    "route": 691,
+    "from": 712,
+    "to": 740
+   },
+   "direction": "Da Padova per Carmignano - Cittadella",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 614,
+   "splice": {
+    "route": 691,
+    "from": 712,
+    "to": 740
+   },
+   "direction": "Da Padova per Carmignano - Cittadella",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 615,
+   "splice": {
+    "route": 691,
+    "from": 712,
+    "to": 740
+   },
+   "direction": "Da Padova per Carmignano - Cittadella",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 616,
+   "splice": {
+    "route": 691,
+    "from": 712,
+    "to": 740
+   },
+   "direction": "Da Padova per Carmignano - Cittadella",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 617,
+   "splice": {
+    "route": 691,
+    "from": 712,
+    "to": 740
+   },
+   "direction": "Da Padova per Carmignano - Cittadella",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 618,
+   "splice": {
+    "route": 691,
+    "from": 712,
+    "to": 740
+   },
+   "direction": "Da Padova per Carmignano - Cittadella",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 631,
+   "splice": {
+    "route": 691,
+    "from": 712,
+    "to": 740
+   },
+   "direction": "Da Padova per Carmignano - Cittadella",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 619,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 620,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 621,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 622,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 623,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 624,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 625,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 626,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 627,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 628,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  },
+  {
+   "base": 638,
+   "splice": {
+    "route": 701,
+    "from": 441,
+    "to": 474
+   },
+   "direction": "Da Carmignano - Cittadella per Padova",
+   "text": "Mercato di Piazzola anticipato al giovedì: percorso mercatale per via Nizza. Fermate sospese: Piazzola edicola e Piazzola chiesa. Fermata sostitutiva: via Nizza (negozio Tigotà).",
+   "suspendedStops": [
+    "7239",
+    "7882",
+    "8597",
+    "9265",
+    "PIAZZOLA EDICOLA",
+    "PIAZZOLA SUL BRENTA"
+   ],
+   "temporaryStops": [
+    {
+     "name": "PIAZZOLA V. NIZZA (TIGOTÀ)",
+     "near": [
+      45.54065,
+      11.77917
+     ]
+    }
+   ]
+  }
+ ]
+}
