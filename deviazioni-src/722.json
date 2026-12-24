@@ -8,7 +8,7 @@
   "E062"
  ],
  "replaces": [],
- "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti. Percorsi per ora solo in forma scritta: la navigazione segue il percorso normale.",
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti.",
  "summary": "Per la Festa di Capodanno in Prato della Valle la zona è chiusa al traffico dalle 19:00 di giovedì 31 dicembre fino al termine del servizio.\nLinea 3. Andata: in ferrovia inversione di marcia, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni e normale percorso. Ritorno: percorso inverso.\nLinea 11. Andata: via Giotto, largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni e normale percorso. Ritorno: percorso inverso fino alla rotonda di viale della Pace, a sinistra per via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.\nLinea 13. Andata: via Giotto, largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali e normale percorso. Ritorno: come la linea 11.\nLinea 22. Andata: come la linea 11 fino a via Manzoni, poi via Giordano Bruno, via Costa, via Cavallotti e normale percorso. Ritorno: come la linea 11.\nLinee 14 e 16. Andata: dalla ferrovia inversione di marcia, via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso. Ritorno: percorso inverso.\nLinea 12. Andata: dalla ferrovia corso del Popolo, piazza Garibaldi, corso Milano, via Bronzetti, via Sorio e normale percorso. Ritorno: percorso inverso.\nLinee A, AT, ATL. Andata: in ferrovia inversione di marcia, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso. Ritorno: percorso inverso.\nLinee M, T, TL. Andata: corso del Popolo, corso Garibaldi, corso Milano, via Volturno, via Milazzo, via Sorio. Ritorno: percorso inverso.\nS.S.T. Dalla corsa delle 18:52 dal capolinea sud e delle 19:46 dal capolinea nord: \"percorso ospedali\" (Bassanello, via Costa, via G. Bruno, via Manzoni, Ospedale, via Gozzi, rotonda viale della Pace, Stazione FS, poi normale percorso), andata e ritorno.\nE062 delle 19:20 via Riviere: percorso via Ospedale.\nLinee 5 e 24: sono tra le linee interessate, ma il testo non ne descrive la deviazione.",
  "windowsText": "Giovedì 31 dicembre 2026, dalle 19:00 al termine del servizio",
  "windows": [
@@ -17,5 +17,4149 @@
    "to": "2027-01-01T04:00"
   }
  ],
- "detours": []
+ "detours": [
+  {
+   "base": 743,
+   "direction": "Andata",
+   "text": "In ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni e normale percorso.",
+   "cut": {
+    "from": 0,
+    "to": 242
+   },
+   "closed": [
+    165,
+    197
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    }
+   ]
+  },
+  {
+   "base": 744,
+   "direction": "Andata",
+   "text": "In ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni e normale percorso.",
+   "cut": {
+    "from": 127,
+    "to": 372
+   },
+   "closed": [
+    303,
+    334
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    }
+   ]
+  },
+  {
+   "base": 745,
+   "direction": "Andata",
+   "text": "In ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni e normale percorso.",
+   "cut": {
+    "from": 0,
+    "to": 249
+   },
+   "closed": [
+    171,
+    205
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    }
+   ]
+  },
+  {
+   "base": 746,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 444,
+    "to": 704
+   },
+   "closed": [
+    515,
+    543
+   ],
+   "via": [
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 747,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 210,
+    "to": 485
+   },
+   "closed": [
+    286,
+    315
+   ],
+   "via": [
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 748,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 219,
+    "to": 462
+   },
+   "closed": [
+    284,
+    292
+   ],
+   "via": [
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 820,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni e normale percorso.",
+   "cut": {
+    "from": 412,
+    "to": 622
+   },
+   "closed": [
+    537,
+    567
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    }
+   ]
+  },
+  {
+   "base": 825,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni e normale percorso.",
+   "cut": {
+    "from": 412,
+    "to": 618
+   },
+   "closed": [
+    535,
+    567
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    }
+   ]
+  },
+  {
+   "base": 822,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 64,
+    "to": 269
+   },
+   "closed": [
+    107,
+    131
+   ],
+   "via": [
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 823,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 115,
+    "to": 322
+   },
+   "closed": [
+    159,
+    183
+   ],
+   "via": [
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 845,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali e normale percorso.",
+   "cut": {
+    "from": 469,
+    "to": 717
+   },
+   "closed": [
+    585,
+    615
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 846,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali e normale percorso.",
+   "cut": {
+    "from": 761,
+    "to": 1024
+   },
+   "closed": [
+    885,
+    915
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 848,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali e normale percorso.",
+   "cut": {
+    "from": 644,
+    "to": 860
+   },
+   "closed": [
+    763,
+    792
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 844,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 156,
+    "to": 451
+   },
+   "closed": [
+    283,
+    308
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 847,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 156,
+    "to": 451
+   },
+   "closed": [
+    281,
+    307
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 911,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 53,
+    "to": 307
+   },
+   "closed": [
+    173,
+    220
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 912,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 433,
+    "to": 685
+   },
+   "closed": [
+    542,
+    592
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 915,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 438,
+    "to": 694
+   },
+   "closed": [
+    554,
+    605
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 917,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 437,
+    "to": 679
+   },
+   "closed": [
+    543,
+    588
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 916,
+   "direction": "Andata",
+   "text": "Da via Giotto proseguire per largo Europa, a sinistra in corso del Popolo, a destra in via Trieste, via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 0,
+    "to": 313
+   },
+   "closed": [
+    173,
+    222
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 908,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 298,
+    "to": 555
+   },
+   "closed": [
+    375,
+    419
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 909,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 273,
+    "to": 530
+   },
+   "closed": [
+    349,
+    391
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 910,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 200,
+    "to": 450
+   },
+   "closed": [
+    275,
+    315
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 913,
+   "direction": "Ritorno",
+   "text": "Percorso inverso fino alla rotonda di viale della Pace, a sinistra in via Ugo Foscolo, corso del Popolo, largo Europa e normale percorso.",
+   "cut": {
+    "from": 302,
+    "to": 586
+   },
+   "closed": [
+    376,
+    416
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 850,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 0,
+    "to": 267
+   },
+   "closed": [
+    179,
+    208
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 879,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 0,
+    "to": 274
+   },
+   "closed": [
+    171,
+    200
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 881,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 0,
+    "to": 280
+   },
+   "closed": [
+    174,
+    203
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 888,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 0,
+    "to": 280
+   },
+   "closed": [
+    177,
+    207
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 880,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 51,
+    "to": 265
+   },
+   "closed": [
+    173,
+    205
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 882,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 245,
+    "to": 454
+   },
+   "closed": [
+    364,
+    395
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 889,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 6,
+    "to": 237
+   },
+   "closed": [
+    133,
+    164
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 890,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 224,
+    "to": 431
+   },
+   "closed": [
+    336,
+    365
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 891,
+   "direction": "Andata",
+   "text": "Dalla ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata e normale percorso.",
+   "cut": {
+    "from": 22,
+    "to": 236
+   },
+   "closed": [
+    141,
+    170
+   ],
+   "via": [
+    {
+     "street": "Via Trieste",
+     "near": [
+      45.41323,
+      11.88101
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    }
+   ]
+  },
+  {
+   "base": 851,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 387,
+    "to": 707
+   },
+   "closed": [
+    478,
+    510
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 852,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 289,
+    "to": 605
+   },
+   "closed": [
+    382,
+    409
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 876,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 122,
+    "to": 413
+   },
+   "closed": [
+    211,
+    237
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 877,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 247,
+    "to": 539
+   },
+   "closed": [
+    341,
+    354
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 878,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 314,
+    "to": 608
+   },
+   "closed": [
+    405,
+    432
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 884,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 122,
+    "to": 380
+   },
+   "closed": [
+    214,
+    238
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 887,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Gattamelata, Ospedali, via Falloppio, via Gozzi e ferrovia.",
+   "cut": {
+    "from": 329,
+    "to": 594
+   },
+   "closed": [
+    424,
+    450
+   ],
+   "via": [
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Via Ugo Foscolo",
+     "near": [
+      45.415,
+      11.8803
+     ]
+    },
+    {
+     "street": "Largo Europa",
+     "near": [
+      45.41075,
+      11.8779
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 830,
+   "direction": "Andata",
+   "text": "Dalla ferrovia corso del Popolo, piazza Garibaldi, corso Milano, via Bronzetti, via Sorio e normale percorso.",
+   "cut": {
+    "from": 42,
+    "to": 294
+   },
+   "closed": [
+    173,
+    221
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 837,
+   "direction": "Andata",
+   "text": "Dalla ferrovia corso del Popolo, piazza Garibaldi, corso Milano, via Bronzetti, via Sorio e normale percorso.",
+   "cut": {
+    "from": 41,
+    "to": 293
+   },
+   "closed": [
+    174,
+    222
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 838,
+   "direction": "Andata",
+   "text": "Dalla ferrovia corso del Popolo, piazza Garibaldi, corso Milano, via Bronzetti, via Sorio e normale percorso.",
+   "cut": {
+    "from": 43,
+    "to": 297
+   },
+   "closed": [
+    177,
+    224
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 839,
+   "direction": "Andata",
+   "text": "Dalla ferrovia corso del Popolo, piazza Garibaldi, corso Milano, via Bronzetti, via Sorio e normale percorso.",
+   "cut": {
+    "from": 43,
+    "to": 309
+   },
+   "closed": [
+    182,
+    234
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 840,
+   "direction": "Andata",
+   "text": "Dalla ferrovia corso del Popolo, piazza Garibaldi, corso Milano, via Bronzetti, via Sorio e normale percorso.",
+   "cut": {
+    "from": 6,
+    "to": 209
+   },
+   "closed": [
+    120,
+    143
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 831,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Bronzetti, corso Milano, piazza Garibaldi, corso del Popolo.",
+   "cut": {
+    "from": 421,
+    "to": 654
+   },
+   "closed": [
+    490,
+    515
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 832,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Bronzetti, corso Milano, piazza Garibaldi, corso del Popolo.",
+   "cut": {
+    "from": 174,
+    "to": 416
+   },
+   "closed": [
+    247,
+    273
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 833,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Bronzetti, corso Milano, piazza Garibaldi, corso del Popolo.",
+   "cut": {
+    "from": 104,
+    "to": 345
+   },
+   "closed": [
+    174,
+    200
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 834,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Bronzetti, corso Milano, piazza Garibaldi, corso del Popolo.",
+   "cut": {
+    "from": 418,
+    "to": 654
+   },
+   "closed": [
+    488,
+    512
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 835,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Bronzetti, corso Milano, piazza Garibaldi, corso del Popolo.",
+   "cut": {
+    "from": 457,
+    "to": 691
+   },
+   "closed": [
+    529,
+    553
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 836,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Bronzetti, corso Milano, piazza Garibaldi, corso del Popolo.",
+   "cut": {
+    "from": 312,
+    "to": 547
+   },
+   "closed": [
+    379,
+    403
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 712,
+   "direction": "Andata",
+   "text": "Alla fermata ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 29,
+    "to": 345
+   },
+   "closed": [
+    229,
+    279
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 713,
+   "direction": "Andata",
+   "text": "Alla fermata ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 28,
+    "to": 347
+   },
+   "closed": [
+    227,
+    279
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 714,
+   "direction": "Andata",
+   "text": "Alla fermata ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 27,
+    "to": 314
+   },
+   "closed": [
+    201,
+    253
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 715,
+   "direction": "Andata",
+   "text": "Alla fermata ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 29,
+    "to": 352
+   },
+   "closed": [
+    234,
+    284
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 718,
+   "direction": "Andata",
+   "text": "Alla fermata ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 25,
+    "to": 332
+   },
+   "closed": [
+    226,
+    274
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 721,
+   "direction": "Andata",
+   "text": "Alla fermata ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 29,
+    "to": 359
+   },
+   "closed": [
+    238,
+    291
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 737,
+   "direction": "Andata",
+   "text": "Alla fermata ferrovia inversione di marcia, poi via Gozzi, via Falloppio, Ospedali, via Gattamelata, via Stoppato, via Manzoni, via Giordano Bruno, via Costa, via Cavallotti e normale percorso.",
+   "cut": {
+    "from": 29,
+    "to": 347
+   },
+   "closed": [
+    233,
+    286
+   ],
+   "via": [
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 708,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Costa, via Giordano Bruno, via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi.",
+   "cut": {
+    "from": 526,
+    "to": 801
+   },
+   "closed": [
+    595,
+    633
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 710,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Costa, via Giordano Bruno, via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi.",
+   "cut": {
+    "from": 741,
+    "to": 1031
+   },
+   "closed": [
+    814,
+    858
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 711,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Costa, via Giordano Bruno, via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi.",
+   "cut": {
+    "from": 852,
+    "to": 1124
+   },
+   "closed": [
+    924,
+    961
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 716,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Costa, via Giordano Bruno, via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi.",
+   "cut": {
+    "from": 621,
+    "to": 890
+   },
+   "closed": [
+    687,
+    726
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 719,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Costa, via Giordano Bruno, via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi.",
+   "cut": {
+    "from": 920,
+    "to": 1211
+   },
+   "closed": [
+    989,
+    1036
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 720,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Costa, via Giordano Bruno, via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi.",
+   "cut": {
+    "from": 825,
+    "to": 1091
+   },
+   "closed": [
+    890,
+    926
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 739,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Costa, via Giordano Bruno, via Manzoni, via Stoppato, via Gattamelata, Ospedali, via Falloppio, via Gozzi.",
+   "cut": {
+    "from": 829,
+    "to": 1108
+   },
+   "closed": [
+    902,
+    941
+   ],
+   "via": [
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    }
+   ]
+  },
+  {
+   "base": 733,
+   "direction": "Andata",
+   "text": "Corso del Popolo, corso Garibaldi, corso Milano, via Volturno, via Milazzo, via Sorio e normale percorso.",
+   "cut": {
+    "from": 87,
+    "to": 345
+   },
+   "closed": [
+    228,
+    276
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 736,
+   "direction": "Andata",
+   "text": "Corso del Popolo, corso Garibaldi, corso Milano, via Volturno, via Milazzo, via Sorio e normale percorso.",
+   "cut": {
+    "from": 94,
+    "to": 355
+   },
+   "closed": [
+    230,
+    283
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 741,
+   "direction": "Andata",
+   "text": "Corso del Popolo, corso Garibaldi, corso Milano, via Volturno, via Milazzo, via Sorio e normale percorso.",
+   "cut": {
+    "from": 93,
+    "to": 359
+   },
+   "closed": [
+    236,
+    286
+   ],
+   "via": [
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    }
+   ]
+  },
+  {
+   "base": 734,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Milazzo, via Volturno, corso Milano, corso Garibaldi.",
+   "cut": {
+    "from": 863,
+    "to": 1105
+   },
+   "closed": [
+    937,
+    965
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 735,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Milazzo, via Volturno, corso Milano, corso Garibaldi.",
+   "cut": {
+    "from": 532,
+    "to": 742
+   },
+   "closed": [
+    594,
+    613
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 738,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Milazzo, via Volturno, corso Milano, corso Garibaldi.",
+   "cut": {
+    "from": 835,
+    "to": 1083
+   },
+   "closed": [
+    910,
+    935
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 740,
+   "direction": "Ritorno",
+   "text": "Percorso inverso: via Sorio, via Milazzo, via Volturno, corso Milano, corso Garibaldi.",
+   "cut": {
+    "from": 892,
+    "to": 1121
+   },
+   "closed": [
+    960,
+    985
+   ],
+   "via": [
+    {
+     "street": "Via Milazzo",
+     "near": [
+      45.40586,
+      11.86355
+     ]
+    },
+    {
+     "street": "Via Volturno",
+     "near": [
+      45.40942,
+      11.86372
+     ]
+    },
+    {
+     "street": "Corso Milano",
+     "near": [
+      45.4099,
+      11.8701
+     ]
+    }
+   ]
+  },
+  {
+   "base": 948,
+   "direction": "Dal capolinea nord",
+   "text": "Percorso ospedali: Stazione FS, rotonda viale della Pace, via Gozzi, Ospedale, via Manzoni, via Giordano Bruno, via Costa, Bassanello, poi normale percorso.",
+   "cut": {
+    "from": 272,
+    "to": 562
+   },
+   "closed": [
+    459,
+    486
+   ],
+   "via": [
+    {
+     "street": "Via Norma Cossetto",
+     "near": [
+      45.4162,
+      11.8772
+     ],
+     "check": false
+    },
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.4136,
+      11.88351
+     ]
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40579,
+      11.88645
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40348,
+      11.88809
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.40091,
+      11.88838
+     ]
+    },
+    {
+     "street": "Via Alessandro Stoppato",
+     "near": [
+      45.39823,
+      11.88533
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    }
+   ]
+  },
+  {
+   "base": 949,
+   "direction": "Dal capolinea sud",
+   "text": "Percorso ospedali: Bassanello, via Costa, via Giordano Bruno, via Manzoni, Ospedale, via Gozzi, rotonda viale della Pace, Stazione FS, poi normale percorso.",
+   "cut": {
+    "from": 124,
+    "to": 415
+   },
+   "closed": [
+    186,
+    215
+   ],
+   "via": [
+    {
+     "street": "Via Andrea Costa",
+     "near": [
+      45.3904,
+      11.87104
+     ]
+    },
+    {
+     "street": "Via Giordano Bruno",
+     "near": [
+      45.392,
+      11.87547
+     ]
+    },
+    {
+     "street": "Via Alessandro Manzoni",
+     "near": [
+      45.3968,
+      11.88308
+     ]
+    },
+    {
+     "street": "Via Gattamelata",
+     "near": [
+      45.4006,
+      11.88814
+     ]
+    },
+    {
+     "street": "Via Nicolò Giustiniani",
+     "near": [
+      45.40266,
+      11.88865
+     ],
+     "check": false
+    },
+    {
+     "street": "Via Gabriele Falloppio",
+     "near": [
+      45.40535,
+      11.88671
+     ]
+    },
+    {
+     "street": "Via Gaspare Gozzi",
+     "near": [
+      45.41319,
+      11.8833
+     ]
+    },
+    {
+     "street": "Piazzale della Stazione",
+     "near": [
+      45.41656,
+      11.88061
+     ],
+     "check": false
+    }
+   ]
+  },
+  {
+   "base": 526,
+   "splice": {
+    "route": 529,
+    "from": 23,
+    "to": 161
+   },
+   "direction": "Corsa delle 19:20 da Padova",
+   "text": "La corsa delle 19:20 via Riviere fa il percorso via Ospedale."
+  }
+ ]
 }
