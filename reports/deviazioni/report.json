@@ -994,6 +994,55 @@
   ]
  },
  {
+  "id": 718748,
+  "base": 748,
+  "name": "3F | Lion - Via Orlandini",
+  "splice": {},
+  "joinM": [
+   0,
+   1
+  ],
+  "leaveAtM": 11340,
+  "rejoinAtM": 11557,
+  "baseLengthM": 13569,
+  "detourLengthM": 13670,
+  "guidance": "98.77%",
+  "turns": [
+   [
+    11100,
+    "Svolta a destra su Piazzale della Stazione."
+   ],
+   [
+    11222,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    11311,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11334,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11381,
+    "Svolta a sinistra."
+   ],
+   [
+    11618,
+    "Svolta a destra."
+   ],
+   [
+    11632,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    11996,
+    "Alla rotonda, prendi la terza uscita"
+   ]
+  ]
+ },
+ {
   "id": 721516,
   "base": 516,
   "name": "1344 | Padova - Noale - Treviso",
