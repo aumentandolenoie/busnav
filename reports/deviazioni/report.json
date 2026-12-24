@@ -1043,6 +1043,1939 @@
   ]
  },
  {
+  "id": 719721,
+  "base": 721,
+  "name": "ATL | Padova - Torreglia - Luvignano",
+  "streets": [
+   "Via Armando Diaz",
+   "SP2dir",
+   "Via Primo Maggio",
+   "Via Valerio Flacco",
+   "Via Antonio Pacinotti",
+   "Piazza Cristoforo Colombo",
+   "Via Alessandro Volta"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   },
+   {
+    "street": "Via Valerio Flacco",
+    "found": true
+   },
+   {
+    "street": "Via Antonio Pacinotti",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 438,
+  "instructions": [
+   "Guida verso ovest su Via Armando Diaz/SP2dir.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Svolta a sinistra su Via Valerio Flacco.",
+   "Svolta a destra per rimanere su Via Valerio Flacco.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Antonio Pacinotti.",
+   "Esci dalla rotatoria verso Via Antonio Pacinotti.",
+   "Entra in Piazza Cristoforo Colombo e prendi la 2a uscita per Via Alessandro Volta.",
+   "Esci dalla rotatoria verso Via Alessandro Volta.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 11702,
+  "rejoinAtM": 14046,
+  "baseLengthM": 25163,
+  "routedFrom": 38,
+  "routedTo": 175,
+  "detourLengthM": 24728,
+  "roundaboutsBySign": [
+   [
+    11687,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12014,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12237,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12681,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12849,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13396,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    13593,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    11687,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12014,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12237,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12681,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12849,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13108,
+    "Svolta a sinistra su Via Valerio Flacco."
+   ],
+   [
+    13110,
+    "Svolta a destra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    13396,
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    13459,
+    "Svolta a destra su Via Luigi Galvani."
+   ],
+   [
+    13593,
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ],
+   [
+    13977,
+    "Svolta a sinistra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    14020,
+    "Svolta a destra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    14187,
+    "Svolta a destra su Via Flavio Busonera."
+   ],
+   [
+    14250,
+    "Svolta a sinistra su Via Luigi Configliachi."
+   ],
+   [
+    14307,
+    "Svolta a destra su Via Egidio Meneghetti."
+   ],
+   [
+    14469,
+    "Svolta a sinistra su Via Marzia."
+   ],
+   [
+    14915,
+    "Mantieni la destra su Via Andrea Previtali."
+   ],
+   [
+    15325,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    15801,
+    "Svolta a destra su Via Liberale da Verona."
+   ],
+   [
+    16042,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    16278,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16554,
+    "Mantieni la destra su Via San Giovanni Bosco."
+   ],
+   [
+    16577,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    17614,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18696,
+    "Mantieni la destra su Via Monteortone/SP25dir."
+   ],
+   [
+    19474,
+    "Mantieni la sinistra su Via Tramonte/SP25."
+   ],
+   [
+    21716,
+    "Svolta a destra su Via San Daniele/SP43."
+   ],
+   [
+    22199,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    22799,
+    "Svolta a destra su Via Mirabello/SP98. Continua su SP98."
+   ],
+   [
+    24139,
+    "Svolta a destra su Via Alvise Cornaro/SP98. Continua su SP98."
+   ],
+   [
+    24205,
+    "Svolta a sinistra su Via Tito Livio/SP98. Continua su SP98."
+   ]
+  ]
+ },
+ {
+  "id": 719714,
+  "base": 714,
+  "name": "A | Padova - Abano Configliachi via Giarre",
+  "streets": [
+   "Via Armando Diaz",
+   "SP2dir",
+   "Via Primo Maggio",
+   "Via Valerio Flacco",
+   "Via Antonio Pacinotti",
+   "Piazza Cristoforo Colombo",
+   "Via Alessandro Volta"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   },
+   {
+    "street": "Via Valerio Flacco",
+    "found": true
+   },
+   {
+    "street": "Via Antonio Pacinotti",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 447,
+  "instructions": [
+   "Guida verso ovest su Via Armando Diaz/SP2dir.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Svolta a sinistra su Via Valerio Flacco.",
+   "Svolta a destra per rimanere su Via Valerio Flacco.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Antonio Pacinotti.",
+   "Esci dalla rotatoria verso Via Antonio Pacinotti.",
+   "Entra in Piazza Cristoforo Colombo e prendi la 2a uscita per Via Alessandro Volta.",
+   "Esci dalla rotatoria verso Via Alessandro Volta.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 13662,
+  "rejoinAtM": 16006,
+  "baseLengthM": 17773,
+  "routedFrom": 38,
+  "routedTo": 175,
+  "detourLengthM": 17341,
+  "roundaboutsBySign": [
+   [
+    13647,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13978,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14201,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14645,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14813,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    15360,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    15557,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    13647,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13978,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14201,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14645,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14813,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    15072,
+    "Svolta a sinistra su Via Valerio Flacco."
+   ],
+   [
+    15074,
+    "Svolta a destra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    15360,
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    15423,
+    "Svolta a destra su Via Luigi Galvani."
+   ],
+   [
+    15557,
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ],
+   [
+    15942,
+    "Svolta a sinistra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    15984,
+    "Svolta a destra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    16151,
+    "Svolta a destra su Via Flavio Busonera."
+   ],
+   [
+    16214,
+    "Svolta a sinistra su Via Luigi Configliachi."
+   ],
+   [
+    16271,
+    "Svolta a destra su Via Egidio Meneghetti."
+   ],
+   [
+    16433,
+    "Svolta a sinistra su Via Marzia."
+   ],
+   [
+    17054,
+    "Alla rotonda, prendi la quarta uscita"
+   ]
+  ]
+ },
+ {
+  "id": 719715,
+  "base": 715,
+  "name": "A | Padova - Abano Sacro Cuore via Giarre",
+  "streets": [
+   "Via Armando Diaz",
+   "SP2dir",
+   "Via Primo Maggio",
+   "Via Valerio Flacco",
+   "Via Antonio Pacinotti",
+   "Piazza Cristoforo Colombo",
+   "Via Alessandro Volta"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   },
+   {
+    "street": "Via Valerio Flacco",
+    "found": true
+   },
+   {
+    "street": "Via Antonio Pacinotti",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 446,
+  "instructions": [
+   "Guida verso ovest su Via Armando Diaz/SP2dir.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Svolta a sinistra su Via Valerio Flacco.",
+   "Svolta a destra per rimanere su Via Valerio Flacco.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Antonio Pacinotti.",
+   "Esci dalla rotatoria verso Via Antonio Pacinotti.",
+   "Entra in Piazza Cristoforo Colombo e prendi la 2a uscita per Via Alessandro Volta.",
+   "Esci dalla rotatoria verso Via Alessandro Volta.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 13683,
+  "rejoinAtM": 16027,
+  "baseLengthM": 16470,
+  "routedFrom": 38,
+  "routedTo": 175,
+  "detourLengthM": 16037,
+  "roundaboutsBySign": [
+   [
+    13668,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13998,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14222,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14665,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14833,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    15380,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    15578,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    13668,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13998,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14222,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14665,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14833,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    15092,
+    "Svolta a sinistra su Via Valerio Flacco."
+   ],
+   [
+    15094,
+    "Svolta a destra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    15380,
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    15443,
+    "Svolta a destra su Via Luigi Galvani."
+   ],
+   [
+    15578,
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ],
+   [
+    15962,
+    "Svolta a sinistra per rimanere su Via Alessandro Volta."
+   ]
+  ]
+ },
+ {
+  "id": 719737,
+  "base": 737,
+  "name": "T | Padova - Torreglia via Mandria",
+  "streets": [
+   "Via Armando Diaz",
+   "SP2dir",
+   "Via Primo Maggio",
+   "Via Valerio Flacco",
+   "Via Antonio Pacinotti",
+   "Piazza Cristoforo Colombo",
+   "Via Alessandro Volta"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   },
+   {
+    "street": "Via Valerio Flacco",
+    "found": true
+   },
+   {
+    "street": "Via Antonio Pacinotti",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 426,
+  "instructions": [
+   "Guida verso ovest su Via Armando Diaz/SP2dir.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Svolta a sinistra su Via Valerio Flacco.",
+   "Svolta a destra per rimanere su Via Valerio Flacco.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Antonio Pacinotti.",
+   "Esci dalla rotatoria verso Via Antonio Pacinotti.",
+   "Entra in Piazza Cristoforo Colombo e prendi la 2a uscita per Via Alessandro Volta.",
+   "Esci dalla rotatoria verso Via Alessandro Volta.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 11702,
+  "rejoinAtM": 14046,
+  "baseLengthM": 22782,
+  "routedFrom": 38,
+  "routedTo": 175,
+  "detourLengthM": 22345,
+  "roundaboutsBySign": [
+   [
+    11687,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12014,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12237,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12680,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12849,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13395,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    13593,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    11687,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12014,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12237,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12680,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    12849,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13108,
+    "Svolta a sinistra su Via Valerio Flacco."
+   ],
+   [
+    13110,
+    "Svolta a destra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    13395,
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    13459,
+    "Svolta a destra su Via Luigi Galvani."
+   ],
+   [
+    13593,
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ],
+   [
+    13977,
+    "Svolta a sinistra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    14019,
+    "Svolta a destra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    14187,
+    "Svolta a destra su Via Flavio Busonera."
+   ],
+   [
+    14250,
+    "Svolta a sinistra su Via Luigi Configliachi."
+   ],
+   [
+    14306,
+    "Svolta a destra su Via Egidio Meneghetti."
+   ],
+   [
+    14469,
+    "Svolta a sinistra su Via Marzia."
+   ],
+   [
+    14915,
+    "Mantieni la destra su Via Andrea Previtali."
+   ],
+   [
+    15325,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    15801,
+    "Svolta a destra su Via Liberale da Verona."
+   ],
+   [
+    16042,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    16278,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16552,
+    "Mantieni la destra su Via San Giovanni Bosco."
+   ],
+   [
+    16577,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    16859,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    17362,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    17892,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18180,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18456,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18947,
+    "Svolta a sinistra su Via San Daniele/SP43."
+   ],
+   [
+    21783,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 719708,
+  "base": 708,
+  "name": "A | Abano Configliachi - Padova via Giarre",
+  "streets": [
+   "Via Valerio Flacco",
+   "Via Primo Maggio",
+   "Via Armando Diaz"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 205,
+  "instructions": [
+   "Guida verso nord su Via Valerio Flacco.",
+   "Svolta a sinistra per rimanere su Via Valerio Flacco.",
+   "Svolta a destra su Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Armando Diaz.",
+   "Esci dalla rotatoria verso Via Armando Diaz.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 1864,
+  "rejoinAtM": 3894,
+  "baseLengthM": 16993,
+  "routedFrom": 43,
+  "routedTo": 107,
+  "detourLengthM": 16085,
+  "roundaboutsBySign": [
+   [
+    1840,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2011,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2665,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2993,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    1576,
+    "Svolta a sinistra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    1603,
+    "Svolta a sinistra su Via Primo Maggio."
+   ],
+   [
+    1840,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2011,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2665,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    2993,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz"
+   ],
+   [
+    4162,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    4707,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    5673,
+    "Svolta a sinistra su Via Santa Maria d'Abano."
+   ],
+   [
+    7552,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    7825,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9475,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9773,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    10936,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    12331,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    12459,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    13213,
+    "Svolta a destra su Prato della Valle."
+   ],
+   [
+    13869,
+    "Svolta a destra su Via Beato Luca Belludi."
+   ],
+   [
+    13989,
+    "Mantieni la sinistra su Riviera del Businello."
+   ],
+   [
+    14369,
+    "Mantieni la sinistra per imboccare Piazzetta Giovanni Palatucci."
+   ],
+   [
+    15267,
+    "Svolta a destra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    15638,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    15716,
+    "Svolta a sinistra su Via Diego Valeri."
+   ],
+   [
+    15957,
+    "Mantieni la destra su Via Ugo Foscolo."
+   ],
+   [
+    15980,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 719716,
+  "base": 716,
+  "name": "A | Scuola Alberghiera - Padova via Giarre",
+  "streets": [
+   "Via Valerio Flacco",
+   "Via Primo Maggio",
+   "Via Armando Diaz"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 206,
+  "instructions": [
+   "Guida verso nord su Via Valerio Flacco.",
+   "Svolta a sinistra per rimanere su Via Valerio Flacco.",
+   "Svolta a destra su Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Armando Diaz.",
+   "Esci dalla rotatoria verso Via Armando Diaz.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 3752,
+  "rejoinAtM": 5782,
+  "baseLengthM": 18882,
+  "routedFrom": 42,
+  "routedTo": 106,
+  "detourLengthM": 17974,
+  "roundaboutsBySign": [
+   [
+    3729,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3900,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4319,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4553,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4881,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    3464,
+    "Svolta a sinistra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    3491,
+    "Svolta a sinistra su Via Primo Maggio."
+   ],
+   [
+    3729,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3900,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4319,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4553,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4881,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz"
+   ],
+   [
+    6050,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    6595,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    7561,
+    "Svolta a sinistra su Via Santa Maria d'Abano."
+   ],
+   [
+    9440,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    9713,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11363,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    11661,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    12827,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    14219,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14347,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    15101,
+    "Svolta a destra su Prato della Valle."
+   ],
+   [
+    15757,
+    "Svolta a destra su Via Beato Luca Belludi."
+   ],
+   [
+    15877,
+    "Mantieni la sinistra su Riviera del Businello."
+   ],
+   [
+    16258,
+    "Mantieni la sinistra per imboccare Piazzetta Giovanni Palatucci."
+   ],
+   [
+    17155,
+    "Svolta a destra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    17526,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    17604,
+    "Svolta a sinistra su Via Diego Valeri."
+   ],
+   [
+    17845,
+    "Mantieni la destra su Via Ugo Foscolo."
+   ],
+   [
+    17868,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 719739,
+  "base": 739,
+  "name": "T | Torreglia - Padova via Mandria",
+  "streets": [
+   "Via Valerio Flacco",
+   "Via Primo Maggio",
+   "Via Armando Diaz"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 216,
+  "instructions": [
+   "Guida verso nord su Via Valerio Flacco.",
+   "Svolta a sinistra per rimanere su Via Valerio Flacco.",
+   "Svolta a destra su Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Armando Diaz.",
+   "Esci dalla rotatoria verso Via Armando Diaz.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 9979,
+  "rejoinAtM": 12009,
+  "baseLengthM": 23250,
+  "routedFrom": 43,
+  "routedTo": 107,
+  "detourLengthM": 22342,
+  "roundaboutsBySign": [
+   [
+    9956,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10127,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10546,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10781,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    11109,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    9692,
+    "Svolta a sinistra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    9718,
+    "Svolta a sinistra su Via Primo Maggio."
+   ],
+   [
+    9956,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10127,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10546,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10781,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    11109,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz"
+   ],
+   [
+    12278,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13796,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14082,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    15732,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    16030,
+    "Alla rotonda, segui il percorso GPX ufficiale"
+   ],
+   [
+    17196,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    18588,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18716,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    19470,
+    "Svolta a destra su Prato della Valle."
+   ],
+   [
+    20126,
+    "Svolta a destra su Via Beato Luca Belludi."
+   ],
+   [
+    20246,
+    "Mantieni la sinistra su Riviera del Businello."
+   ],
+   [
+    20626,
+    "Mantieni la sinistra per imboccare Piazzetta Giovanni Palatucci."
+   ],
+   [
+    21524,
+    "Svolta a destra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    21895,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    21973,
+    "Svolta a sinistra su Via Diego Valeri."
+   ],
+   [
+    22214,
+    "Mantieni la destra su Via Ugo Foscolo."
+   ],
+   [
+    22237,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 719736,
+  "base": 736,
+  "name": "T | Padova - Torreglia",
+  "streets": [
+   "Via Cesare Battisti",
+   "Via Armando Diaz",
+   "SP2dir",
+   "Rotatoria via Diaz - Via Puccini",
+   "Via Armando Diaz",
+   "Via Primo Maggio",
+   "Via Valerio Flacco",
+   "Via Antonio Pacinotti",
+   "Piazza Cristoforo Colombo",
+   "Via Alessandro Volta"
+  ],
+  "order": [
+   {
+    "street": "Via Armando Diaz",
+    "found": true
+   },
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   },
+   {
+    "street": "Via Valerio Flacco",
+    "found": true
+   },
+   {
+    "street": "Via Antonio Pacinotti",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 412,
+  "instructions": [
+   "Guida verso sud su Via Cesare Battisti.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Armando Diaz/SP2dir.",
+   "Esci dalla rotatoria verso Via Armando Diaz/SP2dir.",
+   "Entra in Rotatoria via Diaz - Via Puccini e prendi la 1a uscita per Via Armando Diaz/SP2dir.",
+   "Esci dalla rotatoria verso Via Armando Diaz/SP2dir. Continua su Via Armando Diaz.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Svolta a sinistra su Via Valerio Flacco.",
+   "Svolta a destra per rimanere su Via Valerio Flacco.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Antonio Pacinotti.",
+   "Esci dalla rotatoria verso Via Antonio Pacinotti.",
+   "Entra in Piazza Cristoforo Colombo e prendi la 2a uscita per Via Alessandro Volta.",
+   "Esci dalla rotatoria verso Via Alessandro Volta.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 13126,
+  "rejoinAtM": 14957,
+  "baseLengthM": 23693,
+  "routedFrom": 31,
+  "routedTo": 218,
+  "detourLengthM": 24267,
+  "roundaboutsBySign": [
+   [
+    13104,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    13349,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    13629,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13935,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14158,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14602,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14770,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    15317,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    15514,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    13104,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    13349,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    13629,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    13935,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14158,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14602,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    14770,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    15029,
+    "Svolta a sinistra su Via Valerio Flacco."
+   ],
+   [
+    15031,
+    "Svolta a destra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    15317,
+    "Alla rotonda, prendi l'uscita per Via Antonio Pacinotti"
+   ],
+   [
+    15380,
+    "Svolta a destra su Via Luigi Galvani."
+   ],
+   [
+    15514,
+    "Alla rotonda, prendi l'uscita per Via Alessandro Volta"
+   ],
+   [
+    15898,
+    "Svolta a sinistra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    15941,
+    "Svolta a destra per rimanere su Via Alessandro Volta."
+   ],
+   [
+    16108,
+    "Svolta a destra su Via Flavio Busonera."
+   ],
+   [
+    16171,
+    "Svolta a sinistra su Via Luigi Configliachi."
+   ],
+   [
+    16228,
+    "Svolta a destra su Via Egidio Meneghetti."
+   ],
+   [
+    16390,
+    "Svolta a sinistra su Via Marzia."
+   ],
+   [
+    16836,
+    "Mantieni la destra su Via Andrea Previtali."
+   ],
+   [
+    17246,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    17720,
+    "Svolta a destra su Via Liberale da Verona."
+   ],
+   [
+    17963,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    18199,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    18476,
+    "Mantieni la destra su Via San Giovanni Bosco."
+   ],
+   [
+    18499,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    18781,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    19282,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    19813,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20101,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20377,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20868,
+    "Svolta a sinistra su Via San Daniele/SP43."
+   ],
+   [
+    23704,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 719735,
+  "base": 735,
+  "name": "T | Abano Previtali - Padova",
+  "streets": [
+   "Via Valerio Flacco",
+   "Via Primo Maggio",
+   "Via Armando Diaz",
+   "SP2dir",
+   "Rotatoria via Diaz - Via Puccini",
+   "Via Armando Diaz",
+   "SP2dir",
+   "Via Cesare Battisti"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   },
+   {
+    "street": "Via Armando Diaz",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 211,
+  "instructions": [
+   "Guida verso nord su Via Valerio Flacco.",
+   "Svolta a sinistra per rimanere su Via Valerio Flacco.",
+   "Svolta a destra su Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Armando Diaz/SP2dir.",
+   "Esci dalla rotatoria verso Via Armando Diaz/SP2dir.",
+   "Entra in Rotatoria via Diaz - Via Puccini e prendi la 2a uscita per Via Armando Diaz/SP2dir.",
+   "Esci dalla rotatoria verso Via Armando Diaz/SP2dir.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Cesare Battisti.",
+   "Esci dalla rotatoria verso Via Cesare Battisti.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 3116,
+  "rejoinAtM": 4656,
+  "baseLengthM": 17616,
+  "routedFrom": 41,
+  "routedTo": 158,
+  "detourLengthM": 17713,
+  "roundaboutsBySign": [
+   [
+    3092,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3263,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3682,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3917,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4242,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    4540,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    4754,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Cesare Battisti"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    2827,
+    "Svolta a sinistra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    2854,
+    "Svolta a sinistra su Via Primo Maggio."
+   ],
+   [
+    3092,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3263,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3682,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    3917,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    4242,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    4540,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    4754,
+    "Alla rotonda, prendi l'uscita per Via Cesare Battisti"
+   ],
+   [
+    5467,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    5973,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8251,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    8739,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9175,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    9719,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10058,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    10763,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    10944,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    12274,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    13422,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    13944,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    14014,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    14067,
+    "Mantieni la destra su Barriera Saracinesca."
+   ],
+   [
+    15499,
+    "Svolta a destra su Via Beato Luca Belludi."
+   ],
+   [
+    15621,
+    "Mantieni la sinistra su Riviera del Businello."
+   ],
+   [
+    15999,
+    "Mantieni la sinistra per imboccare Piazzetta Giovanni Palatucci."
+   ],
+   [
+    16896,
+    "Svolta a destra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    17267,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    17345,
+    "Svolta a sinistra su Via Diego Valeri."
+   ],
+   [
+    17585,
+    "Mantieni la destra su Via Ugo Foscolo."
+   ],
+   [
+    17608,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
+  "id": 719738,
+  "base": 738,
+  "name": "T | Torreglia - Padova",
+  "streets": [
+   "Via Valerio Flacco",
+   "Via Primo Maggio",
+   "Via Armando Diaz",
+   "SP2dir",
+   "Rotatoria via Diaz - Via Puccini",
+   "Via Armando Diaz",
+   "SP2dir",
+   "Via Cesare Battisti"
+  ],
+  "order": [
+   {
+    "street": "Via Primo Maggio",
+    "found": true
+   },
+   {
+    "street": "Via Armando Diaz",
+    "found": true
+   }
+  ],
+  "uturns": [],
+  "closedClearanceM": 178,
+  "instructions": [
+   "Guida verso nord su Via Valerio Flacco.",
+   "Svolta a sinistra per rimanere su Via Valerio Flacco.",
+   "Svolta a destra su Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Primo Maggio.",
+   "Esci dalla rotatoria verso Via Primo Maggio.",
+   "Entra nella rotonda e prendi la 2a uscita per Via Armando Diaz/SP2dir.",
+   "Esci dalla rotatoria verso Via Armando Diaz/SP2dir.",
+   "Entra in Rotatoria via Diaz - Via Puccini e prendi la 2a uscita per Via Armando Diaz/SP2dir.",
+   "Esci dalla rotatoria verso Via Armando Diaz/SP2dir.",
+   "Entra nella rotonda e prendi la 1a uscita per Via Cesare Battisti.",
+   "Esci dalla rotatoria verso Via Cesare Battisti.",
+   "Sei arrivato a destinazione."
+  ],
+  "leaveAtM": 9965,
+  "rejoinAtM": 11505,
+  "baseLengthM": 24466,
+  "routedFrom": 41,
+  "routedTo": 158,
+  "detourLengthM": 24563,
+  "roundaboutsBySign": [
+   [
+    9941,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10112,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10531,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10766,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    11091,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    11389,
+    "Alla rotonda, prendi la seconda uscita",
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    11603,
+    "Alla rotonda, prendi la prima uscita",
+    "Alla rotonda, prendi l'uscita per Via Cesare Battisti"
+   ]
+  ],
+  "guidance": "complete",
+  "turns": [
+   [
+    9701,
+    "Svolta a sinistra per rimanere su Via Valerio Flacco."
+   ],
+   [
+    9706,
+    "Svolta a destra su Via Primo Maggio."
+   ],
+   [
+    9941,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10112,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10531,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    10766,
+    "Alla rotonda, prendi l'uscita per Via Primo Maggio"
+   ],
+   [
+    11091,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    11389,
+    "Alla rotonda, prendi l'uscita per Via Armando Diaz, SP2dir"
+   ],
+   [
+    11603,
+    "Alla rotonda, prendi l'uscita per Via Cesare Battisti"
+   ],
+   [
+    12316,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    12822,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15099,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    15588,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16024,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16567,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    16907,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    17611,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    17792,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    19123,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    20271,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20792,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    20862,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    20916,
+    "Mantieni la destra su Barriera Saracinesca."
+   ],
+   [
+    22347,
+    "Svolta a destra su Via Beato Luca Belludi."
+   ],
+   [
+    22467,
+    "Mantieni la sinistra su Riviera del Businello."
+   ],
+   [
+    22847,
+    "Mantieni la sinistra per imboccare Piazzetta Giovanni Palatucci."
+   ],
+   [
+    23745,
+    "Svolta a destra su Corso Giuseppe Garibaldi."
+   ],
+   [
+    24116,
+    "Svolta a destra su Via Trieste."
+   ],
+   [
+    24194,
+    "Svolta a sinistra su Via Diego Valeri."
+   ],
+   [
+    24435,
+    "Mantieni la destra su Via Ugo Foscolo."
+   ],
+   [
+    24457,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
   "id": 719712,
   "base": 712,
   "name": "A | Padova - Abano - Monteortone via Giarre",
