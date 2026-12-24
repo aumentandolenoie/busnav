@@ -1,0 +1,234 @@
+{
+ "number": 725,
+ "date": "2026-12-24",
+ "title": "Fontane danzanti a Montegrotto: piazza Roma chiusa",
+ "lines": [
+  "M"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti.",
+ "summary": "Per la manifestazione \"Fontane danzanti\", sabato 26 dicembre dalle 13:00 alle 21:00 piazza Roma a Montegrotto Terme è chiusa al traffico. Tutte le corse della linea M deviano.\nDa Montegrotto Turri per Padova: in via Claudiana, allo stop non proseguire dritti ma a destra in via Plinia, allo stop successivo a destra in via Roma e normale percorso.\nDa Padova per Montegrotto Turri: in arrivo da via Roma, a sinistra in via Plinia, allo stop a destra in via Claudiana, poi viale Stazione e normale percorso.\nFermate sospese: Roma Duomo e Roma Municipio. Sostitutive: FS Terme Euganee e Corso delle Terme (Piazza Mercato).",
+ "windowsText": "Sabato 26 dicembre 2026, dalle 13:00 alle 21:00",
+ "windows": [
+  {
+   "from": "2026-12-26T13:00",
+   "to": "2026-12-26T21:00"
+  }
+ ],
+ "detours": [
+  {
+   "base": 733,
+   "splice": {
+    "path": [
+     [
+      45.333066,
+      11.783927
+     ],
+     [
+      45.333072,
+      11.783976
+     ],
+     [
+      45.333077,
+      11.784054
+     ],
+     [
+      45.333089,
+      11.784338
+     ],
+     [
+      45.333115,
+      11.784853
+     ],
+     [
+      45.333123,
+      11.785164
+     ],
+     [
+      45.333123,
+      11.785273
+     ],
+     [
+      45.333119,
+      11.785336
+     ],
+     [
+      45.333078,
+      11.785524
+     ],
+     [
+      45.332859,
+      11.786076
+     ],
+     [
+      45.332588,
+      11.786776
+     ],
+     [
+      45.332509,
+      11.786976
+     ],
+     [
+      45.332395,
+      11.787262
+     ],
+     [
+      45.332243,
+      11.787645
+     ],
+     [
+      45.332146,
+      11.787889
+     ],
+     [
+      45.332133,
+      11.787921
+     ],
+     [
+      45.332111,
+      11.787975
+     ],
+     [
+      45.331887,
+      11.78784
+     ],
+     [
+      45.331783,
+      11.787784
+     ],
+     [
+      45.331646,
+      11.787722
+     ],
+     [
+      45.33118,
+      11.787554
+     ],
+     [
+      45.330963,
+      11.787474
+     ],
+     [
+      45.330849,
+      11.787426
+     ],
+     [
+      45.330754,
+      11.787369
+     ],
+     [
+      45.330746,
+      11.787364
+     ],
+     [
+      45.330714,
+      11.787342
+     ],
+     [
+      45.33069,
+      11.787327
+     ],
+     [
+      45.330628,
+      11.787279
+     ]
+    ]
+   },
+   "direction": "Da Padova per Montegrotto Turri",
+   "text": "Piazza Roma chiusa. In arrivo da via Roma, a sinistra in via Plinia; allo stop a destra in via Claudiana, poi viale Stazione e normale percorso. Fermate sospese: Roma Duomo e Roma Municipio. Sostitutive: FS Terme Euganee e Corso delle Terme (Piazza Mercato).",
+   "suspendedStops": [
+    "6252",
+    "6971",
+    "9074",
+    "10463",
+    "ROMA DUOMO",
+    "ROMA MUNICIPIO"
+   ]
+  },
+  {
+   "base": 734,
+   "splice": {
+    "path": [
+     [
+      45.332111,
+      11.787975
+     ],
+     [
+      45.332133,
+      11.787921
+     ],
+     [
+      45.332146,
+      11.787889
+     ],
+     [
+      45.332243,
+      11.787645
+     ],
+     [
+      45.332395,
+      11.787262
+     ],
+     [
+      45.332509,
+      11.786976
+     ],
+     [
+      45.332588,
+      11.786776
+     ],
+     [
+      45.332859,
+      11.786076
+     ],
+     [
+      45.333078,
+      11.785524
+     ],
+     [
+      45.333119,
+      11.785336
+     ],
+     [
+      45.333123,
+      11.785273
+     ],
+     [
+      45.333123,
+      11.785164
+     ],
+     [
+      45.333115,
+      11.784853
+     ],
+     [
+      45.333089,
+      11.784338
+     ],
+     [
+      45.333077,
+      11.784054
+     ],
+     [
+      45.333072,
+      11.783976
+     ],
+     [
+      45.333066,
+      11.783927
+     ]
+    ]
+   },
+   "direction": "Da Montegrotto Turri per Padova",
+   "text": "Piazza Roma chiusa. In via Claudiana, allo stop non proseguire dritti: a destra in via Plinia e allo stop successivo a destra in via Roma, poi normale percorso. Fermate sospese: Roma Duomo e Roma Municipio. Sostitutive: FS Terme Euganee e Corso delle Terme (Piazza Mercato).",
+   "suspendedStops": [
+    "6252",
+    "6971",
+    "9074",
+    "10463",
+    "ROMA DUOMO",
+    "ROMA MUNICIPIO"
+   ]
+  }
+ ]
+}
