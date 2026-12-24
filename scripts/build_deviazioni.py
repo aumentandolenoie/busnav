@@ -316,9 +316,11 @@ def project(q, pts):
 
 def build_splice(source, detour, base, catalog, endpoint, safety, report):
     """"splice": {"route": id, "from": i, "to": j}: the detour is a stretch of another official
-    GPX (a market-day one), taken as it is between its points i and j, both on this GPX."""
+    GPX (a market-day one), taken as it is between its points i and j, both on this GPX.
+    "splice": {"path": [[lat, lng]…]}: the same with a stretch drawn point by point, where
+    there is no street to route on (the lanes of a bus station)."""
     sp, pts = detour['splice'], base['points']
-    other = next(r for r in catalog if r['id'] == sp['route'])['points'][sp['from']:sp['to'] + 1]
+    other = sp.get('path') or next(r for r in catalog if r['id'] == sp['route'])['points'][sp['from']:sp['to'] + 1]
     (da, a), (db, b) = project(other[0], pts), project(other[-1], pts)
     if da > 12 or db > 12 or a >= b:
         raise SystemExit(f"{source['number']}/{base['id']}: il tratto non si innesta ({da:.0f} m, {db:.0f} m, {a}-{b})")
@@ -331,7 +333,7 @@ def build_splice(source, detour, base, catalog, endpoint, safety, report):
              'filename': base['filename'].rsplit('.', 1)[0] + ' Deviazione.gpx', 'points': points}
     guidance, _ = guidance_for(route, endpoint, safety)
     leave = base_d[a]
-    row = {'id': rid, 'base': base['id'], 'name': base['name'], 'splice': sp, 'joinM': [round(da), round(db)],
+    row = {'id': rid, 'base': base['id'], 'name': base['name'], 'splice': {k: v for k, v in sp.items() if k != 'path'}, 'joinM': [round(da), round(db)],
            'leaveAtM': round(leave), 'rejoinAtM': round(base_d[b + 1]), 'baseLengthM': round(base_d[-1]),
            'detourLengthM': round(dist[-1]),
            'guidance': 'none' if not guidance else f"{guidance['coverage']['percent']}%",
