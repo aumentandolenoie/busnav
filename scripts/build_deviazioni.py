@@ -301,8 +301,55 @@ def build_trim(source, detour, base, endpoint, safety, report):
             **{k: detour[k] for k in ('suspendedStops', 'temporaryStops') if detour.get(k)}}
 
 
+def project(q, pts):
+    """(distance m, segment index) of the nearest place of the line to q."""
+    k = math.cos(math.radians(q[0])) * 111320
+    best = (float('inf'), 0)
+    for i in range(len(pts) - 1):
+        ax, ay = (pts[i][1] - q[1]) * k, (pts[i][0] - q[0]) * 110540
+        vx, vy = (pts[i + 1][1] - pts[i][1]) * k, (pts[i + 1][0] - pts[i][0]) * 110540
+        seg = vx * vx + vy * vy
+        t = max(0.0, min(1.0, -(ax * vx + ay * vy) / seg)) if seg else 0.0
+        best = min(best, (math.hypot(ax + t * vx, ay + t * vy), i))
+    return best
+
+
+def build_splice(source, detour, base, catalog, endpoint, safety, report):
+    """"splice": {"route": id, "from": i, "to": j}: the detour is a stretch of another official
+    GPX (a market-day one), taken as it is between its points i and j, both on this GPX."""
+    sp, pts = detour['splice'], base['points']
+    other = next(r for r in catalog if r['id'] == sp['route'])['points'][sp['from']:sp['to'] + 1]
+    (da, a), (db, b) = project(other[0], pts), project(other[-1], pts)
+    if da > 12 or db > 12 or a >= b:
+        raise SystemExit(f"{source['number']}/{base['id']}: il tratto non si innesta ({da:.0f} m, {db:.0f} m, {a}-{b})")
+    joined = pts[:a + 1] + other + pts[b + 1:]
+    points = [p for i, p in enumerate(joined) if i == 0 or p != joined[i - 1]]
+    base_d, dist = road.cumulative(pts), road.cumulative(points)
+    rid = int(source['number']) * 1000 + base['id']
+    route = {'id': rid, 'category': base['category'], 'line': base['line'], 'variant': base['variant'],
+             'name': base['name'] + ' Deviazione',
+             'filename': base['filename'].rsplit('.', 1)[0] + ' Deviazione.gpx', 'points': points}
+    guidance, _ = guidance_for(route, endpoint, safety)
+    leave = base_d[a]
+    row = {'id': rid, 'base': base['id'], 'name': base['name'], 'splice': sp, 'joinM': [round(da), round(db)],
+           'leaveAtM': round(leave), 'rejoinAtM': round(base_d[b + 1]), 'baseLengthM': round(base_d[-1]),
+           'detourLengthM': round(dist[-1]),
+           'guidance': 'none' if not guidance else f"{guidance['coverage']['percent']}%",
+           'turns': [[round(t['at']), t['text']] for t in (guidance or {}).get('turns', [])
+                     if leave - 400 <= t['at'] <= leave + base_d[b + 1] - base_d[a] + dist[-1] - base_d[-1] + 400]}
+    report.append(row)
+    print(json.dumps(row, ensure_ascii=False, indent=1), flush=True)
+    return {**route, 'base': base['id'], 'communication': int(source['number']),
+            'direction': detour['direction'], 'text': detour['text'],
+            'leaveAtM': round(leave), 'rejoinAtM': round(base_d[b + 1]), 'baseLengthM': round(base_d[-1]),
+            'offsetM': round(dist[-1] - base_d[-1]), 'guidance': guidance,
+            **{k: detour[k] for k in ('suspendedStops', 'temporaryStops') if detour.get(k)}}
+
+
 def build_detour(source, detour, catalog, endpoint, ways, safety, report):
     base = next(r for r in catalog if r['id'] == detour['base'])
+    if detour.get('splice'):
+        return build_splice(source, detour, base, catalog, endpoint, safety, report)
     if detour.get('trim'):
         return build_trim(source, detour, base, endpoint, safety, report)
     pts = base['points']
@@ -578,7 +625,7 @@ def main():
                     base = next(r for r in catalog if r['id'] == d['base'])['points']
                     try:
                         t = d.get('trim')
-                        shut = [t.get('to', 0), t.get('from', len(base) - 1)] if t else d['closed']
+                        shut = [t.get('to', 0), t.get('from', len(base) - 1)] if t else d.get('closed', [0, 0])
                         preview(route, base, base[shut[0]:shut[1] + 1], REPORTS / f"{route['id']}.png")
                     except Exception as error:  # the map picture is only a check aid
                         print('Anteprima non creata:', error, flush=True)

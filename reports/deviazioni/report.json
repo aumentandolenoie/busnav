@@ -412,181 +412,584 @@
   ]
  },
  {
-  "id": 720132,
-  "base": 132,
-  "name": "1026 | Aeroporto Marco Polo - Padova",
-  "streets": [
-   "A4",
-   "E 70",
-   "Autostrada Serenissima",
-   "A13",
-   "Autostrada Bologna-Padova",
-   "A13",
-   "Uscita Padova zona industriale",
-   "Corso Stati Uniti",
-   "Corso Argentina",
-   "Viale dell'Industria",
-   "Via San Marco"
+  "id": 717613,
+  "base": 613,
+  "name": "225 | Padova - Piazzola - Carmignano",
+  "splice": {
+   "route": 691,
+   "from": 712,
+   "to": 740
+  },
+  "joinM": [
+   1,
+   0
   ],
-  "order": [
-   {
-    "street": "Autostrada Bologna-Padova",
-    "found": true
-   },
-   {
-    "street": "Corso Stati Uniti",
-    "found": true
-   },
-   {
-    "street": "Corso Argentina",
-    "found": true
-   },
-   {
-    "street": "Viale dell'Industria",
-    "found": true
-   }
-  ],
-  "uturns": [],
-  "closedClearanceM": 851,
-  "instructions": [
-   "Guida verso ovest su A4/E 70/Autostrada Serenissima.",
-   "Prendi l'uscita A13 Padova Bologna per A13 verso Bologna/Padova zona industriale/ interporto.",
-   "Prendi l'uscita Padova Zona Industriale verso Padova zona industriale.",
-   "Mantieni la sinistra per prendere Corso Stati Uniti verso Padova Centro,Zona industriale.",
-   "Mantieni la destra per rimanere su Corso Stati Uniti.",
-   "Entra nella rotonda e prendi la 2a uscita per Corso Stati Uniti.",
-   "Esci dalla rotatoria verso Corso Stati Uniti.",
-   "Entra nella rotonda e prendi la 2a uscita per Corso Stati Uniti.",
-   "Esci dalla rotatoria verso Corso Stati Uniti.",
-   "Prendi l'uscita verso Corso Argentina.",
-   "Prendi l'uscita 16 verso Viale dell'Industria.",
-   "Mantieni la destra su Viale dell'Industria.",
-   "Svolta a sinistra per rimanere su Viale dell'Industria.",
-   "Entra nella rotonda e prendi la 1a uscita per Viale dell'Industria.",
-   "Esci dalla rotatoria verso Viale dell'Industria.",
-   "Entra nella rotonda e prendi la 2a uscita per Viale dell'Industria.",
-   "Esci dalla rotatoria verso Viale dell'Industria.",
-   "Mantieni la destra su Via San Marco.",
-   "Entra nella rotonda e prendi la 4a uscita.",
-   "Sei arrivato a destinazione."
-  ],
-  "leaveAtM": 37594,
-  "rejoinAtM": 41699,
-  "baseLengthM": 45615,
-  "routedFrom": 9,
-  "routedTo": 356,
-  "detourLengthM": 52727,
-  "roundaboutsBySign": [
-   [
-    43462,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
-   ],
-   [
-    44457,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
-   ],
-   [
-    47179,
-    "Alla rotonda, prendi la prima uscita",
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
-   ],
-   [
-    47324,
-    "Alla rotonda, prendi la seconda uscita",
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
-   ]
-  ],
-  "guidance": "complete",
+  "leaveAtM": 19229,
+  "rejoinAtM": 20519,
+  "baseLengthM": 34399,
+  "detourLengthM": 34356,
+  "guidance": "100.0%",
   "turns": [
    [
-    37510,
-    "Prendi l'uscita A13 Padova Bologna per A13 verso Bologna/Padova zona industriale/ interporto."
+    19249,
+    "Svolta a sinistra su Via Dalmazia/SP10. Continua su SP10."
    ],
    [
-    41859,
-    "Prendi l'uscita Padova Zona Industriale verso Padova zona industriale."
+    19733,
+    "Mantieni la destra su Via Nizza."
+   ]
+  ]
+ },
+ {
+  "id": 717614,
+  "base": 614,
+  "name": "263 | Padaova - Piazzola - Carmignano - Cittadella",
+  "splice": {
+   "route": 691,
+   "from": 712,
+   "to": 740
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 19175,
+  "rejoinAtM": 20519,
+  "baseLengthM": 43878,
+  "detourLengthM": 43835,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    19249,
+    "Svolta a sinistra su Via Dalmazia/SP10. Continua su SP10."
    ],
    [
-    42573,
-    "Mantieni la sinistra per prendere Corso Stati Uniti verso Padova Centro,Zona industriale."
+    19733,
+    "Mantieni la destra su Via Nizza."
+   ]
+  ]
+ },
+ {
+  "id": 717615,
+  "base": 615,
+  "name": "264 | Padova - Villafranca - Carmignano - Terminal Cittadella - Cittadella",
+  "splice": {
+   "route": 691,
+   "from": 712,
+   "to": 740
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 25003,
+  "rejoinAtM": 26345,
+  "baseLengthM": 51980,
+  "detourLengthM": 51938,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    25075,
+    "Svolta a sinistra su Via Dalmazia/SP10. Continua su SP10."
    ],
    [
-    42724,
-    "Mantieni la destra per rimanere su Corso Stati Uniti."
+    25559,
+    "Mantieni la destra su Via Nizza."
+   ]
+  ]
+ },
+ {
+  "id": 717616,
+  "base": 616,
+  "name": "281 | Padova - Piazzola Ist. - Carmignano",
+  "splice": {
+   "route": 691,
+   "from": 712,
+   "to": 740
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 19227,
+  "rejoinAtM": 20519,
+  "baseLengthM": 34705,
+  "detourLengthM": 34662,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    19249,
+    "Svolta a sinistra su Via Dalmazia/SP10. Continua su SP10."
    ],
    [
-    43462,
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+    19733,
+    "Mantieni la destra su Via Nizza."
    ],
    [
-    44457,
-    "Alla rotonda, prendi l'uscita per Corso Stati Uniti"
+    20477,
+    "Svolta a sinistra su Via Dante."
    ],
    [
-    44748,
-    "Prendi l'uscita verso Corso Argentina."
+    20860,
+    "Svolta a destra su Via Corsica/SP94. Continua su SP94."
+   ]
+  ]
+ },
+ {
+  "id": 717617,
+  "base": 617,
+  "name": "289 | Padova - Piazzola Ist. - Carminagno - Cittadella",
+  "splice": {
+   "route": 691,
+   "from": 712,
+   "to": 740
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 19170,
+  "rejoinAtM": 20519,
+  "baseLengthM": 45000,
+  "detourLengthM": 44957,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    19249,
+    "Svolta a sinistra su Via Dalmazia/SP10. Continua su SP10."
    ],
    [
-    46272,
-    "Prendi l'uscita 16 verso Viale dell'Industria."
+    19733,
+    "Mantieni la destra su Via Nizza."
    ],
    [
-    46506,
-    "Mantieni la destra su Viale dell'Industria."
+    20477,
+    "Svolta a sinistra su Via Dante."
    ],
    [
-    46573,
-    "Svolta a sinistra per rimanere su Viale dell'Industria."
+    20860,
+    "Svolta a destra su Via Corsica/SP94. Continua su SP94."
+   ]
+  ]
+ },
+ {
+  "id": 717618,
+  "base": 618,
+  "name": "289 | Padova - Piazzola Ist. - Carminagno - Terminal Cittadella",
+  "splice": {
+   "route": 691,
+   "from": 712,
+   "to": 740
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 19169,
+  "rejoinAtM": 20519,
+  "baseLengthM": 44372,
+  "detourLengthM": 44329,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    19249,
+    "Svolta a sinistra su Via Dalmazia/SP10. Continua su SP10."
    ],
    [
-    47179,
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+    19733,
+    "Mantieni la destra su Via Nizza."
    ],
    [
-    47324,
-    "Alla rotonda, prendi l'uscita per Viale dell'Industria"
+    20477,
+    "Svolta a sinistra su Via Dante."
    ],
    [
-    48130,
-    "Mantieni la destra su Via San Marco."
+    20857,
+    "Svolta a destra su Via Corsica/SP94. Continua su SP94."
+   ]
+  ]
+ },
+ {
+  "id": 717631,
+  "base": 631,
+  "name": "875 | Padova - Vaccarino - Piazzola Ist. - Carmignano",
+  "splice": {
+   "route": 691,
+   "from": 712,
+   "to": 740
+  },
+  "joinM": [
+   1,
+   0
+  ],
+  "leaveAtM": 20351,
+  "rejoinAtM": 21644,
+  "baseLengthM": 35829,
+  "detourLengthM": 35787,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    20374,
+    "Svolta a sinistra su Via Dalmazia/SP10. Continua su SP10."
    ],
    [
-    48766,
-    "Alla rotonda, prendi la quarta uscita"
+    20857,
+    "Mantieni la destra su Via Nizza."
    ],
    [
-    49007,
-    "Mantieni la sinistra per rimanere su Via San Marco."
+    21601,
+    "Svolta a sinistra su Via Dante."
    ],
    [
-    49982,
-    "Alla rotonda, prendi la seconda uscita"
+    21984,
+    "Svolta a destra su Via Corsica/SP94. Continua su SP94."
+   ]
+  ]
+ },
+ {
+  "id": 717619,
+  "base": 619,
+  "name": "483 | Terminal Cittadella - Cittadella - Carmignano - Piazzola - Tremignon - Vaccarino - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 26676,
+  "rejoinAtM": 28227,
+  "baseLengthM": 47245,
+  "detourLengthM": 47186,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    27460,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
    ],
    [
-    50635,
-    "Alla rotonda, prendi la seconda uscita"
+    27904,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717620,
+  "base": 620,
+  "name": "485 | Terminal Cittadella - Cittadella - Carmignano - Piazzola Ist. - Tremignon - Vaccarino - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 27009,
+  "rejoinAtM": 28531,
+  "baseLengthM": 47551,
+  "detourLengthM": 47492,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    26676,
+    "Svolta a sinistra su Via Dante."
    ],
    [
-    51182,
-    "Alla rotonda, prendi la seconda uscita"
+    27061,
+    "Svolta a destra su Via Nizza."
    ],
    [
-    51598,
-    "Alla rotonda, prendi la seconda uscita"
+    27766,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
    ],
    [
-    51992,
-    "Alla rotonda, prendi la prima uscita"
+    28211,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717621,
+  "base": 621,
+  "name": "495 | Cittadella - Carmignano - Piazzola Ist. - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 25896,
+  "rejoinAtM": 27390,
+  "baseLengthM": 45273,
+  "detourLengthM": 45214,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    25524,
+    "Svolta a sinistra su Via Dante."
    ],
    [
-    52290,
-    "Alla rotonda, prendi la quarta uscita"
+    25908,
+    "Svolta a destra su Via Nizza."
    ],
    [
-    52652,
-    "Alla rotonda, prendi la prima uscita"
+    26613,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    27058,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717622,
+  "base": 622,
+  "name": "496 | Cittadella - Carmignano - Villafranca - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 25578,
+  "rejoinAtM": 27082,
+  "baseLengthM": 50152,
+  "detourLengthM": 50093,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    26306,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    26751,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717623,
+  "base": 623,
+  "name": "496 | Terminal Cittadella - Cittadella - Carmignano - Villafranca - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 26730,
+  "rejoinAtM": 28269,
+  "baseLengthM": 51305,
+  "detourLengthM": 51246,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    27460,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    27904,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717624,
+  "base": 624,
+  "name": "529 | Cittadella - Carmignano - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 25586,
+  "rejoinAtM": 27070,
+  "baseLengthM": 44967,
+  "detourLengthM": 44908,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    26307,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    26751,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717625,
+  "base": 625,
+  "name": "529 | Terminal Cittadella - Cittadella - Carmignano - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 26612,
+  "rejoinAtM": 28226,
+  "baseLengthM": 46120,
+  "detourLengthM": 46061,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    27460,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    27905,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717626,
+  "base": 626,
+  "name": "555 | Carmignano - Piazzola Ist. - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 14804,
+  "rejoinAtM": 16309,
+  "baseLengthM": 34190,
+  "detourLengthM": 34131,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    14441,
+    "Svolta a sinistra su Via Dante."
+   ],
+   [
+    14825,
+    "Svolta a destra su Via Nizza."
+   ],
+   [
+    15530,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    15974,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717627,
+  "base": 627,
+  "name": "594 | Carmignano - Piazzola - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 14502,
+  "rejoinAtM": 15993,
+  "baseLengthM": 33884,
+  "detourLengthM": 33825,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    15223,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    15668,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717628,
+  "base": 628,
+  "name": "594 | Carmignano - Piazzola - Padova [no Presina]",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 14275,
+  "rejoinAtM": 15756,
+  "baseLengthM": 33666,
+  "detourLengthM": 33607,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    15006,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    15451,
+    "Mantieni la destra per imboccare Via Fiume."
+   ]
+  ]
+ },
+ {
+  "id": 717638,
+  "base": 638,
+  "name": "1333 | Piazzola Ist. - Tremignon - Villafranca - Taggì - Limena - Padova",
+  "splice": {
+   "route": 701,
+   "from": 441,
+   "to": 474
+  },
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 90,
+  "rejoinAtM": 1590,
+  "baseLengthM": 29494,
+  "detourLengthM": 29435,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    95,
+    "Svolta a destra su Via Nizza."
+   ],
+   [
+    799,
+    "Svolta a sinistra su Via Fiume/SP10. Continua su SP10."
+   ],
+   [
+    1244,
+    "Mantieni la destra per imboccare Via Fiume."
    ]
   ]
  },
