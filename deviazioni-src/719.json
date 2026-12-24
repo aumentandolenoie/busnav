@@ -1,0 +1,682 @@
+{
+ "number": 719,
+ "date": "2026-12-22",
+ "title": "Babby Bike: viale delle Terme chiuso ad Abano",
+ "lines": [
+  "Colli A, AT, ATL, M, T, TL, EM",
+  "Padova - Vo' - Noventa Vicentina",
+  "Padova - Montemerlo - Valbona",
+  "Padova - Bastia - Rovolon - Barbarano",
+  "Padova - Montemerlo - Cervarese"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti.",
+ "summary": "Giovedì 24 dicembre, dalle 14:00 alle 16:30, possibili rallentamenti (circa 15 minuti) in via Euganea tra Bresseo e Selvazzano. Dalle 15:30 alle 16:30 viale delle Terme ad Abano è chiuso.\nA, AT, ATL da Mandria: in via Diaz, alla rotatoria del distributore a sinistra in via I Maggio, diritti fino a via Flacco, via Pacinotti, a destra in via Galvani e normale percorso in via A. Volta. Da Abano: via I Maggio dritti fino a via Diaz, a destra e normale percorso.\nM, T, TL da Tencarola: alla fine di via Cesare Battisti, alla rotatoria a sinistra in via Diaz fino alla rotatoria del distributore, a destra in via I Maggio, diritti fino a via Flacco, via Pacinotti, a destra in via Galvani e normale percorso in via A. Volta. Da Abano: via I Maggio dritti fino a via Diaz, a sinistra e alla rotatoria successiva a destra.\nFermate sospese: Matteotti 59, Viale Terme 2, Viale Terme fr. 57, Viale Terme fr. via Peghin, Flacco fr. 19, Flacco 54, Martiri d'Ungheria Ospedale. Fermata sostitutiva: via I Maggio incrocio via Calle Pace.\nLa corsa AT in partenza da Padova alle 14:00 fa il percorso per via San Daniele.",
+ "windowsText": "Giovedì 24 dicembre 2026: viale delle Terme chiuso dalle 15:30 alle 16:30; rallentamenti in via Euganea dalle 14:00 alle 16:30",
+ "windows": [
+  {
+   "from": "2026-12-24T15:30",
+   "to": "2026-12-24T16:30"
+  }
+ ],
+ "detours": [
+  {
+   "base": 712,
+   "direction": "Da Mandria per Abano",
+   "text": "Viale delle Terme chiuso. In via Diaz, alla rotatoria del distributore a sinistra in via I Maggio. Sempre diritti fino a via Flacco, via Pacinotti, a destra in via Galvani e normale percorso in via A. Volta. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 675,
+    "to": 837
+   },
+   "closed": [
+    753,
+    785
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    },
+    {
+     "street": "Via Valerio Flacco",
+     "near": [
+      45.3493,
+      11.7895
+     ]
+    },
+    {
+     "street": "Via Antonio Pacinotti",
+     "near": [
+      45.34775,
+      11.7885
+     ]
+    },
+    {
+     "street": "Via Luigi Galvani",
+     "near": [
+      45.34798,
+      11.7877
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "7699",
+    "8574",
+    "10588",
+    "6968",
+    "9069"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 713,
+   "direction": "Da Mandria per Abano",
+   "text": "Viale delle Terme chiuso. In via Diaz, alla rotatoria del distributore a sinistra in via I Maggio. Sempre diritti fino a via Flacco, via Pacinotti, a destra in via Galvani e normale percorso in via A. Volta. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 730,
+    "to": 894
+   },
+   "closed": [
+    806,
+    838
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    },
+    {
+     "street": "Via Valerio Flacco",
+     "near": [
+      45.3493,
+      11.7895
+     ]
+    },
+    {
+     "street": "Via Antonio Pacinotti",
+     "near": [
+      45.34775,
+      11.7885
+     ]
+    },
+    {
+     "street": "Via Luigi Galvani",
+     "near": [
+      45.34798,
+      11.7877
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "7699",
+    "8574",
+    "10588",
+    "6968",
+    "9069"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 718,
+   "direction": "Da Mandria per Abano",
+   "text": "Viale delle Terme chiuso. In via Diaz, alla rotatoria del distributore a sinistra in via I Maggio. Sempre diritti fino a via Flacco, via Pacinotti, a destra in via Galvani e normale percorso in via A. Volta. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 600,
+    "to": 748
+   },
+   "closed": [
+    676,
+    713
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    },
+    {
+     "street": "Via Valerio Flacco",
+     "near": [
+      45.3493,
+      11.7895
+     ]
+    },
+    {
+     "street": "Via Antonio Pacinotti",
+     "near": [
+      45.34775,
+      11.7885
+     ]
+    },
+    {
+     "street": "Via Luigi Galvani",
+     "near": [
+      45.34798,
+      11.7877
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "7699",
+    "8574",
+    "10588",
+    "6968",
+    "9069"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 733,
+   "direction": "Da Tencarola per Abano",
+   "text": "Viale delle Terme chiuso. Alla fine di via Cesare Battisti, alla rotatoria a sinistra in via Diaz fino alla rotatoria del distributore, poi a destra in via I Maggio. Sempre diritti fino a via Flacco, via Pacinotti, a destra in via Galvani e normale percorso in via A. Volta. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 650,
+    "to": 768
+   },
+   "closed": [
+    689,
+    717
+   ],
+   "via": [
+    {
+     "street": "Via Armando Diaz",
+     "near": [
+      45.3622,
+      11.7951
+     ]
+    },
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    },
+    {
+     "street": "Via Valerio Flacco",
+     "near": [
+      45.3493,
+      11.7895
+     ]
+    },
+    {
+     "street": "Via Antonio Pacinotti",
+     "near": [
+      45.34775,
+      11.7885
+     ]
+    },
+    {
+     "street": "Via Luigi Galvani",
+     "near": [
+      45.34798,
+      11.7877
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "7699",
+    "8574",
+    "10588"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 741,
+   "direction": "Da Tencarola per Abano",
+   "text": "Viale delle Terme chiuso. Alla fine di via Cesare Battisti, alla rotatoria a sinistra in via Diaz fino alla rotatoria del distributore, poi a destra in via I Maggio. Sempre diritti fino a via Flacco, via Pacinotti, a destra in via Galvani e normale percorso in via A. Volta. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 702,
+    "to": 835
+   },
+   "closed": [
+    746,
+    777
+   ],
+   "via": [
+    {
+     "street": "Via Armando Diaz",
+     "near": [
+      45.3622,
+      11.7951
+     ]
+    },
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    },
+    {
+     "street": "Via Valerio Flacco",
+     "near": [
+      45.3493,
+      11.7895
+     ]
+    },
+    {
+     "street": "Via Antonio Pacinotti",
+     "near": [
+      45.34775,
+      11.7885
+     ]
+    },
+    {
+     "street": "Via Luigi Galvani",
+     "near": [
+      45.34798,
+      11.7877
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "7699",
+    "8574",
+    "10588"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 710,
+   "direction": "Da Abano per Mandria",
+   "text": "Viale delle Terme chiuso. In via I Maggio proseguire dritti fino a via Diaz, a destra per riprendere il normale percorso. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 266,
+    "to": 412
+   },
+   "closed": [
+    297,
+    336
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "8574",
+    "10588",
+    "6968",
+    "9069"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 711,
+   "direction": "Da Abano per Mandria",
+   "text": "Viale delle Terme chiuso. In via I Maggio proseguire dritti fino a via Diaz, a destra per riprendere il normale percorso. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 324,
+    "to": 489
+   },
+   "closed": [
+    374,
+    399
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "8574",
+    "10588",
+    "6968",
+    "9069"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 719,
+   "direction": "Da Abano per Mandria",
+   "text": "Viale delle Terme chiuso. In via I Maggio proseguire dritti fino a via Diaz, a destra per riprendere il normale percorso. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 522,
+    "to": 644
+   },
+   "closed": [
+    550,
+    578
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "8574",
+    "10588",
+    "6968",
+    "9069"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 720,
+   "direction": "Da Abano per Mandria",
+   "text": "Viale delle Terme chiuso. In via I Maggio proseguire dritti fino a via Diaz, a destra per riprendere il normale percorso. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 490,
+    "to": 618
+   },
+   "closed": [
+    523,
+    557
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "8574",
+    "10588",
+    "6968",
+    "9069"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 734,
+   "direction": "Da Abano per Tencarola",
+   "text": "Viale delle Terme chiuso. In via I Maggio proseguire dritti fino a via Diaz, a sinistra e alla rotatoria successiva a destra per riprendere il normale percorso. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 427,
+    "to": 542
+   },
+   "closed": [
+    466,
+    500
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    },
+    {
+     "street": "Via Armando Diaz",
+     "near": [
+      45.3622,
+      11.7951
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "8574",
+    "10588"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  },
+  {
+   "base": 740,
+   "direction": "Da Abano per Tencarola",
+   "text": "Viale delle Terme chiuso. In via I Maggio proseguire dritti fino a via Diaz, a sinistra e alla rotatoria successiva a destra per riprendere il normale percorso. Fermate sospese: Matteotti 59, Viale Terme 2, fr. 57 e fr. via Peghin, Flacco fr. 19 e 54, Martiri d'Ungheria Ospedale. Sostitutiva: via I Maggio incrocio via Calle Pace.",
+   "cut": {
+    "from": 463,
+    "to": 580
+   },
+   "closed": [
+    503,
+    539
+   ],
+   "via": [
+    {
+     "street": "Via Primo Maggio",
+     "near": [
+      45.358,
+      11.7942
+     ]
+    },
+    {
+     "street": "Via Armando Diaz",
+     "near": [
+      45.3622,
+      11.7951
+     ]
+    }
+   ],
+   "suspendedStops": [
+    "6966",
+    "9061",
+    "9063",
+    "10454",
+    "10455",
+    "8349",
+    "9764",
+    "10456",
+    "9071",
+    "6965",
+    "9765",
+    "8574",
+    "10588"
+   ],
+   "temporaryStops": [
+    {
+     "name": "VIA I MAGGIO - VIA CALLE PACE",
+     "near": [
+      45.35255,
+      11.7912
+     ]
+    }
+   ]
+  }
+ ]
+}
