@@ -16,6 +16,7 @@
  const KY=111195,KX=111320*Math.cos(45.4*Math.PI/180);
  const WALK=1.2,DETOUR=1.25;            // m/s on foot; streets are longer than the straight line
  const NEAR_DEST=900,NEAR_CHANGE=250;   // straight metres: stop → destination, stop → stop
+ const TOP_STOPS=4;                       // stops listed before everything else
  const MIN_CHANGE=60,WINDOW=3*3600;     // seconds
  const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const xy=(lat,lng)=>[lng*KX,lat*KY];
@@ -130,13 +131,34 @@
   for(const [s,e] of found)if(!best.has(e)||best.get(e)>s)best.set(e,s);
   const list=[...best].map(([e,s])=>({e,s})).sort((a,b)=>a.s-b.s).slice(0,400);
   for(const r of list){const p=where(ix,r.e);r.d=track.length?Math.min(...track.map(t=>metres(p,t))):0;r.s+=Math.min(14,r.d/1500)}
+  // Stops first: the ones this trip still serves, then those beside the route. A few at most,
+  // so that streets and places with the same name stay in the list. After them, among the
+  // streets with the same name, the one really driven comes before those of other towns.
+  const ahead=new Set((trip?.stops||[]).slice(trip?.next||0).map(x=>String(x.stop.stop_id)));
   list.sort((a,b)=>a.s-b.s);
+  for(const r of list){
+   r.on='';r.tier=3;
+   if(r.e.type==='fermata'){if(r.e.ids.some(id=>ahead.has(String(id)))){r.on='Ci fermi';r.tier=0}else if(track.length&&r.d<3000)r.tier=1}
+  }
+  if(trip?.dists?.length)for(const r of list.filter(r=>r.e.type==='via').slice(0,12))
+   if(onStreet(trip,lines(ix.data.vie[r.e.n])).ranges.some(x=>x[1]>(trip.along||0)+20)){r.on='Ci passi';r.tier=2}
+  // "roma" is via Roma before Ponti Romani: whole words win over beginnings
+  const typed=words(short),whole=e=>typed.every(x=>e.w.includes(x)||e.cf&&(' '+e.cf+' ').includes(' '+x+' '));
+  if(list.some(r=>r.tier<2&&whole(r.e)))for(const r of list)if(r.tier<2&&!whole(r.e))r.tier=3;
+  let top=0;
+  list.sort((a,b)=>a.tier-b.tier||a.s-b.s);
+  for(const r of list)if(r.tier<2&&++top>TOP_STOPS)r.tier=3;
+  // a street driven by the trip passes only its namesakes, not places that match better
+  const bestStreet=Math.min(...list.filter(r=>r.e.type==='via').map(r=>r.s));
+  for(const r of list)if(r.tier===2){r.tier=3;r.s=Math.min(r.s,bestStreet-.01)}
+  list.sort((a,b)=>a.tier-b.tier||a.s-b.s);
+  if(top){const v=list.find(r=>r.e.type==='via');if(v){v.tier=2;list.sort((a,b)=>a.tier-b.tier||a.s-b.s)}} // many stops never push the street out
   // the same place twice (a stop, or a place mapped both as a point and as a building)
   const out=[];
-  for(const {e,d} of list){
+  for(const {e,d,on} of list){
    if(out.length>=limit)break;
    if(out.some(o=>o.type===e.type&&o.f===e.f&&(e.type==='via'?o.c===e.c&&metres(where(ix,o),where(ix,e))<3000:metres(where(ix,o),where(ix,e))<600)))continue;
-   e.away=d;out.push(e);
+   e.away=d;e.on=on;out.push(e);
   }
   return out;
  }
@@ -149,7 +171,7 @@
  const ICON={via:'road',luogo:'pin',fermata:'stop'};
  function row(ix,e,a){
   const t=town(ix,e),kind=e.type==='via'?'Via':e.type==='fermata'?'Fermata':ix.data.tipi[e.kind];
-  return {k:'row',icon:ICON[e.type],t:e.name,s:[kind,e.addr,t].filter(Boolean).join(' · '),a};
+  return {k:'row',icon:ICON[e.type],t:e.name,s:[e.on,kind,e.addr,t].filter(Boolean).join(' · '),a};
  }
  /** What the driver chose, as geometry: distance of a stop from it. */
  function destination(ix,e){
@@ -288,7 +310,7 @@
     }
     B.push({k:'warn',t:'Su questa via la corsa non ha fermate',s:''});
    }else if(on.ranges.length)B.push({k:'no',t:'Ci sei già passato',s:'Il resto della corsa non ci torna'});
-   else B.push({k:'no',t:'No, non ci passi',s:on.crossed?'La incroci soltanto':'La corsa fa un’altra strada'});
+   else B.push({k:'no',t:'No, non ci passi',s:(dest.sub?'A '+dest.sub+': ':'')+(on.crossed?'la incroci soltanto':'la corsa fa un’altra strada')});
   }
   if(!ahead){B.push({k:'warn',t:'Le fermate della corsa non sono disponibili',s:feed?'La corsa è finita o non ha fermate associate':'Orari Busitalia non ancora caricati'});return view}
   if(dest.type==='fermata'){

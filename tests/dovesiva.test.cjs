@@ -78,4 +78,28 @@ test('a stop suspended for one line stays good for the others',async()=>{
  assert.notEqual(D.plan(trip,feed,d,{closed:new Map([[String(stop),new Set(['M'])]])}).change?.from.stop_id,stop);
  assert.equal(D.lineKey('E029'),'29');assert.equal(D.lineKey('A'),'A');
 });
+test('stops first, then the street really driven, then its namesakes of other towns',async()=>{
+ const {feed,ix}=await ready,gpx=routes.find(x=>x.id===734),points=gpx.points.map(p=>[p[0],p[1]]),dists=[0];
+ for(let i=1;i<points.length;i++)dists.push(dists[i-1]+D.metres(points[i-1],points[i]));
+ // line M towards Padova: the trip whose ends are those of the GPX
+ let best=null;
+ for(const [id,l] of feed.tripsByRoute)if(feed.routesById.get(id).route_short_name==='M')for(const t of l){
+  const s=feed.timesByTrip.get(t.trip_id);if(!s)continue;const at=x=>[x.stop.lat,x.stop.lng],d=D.metres(at(s[0]),points[0])+D.metres(at(s.at(-1)),points.at(-1));
+  if(!best||d<best.d)best={d,t,s};
+ }
+ const o=RouteStops.match(best.s,points.map(p=>({lat:p[0],lng:p[1]})),dists);
+ const trip={points,dists,stops:best.s,offsets:o.offsets||o,along:0,next:0,now:17*3600,delay:0,date:'2026-12-28',tripId:best.t.trip_id,line:'M'};
+ for(const q of ['via configliachi','Configliachi']){
+  const r=D.search(ix,q,trip),rows=r.map((e,n)=>D.row(ix,e,'pick:'+n));
+  assert.equal(r[0].type,'fermata',q);assert.match(rows[0].s,/^Ci fermi · Fermata · Abano Terme/);
+  assert.equal(r[1].type,'via');assert.match(rows[1].s,/^Ci passi · Via · Abano Terme/);
+  assert.ok(rows.slice(2).every(x=>!/^Ci /.test(x.s)));
+  assert.equal(D.answer(trip,feed,D.destination(ix,r[0])).blocks[0].t,'Sì, ci fermi');
+  const other=r.find(e=>e.type==='via'&&!e.on);assert.match(D.answer(trip,feed,D.destination(ix,other)).blocks[0].s,/^A (Montegrotto Terme|Padova): /);
+ }
+ // a whole word wins: via Roma, not Ponti Romani
+ assert.ok(D.search(ix,'via roma',trip).slice(0,2).every(e=>/Roma\b/.test(e.name)));
+ // already behind: no longer promised
+ const last=D.search(ix,'via configliachi',{...trip,next:trip.stops.length-1,along:dists.at(-1)-50});assert.ok(last.every(e=>!e.on));
+});
 module.exports={ready,D};
