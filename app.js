@@ -2656,14 +2656,16 @@ function startShiftLeg(index){
  const plan=shiftPlan(leg,shift);
  const notes=[];
  if(plan.market&&!plan.marketOff)notes.push(shiftMarketText(plan.market)+': GPX '+route.id+' (percorso normale dall’elenco del turno)');
- const detour=journey?null:shiftDetour(leg,shift);
+ const detour=shiftDetour(leg,shift,journey);
  for(const f of detour?.parts||[])if(!detour.offs.has(+f.communication.number))notes.push(detourTitle(f)+' (percorso normale dall’elenco del turno)');
  closeShiftSheet();
  try{document.activeElement?.blur?.()}catch{}
  // The shift decides the detour from the trip's own times, not from the clock.
  detourContext={parts:detour?.parts||[],offs:detour?.offs||new Set()};
  try{pickAcademyRoute(route,false)}finally{detourContext=null}
- shiftRun.routeId=current?.academy?.id??route.id;saveShiftRun();
+ shiftRun.routeId=current?.academy?.id??route.id;
+ if(shiftRun.split!=null&&current?.academy?._detour)shiftRun.split=journeySplitOn(journey,current.points,current.dists);
+ saveShiftRun();
  // Stops of this very trip (GTFS, same line and departure): announced like an associated trip.
  const gtfsTrip=leg.kind!=='service'?null:journey?journeyTrip(shift,journey):shiftGtfsTrip(leg,route);
  // On a temporary detour, the trip's stops that lie on the detour GPX (same rule as the switch).
@@ -2676,7 +2678,7 @@ function startShiftLeg(index){
   if(leg.kind==='service'&&!stopCount)notes.push(!feed?'Fermate non ancora disponibili (orari GTFS in caricamento): navigazione sul GPX':gtfsTrip?'Fermate della corsa non allineate al GPX: navigazione senza annunci fermate':'Corsa delle '+leg.dep+' non trovata negli orari GTFS: navigazione senza annunci fermate');
  if(notes.length)toast(notes.join(' · '));
  showWizardStep(2);
- if(shiftRun.sim){setShiftClock(Turni.minutes(leg.dep));if(journey?.part===1)shiftSimStartM=Math.max(0,journey.split-40);startDemo()}
+ if(shiftRun.sim){setShiftClock(Turni.minutes(leg.dep));if(journey?.part===1)shiftSimStartM=Math.max(0,journeySplitOn(journey,current?.points,current?.dists)-40);startDemo()}
  else startGPS();
 }
 // Terminus: the end of the GPX, reached after driving most of it (start and end
@@ -2699,7 +2701,7 @@ function shiftArrived(delay=0){
  // trip starts was not detected): both trips are done. With a stop in between, an
  // arrival there is the stop, not the end.
  const shift=currentShift(),journey=shiftRun.split!=null?shiftJourney(shiftRun.index,shift):null;
- if(journey&&journey.part===0&&current?.academy?.id===journey.route.id){
+ if(journey&&journey.part===0&&(current?.academy?._detour?.base??current?.academy?.id)===journey.route.id){
   const end=journey.route.points.at(-1),fix=realGpsFix&&Date.now()-realGpsFixAt<120000?realGpsFix:null;
   const atEnd=journey.pause===0||(fix?metres(fix,{lat:end[0],lng:end[1]})<400:Number.isFinite(lastAlong)&&lastAlong>=(current.dists?.at(-1)||Infinity)-300);
   shiftRun.split=null;
@@ -2969,10 +2971,12 @@ function renderDetourBox(base,detour){
  if(detour.shift)box.append(shiftEl('small','','Per cambiare percorso usa l’elenco del turno'));
 }
 // Shift trip: the detour from the trip's own departure and arrival on the shift's date.
-function shiftDetour(leg,shift=shiftShown){
+// Two trips driven as one: the detour of the journey GPX, over the time of both.
+function shiftDetour(leg,shift=shiftShown,journey=null){
  if(!deviazioniData||!globalThis.Deviazioni||!Turni.driven(leg))return null;
- const base=shiftPlan(leg,shift).route;if(base===null)return null;
- const t=Deviazioni.legTimes(shiftDateOf(shift),leg.dep,leg.arr,shift?.legs?.[0]?.dep);if(!t)return null;
+ const base=journey?journey.route.id:shiftPlan(leg,shift).route;if(base===null)return null;
+ const from=journey?shift.legs[journey.a]:leg,to=journey?shift.legs[journey.b]:leg;
+ const t=Deviazioni.legTimes(shiftDateOf(shift),from.dep,to.arr,shift?.legs?.[0]?.dep);if(!t)return null;
  const parts=Deviazioni.allForTrip(deviazioniData,base,t.start,t.end);if(!parts.length)return null;
  // Normal route chosen for one communication ("…|detour|704"), or for all (older "…|detour").
  const k=Turni.legKey(leg)+'|detour',all=shiftChoices[k]==='normal';
@@ -3615,37 +3619,63 @@ function journeyAt(ai,shift,part){
   const route=academy.find(r=>r.id===hit[2]);
   return route?{route,split:hit[3],part,pause:a.journey.pause||0,a:ai,b:ai+1}:null;
  }
- if(pick.length||ra===null||ra===a.route)return null;
- // No journey data: a GPX chosen by hand for the first trip that ends where the next
- // trip ends and passes where it starts, back to back (<= 30 min) in the shift.
+ // The GPX of the first trip is itself the whole journey: whatever GPX the second one has
+ // (none, the same, another whole one), both are done at the end of it.
+ const whole=ra===null?null:pick.find(p=>p[2]===ra),route=ra===null?null:academy.find(r=>r.id===ra);
+ if(!route)return null;
  const gap=Turni.minutes(b.dep)-Turni.minutes(a.arr);
  if(!(gap>=0&&gap<=30))return null;
- const route=academy.find(r=>r.id===ra),own=academy.find(r=>r.id===(rb??b.route??b.options?.[0]));
- if(!route||own?.id===route.id)return null;
- const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts),total=dists.at(-1);
- const ll=([lat,lng])=>({lat,lng});
- let from;
- if(own){
-  if(metres(ll(route.points.at(-1)),ll(own.points.at(-1)))>300)return null;
-  from=own.points[0];
- }else{
-  // The next trip has no GPX: the chosen one must carry its destination in the name, and
-  // the change of trip is where the place the next trip starts from lies on it.
-  const dest=Turni.places(b.desc).at(-1)?.[0],at=placeAlong(Turni.places(b.desc)[0]?.[0],route);
-  if(!dest||at===null||!Turni.places(route.name).flat().some(w=>w.startsWith(dest)))return null;
-  from=null;
-  if(!(at>=total*.15&&at<=total-500))return null;
-  return {route,split:at,part,pause:gap,a:ai,b:ai+1};
- }
- const start=nearestOnShape(ll(from),pts,dists);
- if(!(start.d<=60&&start.along>=total*.15&&start.along<=total-500))return null;
- return {route,split:start.along,part,pause:gap,a:ai,b:ai+1};
+ const split=whole?whole[3]:journeySplit(a,b,route,rb);
+ return split===null?null:{route,split,part,pause:gap,a:ai,b:ai+1};
+}
+// Metres along a GPX where trip b begins, when that GPX passes by the start of trip a, then by
+// the start of trip b, and ends where trip b ends; null when it does not (or b goes back to a).
+function journeySplit(a,b,route,rb){
+ const pa=Turni.places(a.desc),pb=Turni.places(b.desc),a0=pa[0]?.[0],b1=pb.at(-1)?.[0];
+ const b0=pb.length>1?pb[0][0]:null; // "VO' - PADOVA": a name too short to be looked for
+ // Trip b passes again by the start of trip a (out and back): never one journey.
+ if(!a0||!b1||b1===b0||pb.flat().some(w=>w.startsWith(a0)))return null;
+ const placesOf=r=>Turni.places(String(r.name).replace(/^[^|]*\|\s*/,'')),names=placesOf(route);
+ if(names.length<2)return null;
+ const ll=([lat,lng])=>({lat,lng}),pts=route.points.map(ll),dists=shapeMetrics(pts),total=dists.at(-1);
+ if(metres(pts[0],pts.at(-1))<1000)return null; // a circular line
+ // The GPX of trip b alone: one that starts further on, not another whole journey.
+ const gpx=ids=>ids.filter(Number.isInteger).map(id=>academy.find(r=>r.id===id));
+ const own=gpx([rb,b.route,...(b.options||[])])
+  .find(r=>r&&r.id!==route.id&&r.points.length&&metres(ll(r.points[0]),pts[0])>1000&&(!b0||placesOf(r)[0]?.some(w=>w.startsWith(b0))));
+ const named=names.at(-1).some(w=>w.startsWith(b1));
+ if(!named&&!(own&&metres(ll(own.points.at(-1)),pts.at(-1))<=300))return null;
+ const start=own?nearestOnShape(ll(own.points[0]),pts,dists):null;
+ if(start?.d>3000)return null;
+ const at=start?.d<=60?start.along:placeAlong(b0,route);
+ // The end of trip b comes before its start on this GPX: trip b goes back.
+ const back=named?null:placeAlong(b1,route);if(back!==null&&at!==null&&back<at)return null;
+ if(at===null||!(at>=Math.max(1000,total*.03)&&at<=total-500))return null;
+ // Trip a: from the start of the GPX, or from further on ("Padova - Monselice - Este -
+ // Montagnana" for Monselice → Este → Montagnana), always before trip b.
+ if(names[0].some(w=>w.startsWith(a0)))return at;
+ const from=[placeAlong(a0,route),...gpx([a.route,...(a.options||[])]).filter(r=>r&&r.id!==route.id&&r.points.length)
+  .map(r=>nearestOnShape(ll(r.points[0]),pts,dists)).filter(h=>h.d<=60).map(h=>h.along)].filter(x=>x!==null);
+ return from.some(x=>x<at-1000)?at:null;
+}
+// The same place on the GPX being driven: a temporary detour changes the metres.
+function journeySplitOn(journey,points,dists){
+ const pts=journey.route.points.map(([lat,lng])=>({lat,lng}));
+ if(!points?.length||points.length===pts.length)return journey.split;
+ const hit=nearestOnShape(pointAt(pts,shapeMetrics(pts),journey.split),points,dists);
+ // The change of trip lies on the stretch cut off: about there, and never lost.
+ return hit.d<=60?hit.along:Math.min(journey.split,dists.at(-1)-600);
 }
 // Stops of both trips (GTFS) as one trip on the journey GPX.
 function journeyTrip(shift,journey){
  const a=shift.legs[journey.a],b=shift.legs[journey.b];
  const ta=shiftGtfsTrip(a,shiftRoute(a,shift)),tb=shiftGtfsTrip(b,shiftRoute(b,shift));
  if(!ta||!tb||!feed)return ta||tb||null;
+ // One of the two is already the whole run in the timetable.
+ const ends=t=>{const l=feed.timesByTrip.get(t.trip_id)||[];return [l[0]?.stop,l.at(-1)?.stop]},near=(x,y)=>x&&y&&metres(x,y)<300;
+ const [a0,a1]=ends(ta),[b0,b1]=ends(tb);
+ if(ta.trip_id===tb.trip_id||near(a1,b1))return ta;
+ if(near(a0,b0))return tb;
  const id='journey:'+ta.trip_id+'+'+tb.trip_id;
  if(!feed.timesByTrip.has(id)){
   const A=feed.timesByTrip.get(ta.trip_id)||[],B=feed.timesByTrip.get(tb.trip_id)||[];

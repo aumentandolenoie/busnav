@@ -112,6 +112,41 @@ def run(engine):
                 page.evaluate("endShift();showWizardStep(0);shiftRun=null;localStorage.removeItem('lineapilot-shift-run')")
                 open_shift(page, base, 'P034')
             print('whole GPX chosen for the first trip: one journey')
+            # Field report 29 Dec 2026 (P004): the whole GPX chosen for both trips, or already
+            # there for both (P335), or the second one still to choose (Sottomarina - Piove -
+            # Padova): at the end the next trip is the one after, never the second again.
+            page.clock.set_system_time('2026-12-30T05:00:00')  # Wednesday, no school
+            page.evaluate("fillShiftDays&&fillShiftDays()")
+            for code, dep, gpx, done, nxt in (('P004', '14:00', 968, '14:30', '15:30'), ('P004', '14:00', 530, '14:30', '15:30'),
+                                              ('P335', '17:25', None, '18:10', '18:55'), ('P001', '13:05', None, '13:47', None),
+                                              ('P110', '07:05', 967, '07:58', None)):
+                state = page.evaluate("""async([code,dep,gpx])=>{
+                  for(const k of Object.keys(shiftChoices))delete shiftChoices[k];
+                  const f=Turni.find(turniData,'weekdayns',code),s=shiftShown={...f,date:todayISO(),legs:f.legs.map(l=>({...l}))},i=s.legs.findIndex(l=>l.dep===dep);
+                  if(gpx)for(const l of [s.legs[i],s.legs[i+1]])shiftChoices[Turni.legKey(l)]=gpx;
+                  shiftRun={code,day:'weekdayns',date:s.date,index:i,end:Turni.endClock(s)};startShiftLeg(i);
+                  const t=current.dists.at(-1);for(let m=0;m<t;m+=25)shiftTrack(m,3);shiftTrack(t-5,3);
+                  const n=Turni.nextDriven(s,shiftRun.done),r=[s.legs[shiftRun.done].dep,n<0?null:s.legs[n].dep];closeShiftSheet();stopNavigation();shiftRun=null;return r}""", [code, dep, gpx])
+                assert state[0] == done and (nxt is None or state[1] == nxt), (code, gpx, state)
+            # Out and back is two trips, whatever the choice.
+            assert page.evaluate("""()=>{const out=[];for(const [d,x] of Object.entries(turniData.days))for(const [c,f] of Object.entries(x.shifts))for(let i=0;i<f.legs.length-1;i++){
+              const a=f.legs[i],b=f.legs[i+1];if(a.kind!=='service'||b.kind!=='service'||!Number.isInteger(b.route))continue;const p=Turni.places(a.desc)[0],q=Turni.places(b.desc).at(-1);
+              if(!p||!q||p[0]!==q[0])continue;const s={...f,code:c,day:d,date:todayISO()};shiftShown=s;for(const k of Object.keys(shiftChoices))delete shiftChoices[k];
+              shiftChoices[Turni.legKey(a)]=shiftChoices[Turni.legKey(b)]=b.route;if(shiftJourney(i,s)?.part===0)out.push(c+' '+a.dep)}
+              for(const k of Object.keys(shiftChoices))delete shiftChoices[k];return out}""") == []
+            # A temporary detour of the whole GPX is kept, and the change of trip stays in place.
+            if page.evaluate("(deviazioniData?.routes||[]).some(r=>r.base===526&&r.communication===722)"):
+                page.clock.set_system_time('2026-12-31T19:00:00')
+                state = page.evaluate("""()=>{const f=Turni.find(turniData,'weekdayns','P120'),s=shiftShown={...f,date:'2026-12-31',legs:f.legs.map(l=>({...l}))},i=s.legs.findIndex(l=>l.dep==='19:20');
+                  for(const l of [s.legs[i],s.legs[i+1]])shiftChoices[Turni.legKey(l)]=526;
+                  shiftRun={code:'P120',day:'weekdayns',date:s.date,index:i,end:Turni.endClock(s)};startShiftLeg(i);
+                  const j=shiftJourney(i,s),p=pointAt(j.route.points.map(([lat,lng])=>({lat,lng})),shapeMetrics(j.route.points.map(([lat,lng])=>({lat,lng}))),j.split),q=pointAt(current.points,current.dists,shiftRun.split);
+                  const r=[current.academy.id,metres(p,q)];const t=current.dists.at(-1);for(let m=0;m<t;m+=25)shiftTrack(m,3);shiftTrack(t-5,3);r.push(shiftRun.done-i);closeShiftSheet();stopNavigation();shiftRun=null;
+                  for(const k of Object.keys(shiftChoices))delete shiftChoices[k];return r}""")
+                assert state[0] == 722526 and state[1] < 60 and state[2] == 1, state
+            page.clock.set_system_time('2026-12-05T05:00:00')  # Saturday
+            page.evaluate("fillShiftDays&&fillShiftDays()")
+            print('whole GPX on both trips: one journey, out and back never')
             # P023 saturday: Padova → Maserà (GPX to choose), Maserà → Olmo → Anguillara → S. Siro →
             # Agna (no GPX of its own). The company GPX "21 | Padova - Olmo - Anguillara - S. Siro -
             # Agna (deviazione)" can be chosen for the second trip alone, or for the first so the
