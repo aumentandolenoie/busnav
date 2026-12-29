@@ -1,0 +1,19 @@
+{
+ "number": 727,
+ "date": "2026-12-28",
+ "title": "Svincolo per l'A13 chiuso a chi arriva da Venezia",
+ "lines": [
+  "E015-Z Venezia - Z.I. - Padova"
+ ],
+ "replaces": [],
+ "relation": "Nuova comunicazione a termine: non annulla, sostituisce o proroga comunicazioni precedenti. Percorso per ora solo in forma scritta: la navigazione segue il percorso normale.",
+ "summary": "Per manutenzione è chiuso lo svincolo di immissione in A13 per chi arriva da Venezia verso Padova Zona Industriale. Da Venezia per Z.I. - Padova: uscita al casello Padova Est, tangenziale in direzione Piove di Sacco - Zona Industriale, uscita 14 (via Vigonovese), via Uruguay e corso Stati Uniti, dove si effettuano le fermate di discesa. Al termine di corso Stati Uniti inversione di marcia, poi di nuovo in tangenziale e normale percorso. Da Padova - Z.I. per Venezia: normale percorso.",
+ "windowsText": "Dalle 22:00 di lunedì 28 dicembre 2026 alle 5:30 di lunedì 18 gennaio 2027",
+ "windows": [
+  {
+   "from": "2026-12-28T22:00",
+   "to": "2027-01-18T05:30"
+  }
+ ],
+ "detours": []
+}
