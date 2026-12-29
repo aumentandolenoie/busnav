@@ -4597,86 +4597,86 @@
   "name": "T | Padova - Torreglia via Mandria",
   "splice": {},
   "joinM": [
-   1,
-   11
+   0,
+   0
   ],
-  "leaveAtM": 1310,
-  "rejoinAtM": 12196,
+  "leaveAtM": 485,
+  "rejoinAtM": 4742,
   "baseLengthM": 22782,
-  "detourLengthM": 22518,
+  "detourLengthM": 23373,
   "guidance": "100.0%",
   "turns": [
    [
-    2543,
-    "Alla rotonda, prendi la seconda uscita"
+    115,
+    "Svolta a destra."
    ],
    [
-    2581,
-    "Mantieni la sinistra per rimanere su Piazzale di Porta Savonarola."
-   ],
-   [
-    2620,
-    "Alla rotonda, prendi la quarta uscita"
-   ],
-   [
-    3211,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    3568,
+    130,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    4704,
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
     "Alla rotonda, prendi la terza uscita"
    ],
    [
-    5391,
-    "Mantieni la destra per rimanere su Cavalcavia Brusegana."
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
    ],
    [
-    5669,
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    5854,
+    2748,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    6502,
-    "Mantieni la destra per rimanere su Via dei Colli."
-   ],
-   [
-    6556,
+    3159,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    6899,
+    3337,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    7430,
+    4127,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    7866,
-    "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    8374,
+    4674,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    10689,
-    "Alla rotonda, prendi la seconda uscita"
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
    ],
    [
-    11190,
-    "Alla rotonda, prendi la seconda uscita"
+    5383,
+    "Svolta a sinistra su Via Isonzo."
    ],
    [
-    11931,
-    "Alla rotonda, prendi la prima uscita"
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
    ]
   ]
  },
@@ -4980,78 +4980,46 @@
   "name": "T | Torreglia - Padova via Mandria",
   "splice": {},
   "joinM": [
-   12,
-   1
+   0,
+   0
   ],
-  "leaveAtM": 11511,
-  "rejoinAtM": 22432,
+  "leaveAtM": 19290,
+  "rejoinAtM": 23218,
   "baseLengthM": 23250,
-  "detourLengthM": 23225,
+  "detourLengthM": 23377,
   "guidance": "100.0%",
   "turns": [
    [
-    11495,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    12228,
+    19498,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    12734,
+    20044,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    15012,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    15501,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    15937,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    16480,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    16820,
+    20846,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    17524,
+    21008,
     "Alla rotonda, prendi la seconda uscita"
    ],
    [
-    17705,
+    21424,
     "Alla rotonda, prendi la terza uscita"
    ],
    [
-    19035,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    20184,
-    "Alla rotonda, prendi la seconda uscita"
-   ],
-   [
-    20552,
+    21768,
     "Alla rotonda, prendi la prima uscita"
    ],
    [
-    21095,
-    "Alla rotonda, prendi la prima uscita"
+    23073,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
    ],
    [
-    21160,
+    23304,
     "Alla rotonda, prendi la prima uscita"
-   ],
-   [
-    22778,
-    "Svolta a destra su Via Trieste."
    ]
   ]
  },
