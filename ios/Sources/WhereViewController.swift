@@ -39,6 +39,7 @@ final class WhereViewController: UIViewController, UITextFieldDelegate {
         for b in [back, close] {
             b.heightAnchor.constraint(equalToConstant: 44).isActive = true
             b.widthAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+            b.setContentHuggingPriority(.required, for: .horizontal)   // the title takes the free width
         }
         let names = UIStackView(arrangedSubviews: [heading, sub]); names.axis = .vertical; names.spacing = 2
         let head = UIStackView(arrangedSubviews: [back, names, close]); head.spacing = 8; head.alignment = .top
