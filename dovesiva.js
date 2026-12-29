@@ -290,6 +290,50 @@
  const stopsAway=n=>n<=0?'alla prossima fermata':n===1?'fra 2 fermate':'fra '+(n+1)+' fermate';
  const showAt=s=>'show:'+s.lat+','+s.lng;
 
+ /** 1 = the other trip goes the same way as this one, -1 = the opposite way, 0 = not clear.
+  * The timetable does not say it (direction_id is always 0): it is read from the order in
+  * which the stops of the other trip lie along the GPX. */
+ function sense(trip,st){
+  const {points,dists}=trip,pos=[];if(!points?.length)return 0;
+  for(const x of st){
+   if(!x.stop||!Number.isFinite(x.stop.lat))continue;
+   let d=150,at=null;const p=[x.stop.lat,x.stop.lng];
+   for(let i=0;i<points.length;i++){if(Math.abs(points[i][0]-p[0])>.002)continue;const m=metres(p,points[i]);if(m<d){d=m;at=dists[i]}}
+   if(at!==null)pos.push(at);
+  }
+  let up=0,all=0;
+  for(let i=0;i<pos.length;i++)for(let j=i+1;j<pos.length;j++)if(Math.abs(pos[j]-pos[i])>200){all++;up+=pos[j]>pos[i]?1:-1}
+  // a branch that shares only a few stops with this trip is not its return
+  return all<3||pos.length<st.length*.5||Math.abs(up)/all<.3?0:Math.sign(up);
+ }
+ /** A stop this trip does not serve (any more): what the same line does there. */
+ function otherTrips(trip,feed,dest,opts={}){
+  const line=lineKey(trip.line),ids=new Set(dest.ids.map(String)),name='La '+trip.line;
+  if((trip.stops||[]).slice(0,trip.next).some(x=>ids.has(String(x.stop.stop_id))))return {k:'no',t:'Ci sei già passato',s:'Questa corsa non ci torna'};
+  if(!line||!feed)return null;
+  const on=services(feed,trip.date),open=[...ids].filter(id=>!opts.closed?.get(id)?.has(line)),ways=new Map();let known=false;
+  for(const [route,list] of feed.tripsByRoute){
+   if(lineKey(lineLabel(feed.routesById.get(route)))!==line)continue;
+   for(const t of list){
+    const st=feed.timesByTrip.get(t.trip_id);if(!st||st.length<2)continue;known=true;
+    // at the last stop nobody gets on, but passengers do get off: it counts
+    const x=st.find(x=>x.stop&&ids.has(String(x.stop.stop_id)));if(!x)continue;
+    const key=st.map(x=>x.stop?.stop_id).join();
+    let way=ways.get(key);if(!way)ways.set(key,way={sense:sense(trip,st),to:headsign(t,st),next:null});
+    if(on&&!on.has(t.service_id))continue;
+    const time=seconds(x.arrival||x.departure);if(time!==null&&time>trip.now&&(way.next===null||time<way.next))way.next=time;
+   }
+  }
+  if(!known)return null;
+  if(!ways.size)return {k:'no',t:name+' non ferma qui',s:'Né all’andata né al ritorno, secondo gli orari'};
+  if(!open.length)return {k:'warn',t:'Fermata sospesa adesso per la '+trip.line,s:'C’è una deviazione in corso'};
+  const all=[...ways.values()],same=all.filter(w=>w.sense>0),back=all.filter(w=>w.sense<0),use=same.length?same:back.length?back:all;
+  const soon=use.filter(w=>w.next!==null).sort((a,b)=>a.next-b.next)[0],w=soon||use[0];
+  const tidy=x=>(x=x.replace(/\s+via\s.*$/i,'').split(/-(?=\S{4})/).pop().trim()||x)===x.toUpperCase()?x.toLowerCase().replace(/(^|[^a-zà-ú])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()):x;
+  return {k:'warn',t:name+(same.length||!back.length?' ci ferma, ma con altre corse':back.length===all.length?' ci ferma solo nell’altro senso':' ci ferma nell’altro senso'),
+   s:'Verso '+tidy(w.to)+': '+(soon?'prossima oggi alle '+clock(soon.next):'oggi non ci sono più corse')};
+ }
+
  /** The card for a destination. */
  function card(trip,feed,dest,opts={}){
   const view={title:dest.name,sub:dest.sub||'',blocks:[],buttons:[],foot:''},B=view.blocks,{stops,offsets,next}=trip;
@@ -316,6 +360,7 @@
   if(dest.type==='fermata'){
    const i=stops.findIndex((s,n)=>n>=next&&dest.ids.includes(s.stop.stop_id));
    if(i>=0)B.push({k:'yes',t:'Sì, ci fermi',s:''});
+   else{const o=otherTrips(trip,feed,dest,opts);if(o)B.push(o)}
   }
   const {direct,change,estimated}=plan(trip,feed,dest,opts),useChange=change&&(!direct||change.cost<direct.cost);
   const badge=trip.line||'';
@@ -346,5 +391,5 @@
  /** Stop names as in the feed, without the double spaces. */
  function answer(...args){const v=card(...args);for(const b of v.blocks)b.t=b.t.replace(/\s+/g,' ').trim();return v}
  function foot(estimated,line){return (estimated?'Il tuo orario è stimato dalla distanza.':'Orari programmati.')+(line?' Il ritardo della '+line+' non è noto.':'')}
- return {fold,decode,services,index,parse,search,suggestions,row,destination,onStreet,plan,answer,etas,clock,distanceText,lineLabel,lineKey,metres};
+ return {fold,decode,services,index,parse,search,suggestions,row,destination,onStreet,sense,plan,answer,etas,clock,distanceText,lineLabel,lineKey,metres};
 });

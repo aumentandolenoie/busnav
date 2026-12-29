@@ -78,17 +78,35 @@ test('a stop suspended for one line stays good for the others',async()=>{
  assert.notEqual(D.plan(trip,feed,d,{closed:new Map([[String(stop),new Set(['M'])]])}).change?.from.stop_id,stop);
  assert.equal(D.lineKey('E029'),'29');assert.equal(D.lineKey('A'),'A');
 });
-test('stops first, then the street really driven, then its namesakes of other towns',async()=>{
- const {feed,ix}=await ready,gpx=routes.find(x=>x.id===734),points=gpx.points.map(p=>[p[0],p[1]]),dists=[0];
+// The trip whose ends are those of a GPX, driven from the start.
+const drive=(feed,id,line)=>{
+ const points=routes.find(x=>x.id===id).points.map(p=>[p[0],p[1]]),dists=[0];let best=null;
  for(let i=1;i<points.length;i++)dists.push(dists[i-1]+D.metres(points[i-1],points[i]));
- // line M towards Padova: the trip whose ends are those of the GPX
- let best=null;
- for(const [id,l] of feed.tripsByRoute)if(feed.routesById.get(id).route_short_name==='M')for(const t of l){
+ for(const [r,l] of feed.tripsByRoute)if(feed.routesById.get(r).route_short_name===line)for(const t of l){
   const s=feed.timesByTrip.get(t.trip_id);if(!s)continue;const at=x=>[x.stop.lat,x.stop.lng],d=D.metres(at(s[0]),points[0])+D.metres(at(s.at(-1)),points.at(-1));
   if(!best||d<best.d)best={d,t,s};
  }
  const o=RouteStops.match(best.s,points.map(p=>({lat:p[0],lng:p[1]})),dists);
- const trip={points,dists,stops:best.s,offsets:o.offsets||o,along:0,next:0,now:17*3600,delay:0,date:'2026-12-28',tripId:best.t.trip_id,line:'M'};
+ return {points,dists,stops:best.s,offsets:o.offsets||o,along:0,next:0,now:17*3600,delay:0,date:'2026-12-28',tripId:best.t.trip_id,line};
+};
+test('a stop the line serves only the other way is said, with the next time',async()=>{
+ const {feed,ix}=await ready,turri=drive(feed,733,'M'),padova=drive(feed,734,'M');
+ const first=(t,q,f=feed)=>D.answer(t,f,D.destination(ix,D.search(ix,q,t).find(e=>e.type==='fermata'))).blocks[0];
+ assert.equal(D.sense(turri,turri.stops),1);assert.equal(D.sense(turri,padova.stops),-1);assert.equal(D.sense(padova,turri.stops),-1);
+ const a=first(turri,'via configliachi');assert.equal(a.t,'La M ci ferma solo nell’altro senso');assert.match(a.s,/^Verso Padova: prossima oggi alle \d\d:\d\d$/);
+ assert.equal(first(padova,'via configliachi').t,'Sì, ci fermi');
+ assert.match(first({...turri,now:23.9*3600},'via configliachi').s,/oggi non ci sono più corse/);
+ const n=padova.stops.findIndex(s=>/Configliachi/.test(s.stop.stop_name))+1;
+ assert.equal(first({...padova,next:n,along:padova.offsets[n-1]+50},'via configliachi').t,'Ci sei già passato');
+ // another branch of the M is not "the other way"; a stop of other lines is not promised
+ assert.equal(first(turri,'villa dei vescovi').t,'La M ci ferma, ma con altre corse');
+ assert.equal(first(turri,'armistizio 28').t,'La M non ferma qui');
+ const ids=ix.entries.find(e=>e.type==='fermata'&&/Configliachi/.test(e.name)).ids;
+ const closed=new Map(ids.map(id=>[String(id),new Set(['M'])]));
+ assert.match(D.answer(turri,feed,D.destination(ix,D.search(ix,'via configliachi',turri)[0]),{closed}).blocks[0].t,/sospesa adesso per la M/);
+});
+test('stops first, then the street really driven, then its namesakes of other towns',async()=>{
+ const {feed,ix}=await ready,trip=drive(feed,734,'M'),{dists}=trip;
  for(const q of ['via configliachi','Configliachi']){
   const r=D.search(ix,q,trip),rows=r.map((e,n)=>D.row(ix,e,'pick:'+n));
   assert.equal(r[0].type,'fermata',q);assert.match(rows[0].s,/^Ci fermi · Fermata · Abano Terme/);
