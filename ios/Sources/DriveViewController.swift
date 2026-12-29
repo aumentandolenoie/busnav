@@ -34,6 +34,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     }
     private var attributionLabel: UILabel?
     private var footerStack: UIStackView?
+    private weak var actionsStack: UIStackView?
     /// Landscape: the panel column is narrow, so the footer is one row of icons (44 pt).
     private func applyCompact(_ compact: Bool) {
         for item in bigButtons {
@@ -52,7 +53,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         endCompactWidth?.isActive = compact
         attributionLabel?.isHidden = compact
         footerStack?.axis = compact ? .horizontal : .vertical
-        footerStack?.spacing = compact ? 6 : 8
+        footerStack?.spacing = compact ? 4 : 8
+        actionsStack?.spacing = compact ? 3 : 8   // four icons and "Termina" in the narrow column
         // The new titles change the buttons' natural width: apply them now, not at the next
         // layout (otherwise "Termina corsa" stays a narrow icon after landscape → portrait).
         for b in bigButtons.map(\.button) + [endButton].compactMap({ $0 }) { b.updateConfiguration(); b.invalidateIntrinsicContentSize() }
@@ -222,7 +224,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         let ticket = big("Biglietti","ticket","ticketButton",filled:false,#selector(toggleTicketSheet)); ticket.accessibilityLabel = "Calcola biglietto a bordo"
         ticket.isEnabled = tickets != nil; ticketButton = ticket
         let whereTo = big("Dove va?","mappin.and.ellipse","whereButton",filled:false,#selector(openWhere)); whereTo.accessibilityLabel = "Dove va il passeggero?"
-        let actions = UIStackView(arrangedSubviews:[list,repeatButton,ticket,whereTo]); actions.distribution = .fillEqually; actions.spacing = 8
+        let actions = UIStackView(arrangedSubviews:[list,repeatButton,ticket,whereTo]); actions.distribution = .fillEqually; actions.spacing = 8; actionsStack = actions
         // Footer: voice on/off, attribution, "Termina corsa" (red, away from the big buttons).
         // Voice on/off: on the map beside "centre on GPS" (the stop panel keeps the big buttons).
         let sound = UIButton(type:.system); sound.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); sound.accessibilityLabel = "Attiva o disattiva annunci"; sound.accessibilityIdentifier = "toggleVoice"; touchTarget(sound,width:48); sound.addTarget(self,action:#selector(toggleVoice(_:)),for:.touchUpInside)
@@ -367,7 +369,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         columnWidth.priority = UILayoutPriority(999)
         landscapeConstraints = [
             columnWidth,
-            topPanel.widthAnchor.constraint(greaterThanOrEqualToConstant:236),   // three 44 pt icons and "Termina"
+            topPanel.widthAnchor.constraint(greaterThanOrEqualToConstant:236),   // four 44 pt icons and "Termina" need a little more
             topPanel.widthAnchor.constraint(lessThanOrEqualToConstant:280),
             topPanel.heightAnchor.constraint(lessThanOrEqualTo:safe.heightAnchor,multiplier:0.42),
             bottomPanel.topAnchor.constraint(greaterThanOrEqualTo:topPanel.bottomAnchor,constant:8),
