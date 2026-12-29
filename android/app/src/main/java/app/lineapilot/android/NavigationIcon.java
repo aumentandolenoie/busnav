@@ -20,6 +20,15 @@ final class NavigationIcon extends Drawable {
             case "repeat":canvas.drawArc(new RectF(4,4,20,20),-170,290,false,paint);line(canvas,3,4,4,10,10,9);break;
             case "list":line(canvas,9,6,20,6);line(canvas,9,12,20,12);line(canvas,9,18,20,18);paint.setStyle(Paint.Style.FILL);canvas.drawCircle(4.5f,6,1.3f,paint);canvas.drawCircle(4.5f,12,1.3f,paint);canvas.drawCircle(4.5f,18,1.3f,paint);break;
             case "ticket":{Path p=new Path();p.moveTo(3,8);p.quadTo(5,10,3,12);p.lineTo(3,16);p.lineTo(21,16);p.lineTo(21,12);p.quadTo(19,10,21,8);p.lineTo(21,4);p.lineTo(3,4);p.close();canvas.drawPath(p,paint);line(canvas,9,6,9,8);line(canvas,9,11,9,14);break;}
+            case "pin":{Path p=new Path();p.moveTo(12,21.5f);p.cubicTo(8,17,5,13.5f,5,9.5f);p.arcTo(new RectF(5,2.5f,19,16.5f),180,180);p.cubicTo(19,13.5f,16,17,12,21.5f);canvas.drawPath(p,paint);canvas.drawCircle(12,9.5f,2.5f,paint);break;}
+            case "road":line(canvas,8,3,4,21);line(canvas,16,3,20,21);line(canvas,12,4,12,7);line(canvas,12,10.5f,12,13.5f);line(canvas,12,17,12,20);break;
+            case "stop":canvas.drawRoundRect(new RectF(5,4,19,17),3,3,paint);line(canvas,5,11,19,11);line(canvas,8,17,8,20);line(canvas,16,17,16,20);break;
+            case "map":line(canvas,3,6,9,3,15,6,21,3,21,18,15,21,9,18,3,21,3,6);line(canvas,9,3,9,18);line(canvas,15,6,15,21);break;
+            case "net":canvas.drawCircle(11,11,7,paint);line(canvas,20,20,16,16);break;
+            case "clock":canvas.drawCircle(12,12,9,paint);line(canvas,12,7,12,12,15,14);break;
+            case "walk":canvas.drawCircle(13,4,1.8f,paint);line(canvas,9,21,12,14,10,11,11,7,14,10,17,11);line(canvas,12,14,15,17,16,21);break;
+            case "mic":canvas.drawRoundRect(new RectF(9,3,15,14),3,3,paint);canvas.drawArc(new RectF(5,4,19,18),0,180,false,paint);line(canvas,12,18,12,21);break;
+            case "bell":case "bell-on":{Path p=new Path();p.moveTo(3.5f,16.5f);p.quadTo(6,15,6,9);p.arcTo(new RectF(6,3,18,15),180,180);p.quadTo(18,15,20.5f,16.5f);p.close();if(kind.equals("bell-on"))paint.setStyle(Paint.Style.FILL_AND_STROKE);canvas.drawPath(p,paint);paint.setStyle(Paint.Style.STROKE);canvas.drawArc(new RectF(9.8f,17.6f,14.2f,22),20,140,false,paint);break;}
             case "warning":line(canvas,12,3,22,21,2,21,12,3);line(canvas,12,9,12,14);canvas.drawPoint(12,18,paint);break;
             default:line(canvas,12,21,12,3);line(canvas,5,10,12,3,19,10);
         }

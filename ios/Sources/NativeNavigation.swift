@@ -202,6 +202,9 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
     private var tracker: GPXTracker?
     /// Shift mode: detect the terminus here, so it works with the screen locked too.
     var detectTerminus = false
+    /// Bells on the stops: reminder to tell the passengers who asked (StopPins).
+    var pins = StopPins()
+    var onPins: (() -> Void)?
     var onArrived: (() -> Void)?
     /// Back-to-back trips on one GPX: where the next trip begins (metres). With a stop in
     /// the shift it is handled like a terminus, otherwise onSplit changes trip silently.
@@ -488,6 +491,10 @@ final class NativeNavigation: NSObject, CLLocationManagerDelegate, AVSpeechSynth
            route.offsets[0] < 50 && abs(along - route.offsets[0]) < 30 { stopIndex = 1 }
 
         onProgress?(along, hit.distance, stopIndex, true)
+        if let said = pins.update(along: along, next: stopIndex, offsets: route.offsets, names: route.stops), voiceEnabled {
+            _ = enqueueCue("pin:\(stopIndex)") { _ in said }
+        }
+        onPins?()
         announce(atSpeed: speed, deviation: hit.distance, route: route)
         if voiceEnabled, hit.distance < 45,
            let index = route.nextCamera(at: along, within: max(120, min(250, speed * 12)), excluding: spokenCameras),

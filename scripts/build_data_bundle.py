@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timezone
 
 DATASETS = ['turni.json', 'turni-variazioni.json', 'deviazioni.json', 'stop-fixes.json', 'catalog-index.json',
-            'catalog-geometry.json', 'comuni.json', 'fares/polimetriche-padova.json']
+            'catalog-geometry.json', 'comuni.json', 'vie.json', 'fares/polimetriche-padova.json']
 
 
 def git_sha(path):

@@ -129,7 +129,10 @@ final class NativeMap extends FrameLayout {
         });
     }
 
+    /** "Scegli sulla mappa": the next tap is a destination, not a stop. */
+    java.util.function.Consumer<double[]> onPick;
     private boolean onMapTap(LatLng location) {
+        if (onPick != null) { java.util.function.Consumer<double[]> pick = onPick; onPick = null; pick.accept(new double[]{location.getLatitude(), location.getLongitude()}); return true; }
         android.graphics.PointF screenPoint = map.getProjection().toScreenLocation(location);
         List<Feature> markers = map.queryRenderedFeatures(screenPoint, "stop-dots");
         if (!markers.isEmpty()) {

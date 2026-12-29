@@ -21,7 +21,8 @@ window.lineaPilotNativeReceive=(type,data)=>{
  if(!nativeActive)return;
  if(type==='arrived'){if(shiftRun)shiftArrived(4000);return}
  if(type==='split'){if(shiftRun)shiftSplitReached();return}
- if(type==='switchRoute'){switchRouteAlternative(data);return}
+ if(type==='switchRoute'){globalThis.Passeggeri?.fromNative(data?.pins);switchRouteAlternative(data);return}
+ if(type==='doveVa'){globalThis.Passeggeri?.native(data);return}
  if(type==='location'&&data&&Number.isFinite(data.lat)&&Number.isFinite(data.lng)){
   // Native drive screen, stop progression and speech share one GPXTracker.
   realGpsFix={lat:data.lat,lng:data.lng};realGpsFixAt=Date.now();
@@ -500,7 +501,7 @@ function renderTicketResult(){
 }
 async function openTicketSheet(){
  const sheet=$('ticketSheet');
- closeDriveStops();sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
+ closeDriveStops();globalThis.Passeggeri?.close();sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
  $('ticketResult').textContent='Caricamento polimetriche…';$('ticketResult').dataset.empty='yes';
  const data=await loadTicketData();
  if(sheet.hidden)return;
@@ -661,12 +662,12 @@ function enterNavigationView(){
  setVoiceStatus('Voce in attesa');
  if(locationMarker)locationMarker.setStyle({opacity:0,fillOpacity:0});
  if(accuracyCircle&&map.hasLayer(accuracyCircle))map.removeLayer(accuracyCircle);
- resetDriveMapBox();scheduleDriveLayout();/* Await first reliable GPS fix before centring; avoid jumping to the GPX origin. */
+ globalThis.Passeggeri?.enter();resetDriveMapBox();scheduleDriveLayout();/* Await first reliable GPS fix before centring; avoid jumping to the GPX origin. */
 }
 function leaveNavigationView(){
  if(!navigationFullscreen)return;
  resetRouteSplit();
- navigationFullscreen=false;document.body.classList.remove('navigating','drive-night-map');closeDriveStops();$('driveEndConfirm').hidden=true;
+ navigationFullscreen=false;globalThis.Passeggeri?.leave();document.body.classList.remove('navigating','drive-night-map');closeDriveStops();$('driveEndConfirm').hidden=true;
  closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;driveNextEvent='';routeTracker=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
  $('navigationPosition').hidden=true;
  map.dragging.enable();
@@ -1862,6 +1863,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  while(nextStopIdx<stops.length&&along>offsets[nextStopIdx]+35){stopPassed(stops[nextStopIdx],isDemo);nextStopIdx++}
  // Avoid rebuilding every stop DOM node on every GPS update.
  if(nextStopIdx!==previousStopIdx)renderStops();
+ globalThis.Passeggeri?.tick(along,nextStopIdx);
  const done=stops.length>0&&nextStopIdx>=stops.length;
  const remaining=done?0:Math.max(0,offsets[nextStopIdx]-along);
  $('nextName').textContent=!stops.length?'Nessuna fermata associata':done?'Capolinea raggiunto':stops[nextStopIdx].stop.stop_name;
@@ -1999,7 +2001,7 @@ async function startGPS(simulated=false){
   enterNavigationView();
   nativeActive=true;
   const run=navRunNow(demo);saveNavRun(run);
-  const ok=nativePost({type:'start',resume:run,route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftSplitM:shiftRun&&current?.academy?.id===shiftRun.routeId?shiftRun.split??null:null,shiftSplitPause:!!shiftRun?.splitPause,shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
+  const ok=nativePost({type:'start',resume:run,route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftSplitM:shiftRun&&current?.academy?.id===shiftRun.routeId?shiftRun.split??null:null,shiftSplitPause:!!shiftRun?.splitPause,shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),pins:globalThis.Passeggeri?.list()||[],voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
   if(!ok){nativeActive=false;leaveNavigationView();toast('Impossibile avviare il GPS nativo');return}
   $('gpsStatus').textContent='GPS nativo in avvio…';
   setVoiceStatus(demo?'SIMULAZIONE · posizione virtuale':'Voce italiana nativa · mantieni l’app in primo piano');

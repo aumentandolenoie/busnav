@@ -181,6 +181,17 @@ public final class MainActivity extends Activity {
             "window.lineaPilotCheckUpdatesOnResume && window.lineaPilotCheckUpdatesOnResume()", null));
     }
 
+    /** Dictation of the destination with the phone's own recognizer. */
+    void dictate(){
+        Intent i=new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE,"it-IT").putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT,"Dove va il passeggero?");
+        try{startActivityForResult(i,45);}catch(android.content.ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Dettatura non disponibile: usa il microfono della tastiera",Toast.LENGTH_LONG).show();}
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        if(request!=45||result!=RESULT_OK||data==null||session==null)return;
+        ArrayList<String> said=data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+        if(said!=null&&!said.isEmpty())session.screen.whereSpoken(said.get(0));
+    }
     @Override public void onBackPressed() {
         if(session!=null){session.screen.confirmEnd();return;}
         if (web.canGoBack()) web.goBack(); else super.onBackPressed();
@@ -240,6 +251,7 @@ public final class MainActivity extends Activity {
             ((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(web.getWindowToken(),0);web.clearFocus();
             previewLocation.cancel();configureVoice(body);previewMap.pause();preview.setVisibility(View.INVISIBLE);web.setVisibility(View.INVISIBLE);
             resumeRun=body.optJSONObject("resume");session=new NavigationSession(this,route,body.optBoolean("voice",true),body.optBoolean("turnVoice",true),body.optBoolean("demo",false));session.demoSpeed=Math.max(1,Math.min(10,body.optDouble("demoSpeed",1)));session.demoProgress=Math.max(0,body.optDouble("demoStartM",0));session.detectTerminus=body.optBoolean("shiftTerminus",false);session.splitAtM=body.isNull("shiftSplitM")?Double.NaN:body.optDouble("shiftSplitM",Double.NaN);session.splitIsTerminus=body.optBoolean("shiftSplitPause",false);session.screen.setRouteInfo(body.isNull("routeInfo")?null:body.optString("routeInfo",null));JSONObject alt=body.optJSONObject("alternative");if(alt!=null){session.altPromptAt=alt.isNull("promptAt")?Double.NaN:alt.optDouble("promptAt",Double.NaN);session.altVoice=alt.isNull("voice")?null:alt.optString("voice",null);session.altPrompts=alt.optJSONArray("prompts");session.screen.setAlternative(alt);}
+            JSONArray pins=body.optJSONArray("pins");for(int i=0;pins!=null&&i<pins.length();i++)session.pins.on.add(pins.optInt(i,-1));session.pins.on.remove(-1);session.screen.showPins();
             root.addView(session.screen,new FrameLayout.LayoutParams(-1,-1));getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);session.screen.nativeMap.start();session.resume();
         }catch(Exception e){error("Percorso nativo non valido: "+e.getMessage());}
     }
@@ -252,10 +264,10 @@ public final class MainActivity extends Activity {
     }
     void requestRouteSwitch(){requestRouteSwitch(null);}
     /** part: which detour of the trip the answer is about (two detours on one trip), or null. */
-    void requestRouteSwitch(Object part){JSONObject d=new JSONObject();try{if(part!=null)d.put("part",part);android.location.Location f=session!=null?session.screen.currentFix():null;if(f!=null){d.put("lat",f.getLatitude());d.put("lng",f.getLongitude());}}catch(org.json.JSONException ignored){}send("switchRoute",d);}
+    void requestRouteSwitch(Object part){JSONObject d=new JSONObject();try{if(session!=null)d.put("pins",new JSONArray(session.pins.on));if(part!=null)d.put("part",part);android.location.Location f=session!=null?session.screen.currentFix():null;if(f!=null){d.put("lat",f.getLatitude());d.put("lng",f.getLongitude());}}catch(org.json.JSONException ignored){}send("switchRoute",d);}
     void endNavigation(){endNavigation(true);}
     private void endNavigation(boolean notify){
-        if(session!=null){session.screen.dismissTickets();session.screen.dismissEnd();session.stop();root.removeView(session.screen);session.screen.nativeMap.destroy();session=null;}
+        if(session!=null){session.screen.dismissTickets();session.screen.dismissWhere();session.screen.dismissEnd();session.stop();root.removeView(session.screen);session.screen.nativeMap.destroy();session=null;}
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);if(web!=null)web.setVisibility(View.VISIBLE);if(preview!=null){preview.setVisibility(View.VISIBLE);preview.setAlpha(previewVisible?1f:0f);}if(previewMap!=null)previewMap.start();
         if(notify){NavigationService.stop(this);resumeRun=null;send("ended",new JSONObject());}
     }
@@ -305,6 +317,7 @@ public final class MainActivity extends Activity {
             case "previewRoute":try{JSONObject r=body.optJSONObject("route");double[][] points=r==null?new double[0][2]:NativeRoute.coordinates(r.getJSONArray("points"));if(points.length>0)new GPXTracker(points);double[][] stops=r==null?new double[0][2]:NativeRoute.coordinates(r.optJSONArray("stopCoordinates"));JSONArray ss=r==null?null:r.optJSONArray("stops");String[] names=new String[ss==null?0:ss.length()];for(int i=0;i<names.length;i++)names[i]=ss.getString(i);double[][] focus=r==null?new double[0][2]:NativeRoute.coordinates(r.optJSONArray("focus"));previewMap.show(points,stops,names,focus);previewMap.arrows(RouteArrows.visible(RouteArrows.parse(r==null?null:r.optJSONArray("arrows")),Double.NaN));send("previewReady",new JSONObject());}catch(Exception ignored){}break;
             case "previewLayout":setPreviewVisible(body.optBoolean("visible",false));break;
             case "start":startNavigation(body);break;
+            case "doveVa":if(session!=null&&body.optJSONObject("view")!=null)session.screen.whereAnswer(body.optInt("seq"),body.optJSONObject("view"));break;
             case "stop":endNavigation(false);NavigationService.stop(this);resumeRun=null;break;
             case "webReady":onWebReady();break;
             case "webResumed":onWebResumed();break;

@@ -62,12 +62,15 @@ final class DriverView extends FrameLayout {
         roadStatus.setVisibility(GONE);
         info.addView(roadStatus);
         status=label(c,"GPX ufficiale · GPS in primo piano",13,Color.rgb(71,85,105),false);status.setMaxLines(2);info.addView(status);
+        pinChip=label(c,"",14.5f,0xff6b3a05,true);pinChip.setTag("nav-pin-chip");pinChip.setPadding(dp(12),dp(8),dp(12),dp(8));pinChip.setMaxLines(2);pinChip.setVisibility(GONE);pinChip.setCompoundDrawablePadding(dp(8));
+        LinearLayout.LayoutParams pcp=new LinearLayout.LayoutParams(-1,-2);pcp.setMargins(0,dp(8),0,0);info.addView(pinChip,pcp);
         bottomText.addView(info);bottom.addView(bottomText,new LinearLayout.LayoutParams(-1,-2));
         actions=new LinearLayout(c);actions.setOrientation(LinearLayout.HORIZONTAL);
         stopsButton=bigButton(c,"Fermate","list","Elenco fermate","nav-stops",false,this::openStops);stopsButton.setEnabled(s.route.stops.length>1);
         Button repeat=bigButton(c,"Ripeti","repeat","Ripeti indicazione","nav-repeat",true,()->s.repeat());
         ticket=bigButton(c,"Biglietti","ticket","Calcola biglietto a bordo","nav-ticket",false,()->openTickets(c));ticket.setEnabled(s.route.tickets!=null);
-        for(Button b:new Button[]{stopsButton,repeat,ticket}){LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(0,-2,1);b.setMinHeight(dp(62));b.setMinimumHeight(dp(62));ap.setMargins(b==stopsButton?0:dp(4),0,b==ticket?0:dp(4),0);actions.addView(b,ap);}
+        where=bigButton(c,"Dove va?","pin","Dove va il passeggero?","nav-where",false,this::openWhere);
+        for(Button b:new Button[]{stopsButton,repeat,ticket,where}){b.setTextSize(13.5f);b.setPadding(dp(2),dp(6),dp(2),dp(6));LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(0,-2,1);b.setMinHeight(dp(62));b.setMinimumHeight(dp(62));ap.setMargins(b==stopsButton?0:dp(4),0,b==where?0:dp(4),0);actions.addView(b,ap);}
         LinearLayout.LayoutParams acp=new LinearLayout.LayoutParams(-1,-2);acp.setMargins(0,dp(10),0,0);bottom.addView(actions,acp);
         controls=new LinearLayout(c);controls.setGravity(Gravity.CENTER_VERTICAL);controls.setPadding(0,dp(8),0,0);
         ImageButton sound=iconButton(c,s.voice?"sound":"muted",Color.rgb(11,99,246),"Attiva o disattiva annunci","nav-sound",null);sound.setBackground(null);sound.setOnClickListener(v->{s.voice=!s.voice;if(!s.voice)c.stopNativeSpeech();sound.setImageDrawable(new NavigationIcon(s.voice?"sound":"muted",night?Color.rgb(96,165,250):Color.rgb(11,99,246)));});controls.addView(sound,new LinearLayout.LayoutParams(dp(48),dp(48)));
@@ -117,7 +120,7 @@ final class DriverView extends FrameLayout {
     }
     private static final int SLATE=Color.rgb(15,23,42),ORANGE=Color.rgb(255,140,0);
     private TextView nextEvent,stopTime,speedNow,speedUnit,stopLabel,attribution;private LinearLayout actions,speedBox,speedTextBox;
-    private Button ticket,end;private ImageButton center,soundButton;private View nightVeil;
+    private Button ticket,end,where;private ImageButton center,soundButton;private View nightVeil;
     private boolean night;private Boolean shownNight;
     /** Deviation from the timetable at the last stop passed (real GPS only), seconds; null = unknown. */
     private Integer stopDelay;private int lastStop=-1;private boolean departureMeasured;
@@ -154,7 +157,7 @@ final class DriverView extends FrameLayout {
         soundButton.setImageDrawable(new NavigationIcon(session.voice?"sound":"muted",night?Color.rgb(96,165,250):Color.rgb(11,99,246)));
         GradientDrawable e=new GradientDrawable();e.setColor(night?Color.rgb(42,21,23):Color.WHITE);e.setCornerRadius(dp(14));e.setStroke(dp(2),night?Color.rgb(127,29,29):Color.rgb(241,180,180));
         end.setBackground(e);end.setTextColor(night?Color.rgb(252,165,165):Color.rgb(185,28,28));
-        bigIcon(stopsButton,"list",false);bigIcon(ticket,"ticket",false);
+        bigIcon(stopsButton,"list",false);bigIcon(ticket,"ticket",false);bigIcon(where,"pin",false);stylePins();
         Button repeat=(Button)actions.getChildAt(1);bigIcon(repeat,"repeat",true);
         nightVeil.setVisibility(night?VISIBLE:GONE);
         if(swap!=null)styleSwap();
@@ -206,7 +209,14 @@ final class DriverView extends FrameLayout {
                 String left=done?"passata":(k==nextStop?"prossima · ":"")+metres(Math.max(0,r.offsets[k]-lastAlong));
                 TextView dist=label(c,left,15,done?Color.rgb(148,163,184):Color.rgb(0,122,255),!done);
                 row.addView(name,new LinearLayout.LayoutParams(0,-2,1));row.addView(dist);
-                if(k==nextStop){row.setBackgroundColor(Color.rgb(238,244,255));next[0]=row;}
+                if(!done){ // bell: the voice reminds the driver to tell the passengers who asked
+                    ImageButton[] bell={null};Runnable[] draw={null};LinearLayout line=row;int plain=k==nextStop?Color.rgb(238,244,255):Color.TRANSPARENT;
+                    draw[0]=()->{boolean on=session.pins.on.contains(index);if(bell[0]!=null)line.removeView(bell[0]);bell[0]=WhereDialog.bell(c,on,false,r.stops[index]);bell[0].setTag("bell-"+index);
+                        bell[0].setOnClickListener(v->{session.pins.toggle(index);showPins();draw[0].run();});
+                        LinearLayout.LayoutParams bp2=new LinearLayout.LayoutParams(dp(50),dp(48));bp2.setMargins(dp(8),0,0,0);line.addView(bell[0],bp2);line.setBackgroundColor(on?Color.rgb(255,247,224):plain);};
+                    draw[0].run();row.setPadding(dp(18),dp(2),dp(10),dp(2));
+                }
+                if(k==nextStop)next[0]=row;
                 row.setTag("stop-"+k);row.setClickable(true);
                 row.setOnClickListener(v->{if(dialog[0]!=null)dialog[0].dismiss();focusStop(index);});
                 rows.addView(row);
@@ -220,11 +230,72 @@ final class DriverView extends FrameLayout {
             }
             i=to;
         }
-        TextView foot=label(c,"Tocca una fermata per vederla sulla mappa",12,Color.GRAY,false);foot.setPadding(dp(18),dp(10),dp(18),dp(4));list.addView(foot);
+        TextView foot=label(c,"Tocca la campanella per farti avvisare a quella fermata",12,Color.GRAY,false);foot.setPadding(dp(18),dp(10),dp(18),dp(4));list.addView(foot);
         dialog[0]=new android.app.AlertDialog.Builder(c).setTitle("Fermate").setView(scroll).setNegativeButton("Chiudi",null).create();
         dialog[0].show();
         if(next[0]!=null)scroll.post(()->scroll.scrollTo(0,Math.max(0,((View)next[0].getParent()).getTop()+next[0].getTop()-scroll.getHeight()/2)));
     }
+    // ---- Passengers: bells on the stops and "Dove va?" ----
+    private TextView pinChip,pinNotice;private LinearLayout pinAlert;private WhereDialog whereDialog;private View pickBar;
+    private void stylePins(){
+        int fg=night?0xffffd479:0xff6b3a05;GradientDrawable b=new GradientDrawable();b.setColor(night?0xff3a2c0c:0xfffff3cd);b.setCornerRadius(dp(12));
+        pinChip.setBackground(b);pinChip.setTextColor(fg);NavigationIcon d=new NavigationIcon("bell-on",fg);d.setBounds(0,0,dp(19),dp(19));pinChip.setCompoundDrawables(d,null,null,null);
+    }
+    /** Yellow notice near the stop; before that, a line in the stop panel. */
+    void showPins(){
+        StopPins pins=session.pins;NativeRoute r=session.route;
+        Integer first=pins.on.ceiling(session.stopIndex);boolean chip=first!=null&&first!=pins.alert&&first<r.stops.length;
+        if(chip)pinChip.setText("Avviso a "+r.stops[first]+" · fra "+metres(Math.max(0,r.offsets[first]-session.along)));
+        pinChip.setVisibility(chip?VISIBLE:GONE);
+        if(pins.alert<0){if(pinAlert!=null){removeView(pinAlert);pinAlert=null;}return;}
+        if(pinAlert==null){
+            MainActivity c=(MainActivity)getContext();pinAlert=new LinearLayout(c);pinAlert.setGravity(Gravity.CENTER_VERTICAL);pinAlert.setPadding(dp(14),dp(10),dp(12),dp(10));pinAlert.setTag("nav-pin-alert");
+            GradientDrawable b=new GradientDrawable();b.setColor(0xffffc72e);b.setCornerRadius(dp(22));pinAlert.setBackground(b);pinAlert.setElevation(dp(8));
+            ImageView icon=new ImageView(c);icon.setImageDrawable(new NavigationIcon("bell-on",0xff231500));pinAlert.addView(icon,new LinearLayout.LayoutParams(dp(32),dp(32)));
+            LinearLayout texts=column(c);TextView head=label(c,"Avvisa i passeggeri",19,0xff231500,true);head.setPadding(0,0,0,0);texts.addView(head);
+            pinNotice=label(c,"",15,0xff231500,true);pinNotice.setPadding(0,dp(2),0,0);pinNotice.setMaxLines(2);texts.addView(pinNotice);
+            LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(0,-2,1);tp.setMargins(dp(10),0,dp(10),0);pinAlert.addView(texts,tp);
+            Button done=new Button(c);done.setText("Fatto");done.setAllCaps(false);done.setTextSize(16);done.setTypeface(Typeface.DEFAULT_BOLD);done.setTextColor(Color.WHITE);done.setStateListAnimator(null);done.setTag("nav-pin-done");
+            GradientDrawable db=new GradientDrawable();db.setColor(0xff231500);db.setCornerRadius(dp(14));done.setBackground(db);done.setMinWidth(dp(76));done.setMinimumWidth(dp(76));
+            done.setOnClickListener(v->{if(pins.alert>=0)pins.toggle(pins.alert);showPins();});pinAlert.addView(done,new LinearLayout.LayoutParams(-2,dp(52)));
+            pinAlert.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
+            LayoutParams lp=new LayoutParams(-1,-2,Gravity.TOP|Gravity.LEFT);lp.setMargins(dp(12),0,dp(12),0);addView(pinAlert,lp);
+        }
+        pinNotice.setText(pins.notice(r.stops));
+    }
+    private void openWhere(){
+        MainActivity c=(MainActivity)getContext();
+        if(whereDialog!=null)whereDialog.dismiss();
+        whereDialog=new WhereDialog(c,new WhereDialog.Host(){
+            public void ask(int seq,String act,String query){
+                try{c.send("doveVa",new org.json.JSONObject().put("seq",seq).put("act",act).put("q",query).put("along",session.along).put("stop",session.stopIndex)
+                    .put("delay",stopDelay==null?0:stopDelay).put("pins",new org.json.JSONArray(session.pins.on)));}catch(org.json.JSONException ignored){}
+            }
+            public boolean pinned(int stop){return session.pins.on.contains(stop);}
+            public void togglePin(int stop){if(stop<0||stop>=session.route.stops.length)return;session.pins.toggle(stop);showPins();}
+            public void showOnMap(double lat,double lng){following=false;nativeMap.showStop(new double[]{lat,lng});status.setText("Fermata sulla mappa · tocca la posizione per tornare al bus");}
+            public void pickOnMap(){pickOnTheMap(c);}
+            public void dictate(){c.dictate();}
+        },night);
+        whereDialog.open();
+    }
+    private void pickOnTheMap(MainActivity c){
+        whereDialog.hide();following=false;top.setVisibility(INVISIBLE);bottom.setVisibility(INVISIBLE);
+        LinearLayout bar=new LinearLayout(c);bar.setGravity(Gravity.CENTER_VERTICAL);bar.setPadding(dp(18),dp(8),dp(10),dp(8));bar.setTag("nav-pick");bar.setElevation(dp(8));
+        GradientDrawable b=new GradientDrawable();b.setColor(Color.rgb(11,99,246));b.setCornerRadius(dp(18));bar.setBackground(b);
+        bar.addView(label(c,"Tocca il punto sulla mappa",17,Color.WHITE,true),new LinearLayout.LayoutParams(0,-2,1));
+        Button no=button(c,"Annulla","Annulla","nav-pick-cancel",()->endPick(null));GradientDrawable w=new GradientDrawable();w.setColor(Color.WHITE);w.setCornerRadius(dp(12));no.setBackground(w);no.setPadding(dp(14),0,dp(14),0);bar.addView(no,new LinearLayout.LayoutParams(-2,dp(48)));
+        LayoutParams lp=new LayoutParams(-1,-2,Gravity.TOP);lp.setMargins(dp(12),dp(8),dp(12),0);addView(bar,lp);pickBar=bar;
+        nativeMap.onPick=this::endPick;
+    }
+    private void endPick(double[] point){
+        nativeMap.onPick=null;if(pickBar!=null){removeView(pickBar);pickBar=null;}
+        top.setVisibility(VISIBLE);bottom.setVisibility(VISIBLE);following=true;
+        if(whereDialog!=null)whereDialog.picked(point);
+    }
+    void whereAnswer(int seq,org.json.JSONObject view){if(whereDialog!=null)whereDialog.show(seq,view);}
+    void whereSpoken(String text){if(whereDialog!=null)whereDialog.spoken(text);}
+    void dismissWhere(){if(whereDialog!=null)whereDialog.dismiss();whereDialog=null;}
     /** The stop from the list on the map; the location button goes back to following the bus. */
     private void focusStop(int index){
         NativeRoute r=session.route;if(index<0||index>=r.stopCoordinates.length)return;
@@ -296,6 +367,7 @@ final class DriverView extends FrameLayout {
         int width=MeasureSpec.getSize(widthSpec),height=MeasureSpec.getSize(heightSpec);
         landscape=width>height;
         int column=landscape?Math.min(dp(280),Math.max(dp(210),Math.round(width*.38f))):LayoutParams.MATCH_PARENT;
+        if(pinAlert!=null){LayoutParams pp=(LayoutParams)pinAlert.getLayoutParams();pp.width=landscape?column:LayoutParams.MATCH_PARENT;}
         if(question!=null){LayoutParams qp=(LayoutParams)question.getLayoutParams();qp.width=landscape?column:LayoutParams.MATCH_PARENT;}
         if(swap!=null){swap.setMaxWidth(Math.round((landscape?width-column-dp(36):width*.62f)));}
         // Narrow panel column in landscape: no attribution line, "Termina corsa" takes the rest
@@ -321,6 +393,7 @@ final class DriverView extends FrameLayout {
     @Override protected void onLayout(boolean changed,int l,int t,int r,int b){
         super.onLayout(changed,l,t,r,b);
         if(question!=null){int qt=top.getBottom()+dp(8);question.layout(top.getLeft(),qt,top.getRight(),qt+question.getMeasuredHeight());}
+        if(pinAlert!=null){int pt=(question!=null?question.getBottom():top.getBottom())+dp(8);pinAlert.layout(top.getLeft(),pt,top.getRight(),pt+pinAlert.getMeasuredHeight());}
         int controlsBottom=landscape?getHeight()-dp(12):bottom.getTop()-dp(8);
         int right=getWidth()-dp(12), buttonSize=dp(48);
         // Right: north, and "centre on GPS" beside it; left (beside the panel column in
@@ -433,7 +506,7 @@ final class DriverView extends FrameLayout {
     private LinearLayout column(Context c){LinearLayout v=new LinearLayout(c);v.setOrientation(LinearLayout.VERTICAL);return v;}
     private LinearLayout card(Context c,int color){LinearLayout v=new LinearLayout(c);v.setPadding(dp(12),dp(12),dp(12),dp(12));v.setBackground(background(color));v.setElevation(dp(5));return v;}
     private GradientDrawable background(int color){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(24));return d;}
-    private TextView label(Context c,String text,int sp,int color,boolean bold){TextView v=new TextView(c);v.setText(text);v.setTextSize(sp);v.setTextColor(color);if(bold)v.setTypeface(Typeface.DEFAULT,Typeface.BOLD);v.setPadding(0,dp(3),0,dp(3));return v;}
+    private TextView label(Context c,String text,float sp,int color,boolean bold){TextView v=new TextView(c);v.setText(text);v.setTextSize(sp);v.setTextColor(color);if(bold)v.setTypeface(Typeface.DEFAULT,Typeface.BOLD);v.setPadding(0,dp(3),0,dp(3));return v;}
     private ImageButton iconButton(Context c,String kind,int color,String description,String tag,Runnable action){ImageButton v=new ImageButton(c);v.setImageDrawable(new NavigationIcon(kind,color));v.setScaleType(ImageView.ScaleType.FIT_CENTER);v.setPadding(dp(12),dp(12),dp(12),dp(12));v.setContentDescription(description);v.setTag(tag);v.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x33007aff),null,background(Color.WHITE)));if(action!=null)v.setOnClickListener(x->action.run());return v;}
     private Button button(Context c,String text,String description,String tag,Runnable action){Button v=new Button(c);v.setText(text);v.setTextSize(16);v.setTextColor(Color.rgb(0,122,255));v.setMinWidth(dp(48));v.setMinimumWidth(dp(48));v.setMinimumHeight(dp(48));v.setPadding(dp(4),0,dp(4),0);v.setAllCaps(false);v.setBackgroundColor(Color.TRANSPARENT);v.setContentDescription(description);v.setTag(tag);if(action!=null)v.setOnClickListener(x->action.run());return v;}
     private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}

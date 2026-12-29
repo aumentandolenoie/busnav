@@ -8,6 +8,7 @@ import java.util.*;
 final class NavigationSession implements LocationListener {
     final MainActivity owner;final NativeRoute route;final GPXTracker tracker;final DriverView screen;
     final boolean demo;double demoProgress;double altPromptAt=Double.NaN;String altVoice;private boolean altAsked;org.json.JSONArray altPrompts;private final java.util.Set<Integer> altPromptsAsked=new java.util.HashSet<>();double demoSpeed=1;boolean detectTerminus;double splitAtM=Double.NaN;boolean splitIsTerminus;private boolean splitDone;private boolean arrivedAnnounced;private double maxAlong; // shift simulation pace: 1x, 2x, 5x, 10x
+   final StopPins pins=new StopPins();
    boolean active=true,voice,turnVoice,matched;int stopIndex;double along;
     private final Set<Integer> spokenCameras = new HashSet<>();
     private double chainedStopAfter = Double.NEGATIVE_INFINITY;
@@ -87,6 +88,8 @@ final class NavigationSession implements LocationListener {
         while(stopIndex<route.stops.length&&along>route.offsets[stopIndex]+35)stopIndex++;
         if(stopIndex==0&&route.offsets.length>1&&route.offsets[0]<50&&Math.abs(along-route.offsets[0])<30)stopIndex=1;
         screen.location(p,true,along);screen.progress(along,stopIndex,true,hit.distance);screen.message("GPS ±"+Math.round(p.getAccuracy())+" m · GPX ufficiale");screen.nextEvent(nextEvent(along));
+        // Bells: reminder to tell the passengers who asked for this stop.
+        {String said=pins.update(along,stopIndex,route.offsets,route.stops);if(said!=null&&voice)enqueueCue("pin:"+stopIndex,null,left->said);screen.showPins();}
         announce(speed, hit.distance);
         if (voice && hit.distance < 45) {
             int index = route.nextCamera(along, Math.max(120, Math.min(250, speed * 12)), spokenCameras);

@@ -196,7 +196,7 @@ import MapKit
             window.rootViewController = drive; window.isHidden = false
             drive.view.frame = window.bounds
             drive.view.setNeedsLayout(); drive.view.layoutIfNeeded()
-            let ids = ["endNavigation","switchRoute","stopsButton","toggleVoice","recenter"]
+            let ids = ["endNavigation","switchRoute","stopsButton","whereButton","toggleVoice","recenter"]
             let buttons = ids.compactMap { id in descendants(drive.view).first { $0.accessibilityIdentifier == id } }
             XCTAssertEqual(buttons.count,ids.count)
             let frames = buttons.map { $0.convert($0.bounds,to:drive.view) }

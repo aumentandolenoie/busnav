@@ -162,3 +162,17 @@ check(StopClock.text(scheduled: 7*3600+48*60, delay: 130).text == "2 min in rita
 check(StopClock.text(scheduled: 7*3600+48*60, delay: -70).text == "1 min in anticipo · 07:48", "stop time early")
 check(StopClock.clock(25*3600+5*60) == "01:05", "GTFS time after midnight")
 check(StopClock.difference(60, 86340) == 120, "difference across midnight")
+
+// Bells on the stops: same cases as StopPinsTest.java.
+let pinAt = [0.0, 500, 2500, 2900], pinNames = ["A", "B", "C", "D"]
+let bells = StopPins(); check(bells.toggle(2), "bell on")
+check(bells.update(along: 450, next: 1, offsets: pinAt, names: pinNames) == nil && bells.alert == nil, "not the next stop yet")
+check(bells.update(along: 600, next: 2, offsets: pinAt, names: pinNames) == nil && bells.alert == nil, "more than 1 km away")
+check(bells.update(along: 1510, next: 2, offsets: pinAt, names: pinNames) == "La prossima è C. Avvisa i passeggeri." && bells.alert == 2, "first notice")
+check(bells.update(along: 1700, next: 2, offsets: pinAt, names: pinNames) == nil, "first notice only once")
+check(bells.notice(pinNames) == "Prossima: C · 800\u{a0}m", "notice text")
+check(bells.update(along: 2450, next: 2, offsets: pinAt, names: pinNames) == "Sei a C. Avvisa i passeggeri.", "second notice")
+check(bells.update(along: 2540, next: 3, offsets: pinAt, names: pinNames) == nil && bells.alert == nil && bells.on.isEmpty, "passed stop")
+let doneBell = StopPins([3]); check(doneBell.update(along: 2600, next: 3, offsets: pinAt, names: pinNames) != nil, "restored bell")
+check(!doneBell.toggle(3) && doneBell.update(along: 2880, next: 3, offsets: pinAt, names: pinNames) == nil, "Fatto cancels the second")
+print("StopPins: two notices, passed stops and Fatto passed")

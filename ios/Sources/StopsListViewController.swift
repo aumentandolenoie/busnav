@@ -13,6 +13,9 @@ final class StopsListViewController: UITableViewController {
     private let nextIndex: Int
     private var opened = Set<Int>()
     var onSelect: ((Int) -> Void)?
+    /// Bell of a stop: the voice reminds the driver to tell the passengers who asked.
+    var isPinned: ((Int) -> Bool)?
+    var onTogglePin: ((Int) -> Void)?
 
     private let summary: String
     init(names: [String], towns: [String]?, offsets: [Double], progress: Double, next: Int, summary: String? = nil) {
@@ -53,7 +56,7 @@ final class StopsListViewController: UITableViewController {
             summaryLabel = label
             tableView.tableHeaderView = box
         }
-        let foot = UILabel(); foot.text = "Tocca una fermata per vederla sulla mappa"
+        let foot = UILabel(); foot.text = "Tocca la campanella per farti avvisare a quella fermata"
         foot.font = .systemFont(ofSize: 12); foot.textColor = .secondaryLabel; foot.textAlignment = .center
         foot.frame = CGRect(x: 0, y: 0, width: 300, height: 36)
         tableView.tableFooterView = foot
@@ -125,6 +128,13 @@ final class StopsListViewController: UITableViewController {
                 traits.userInterfaceStyle == .dark ? UIColor(red: 0.11, green: 0.18, blue: 0.3, alpha: 1) : UIColor(red: 0.87, green: 0.92, blue: 0.99, alpha: 1)
             }
             cell.backgroundConfiguration = background
+        }
+        if index >= nextIndex, onTogglePin != nil {
+            let on = isPinned?(index) ?? false
+            cell.accessoryView = WhereViewController.bell(on: on, stop: names[index]) { [weak self] in
+                self?.onTogglePin?(index); self?.tableView.reloadRows(at: [indexPath], with: .none)
+            }
+            if on { background.backgroundColor = WhereViewController.dynamic(0xFFF7E0, 0x3A2C0C); cell.backgroundConfiguration = background }
         }
         cell.contentConfiguration = content
         cell.accessibilityIdentifier = "stop-\(index)"
