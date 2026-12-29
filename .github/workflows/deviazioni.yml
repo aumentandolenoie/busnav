@@ -52,8 +52,9 @@ jobs:
         run: |
           SRC=build/valhalla/veneto.osm.pbf; test -s "$SRC" || SRC=build/osm/italy.osm.pbf
           BBOX=$(python3 - <<'EOF'
-          import json, pathlib
+          import json, pathlib, subprocess
           ids = {d['base'] for p in pathlib.Path('deviazioni-src').glob('*.json') for d in json.loads(p.read_text()).get('detours', [])}
+          ids |= {int(i) for i in subprocess.check_output(['python3', 'scripts/missing_road_guidance.py', '--list'], text=True).split()}
           pts = [p for r in json.load(open('official-routes.json')) if r['id'] in ids for p in r['points']] or [[45.4, 11.87]]
           m = 0.06
           print(f"{min(p[1] for p in pts)-m:.3f},{min(p[0] for p in pts)-m:.3f},{max(p[1] for p in pts)+m:.3f},{max(p[0] for p in pts)+m:.3f}")
@@ -88,13 +89,15 @@ jobs:
           python3 scripts/road_safety.py "$AREA" build/road-safety.json
           python3 scripts/build_deviazioni.py --endpoint http://127.0.0.1:8002 \
             --pbf "$AREA" --road-safety build/road-safety.json
+          # voice guidance of the GPX added after the last full build
+          python3 scripts/missing_road_guidance.py --endpoint http://127.0.0.1:8002 --road-safety build/road-safety.json
       # On main the app data; on another branch (a trial run) the same files on that branch,
       # to look at the previews before merging.
       - name: Publish deviazioni.json
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add deviazioni.json reports/deviazioni
+          git add deviazioni.json reports/deviazioni road-guidance
           git diff --cached --quiet && exit 0
           git commit -m 'Publish temporary detours (deviazioni.json)'
           git pull --rebase --autostash origin "$GITHUB_REF_NAME"
