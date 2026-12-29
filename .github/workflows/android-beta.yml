@@ -41,6 +41,9 @@ jobs:
           gh release download "$TAG" --pattern navigation-data.zip
           find road-guidance -maxdepth 1 -name '*.json' -delete
           unzip -oq navigation-data.zip
+          # GPX added after that release (missing_road_guidance.py): their file is in the repository
+          git diff --name-only --diff-filter=D -- road-guidance | xargs -r git checkout --
+          python3 scripts/road_guidance_index.py
       - name: Regression tests
         run: node --test tests/*.test.cjs
       - name: Prepare bundled web assets (Beta channel)

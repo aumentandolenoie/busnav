@@ -23,7 +23,7 @@
  const RAW=globalThis.LINEAPILOT_DATA_RAW||'https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
  const API=globalThis.LINEAPILOT_DATA_API||'https://api.github.com/repos/'+REPO+'/git/trees/';
  const DATASETS=['turni.json','turni-variazioni.json','deviazioni.json','stop-fixes.json','catalog-index.json',
-  'catalog-geometry.json','comuni.json','fares/polimetriche-padova.json'];
+  'catalog-geometry.json','comuni.json','vie.json','fares/polimetriche-padova.json'];
  // Small files read directly when the GitHub list is not reachable (60 calls/hour per network).
  const SMALL=['deviazioni.json','turni-variazioni.json','stop-fixes.json'];
  const INDEX_KEY='lineapilot-data-index',CHECK_KEY='lineapilot-data-check',DB='lineapilot-data',STORE='files';

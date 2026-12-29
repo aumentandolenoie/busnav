@@ -8,6 +8,10 @@ name: LineaPilot Beta (IPA, solo test)
 # Road instructions are those already validated for the official app (same GPX).
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac (macos-15, or macos-15-intel when the queue is long)
+        default: macos-15
   push:
     branches: [beta]
 permissions:
@@ -17,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build-beta:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -32,10 +36,13 @@ jobs:
           gh release download "$TAG" --pattern navigation-data.zip
           find road-guidance -maxdepth 1 -name '*.json' -delete
           unzip -oq navigation-data.zip
+          # GPX added after that release (missing_road_guidance.py): their file is in the repository
+          git diff --name-only --diff-filter=D -- road-guidance | xargs git checkout --
+          python3 scripts/road_guidance_index.py
       - name: Regression tests
         run: |
           node --test tests/*.test.cjs
-          swiftc ios/Sources/GPXTracker.swift ios/Sources/GuidanceCoverage.swift ios/Sources/VoiceCueQueue.swift ios/Sources/DistanceText.swift ios/Sources/TicketData.swift ios/Sources/RouteArrows.swift tests/main.swift -o /tmp/gpx-tests
+          swiftc ios/Sources/GPXTracker.swift ios/Sources/GuidanceCoverage.swift ios/Sources/VoiceCueQueue.swift ios/Sources/DistanceText.swift ios/Sources/TicketData.swift ios/Sources/RouteArrows.swift ios/Sources/StopPins.swift tests/main.swift -o /tmp/gpx-tests
           /tmp/gpx-tests
       - name: Prepare bundled web assets (Beta channel)
         env:

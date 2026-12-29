@@ -163,6 +163,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
             navigation.detectTerminus = body["shiftTerminus"] as? Bool ?? false
             navigation.splitAtM = body["shiftSplitM"] as? Double
             navigation.splitIsTerminus = body["shiftSplitPause"] as? Bool ?? false
+            navigation.pins = StopPins(Set((body["pins"] as? [NSNumber] ?? []).map(\.intValue).filter { route.stops.indices.contains($0) }))
             pendingArrival = false; pendingSplit = false
             resumeRun = body["resume"] as? [String: Any]
             let screen = DriveViewController(route: route, voiceEnabled: voice, simulated:simulated)
@@ -172,6 +173,14 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
                 self?.webView.evaluateJavaScript("stopNavigation()", completionHandler: nil)
             }
             screen.onVoiceToggle = { [weak self] enabled in self?.navigation.voiceEnabled = enabled }
+            screen.pins = navigation.pins
+            navigation.onPins = { [weak screen] in screen?.showPins() }
+            // "Dove va?": the web layer computes the answer, the drive screen draws it.
+            screen.onWhere = { [weak self, weak screen] seq, act, query in
+                guard let self, let screen else { return }
+                self.deliver(event: "doveVa", data: ["seq": seq, "act": act, "q": query, "along": screen.alongNow, "stop": screen.stopNow,
+                                                     "delay": screen.delayNow, "pins": Array(self.navigation.pins.on)])
+            }
             screen.onRepeat = { [weak self] in self?.navigation.repeatInstruction() }
             // Detour ↔ normal GPX: the web layer picks the other GPX and starts it again.
             let alternative = body["alternative"] as? [String: Any]
@@ -209,6 +218,8 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
             presentDrive(screen) { [weak self] in
                 self?.navigation.start(route: route, voiceEnabled: voice, turnsEnabled: turnVoice, simulated:simulated, simulationSpeed: simulationSpeed, simulationStart: simulationStart)
             }
+        case "doveVa":
+            if let seq = (body["seq"] as? NSNumber)?.intValue, let view = body["view"] as? [String: Any] { drive?.whereAnswer(seq, view) }
         case "webReady":
             pageLoaded()
         case "webResumed":
@@ -216,7 +227,9 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
         case "stop":
             resumeRun = nil
             navigation.stop()
-            drive?.dismiss(animated: true); drive = nil
+            // with a sheet open (stops, "Dove va?") the drive screen closes too, not just the sheet
+            if let shown = drive { (shown.presentingViewController ?? shown).dismiss(animated: true) }
+            drive = nil
             UIApplication.shared.isIdleTimerDisabled = false
         case "keepAwake":
             // The shift sheet (terminus, next trip) keeps the screen on until the driver chooses.
@@ -254,7 +267,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
     private func presentDrive(_ screen: DriveViewController, attempt: Int = 0, then start: @escaping () -> Void) {
         guard drive === screen else { return } // stopped meanwhile
         if let shown = presentedViewController, shown !== screen {
-            if !shown.isBeingDismissed && !shown.isBeingPresented && attempt == 0 { shown.dismiss(animated: false) }
+            if !shown.isBeingDismissed && !shown.isBeingPresented && attempt == 0 { (shown.presentingViewController ?? shown).dismiss(animated: false) }
         }
         let busy = presentedViewController != nil || transitionCoordinator != nil
         if busy {
@@ -390,6 +403,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
 
     private func requestRouteSwitch(part: Any? = nil) {
         var data: [String: Any] = [:]
+        data["pins"] = Array(navigation.pins.on)
         if let part, !(part is NSNull) { data["part"] = part }
         if let c = lastLocation?.coordinate { data["lat"] = c.latitude; data["lng"] = c.longitude }
         deliver(event: "switchRoute", data: data)

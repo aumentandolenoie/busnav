@@ -34,6 +34,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     }
     private var attributionLabel: UILabel?
     private var footerStack: UIStackView?
+    private weak var actionsStack: UIStackView?
     /// Landscape: the panel column is narrow, so the footer is one row of icons (44 pt).
     private func applyCompact(_ compact: Bool) {
         for item in bigButtons {
@@ -52,7 +53,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         endCompactWidth?.isActive = compact
         attributionLabel?.isHidden = compact
         footerStack?.axis = compact ? .horizontal : .vertical
-        footerStack?.spacing = compact ? 6 : 8
+        footerStack?.spacing = compact ? 4 : 8
+        actionsStack?.spacing = compact ? 3 : 8   // four icons and "Termina" in the narrow column
         // The new titles change the buttons' natural width: apply them now, not at the next
         // layout (otherwise "Termina corsa" stays a narrow icon after landscape → portrait).
         for b in bigButtons.map(\.button) + [endButton].compactMap({ $0 }) { b.updateConfiguration(); b.invalidateIntrinsicContentSize() }
@@ -93,6 +95,19 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     var onEnd: (() -> Void)?
     var onVoiceToggle: ((Bool) -> Void)?
     var onRepeat: (() -> Void)?
+    /// Passengers: bells on the stops and "Dove va?" (sequence, action, text → web layer).
+    var pins = StopPins()
+    var onWhere: ((Int, String, String) -> Void)?
+    var alongNow: Double { progress }
+    var stopNow: Int { nextStop }
+    var delayNow: Int { stopDelay ?? 0 }
+    private weak var whereSheet: WhereViewController?
+    private var picking: (sheet: WhereViewController, bar: UIView, tap: UITapGestureRecognizer)?
+    private let pinChip = UILabel()
+    private let pinChipBox = UIView()
+    private var pinBanner: UIView?
+    private let pinNotice = UILabel()
+    private var pinBannerTop: NSLayoutConstraint?
     /// Lines with a detour: "⇄ Percorso normale" / "⇄ Deviazione" in the bottom bar.
     var alternativeTitle: String?
     var onSwitchRoute: (() -> Void)?
@@ -192,9 +207,9 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             config.baseBackgroundColor = filled ? .systemBlue : .tertiarySystemFill
             config.baseForegroundColor = filled ? .white : .label
             config.background.cornerRadius = 16
-            config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = UIFontMetrics(forTextStyle:.subheadline).scaledFont(for:.systemFont(ofSize:15,weight:.bold),maximumPointSize:20); return a }
+            config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = UIFontMetrics(forTextStyle:.subheadline).scaledFont(for:.systemFont(ofSize:13.5,weight:.bold),maximumPointSize:16); return a }
             config.titleLineBreakMode = .byTruncatingTail
-            config.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 4, bottom: 6, trailing: 4)
+            config.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 2, bottom: 6, trailing: 2)
             let b = UIButton(configuration: config)
             b.accessibilityIdentifier = id; b.translatesAutoresizingMaskIntoConstraints = false
             let h = b.heightAnchor.constraint(equalToConstant: 60); h.isActive = true
@@ -208,7 +223,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         let repeatButton = big("Ripeti","arrow.counterclockwise","repeatCue",filled:true,#selector(repeatCue)); repeatButton.accessibilityLabel = "Ripeti indicazione"
         let ticket = big("Biglietti","ticket","ticketButton",filled:false,#selector(toggleTicketSheet)); ticket.accessibilityLabel = "Calcola biglietto a bordo"
         ticket.isEnabled = tickets != nil; ticketButton = ticket
-        let actions = UIStackView(arrangedSubviews:[list,repeatButton,ticket]); actions.distribution = .fillEqually; actions.spacing = 8
+        let whereTo = big("Dove va?","mappin.and.ellipse","whereButton",filled:false,#selector(openWhere)); whereTo.accessibilityLabel = "Dove va il passeggero?"
+        let actions = UIStackView(arrangedSubviews:[list,repeatButton,ticket,whereTo]); actions.distribution = .fillEqually; actions.spacing = 8; actionsStack = actions
         // Footer: voice on/off, attribution, "Termina corsa" (red, away from the big buttons).
         // Voice on/off: on the map beside "centre on GPS" (the stop panel keeps the big buttons).
         let sound = UIButton(type:.system); sound.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); sound.accessibilityLabel = "Attiva o disattiva annunci"; sound.accessibilityIdentifier = "toggleVoice"; touchTarget(sound,width:48); sound.addTarget(self,action:#selector(toggleVoice(_:)),for:.touchUpInside)
@@ -252,7 +268,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         info.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         label.setContentCompressionResistancePriority(.required, for: .horizontal)
         let header = UIStackView(arrangedSubviews:[label,info]); header.spacing = 8; header.alignment = .firstBaseline
-        let bottom = UIStackView(arrangedSubviews:[header,stopRow,roadStatus,status]); bottom.axis = .vertical; bottom.spacing = 8
+        let bottom = UIStackView(arrangedSubviews:[header,stopRow,roadStatus,status,makePinChip()]); bottom.axis = .vertical; bottom.spacing = 8
         bottomPanel = panel(bottom,dark:false,footer:footer); bottomPanel.accessibilityIdentifier = "stopPanel"; view.addSubview(bottomPanel)
         // On the map, right: centre on GPS and compass; left: speed limit and current speed.
         let center = UIButton(type:.system); center.setImage(UIImage(systemName:"location.fill"),for:.normal); center.accessibilityLabel = "Centra GPS"; center.accessibilityIdentifier = "recenter"; touchTarget(center,width:48); center.addTarget(self,action:#selector(recenter),for:.touchUpInside)
@@ -353,7 +369,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         columnWidth.priority = UILayoutPriority(999)
         landscapeConstraints = [
             columnWidth,
-            topPanel.widthAnchor.constraint(greaterThanOrEqualToConstant:236),   // three 44 pt icons and "Termina"
+            topPanel.widthAnchor.constraint(greaterThanOrEqualToConstant:236),   // four 44 pt icons and "Termina" need a little more
             topPanel.widthAnchor.constraint(lessThanOrEqualToConstant:280),
             topPanel.heightAnchor.constraint(lessThanOrEqualTo:safe.heightAnchor,multiplier:0.42),
             bottomPanel.topAnchor.constraint(greaterThanOrEqualTo:topPanel.bottomAnchor,constant:8),
@@ -668,6 +684,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         let list = StopsListViewController(names: route.stops, towns: route.stopTowns, offsets: route.offsets,
                                            progress: progress, next: nextStop, summary: route.stopsSummary)
         list.onSelect = { [weak self] index in self?.focusStop(index) }
+        list.isPinned = { [weak self] i in self?.pins.on.contains(i) ?? false }
+        list.onTogglePin = { [weak self] i in self?.pins.toggle(i); self?.showPins() }
         let nav = UINavigationController(rootViewController: list)
         if let sheet = nav.sheetPresentationController {
             sheet.detents = [.medium(), .large()]
@@ -688,6 +706,113 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         map.setCamera(MKMapCamera(lookingAtCenter: coordinate, fromDistance: 700, pitch: 0, heading: map.camera.heading), animated: true)
         map.selectAnnotation(shownStop, animated: true)
         status.text = "Fermata sulla mappa · tocca la freccia per tornare alla tua posizione"
+    }
+    // MARK: - Passengers: bells on the stops and "Dove va?"
+    private func makePinChip() -> UIView {
+        let icon = UIImageView(image: UIImage(systemName: "bell.fill")); icon.tintColor = WhereViewController.amberInk; icon.contentMode = .scaleAspectFit
+        icon.widthAnchor.constraint(equalToConstant: 19).isActive = true
+        pinChip.font = .systemFont(ofSize: 14.5, weight: .bold); pinChip.textColor = WhereViewController.dynamic(0x6B3A05, 0xFFD479); pinChip.numberOfLines = 2
+        let row = UIStackView(arrangedSubviews: [icon, pinChip]); row.spacing = 8; row.translatesAutoresizingMaskIntoConstraints = false
+        pinChipBox.backgroundColor = WhereViewController.dynamic(0xFFF3CD, 0x3A2C0C); pinChipBox.layer.cornerRadius = 12; pinChipBox.isHidden = true
+        pinChipBox.accessibilityIdentifier = "pinChip"; pinChipBox.addSubview(row)
+        NSLayoutConstraint.activate([row.topAnchor.constraint(equalTo: pinChipBox.topAnchor, constant: 8), row.bottomAnchor.constraint(equalTo: pinChipBox.bottomAnchor, constant: -8),
+                                     row.leadingAnchor.constraint(equalTo: pinChipBox.leadingAnchor, constant: 12), row.trailingAnchor.constraint(equalTo: pinChipBox.trailingAnchor, constant: -12)])
+        return pinChipBox
+    }
+    /// Yellow notice near the stop; before that, a line in the stop panel.
+    func showPins() {
+        guard isViewLoaded else { return }
+        let first = pins.on.filter { $0 >= nextStop && $0 < route.stops.count }.min()
+        let chip = first != nil && first != pins.alert
+        if chip, let first { pinChip.text = "Avviso a \(route.stops[first]) · fra " + distance(max(0, route.offsets[first] - progress)) }
+        if pinChipBox.isHidden == chip { pinChipBox.isHidden = !chip; view.setNeedsLayout() }
+        guard pins.alert != nil else { pinBanner?.removeFromSuperview(); pinBanner = nil; return }
+        if pinBanner == nil {
+            let dark = UIColor(red: 0.137, green: 0.082, blue: 0, alpha: 1)
+            let box = UIView(); box.backgroundColor = UIColor(red: 1, green: 0.78, blue: 0.18, alpha: 1); box.layer.cornerRadius = 22
+            box.layer.shadowColor = UIColor.black.cgColor; box.layer.shadowOpacity = 0.25; box.layer.shadowRadius = 10; box.layer.shadowOffset = CGSize(width: 0, height: 4)
+            box.accessibilityIdentifier = "pinBanner"; box.translatesAutoresizingMaskIntoConstraints = false
+            let icon = UIImageView(image: UIImage(systemName: "bell.fill")); icon.tintColor = dark; icon.contentMode = .scaleAspectFit
+            icon.widthAnchor.constraint(equalToConstant: 30).isActive = true; icon.heightAnchor.constraint(equalToConstant: 34).isActive = true
+            let head = UILabel(); head.text = "Avvisa i passeggeri"; head.font = .systemFont(ofSize: 19, weight: .heavy); head.textColor = dark
+            head.adjustsFontSizeToFitWidth = true; head.minimumScaleFactor = 0.7
+            pinNotice.font = .systemFont(ofSize: 15, weight: .semibold); pinNotice.textColor = dark; pinNotice.numberOfLines = 2
+            let texts = UIStackView(arrangedSubviews: [head, pinNotice]); texts.axis = .vertical; texts.spacing = 2
+            var c = UIButton.Configuration.filled(); c.title = "Fatto"; c.baseBackgroundColor = dark; c.baseForegroundColor = .white; c.background.cornerRadius = 14
+            c.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = .systemFont(ofSize: 16, weight: .bold); return a }
+            let done = UIButton(configuration: c, primaryAction: UIAction { [weak self] _ in
+                guard let self, let i = self.pins.alert else { return }
+                self.pins.toggle(i); self.showPins()
+            })
+            done.accessibilityIdentifier = "pinDone"; done.heightAnchor.constraint(equalToConstant: 52).isActive = true
+            done.setContentCompressionResistancePriority(.required, for: .horizontal); done.setContentHuggingPriority(.required, for: .horizontal)
+            let row = UIStackView(arrangedSubviews: [icon, texts, done]); row.spacing = 12; row.alignment = .center; row.translatesAutoresizingMaskIntoConstraints = false
+            box.addSubview(row); view.addSubview(box)
+            NSLayoutConstraint.activate([row.topAnchor.constraint(equalTo: box.topAnchor, constant: 10), row.bottomAnchor.constraint(equalTo: box.bottomAnchor, constant: -10),
+                                         row.leadingAnchor.constraint(equalTo: box.leadingAnchor, constant: 14), row.trailingAnchor.constraint(equalTo: box.trailingAnchor, constant: -12),
+                                         box.leadingAnchor.constraint(equalTo: topPanel.leadingAnchor), box.trailingAnchor.constraint(equalTo: topPanel.trailingAnchor)])
+            pinBanner = box; placePinBanner()
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        }
+        pinNotice.text = pins.notice(route.stops)
+    }
+    /// Under the instruction, or under the detour question when both are on screen.
+    private func placePinBanner() {
+        pinBannerTop?.isActive = false; pinBannerTop = nil
+        guard let box = pinBanner, let above = questionBanner ?? topPanel else { return }
+        pinBannerTop = box.topAnchor.constraint(equalTo: above.bottomAnchor, constant: 8); pinBannerTop?.isActive = true
+    }
+    @objc private func openWhere() {
+        guard presentedViewController == nil, picking == nil else { return }
+        closeTicketSheet()
+        let sheet = WhereViewController()
+        sheet.onAsk = { [weak self] seq, act, text in self?.onWhere?(seq, act, text) }
+        sheet.isPinned = { [weak self] i in self?.pins.on.contains(i) ?? false }
+        sheet.onTogglePin = { [weak self] i in
+            guard let self, self.route.stops.indices.contains(i) else { return }
+            self.pins.toggle(i); self.showPins()
+        }
+        sheet.onShowOnMap = { [weak self] lat, lng in self?.focusCoordinate(CLLocationCoordinate2D(latitude: lat, longitude: lng)) }
+        sheet.onPickOnMap = { [weak self, weak sheet] in if let sheet { self?.startPicking(sheet) } }
+        presentWhere(sheet)
+    }
+    private func presentWhere(_ sheet: WhereViewController) {
+        if let p = sheet.sheetPresentationController {
+            p.detents = [.custom(identifier: .init("where")) { $0.maximumDetentValue * 0.72 }, .large()]
+            p.prefersGrabberVisible = true; p.prefersScrollingExpandsWhenScrolledToEdge = false
+        }
+        sheet.overrideUserInterfaceStyle = overrideUserInterfaceStyle
+        whereSheet = sheet; present(sheet, animated: true)
+    }
+    func whereAnswer(_ seq: Int, _ view: [String: Any]) { (whereSheet ?? picking?.sheet)?.show(seq, view) }
+    private func focusCoordinate(_ c: CLLocationCoordinate2D) {
+        guard CLLocationCoordinate2DIsValid(c) else { return }
+        let index = (route.stopCoordinates ?? []).firstIndex { $0.count == 2 && abs($0[0] - c.latitude) < 1e-6 && abs($0[1] - c.longitude) < 1e-6 }
+        if let index { focusStop(index) }
+    }
+    /// "Scegli sulla mappa": panels away, the next tap on the map is the destination.
+    private func startPicking(_ sheet: WhereViewController) {
+        following = false; topPanel.isHidden = true; bottomPanel.isHidden = true; pinBanner?.isHidden = true
+        let bar = UIView(); bar.backgroundColor = .systemBlue; bar.layer.cornerRadius = 18; bar.translatesAutoresizingMaskIntoConstraints = false; bar.accessibilityIdentifier = "pickBar"
+        let text = UILabel(); text.text = "Tocca il punto sulla mappa"; text.textColor = .white; text.font = .systemFont(ofSize: 17, weight: .bold); text.adjustsFontSizeToFitWidth = true
+        var c = UIButton.Configuration.filled(); c.title = "Annulla"; c.baseBackgroundColor = .white; c.baseForegroundColor = .systemBlue
+        let cancel = UIButton(configuration: c, primaryAction: UIAction { [weak self] _ in self?.endPicking(nil) }); cancel.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        cancel.setContentCompressionResistancePriority(.required, for: .horizontal); cancel.setContentHuggingPriority(.required, for: .horizontal)
+        let row = UIStackView(arrangedSubviews: [text, cancel]); row.spacing = 12; row.alignment = .center; row.translatesAutoresizingMaskIntoConstraints = false
+        bar.addSubview(row); view.addSubview(bar); let safe = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([bar.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8), bar.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 12), bar.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -12),
+                                     row.topAnchor.constraint(equalTo: bar.topAnchor, constant: 8), row.bottomAnchor.constraint(equalTo: bar.bottomAnchor, constant: -8),
+                                     row.leadingAnchor.constraint(equalTo: bar.leadingAnchor, constant: 16), row.trailingAnchor.constraint(equalTo: bar.trailingAnchor, constant: -10)])
+        let tap = UITapGestureRecognizer(target: self, action: #selector(mapPicked(_:))); tap.delegate = self; map.addGestureRecognizer(tap)
+        picking = (sheet, bar, tap)
+    }
+    @objc private func mapPicked(_ tap: UITapGestureRecognizer) { endPicking(map.convert(tap.location(in: map), toCoordinateFrom: map)) }
+    private func endPicking(_ point: CLLocationCoordinate2D?) {
+        guard let p = picking else { return }
+        picking = nil; p.bar.removeFromSuperview(); map.removeGestureRecognizer(p.tap)
+        topPanel.isHidden = false; bottomPanel.isHidden = false; pinBanner?.isHidden = false
+        following = true; updateCamera(); presentWhere(p.sheet)
+        if let point, CLLocationCoordinate2DIsValid(point) { p.sheet.picked(latitude: point.latitude, longitude: point.longitude) }
     }
     @objc private func repeatCue() { onRepeat?() }
     @objc private func switchRoute() { onSwitchRoute?() }
@@ -729,7 +854,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             box.topAnchor.constraint(equalTo:topPanel.bottomAnchor,constant:8),
             box.leadingAnchor.constraint(equalTo:topPanel.leadingAnchor), box.trailingAnchor.constraint(equalTo:topPanel.trailingAnchor)
         ])
-        questionBanner = box
+        questionBanner = box; placePinBanner()
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
         view.layoutIfNeeded()
         UIView.animate(withDuration:Self.questionSeconds, delay:0, options:[.curveLinear]) { bar.setProgress(0,animated:true) }
@@ -739,7 +864,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     }
     @objc private func questionStay() { closeQuestion() }
     @objc private func questionChangeTapped() { let run = questionChange; closeQuestion(); run?() }
-    private func closeQuestion() { questionBanner?.removeFromSuperview(); questionBanner = nil; questionChange = nil }
+    private func closeQuestion() { questionBanner?.removeFromSuperview(); questionBanner = nil; questionChange = nil; placePinBanner() }
     @objc private func toggleVoice(_ sender:UIButton) { voice.toggle(); sender.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); onVoiceToggle?(voice) }
     /// "Termina corsa" asks first: a tap by mistake must not end the navigation.
     @objc private func finish() {
@@ -748,7 +873,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         alert.addAction(UIAlertAction(title: "Termina corsa", style: .destructive) { [weak self] _ in self?.endNow() })
         present(alert, animated: true)
     }
-    private func endNow() { onEnd?(); dismiss(animated:true) }
+    private func endNow() { onEnd?(); (presentingViewController ?? self).dismiss(animated:true) }
     @objc private func toggleTicketSheet() {
         if ticketSheet != nil { closeTicketSheet(); return }
         guard let data = tickets else { return }

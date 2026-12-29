@@ -56,7 +56,7 @@ import MapKit
                 if landscape {
                     let detail = descendants(drive.view).filter { $0 is UIButton || ["instructionPanel","stopPanel"].contains($0.accessibilityIdentifier ?? "") }
                         .map { "\($0.accessibilityIdentifier ?? String(describing: type(of: $0))) \($0.convert($0.bounds, to: drive.view)) \(($0 as? UIButton)?.configuration?.title ?? "-")" }.joined(separator: " | ")
-                    XCTAssertGreaterThan(safe.maxX - panels.map { $0.frame.maxX }.max()!, safe.width * 0.45, "panel column too wide at \(size) \(category.rawValue): \(detail)")
+                    XCTAssertGreaterThan(safe.maxX - panels.map { $0.frame.maxX }.max()!, safe.width * (size.width < 600 ? 0.42 : 0.45), "panel column too wide at \(size) \(category.rawValue): \(detail)")
                 }
                 let sign = descendants(drive.view).first { $0.accessibilityIdentifier == "speedLimitSign" } as! UILabel
                 XCTAssertFalse(sign.isHidden)
@@ -113,6 +113,39 @@ import MapKit
                 drive.willMove(toParent:nil); drive.view.removeFromSuperview(); drive.removeFromParent()
             }
         }
+    }
+    /// "Dove va?" and the bells: the card is drawn, the bell toggles, the notice stays clear of the panels.
+    func testWhereCardAndStopBells() throws {
+        let payload: [String: Any] = ["points":[[45.0,11.0],[45.0,11.02]], "offsets":[0,700,1400], "stops":["Capolinea","Sacro Cuore","Ospedale"],
+                                      "stopCoordinates":[[45.0,11.0],[45.0,11.009],[45.0,11.018]], "turns":[]]
+        let route = try JSONDecoder().decode(NativeRoute.self,from:JSONSerialization.data(withJSONObject:payload))
+        let window = UIWindow(frame:CGRect(x:0,y:0,width:390,height:844)); let drive = DriveViewController(route:route,voiceEnabled:true)
+        window.rootViewController = drive; window.isHidden = false; drive.view.layoutIfNeeded()
+        drive.pins.toggle(1)
+        drive.update(along:100,deviation:0,stop:1,reliable:true)
+        XCTAssertEqual(drive.pins.update(along:100,next:1,offsets:route.offsets,names:route.stops),"La prossima è Sacro Cuore. Avvisa i passeggeri.")
+        drive.showPins(); drive.view.layoutIfNeeded()
+        let banner = try XCTUnwrap(descendants(drive.view).first { $0.accessibilityIdentifier == "pinBanner" })
+        for id in ["instructionPanel","stopPanel"] { XCTAssertFalse(banner.frame.intersects(descendants(drive.view).first { $0.accessibilityIdentifier == id }!.frame),id) }
+        let shot = XCTAttachment(image:UIGraphicsImageRenderer(size:window.bounds.size).image { _ in window.drawHierarchy(in:window.bounds,afterScreenUpdates:true) }); shot.name = "Passeggeri-avviso"; shot.lifetime = .keepAlways; add(shot)
+        (descendants(banner).first { $0.accessibilityIdentifier == "pinDone" } as! UIButton).sendActions(for:.touchUpInside)
+        XCTAssertTrue(drive.pins.on.isEmpty); XCTAssertNil(banner.superview)
+
+        let card = WhereViewController(); var asked: [String] = [], on = Set<Int>()
+        card.onAsk = { _, act, _ in asked.append(act) }; card.isPinned = { on.contains($0) }; card.onTogglePin = { if on.remove($0) == nil { on.insert($0) } }
+        window.rootViewController = card; card.view.layoutIfNeeded()
+        XCTAssertEqual(asked,["search"])
+        card.show(1,["title":"Via Armistizio","sub":"Padova","foot":"Orari programmati.","blocks":[["k":"yes","t":"Sì, ci passi","s":"La percorri quasi tutta"],["k":"sec","t":"Fermate sulla via"],
+            ["k":"stop","t":"Armistizio 263","s":"fra 26 fermate","time":"18:09","i":1],["k":"step","badge":"M","t":"Prende la M per Turri","s":"Dalla fermata di fronte, dall’altra parte della strada","time":"17:49"],
+            ["k":"row","icon":"map","t":"Scegli sulla mappa","s":"","a":"map"],["k":"ok","t":"9 minuti per il cambio","s":"Se la perde, la M successiva passa alle 19:14."]],
+            "buttons":[["t":"Avvisami alla fermata","a":"pin:1","main":true],["t":"Mappa","a":"show:45.0,11.009"]]])
+        card.view.layoutIfNeeded()
+        let bell = try XCTUnwrap(descendants(card.view).first { $0.accessibilityLabel == "Avvisami a Armistizio 263" } as? UIButton)
+        bell.sendActions(for:.touchUpInside); card.view.layoutIfNeeded()
+        XCTAssertEqual(on,[1]); XCTAssertNotNil(descendants(card.view).first { $0.accessibilityLabel == "Togli l’avviso a Armistizio 263" })
+        for v in descendants(card.view) where v is UIButton && !v.isHidden { let f = v.convert(v.bounds,to:card.view); XCTAssertTrue(f.isEmpty || card.view.bounds.contains(f) || v.superview is UITextField || !(v.superview is UIStackView),"\(v.accessibilityLabel ?? "") \(f)") }
+        let image = XCTAttachment(image:UIGraphicsImageRenderer(size:window.bounds.size).image { _ in window.drawHierarchy(in:window.bounds,afterScreenUpdates:true) }); image.name = "Dove-va-risposta"; image.lifetime = .keepAlways; add(image)
+        window.isHidden = true
     }
     func testSpeedLimitRequiresAnUnambiguousGpsRange() throws {
         let payload: [String: Any] = [
@@ -196,7 +229,7 @@ import MapKit
             window.rootViewController = drive; window.isHidden = false
             drive.view.frame = window.bounds
             drive.view.setNeedsLayout(); drive.view.layoutIfNeeded()
-            let ids = ["endNavigation","switchRoute","stopsButton","toggleVoice","recenter"]
+            let ids = ["endNavigation","switchRoute","stopsButton","whereButton","toggleVoice","recenter"]
             let buttons = ids.compactMap { id in descendants(drive.view).first { $0.accessibilityIdentifier == id } }
             XCTAssertEqual(buttons.count,ids.count)
             let frames = buttons.map { $0.convert($0.bounds,to:drive.view) }

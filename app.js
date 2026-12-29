@@ -21,7 +21,8 @@ window.lineaPilotNativeReceive=(type,data)=>{
  if(!nativeActive)return;
  if(type==='arrived'){if(shiftRun)shiftArrived(4000);return}
  if(type==='split'){if(shiftRun)shiftSplitReached();return}
- if(type==='switchRoute'){switchRouteAlternative(data);return}
+ if(type==='switchRoute'){globalThis.Passeggeri?.fromNative(data?.pins);switchRouteAlternative(data);return}
+ if(type==='doveVa'){globalThis.Passeggeri?.native(data);return}
  if(type==='location'&&data&&Number.isFinite(data.lat)&&Number.isFinite(data.lng)){
   // Native drive screen, stop progression and speech share one GPXTracker.
   realGpsFix={lat:data.lat,lng:data.lng};realGpsFixAt=Date.now();
@@ -500,7 +501,7 @@ function renderTicketResult(){
 }
 async function openTicketSheet(){
  const sheet=$('ticketSheet');
- closeDriveStops();sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
+ closeDriveStops();globalThis.Passeggeri?.close();sheet.hidden=false;$('ticketButton').setAttribute('aria-expanded','true');scheduleDriveLayout();
  $('ticketResult').textContent='Caricamento polimetriche…';$('ticketResult').dataset.empty='yes';
  const data=await loadTicketData();
  if(sheet.hidden)return;
@@ -661,12 +662,12 @@ function enterNavigationView(){
  setVoiceStatus('Voce in attesa');
  if(locationMarker)locationMarker.setStyle({opacity:0,fillOpacity:0});
  if(accuracyCircle&&map.hasLayer(accuracyCircle))map.removeLayer(accuracyCircle);
- resetDriveMapBox();scheduleDriveLayout();/* Await first reliable GPS fix before centring; avoid jumping to the GPX origin. */
+ globalThis.Passeggeri?.enter();resetDriveMapBox();scheduleDriveLayout();/* Await first reliable GPS fix before centring; avoid jumping to the GPX origin. */
 }
 function leaveNavigationView(){
  if(!navigationFullscreen)return;
  resetRouteSplit();
- navigationFullscreen=false;document.body.classList.remove('navigating','drive-night-map');closeDriveStops();$('driveEndConfirm').hidden=true;
+ navigationFullscreen=false;globalThis.Passeggeri?.leave();document.body.classList.remove('navigating','drive-night-map');closeDriveStops();$('driveEndConfirm').hidden=true;
  closeTicketSheet();$('driveView').hidden=true;resetDriveMapBox();releaseScreen();setAudioSessionType('auto');lastNavHeading=null;lastCameraAt=0;lastCameraPoint=null;driveNextEvent='';routeTracker=null;lastMatchedAt=0;hasMatchedFix=false;recoveryCandidate=null;
  $('navigationPosition').hidden=true;
  map.dragging.enable();
@@ -1392,7 +1393,7 @@ if(merge){if(!feed){toast('Prima importa il GTFS');return}const academyMatch=shi
 let candidates=withoutSuspendedStops(chosen,shiftStops||academyMatch?.stops||(feed.timesByTrip.get(gt.trip_id)||[]).filter(x=>x.stop&&Number.isFinite(x.stop.lat)&&Number.isFinite(x.stop.lng)));
 // Temporary detour: only the trip's stops right on the detour GPX (the skipped ones are not served).
 if(chosen._detour){const near=candidates.filter(x=>nearestOnShape(x.stop,points,dists).d<=60);if(near.length>=2&&near.length>=candidates.length*.8)candidates=near}if(candidates.length<2){toast('Nessuna sequenza di fermate disponibile');return}const match=matchStopsStrict(candidates,points,dists);diagnostic=match.message;if(!match.ok){$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast('Abbinamento non affidabile: navigazione fermate non abilitata');return}({stops,offsets}=withTemporaryStops(chosen,candidates,match.offsets,points,dists));trip={...gt,trip_headsign:academyMatch?.legs?.length>1?chosen.name:gt.trip_headsign};reliable=true}
-stopNavigation();current={trip,stops,points,dists,offsets,fallback:false,academy:chosen,reliable,stopProposal:merge&&!shiftTrip?academyGtfsMatches.get($('academyGtfsTrip').value):null};nextStopIdx=0;lastSpokenStop=-1;lastSpokenTurn=-1;lastAlong=0;turns=[];roadGuidanceReady=loadRoadGuidance(chosen,dists);if(lineLayer)map.removeLayer(lineLayer);if(stopLayer)map.removeLayer(stopLayer);lineLayer=L.polyline(points,{color:'#0da2a5',weight:6,opacity:.9}).addTo(map);drawWebArrows(null);stopLayer=L.layerGroup();stops.forEach((s,i)=>L.circleMarker([s.stop.lat,s.stop.lng],{radius:6,color:'#fff',weight:2,fillColor:'#2362e7',fillOpacity:1}).bindPopup(`${i+1}. ${escapeHTML(s.stop.stop_name)}`).addTo(stopLayer));stopLayer.addTo(map);fitWebBounds(detourFocusBounds(chosen)||lineLayer.getBounds(),{padding:[55,55]});$('stopCount').textContent=stops.length?stops.length+' fermate':chosen._evidence?.serviceStatus==='out-of-service'?'Fuori servizio':'Fermate non associate';$('navStatus').textContent='GPX Academy caricato';$('nextName').textContent=stops[0]?.stop.stop_name||'GPX senza fermate';$('nextDetail').textContent=chosen._evidence?.serviceStatus==='out-of-service'?'Trasferimento: seguire il GPX ufficiale':merge?'GPS e simulazione disponibili':'Associa prima una corsa GTFS per gli annunci';$('nextDistance').textContent='—';$('demoBtn').disabled=false;$('startNav').disabled=false;renderStops();$('progressLabel').textContent='0 / '+stops.length+' fermate';$('turnHint').textContent='Verifica istruzioni stradali…';const evidence=chosen._evidence;const indicator=evidence?.indicatorRecords?.[0];const shift=evidence?.shiftMatches?.[0];if(indicator)diagnostic+=' Indicatore '+indicator.display+': '+indicator.fixed+' (pag. '+indicator.page+').';if(shift)diagnostic+=' Riscontro nei turni: '+shift.shift+', '+shift.departure+'–'+shift.arrival+', linea '+shift.line+' (pag. '+shift.page+').';if(evidence?.serviceStatus==='conflicting-indicator')diagnostic+=' Codici indicatore discordanti: verifica la corsa prima di confermare le fermate.';$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast(merge?'GPX Academy e fermate GTFS associati':'Tracciato GPX Academy visualizzato');syncNativeRoutePreview();}
+stopNavigation();current={trip,stops,points,dists,offsets,fallback:false,academy:chosen,reliable,stopProposal:merge&&!shiftTrip?academyGtfsMatches.get($('academyGtfsTrip').value):null};nextStopIdx=0;lastSpokenStop=-1;lastSpokenTurn=-1;lastAlong=0;turns=[];roadGuidanceReady=loadRoadGuidance(chosen,dists);if(lineLayer)map.removeLayer(lineLayer);if(stopLayer)map.removeLayer(stopLayer);lineLayer=L.polyline(points,{color:'#0da2a5',weight:6,opacity:.9}).addTo(map);drawWebArrows(null);stopLayer=L.layerGroup();stops.forEach((s,i)=>L.circleMarker([s.stop.lat,s.stop.lng],{radius:6,color:'#fff',weight:2,fillColor:'#2362e7',fillOpacity:1}).bindPopup(`${i+1}. ${escapeHTML(s.stop.stop_name)}`).addTo(stopLayer));stopLayer.addTo(map);fitWebBounds(detourFocusBounds(chosen)||lineLayer.getBounds(),{padding:[55,55]});$('stopCount').textContent=stops.length?stops.length+' fermate':chosen._evidence?.serviceStatus==='out-of-service'?'Fuori servizio':'Fermate non associate';$('navStatus').textContent='GPX Academy caricato';$('nextName').textContent=stops[0]?.stop.stop_name||'GPX senza fermate';$('nextDetail').textContent=chosen._evidence?.serviceStatus==='out-of-service'?'Trasferimento: seguire il GPX ufficiale':merge?'GPS e simulazione disponibili':'Associa prima una corsa GTFS per gli annunci';$('nextDistance').textContent='—';$('demoBtn').disabled=false;$('startNav').disabled=false;renderStops();$('progressLabel').textContent='0 / '+stops.length+' fermate';$('turnHint').textContent='Verifica istruzioni stradali…';const evidence=chosen._evidence;const indicator=evidence?.indicatorRecords?.[0];const shift=evidence?.shiftMatches?.[0];if(indicator)diagnostic+=' Indicatore '+indicator.display+': '+indicator.fixed+(indicator.page?' (pag. '+indicator.page+')':'')+'.';if(shift)diagnostic+=' Riscontro nei turni: '+shift.shift+', '+shift.departure+'–'+shift.arrival+', linea '+shift.line+(shift.page?' (pag. '+shift.page+')':'')+'.';if(evidence?.serviceStatus==='conflicting-indicator')diagnostic+=' Codici indicatore discordanti: verifica la corsa prima di confermare le fermate.';$('officialInfo').textContent=diagnostic;if(!shiftTrip)toast(merge?'GPX Academy e fermate GTFS associati':'Tracciato GPX Academy visualizzato');syncNativeRoutePreview();}
 function matchStopsStrict(stops,points,dists){return RouteStops.match(stops,points,dists)}
 $('showOfficial').addEventListener('click',()=>showAcademyRoute(false));$('mergeOfficial').addEventListener('click',()=>showAcademyRoute(true));
 
@@ -1862,6 +1863,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  while(nextStopIdx<stops.length&&along>offsets[nextStopIdx]+35){stopPassed(stops[nextStopIdx],isDemo);nextStopIdx++}
  // Avoid rebuilding every stop DOM node on every GPS update.
  if(nextStopIdx!==previousStopIdx)renderStops();
+ globalThis.Passeggeri?.tick(along,nextStopIdx);
  const done=stops.length>0&&nextStopIdx>=stops.length;
  const remaining=done?0:Math.max(0,offsets[nextStopIdx]-along);
  $('nextName').textContent=!stops.length?'Nessuna fermata associata':done?'Capolinea raggiunto':stops[nextStopIdx].stop.stop_name;
@@ -1999,7 +2001,7 @@ async function startGPS(simulated=false){
   enterNavigationView();
   nativeActive=true;
   const run=navRunNow(demo);saveNavRun(run);
-  const ok=nativePost({type:'start',resume:run,route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftSplitM:shiftRun&&current?.academy?.id===shiftRun.routeId?shiftRun.split??null:null,shiftSplitPause:!!shiftRun?.splitPause,shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
+  const ok=nativePost({type:'start',resume:run,route,demo,demoSpeed:demo?demoSpeed():1,demoStartM:takeDemoStart(demo),alternative:nativeAlternative(),routeInfo:routeInfoText(current?.academy),shiftSplitM:shiftRun&&current?.academy?.id===shiftRun.routeId?shiftRun.split??null:null,shiftSplitPause:!!shiftRun?.splitPause,shiftTerminus:!!(shiftRun&&current?.academy?.id===shiftRun.routeId),pins:globalThis.Passeggeri?.list()||[],voice:$('voiceToggle').checked,turnVoice:$('turnToggle').checked,voiceId:voicePreferences.id,rate:voicePreferences.rate});
   if(!ok){nativeActive=false;leaveNavigationView();toast('Impossibile avviare il GPS nativo');return}
   $('gpsStatus').textContent='GPS nativo in avvio…';
   setVoiceStatus(demo?'SIMULAZIONE · posizione virtuale':'Voce italiana nativa · mantieni l’app in primo piano');
@@ -2654,14 +2656,16 @@ function startShiftLeg(index){
  const plan=shiftPlan(leg,shift);
  const notes=[];
  if(plan.market&&!plan.marketOff)notes.push(shiftMarketText(plan.market)+': GPX '+route.id+' (percorso normale dall’elenco del turno)');
- const detour=journey?null:shiftDetour(leg,shift);
+ const detour=shiftDetour(leg,shift,journey);
  for(const f of detour?.parts||[])if(!detour.offs.has(+f.communication.number))notes.push(detourTitle(f)+' (percorso normale dall’elenco del turno)');
  closeShiftSheet();
  try{document.activeElement?.blur?.()}catch{}
  // The shift decides the detour from the trip's own times, not from the clock.
  detourContext={parts:detour?.parts||[],offs:detour?.offs||new Set()};
  try{pickAcademyRoute(route,false)}finally{detourContext=null}
- shiftRun.routeId=current?.academy?.id??route.id;saveShiftRun();
+ shiftRun.routeId=current?.academy?.id??route.id;
+ if(shiftRun.split!=null&&current?.academy?._detour)shiftRun.split=journeySplitOn(journey,current.points,current.dists);
+ saveShiftRun();
  // Stops of this very trip (GTFS, same line and departure): announced like an associated trip.
  const gtfsTrip=leg.kind!=='service'?null:journey?journeyTrip(shift,journey):shiftGtfsTrip(leg,route);
  // On a temporary detour, the trip's stops that lie on the detour GPX (same rule as the switch).
@@ -2674,7 +2678,7 @@ function startShiftLeg(index){
   if(leg.kind==='service'&&!stopCount)notes.push(!feed?'Fermate non ancora disponibili (orari GTFS in caricamento): navigazione sul GPX':gtfsTrip?'Fermate della corsa non allineate al GPX: navigazione senza annunci fermate':'Corsa delle '+leg.dep+' non trovata negli orari GTFS: navigazione senza annunci fermate');
  if(notes.length)toast(notes.join(' · '));
  showWizardStep(2);
- if(shiftRun.sim){setShiftClock(Turni.minutes(leg.dep));if(journey?.part===1)shiftSimStartM=Math.max(0,journey.split-40);startDemo()}
+ if(shiftRun.sim){setShiftClock(Turni.minutes(leg.dep));if(journey?.part===1)shiftSimStartM=Math.max(0,journeySplitOn(journey,current?.points,current?.dists)-40);startDemo()}
  else startGPS();
 }
 // Terminus: the end of the GPX, reached after driving most of it (start and end
@@ -2697,7 +2701,7 @@ function shiftArrived(delay=0){
  // trip starts was not detected): both trips are done. With a stop in between, an
  // arrival there is the stop, not the end.
  const shift=currentShift(),journey=shiftRun.split!=null?shiftJourney(shiftRun.index,shift):null;
- if(journey&&journey.part===0&&current?.academy?.id===journey.route.id){
+ if(journey&&journey.part===0&&(current?.academy?._detour?.base??current?.academy?.id)===journey.route.id){
   const end=journey.route.points.at(-1),fix=realGpsFix&&Date.now()-realGpsFixAt<120000?realGpsFix:null;
   const atEnd=journey.pause===0||(fix?metres(fix,{lat:end[0],lng:end[1]})<400:Number.isFinite(lastAlong)&&lastAlong>=(current.dists?.at(-1)||Infinity)-300);
   shiftRun.split=null;
@@ -2967,10 +2971,12 @@ function renderDetourBox(base,detour){
  if(detour.shift)box.append(shiftEl('small','','Per cambiare percorso usa l’elenco del turno'));
 }
 // Shift trip: the detour from the trip's own departure and arrival on the shift's date.
-function shiftDetour(leg,shift=shiftShown){
+// Two trips driven as one: the detour of the journey GPX, over the time of both.
+function shiftDetour(leg,shift=shiftShown,journey=null){
  if(!deviazioniData||!globalThis.Deviazioni||!Turni.driven(leg))return null;
- const base=shiftPlan(leg,shift).route;if(base===null)return null;
- const t=Deviazioni.legTimes(shiftDateOf(shift),leg.dep,leg.arr,shift?.legs?.[0]?.dep);if(!t)return null;
+ const base=journey?journey.route.id:shiftPlan(leg,shift).route;if(base===null)return null;
+ const from=journey?shift.legs[journey.a]:leg,to=journey?shift.legs[journey.b]:leg;
+ const t=Deviazioni.legTimes(shiftDateOf(shift),from.dep,to.arr,shift?.legs?.[0]?.dep);if(!t)return null;
  const parts=Deviazioni.allForTrip(deviazioniData,base,t.start,t.end);if(!parts.length)return null;
  // Normal route chosen for one communication ("…|detour|704"), or for all (older "…|detour").
  const k=Turni.legKey(leg)+'|detour',all=shiftChoices[k]==='normal';
@@ -3613,37 +3619,63 @@ function journeyAt(ai,shift,part){
   const route=academy.find(r=>r.id===hit[2]);
   return route?{route,split:hit[3],part,pause:a.journey.pause||0,a:ai,b:ai+1}:null;
  }
- if(pick.length||ra===null||ra===a.route)return null;
- // No journey data: a GPX chosen by hand for the first trip that ends where the next
- // trip ends and passes where it starts, back to back (<= 30 min) in the shift.
+ // The GPX of the first trip is itself the whole journey: whatever GPX the second one has
+ // (none, the same, another whole one), both are done at the end of it.
+ const whole=ra===null?null:pick.find(p=>p[2]===ra),route=ra===null?null:academy.find(r=>r.id===ra);
+ if(!route)return null;
  const gap=Turni.minutes(b.dep)-Turni.minutes(a.arr);
  if(!(gap>=0&&gap<=30))return null;
- const route=academy.find(r=>r.id===ra),own=academy.find(r=>r.id===(rb??b.route??b.options?.[0]));
- if(!route||own?.id===route.id)return null;
- const pts=route.points.map(([lat,lng])=>({lat,lng})),dists=shapeMetrics(pts),total=dists.at(-1);
- const ll=([lat,lng])=>({lat,lng});
- let from;
- if(own){
-  if(metres(ll(route.points.at(-1)),ll(own.points.at(-1)))>300)return null;
-  from=own.points[0];
- }else{
-  // The next trip has no GPX: the chosen one must carry its destination in the name, and
-  // the change of trip is where the place the next trip starts from lies on it.
-  const dest=Turni.places(b.desc).at(-1)?.[0],at=placeAlong(Turni.places(b.desc)[0]?.[0],route);
-  if(!dest||at===null||!Turni.places(route.name).flat().some(w=>w.startsWith(dest)))return null;
-  from=null;
-  if(!(at>=total*.15&&at<=total-500))return null;
-  return {route,split:at,part,pause:gap,a:ai,b:ai+1};
- }
- const start=nearestOnShape(ll(from),pts,dists);
- if(!(start.d<=60&&start.along>=total*.15&&start.along<=total-500))return null;
- return {route,split:start.along,part,pause:gap,a:ai,b:ai+1};
+ const split=whole?whole[3]:journeySplit(a,b,route,rb);
+ return split===null?null:{route,split,part,pause:gap,a:ai,b:ai+1};
+}
+// Metres along a GPX where trip b begins, when that GPX passes by the start of trip a, then by
+// the start of trip b, and ends where trip b ends; null when it does not (or b goes back to a).
+function journeySplit(a,b,route,rb){
+ const pa=Turni.places(a.desc),pb=Turni.places(b.desc),a0=pa[0]?.[0],b1=pb.at(-1)?.[0];
+ const b0=pb.length>1?pb[0][0]:null; // "VO' - PADOVA": a name too short to be looked for
+ // Trip b passes again by the start of trip a (out and back): never one journey.
+ if(!a0||!b1||b1===b0||pb.flat().some(w=>w.startsWith(a0)))return null;
+ const placesOf=r=>Turni.places(String(r.name).replace(/^[^|]*\|\s*/,'')),names=placesOf(route);
+ if(names.length<2)return null;
+ const ll=([lat,lng])=>({lat,lng}),pts=route.points.map(ll),dists=shapeMetrics(pts),total=dists.at(-1);
+ if(metres(pts[0],pts.at(-1))<1000)return null; // a circular line
+ // The GPX of trip b alone: one that starts further on, not another whole journey.
+ const gpx=ids=>ids.filter(Number.isInteger).map(id=>academy.find(r=>r.id===id));
+ const own=gpx([rb,b.route,...(b.options||[])])
+  .find(r=>r&&r.id!==route.id&&r.points.length&&metres(ll(r.points[0]),pts[0])>1000&&(!b0||placesOf(r)[0]?.some(w=>w.startsWith(b0))));
+ const named=names.at(-1).some(w=>w.startsWith(b1));
+ if(!named&&!(own&&metres(ll(own.points.at(-1)),pts.at(-1))<=300))return null;
+ const start=own?nearestOnShape(ll(own.points[0]),pts,dists):null;
+ if(start?.d>3000)return null;
+ const at=start?.d<=60?start.along:placeAlong(b0,route);
+ // The end of trip b comes before its start on this GPX: trip b goes back.
+ const back=named?null:placeAlong(b1,route);if(back!==null&&at!==null&&back<at)return null;
+ if(at===null||!(at>=Math.max(1000,total*.03)&&at<=total-500))return null;
+ // Trip a: from the start of the GPX, or from further on ("Padova - Monselice - Este -
+ // Montagnana" for Monselice → Este → Montagnana), always before trip b.
+ if(names[0].some(w=>w.startsWith(a0)))return at;
+ const from=[placeAlong(a0,route),...gpx([a.route,...(a.options||[])]).filter(r=>r&&r.id!==route.id&&r.points.length)
+  .map(r=>nearestOnShape(ll(r.points[0]),pts,dists)).filter(h=>h.d<=60).map(h=>h.along)].filter(x=>x!==null);
+ return from.some(x=>x<at-1000)?at:null;
+}
+// The same place on the GPX being driven: a temporary detour changes the metres.
+function journeySplitOn(journey,points,dists){
+ const pts=journey.route.points.map(([lat,lng])=>({lat,lng}));
+ if(!points?.length||points.length===pts.length)return journey.split;
+ const hit=nearestOnShape(pointAt(pts,shapeMetrics(pts),journey.split),points,dists);
+ // The change of trip lies on the stretch cut off: about there, and never lost.
+ return hit.d<=60?hit.along:Math.min(journey.split,dists.at(-1)-600);
 }
 // Stops of both trips (GTFS) as one trip on the journey GPX.
 function journeyTrip(shift,journey){
  const a=shift.legs[journey.a],b=shift.legs[journey.b];
  const ta=shiftGtfsTrip(a,shiftRoute(a,shift)),tb=shiftGtfsTrip(b,shiftRoute(b,shift));
  if(!ta||!tb||!feed)return ta||tb||null;
+ // One of the two is already the whole run in the timetable.
+ const ends=t=>{const l=feed.timesByTrip.get(t.trip_id)||[];return [l[0]?.stop,l.at(-1)?.stop]},near=(x,y)=>x&&y&&metres(x,y)<300;
+ const [a0,a1]=ends(ta),[b0,b1]=ends(tb);
+ if(ta.trip_id===tb.trip_id||near(a1,b1))return ta;
+ if(near(a0,b0))return tb;
  const id='journey:'+ta.trip_id+'+'+tb.trip_id;
  if(!feed.timesByTrip.has(id)){
   const A=feed.timesByTrip.get(ta.trip_id)||[],B=feed.timesByTrip.get(tb.trip_id)||[];

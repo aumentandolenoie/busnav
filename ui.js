@@ -398,7 +398,7 @@ function renderHome(){
  home.append(r);
 }
 const DATA_NAMES={'turni.json':'turni','turni-variazioni.json':'variazioni turni','deviazioni.json':'deviazioni','stop-fixes.json':'fermate spostate',
- 'catalog-index.json':'elenco percorsi','catalog-geometry.json':'catalogo GPX','comuni.json':'località',
+ 'catalog-index.json':'elenco percorsi','catalog-geometry.json':'catalogo GPX','comuni.json':'località','vie.json':'vie e luoghi',
  'fares/polimetriche-padova.json':'biglietteria','road-guidance':'istruzioni stradali'};
 function renderDataStatus(prefix){
  const d=$('uiAltroData')?.querySelector('small');if(!d||typeof DataStore==='undefined')return;
@@ -480,12 +480,12 @@ function buildStopsSheet(){
  const titles=el('div');titles.append(el('strong','','Fermate'),el('small','',''));titles.querySelector('small').id='uiStopsRoute';
  head.append(titles,button('Chiudi','ui-stops-close',closeStopsSheet));
  const body=el('div','ui-stops-body');body.id='uiStopsBody';
- sheet.append(head,body,el('p','ui-stops-foot','Tocca una fermata per vederla sulla mappa'));
+ sheet.append(head,body,el('p','ui-stops-foot','Tocca la campanella per farti avvisare a quella fermata'));
  (document.querySelector('.map-wrap')||document.body).append(sheet);
  $('driveRecenter')?.addEventListener('click',()=>{if(stopMarker){try{map.removeLayer(stopMarker)}catch{}stopMarker=null}});
 }
 let stopMarker=null;
-function openStopsSheet(){globalThis.closeTicketSheet?.();renderStopsSheet(true);$('uiStopsSheet').hidden=false;$('driveStops')?.setAttribute('aria-expanded','true')}
+function openStopsSheet(){globalThis.closeTicketSheet?.();globalThis.Passeggeri?.close();renderStopsSheet(true);$('uiStopsSheet').hidden=false;$('driveStops')?.setAttribute('aria-expanded','true')}
 function closeStopsSheet(){const s=$('uiStopsSheet');if(s)s.hidden=true;$('driveStops')?.setAttribute('aria-expanded','false')}
 // The stops sheet belongs to the drive screen: it closes when the navigation ends.
 new MutationObserver(()=>{if(!document.body.classList.contains('navigating'))closeStopsSheet()}).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -515,11 +515,14 @@ function renderStopsSheet(force){
    const dist=Number.isFinite(s.at)?s.at-along:NaN;
    r.append(el('span','ui-stop-dot'),el('span','ui-stop-name',s.name),el('span','ui-stop-dist',s.index<next?'passata':Number.isFinite(dist)?niceDistance(Math.max(0,dist)):''));
    if(isNext){r.append(el('span','ui-stop-tag','prossima'));scrollTo=r}
-   box.append(r);
+   // Bell: the voice reminds the driver to tell the passengers who asked for this stop.
+   const line=el('div','ui-stop-line'+(s.index<next?' done':'')+(isNext?' next':'')+(globalThis.Passeggeri?.isOn(s.index)?' pinned':''));line.append(r);
+   if(s.index>=next&&globalThis.Passeggeri)line.append(Passeggeri.bell(s.index));
+   box.append(line);
   }
   body.append(box);
  }
- if(scrollTo&&force)requestAnimationFrame(()=>scrollTo.scrollIntoView({block:'center'}));
+ if(scrollTo&&force)requestAnimationFrame(()=>{const a=body.getBoundingClientRect(),b=scrollTo.getBoundingClientRect();body.scrollTop+=b.top-a.top-(a.height-b.height)/2});
 }
 function focusStop(s){
  closeStopsSheet();
@@ -537,7 +540,7 @@ buildViews();
 buildStopsSheet();
 $('academyRoute')?.addEventListener('change',()=>{const id=+$('academyRoute').value;UI.picked(academy.find(r=>r.id===id))});
 UI.setComuni=d=>{UI.comuni=d;renderStopsSheet();if(typeof renderStops==='function')renderStops()};
-UI.closeStopsSheet=closeStopsSheet;
+UI.closeStopsSheet=closeStopsSheet;UI.showStop=focusStop;
 window.LineaUI=UI;
 restoreRememberedShift();
 show('oggi');
