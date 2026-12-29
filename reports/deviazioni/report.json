@@ -5546,6 +5546,144 @@
   ]
  },
  {
+  "id": 722980,
+  "base": 980,
+  "name": "TL | Padova - Torreglia - Luvignano via Mandria",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 485,
+  "rejoinAtM": 4742,
+  "baseLengthM": 24746,
+  "detourLengthM": 25337,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    115,
+    "Svolta a destra."
+   ],
+   [
+    130,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    346,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    723,
+    "Mantieni la destra per rimanere su Piazzale della Stazione."
+   ],
+   [
+    812,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    849,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    1040,
+    "Svolta a destra su Via Gaspare Gozzi."
+   ],
+   [
+    1550,
+    "Svolta a sinistra su Via Giambattista Morgagni."
+   ],
+   [
+    2041,
+    "Mantieni la destra su Via Gabriele Falloppio."
+   ],
+   [
+    2431,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    2748,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    3159,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    3337,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4127,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    4674,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    5332,
+    "Mantieni la destra su Ponte del Sostegno."
+   ],
+   [
+    5383,
+    "Svolta a sinistra su Via Isonzo."
+   ],
+   [
+    5661,
+    "Svolta a sinistra per rimanere su Via Isonzo."
+   ]
+  ]
+ },
+ {
+  "id": 722981,
+  "base": 981,
+  "name": "TL | Luvignano - Torreglia - Padova via Mandria",
+  "splice": {},
+  "joinM": [
+   0,
+   0
+  ],
+  "leaveAtM": 20002,
+  "rejoinAtM": 23930,
+  "baseLengthM": 23962,
+  "detourLengthM": 24089,
+  "guidance": "100.0%",
+  "turns": [
+   [
+    20210,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    20756,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    21558,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    21720,
+    "Alla rotonda, prendi la seconda uscita"
+   ],
+   [
+    22136,
+    "Alla rotonda, prendi la terza uscita"
+   ],
+   [
+    22480,
+    "Alla rotonda, prendi la prima uscita"
+   ],
+   [
+    23785,
+    "Mantieni la sinistra per imboccare Via Gaspare Gozzi."
+   ],
+   [
+    24016,
+    "Alla rotonda, prendi la prima uscita"
+   ]
+  ]
+ },
+ {
   "id": 726644,
   "base": 644,
   "name": "621 | Vicenza - Padova",
