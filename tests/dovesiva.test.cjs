@@ -72,4 +72,10 @@ test('without timetable or stops the card still answers, without inventing',asyn
  const b=D.answer({...trip,stops:trip.stops.map(s=>({stop:s.stop}))},null,pick(ix,trip,'via armistizio','via'));
  assert.match(b.foot,/stimato/);assert.match(b.blocks.find(x=>x.k==='stop').time,/^~/);
 });
+test('a stop suspended for one line stays good for the others',async()=>{
+ const {feed,trip,ix}=await ready,d=pick(ix,trip,'hotel continental'),stop=D.plan(trip,feed,d).change.from.stop_id;
+ assert.equal(D.plan(trip,feed,d,{closed:new Map([[String(stop),new Set(['T'])]])}).change.from.stop_id,stop);
+ assert.notEqual(D.plan(trip,feed,d,{closed:new Map([[String(stop),new Set(['M'])]])}).change?.from.stop_id,stop);
+ assert.equal(D.lineKey('E029'),'29');assert.equal(D.lineKey('A'),'A');
+});
 module.exports={ready,D};

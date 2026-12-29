@@ -102,12 +102,12 @@ function trip(at){
   along:at?.along??lastAlong??0,next:at?.stop??nextStopIdx??0,delay:at?at.delay??0:stopDelaySec??0,now:nowSeconds(),date:todayISO(),
   tripId:current?.trip?.trip_id||null,line:g?DoveVa.lineLabel(g):String(r?.line||'').split(' ')[0]};
 }
-/** Stops suspended right now by a detour: nobody is sent there. */
+/** Stops suspended right now by a detour, with the lines that skip them. */
 function closedStops(){
- const out=new Set();if(typeof deviazioniData==='undefined'||!deviazioniData)return out;const now=new Date();
+ const out=new Map();if(typeof deviazioniData==='undefined'||!deviazioniData)return out;const now=new Date();
  for(const r of deviazioniData.routes||[]){
   if(!r.suspendedStops?.length)continue;const c=Deviazioni.communication(deviazioniData,r.communication);
-  if(Deviazioni.usable(c)&&Deviazioni.windows(c).some(w=>w.from<=now&&now<=w.to))for(const s of r.suspendedStops)out.add(String(s));
+  if(Deviazioni.usable(c)&&Deviazioni.windows(c).some(w=>w.from<=now&&now<=w.to))for(const s of r.suspendedStops)(out.get(String(s))||out.set(String(s),new Set()).get(String(s))).add(DoveVa.lineKey(r.line));
  }
  return out;
 }

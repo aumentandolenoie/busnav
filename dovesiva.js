@@ -55,6 +55,8 @@
  }
  /** "U22" → "22", "E029" stays: as passengers see it on the bus. */
  const lineLabel=r=>String(r?.route_short_name||r?.route_long_name||'').replace(/^U0*(?=\d)/,'');
+ /** "E029" of the timetable and "29" of the GPX list are the same line. */
+ const lineKey=l=>String(l||'').trim().toUpperCase().replace(/^E?0*(?=\d)/,'');
  const headsign=(trip,stops)=>{const h=String(trip.trip_headsign||'').trim();return (h.split(/\s+-\s+|-(?=[A-Z]{3})/).pop()||stops.at(-1)?.stop?.stop_name||'').trim()};
 
  // ---- the trip being driven ----
@@ -190,7 +192,7 @@
 
  // ---- where to get off, and what to take ----
  function plan(trip,feed,dest,opts={}){
-  const {at,estimated}=etas(trip),{stops,next}=trip,closed=opts.closed||new Set();
+  const {at,estimated}=etas(trip),{stops,next}=trip,closed=opts.closed||new Map();
   const gap=(la,lo)=>toLines([la,lo],dest.lines);
   let direct=null;
   for(let i=next;i<stops.length;i++){
@@ -202,7 +204,7 @@
   // stops where another bus can be taken, and stops near the destination
   const board=new Map(),alight=new Map();
   for(const s of feed.stopsById.values()){
-   if(!Number.isFinite(s.lat)||closed.has(String(s.stop_id)))continue;
+   if(!Number.isFinite(s.lat))continue;
    const d=gap(s.lat,s.lng);if(d<=NEAR_DEST)alight.set(s.stop_id,d*DETOUR);
    for(let i=next;i<stops.length;i++){
     const m=stops[i].stop,w=metres([m.lat,m.lng],[s.lat,s.lng]);
@@ -214,7 +216,7 @@
   if(trip.now<4*3600)days.push([services(feed,dayAdd(trip.date,-1)),-86400]);
   if(trip.now>20*3600)days.push([services(feed,dayAdd(trip.date,1)),86400]);
   let best=null;const rides=[];
-  for(const [route,list] of feed.tripsByRoute)for(const t of list){
+  for(const [route,list] of feed.tripsByRoute){const line=lineKey(lineLabel(feed.routesById.get(route)));for(const t of list){
    if(t.trip_id===trip.tripId)continue;
    const st=feed.timesByTrip.get(t.trip_id);if(!st||st.length<2)continue;
    for(const [on,shift] of days){
@@ -223,6 +225,8 @@
     for(const x of st){
      if(!x.stop)continue;
      const id=x.stop.stop_id;
+     // suspended for this line today: other lines may still stop there
+     if(closed.get(String(id))?.has(line))continue;
      if(got&&alight.has(id)&&x.drop!=='1'){
       const arrive=seconds(x.arrival||x.departure);if(arrive===null)continue;
       const walk=alight.get(id),time=arrive+shift,cost=time+walk/WALK+walk*1.2+got.cost+240;
@@ -239,7 +243,7 @@
      }
     }
    }
-  }
+  }}
   if(best&&best.dep-trip.now>WINDOW)best=null;
   if(best){
    const later=rides.filter(r=>r.route===best.route&&r.from===best.from&&r.dep>best.dep+59&&metres([r.to.lat,r.to.lng],[best.to.lat,best.to.lng])<300).sort((a,b)=>a.dep-b.dep);
@@ -320,5 +324,5 @@
  /** Stop names as in the feed, without the double spaces. */
  function answer(...args){const v=card(...args);for(const b of v.blocks)b.t=b.t.replace(/\s+/g,' ').trim();return v}
  function foot(estimated,line){return (estimated?'Il tuo orario è stimato dalla distanza.':'Orari programmati.')+(line?' Il ritardo della '+line+' non è noto.':'')}
- return {fold,decode,services,index,parse,search,suggestions,row,destination,onStreet,plan,answer,etas,clock,distanceText,lineLabel,metres};
+ return {fold,decode,services,index,parse,search,suggestions,row,destination,onStreet,plan,answer,etas,clock,distanceText,lineLabel,lineKey,metres};
 });
