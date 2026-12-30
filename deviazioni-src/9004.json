@@ -1,0 +1,157 @@
+{
+  "number": 9004,
+  "label": "Avviso del 30/12",
+  "date": "2026-12-30",
+  "title": "Via Claudiana chiusa a Montegrotto (direzione Padova)",
+  "lines": [
+    "M Turri - Padova",
+    "Altre linee da Montegrotto che usano via Claudiana"
+  ],
+  "replaces": [],
+  "relation": "Avviso urgente senza numero: non annulla, sostituisce o proroga comunicazioni precedenti. Senza scadenza: si nasconde quando arriva la riapertura.",
+  "summary": "Via Claudiana chiusa a Montegrotto. In direzione Padova, allo stop di via Claudiana girare a destra in via Plinia, poi normale percorso di linea. In direzione Turri normale percorso di linea.",
+  "windowsText": "Dal 30 dicembre 2026, fino a nuovo avviso",
+  "windows": [
+    {
+      "from": "2026-12-30T00:00",
+      "to": null
+    }
+  ],
+  "detours": [
+    {
+      "base": 734,
+      "direction": "Da Turri per Padova",
+      "text": "Allo stop di via Claudiana girare a destra in via Plinia, percorrerla fino in fondo e poi riprendere il normale percorso di linea. Non si passa dalle fermate Roma Duomo e Roma Municipio.",
+      "cut": {
+        "from": 191,
+        "to": 243
+      },
+      "closed": [
+        197,
+        198
+      ],
+      "clearanceM": 20,
+      "via": [
+        {
+          "street": "Via Plinia",
+          "near": [
+            45.33285,
+            11.7864
+          ]
+        }
+      ],
+      "suspendedStops": [
+        "9074",
+        "6252"
+      ]
+    },
+    {
+      "base": 522,
+      "direction": "Da Montegrotto FS per Padova",
+      "text": "Allo stop di via Claudiana girare a destra in via Plinia, percorrerla fino in fondo e poi riprendere il normale percorso di linea. Non si passa dalle fermate Roma Duomo e Roma Municipio.",
+      "cut": {
+        "from": 97,
+        "to": 151
+      },
+      "closed": [
+        105,
+        111
+      ],
+      "clearanceM": 20,
+      "via": [
+        {
+          "street": "Via Plinia",
+          "near": [
+            45.33285,
+            11.7864
+          ]
+        }
+      ],
+      "suspendedStops": [
+        "9074",
+        "6252"
+      ]
+    },
+    {
+      "base": 727,
+      "direction": "Da Montegrotto per Padova (Monteortone, Mandria)",
+      "text": "Allo stop di via Claudiana girare a destra in via Plinia, percorrerla fino in fondo e poi riprendere il normale percorso di linea. Non si passa dalle fermate Roma Duomo e Roma Municipio.",
+      "cut": {
+        "from": 207,
+        "to": 251
+      },
+      "closed": [
+        214,
+        222
+      ],
+      "clearanceM": 20,
+      "via": [
+        {
+          "street": "Via Plinia",
+          "near": [
+            45.33285,
+            11.7864
+          ]
+        }
+      ],
+      "suspendedStops": [
+        "9074",
+        "6252"
+      ]
+    },
+    {
+      "base": 729,
+      "direction": "Da Turri per Padova (tangenziale)",
+      "text": "Allo stop di via Claudiana girare a destra in via Plinia, percorrerla fino in fondo e poi riprendere il normale percorso di linea. Non si passa dalle fermate Roma Duomo e Roma Municipio.",
+      "cut": {
+        "from": 196,
+        "to": 239
+      },
+      "closed": [
+        204,
+        210
+      ],
+      "clearanceM": 20,
+      "via": [
+        {
+          "street": "Via Plinia",
+          "near": [
+            45.33285,
+            11.7864
+          ]
+        }
+      ],
+      "suspendedStops": [
+        "9074",
+        "6252"
+      ]
+    },
+    {
+      "base": 731,
+      "direction": "Da Montegrotto per Torreglia e Luvigliano",
+      "text": "Allo stop di via Claudiana girare a destra in via Plinia, percorrerla fino in fondo e poi riprendere il normale percorso di linea. Non si passa dalle fermate Roma Duomo e Roma Municipio.",
+      "cut": {
+        "from": 104,
+        "to": 156
+      },
+      "closed": [
+        112,
+        121
+      ],
+      "clearanceM": 20,
+      "via": [
+        {
+          "street": "Via Plinia",
+          "near": [
+            45.33285,
+            11.7864
+          ]
+        }
+      ],
+      "suspendedStops": [
+        "9074",
+        "6252"
+      ]
+    }
+  ]
+}
