@@ -40,6 +40,7 @@ public final class MainActivity extends Activity {
     NavigationSession session;
     private PreviewLocation previewLocation;
     boolean layoutTest;
+    private BachecaReader bacheca;
     private AudioManager audio;
     private AudioFocusRequest focus;
     private boolean navigationFocus;
@@ -214,6 +215,7 @@ public final class MainActivity extends Activity {
         if(session!=null){session.stop();session.screen.nativeMap.destroy();session=null;}
         if(previewMap!=null)previewMap.destroy();
         if (tts != null) { tts.stop(); tts.shutdown(); }
+        if(bacheca!=null)bacheca.close();
         if (web != null) { web.destroy(); }
         super.onDestroy();
     }
@@ -247,7 +249,7 @@ public final class MainActivity extends Activity {
     private void error(String text){JSONObject data=new JSONObject();try{data.put("message",text);}catch(Exception ignored){}send("error",data);}
     void startNavigation(JSONObject body){
         try{
-            NativeRoute route=new NativeRoute(body.getJSONObject("route"));route.tickets=TicketData.resolve(this,body.getJSONObject("route").optJSONObject("tickets"),route.ticketRoute);endNavigation(false);
+            NativeRoute route=new NativeRoute(body.getJSONObject("route"));route.tickets=TicketData.resolve(this,body.getJSONObject("route").optJSONObject("tickets"),route.ticketRoute);if(bacheca!=null)bacheca.close();endNavigation(false);
             ((android.view.inputmethod.InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(web.getWindowToken(),0);web.clearFocus();
             previewLocation.cancel();configureVoice(body);previewMap.pause();preview.setVisibility(View.INVISIBLE);web.setVisibility(View.INVISIBLE);
             resumeRun=body.optJSONObject("resume");session=new NavigationSession(this,route,body.optBoolean("voice",true),body.optBoolean("turnVoice",true),body.optBoolean("demo",false));session.demoSpeed=Math.max(1,Math.min(10,body.optDouble("demoSpeed",1)));session.demoProgress=Math.max(0,body.optDouble("demoStartM",0));session.detectTerminus=body.optBoolean("shiftTerminus",false);session.splitAtM=body.isNull("shiftSplitM")?Double.NaN:body.optDouble("shiftSplitM",Double.NaN);session.splitIsTerminus=body.optBoolean("shiftSplitPause",false);session.screen.setRouteInfo(body.isNull("routeInfo")?null:body.optString("routeInfo",null));JSONObject alt=body.optJSONObject("alternative");if(alt!=null){session.altPromptAt=alt.isNull("promptAt")?Double.NaN:alt.optDouble("promptAt",Double.NaN);session.altVoice=alt.isNull("voice")?null:alt.optString("voice",null);session.altPrompts=alt.optJSONArray("prompts");session.screen.setAlternative(alt);}
@@ -319,6 +321,15 @@ public final class MainActivity extends Activity {
             case "start":startNavigation(body);break;
             case "doveVa":if(session!=null&&body.optJSONObject("view")!=null)session.screen.whereAnswer(body.optInt("seq"),body.optJSONObject("view"));break;
             case "stop":endNavigation(false);NavigationService.stop(this);resumeRun=null;break;
+            // Shift of the day from the company page; never during a trip.
+            case "bacheca":
+                if(bacheca==null)bacheca=new BachecaReader(this,root,data->send("bacheca",data));
+                String act=body.optString("act");
+                if("logout".equals(act)){bacheca.logout();break;}
+                if(session!=null){JSONObject busy=new JSONObject();try{busy.put("error",true);}catch(org.json.JSONException ignored){}send("bacheca",busy);break;}
+                if("login".equals(act))bacheca.login(body.optString("url"),body.optString("script"));
+                else if("check".equals(act))bacheca.check(body.optString("url"),body.optString("script"));
+                break;
             case "webReady":onWebReady();break;
             case "webResumed":onWebResumed();break;
             // The shift sheet (terminus, next trip) keeps the screen on until the driver chooses.

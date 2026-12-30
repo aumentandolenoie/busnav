@@ -10,6 +10,11 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
     private var previewVisible = false
     private let navigation = NativeNavigation()
     private var drive: DriveViewController?
+    private lazy var bacheca: BachecaReader = {
+        let reader = BachecaReader(host: self)
+        reader.onResult = { [weak self] data in self?.deliver(event: "bacheca", data: data) }
+        return reader
+    }()
     private var lastLocation: CLLocation?
     private var gtfsDownload: URLSessionDataTask?
     private let gtfsURL = URL(string: "https://proxy.busone.app/biv/gtfs.zip")!
@@ -213,6 +218,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
                                       change: p["change"] as? String ?? "Cambia",
                                       onChange: act)
             }
+            bacheca.cancel()
             drive = screen
             UIApplication.shared.isIdleTimerDisabled = true
             presentDrive(screen) { [weak self] in
@@ -220,6 +226,17 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
             }
         case "doveVa":
             if let seq = (body["seq"] as? NSNumber)?.intValue, let view = body["view"] as? [String: Any] { drive?.whereAnswer(seq, view) }
+        case "bacheca":
+            switch body["act"] as? String {
+            case "logout": bacheca.logout()
+            case let act?:
+                // Never during a trip: the page would take the screen or the network from the guide.
+                guard drive == nil, let text = body["url"] as? String, let url = URL(string: text), let script = body["script"] as? String else {
+                    deliver(event: "bacheca", data: ["error": true]); return
+                }
+                if act == "login" { bacheca.login(url: url, script: script) } else if act == "check" { bacheca.check(url: url, script: script) }
+            default: break
+            }
         case "webReady":
             pageLoaded()
         case "webResumed":

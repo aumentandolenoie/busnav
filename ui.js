@@ -102,6 +102,8 @@ function buildAltro(){
  guidaCard.classList.add('ui-settings');
  const [tools,toolsCard]=section('Strumenti');
  toolsCard.append(row('Comunicazioni','',()=>{UI.back='altro';show('deviazioni')},'uiAltroDetours'));
+ const [shifts,shiftsCard]=section('Bacheca aziendale');
+ if(globalThis.Bacheca?.altro)Bacheca.altro(shiftsCard);
  const [data,dataCard]=section('Dati');
  const net=document.querySelector('.network-status');if(net)dataCard.append(net);
  dataCard.append(row('Turni','Caricamento…',null,'uiAltroTurni'),row('Orari delle fermate','Caricamento…',null,'uiAltroOrari'),row('Stato dell’app','Verifica…',null,'uiAltroStato'));
@@ -140,7 +142,7 @@ function buildAltro(){
  dataCard.append(row('Versione app',m?(m[2]==='beta'?'LineaPilot Beta · ':'LineaPilot · ')+m[3].slice(0,7):'Versione web',null,'uiVersion'));
  const upd=el('div','ui-update');for(const node of UI.updateNodes||[])upd.append(node);
  dataCard.append(upd);
- v.append(guida,tools,data);
+ v.append(guida,tools);if(globalThis.Bacheca?.altro)v.append(shifts);v.append(data); // phone apps only
  const foot=document.querySelector('.sidebar-footer');if(foot)v.append(foot);
 }
 
@@ -390,6 +392,7 @@ function renderHome(){
  const d=new Date();$('uiDate').textContent=DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()];
  home.replaceChildren();
  if(typeof Turni!=='undefined')renderShiftCard(home);
+ globalThis.Bacheca?.home?.(home);
  renderInterrupted(home);
  renderSingleCard(home);
  const [text,state]=detourText();
