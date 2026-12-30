@@ -120,4 +120,17 @@ test('stops first, then the street really driven, then its namesakes of other to
  // already behind: no longer promised
  const last=D.search(ix,'via configliachi',{...trip,next:trip.stops.length-1,along:dists.at(-1)-50});assert.ok(last.every(e=>!e.on));
 });
+test('small spelling mistakes still find the stop; towns not loaded yet are asked again',async()=>{
+ const {feed,ix}=await ready,trip=drive(feed,733,'M');
+ for(const q of ['stazione montegroto','stazione montegrotto','neronianne','via neronianne stazione','stazoine montegrotto'])
+  assert.match(D.search(ix,q,trip)[0]?.name||'',/Neroniane/,q);
+ assert.match(D.search(ix,'neronnian',trip)[0].name,/Neronian/); // still being typed
+ assert.match(D.search(ix,'prato dela valle',trip)[0].name,/Prato (della )?Valle/i);
+ assert.match(D.search(ix,'via configliacchi',trip)[0].name,/Configliachi/);assert.equal(D.search(ix,'via configliacchi',trip).fixed,'via configliachi');
+ assert.equal(D.search(ix,'via configliachi',trip).fixed,undefined);
+ for(const q of ['xyzxyz','qwertyuiop','aeroporto malpensa'])assert.equal(D.search(ix,q,trip).filter(e=>e.type==='fermata').length,0,q);
+ let loaded=false;const late=D.index(data,feed,(a,b)=>loaded?ix.townOf(a,b):null);
+ assert.ok(!D.search(late,'stazione montegrotto',trip).some(e=>e.type==='fermata'));loaded=true;
+ assert.match(D.search(late,'stazione montegrotto',trip)[0].name,/Neroniane/);
+});
 module.exports={ready,D};

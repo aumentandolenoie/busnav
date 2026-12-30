@@ -90,10 +90,18 @@ function load(){
  if(!dataReady){dataReady=(globalThis.DataStore?DataStore.get('vie.json'):fetch('vie.json').then(r=>r.json()));dataReady.catch(()=>{dataReady=null})}
  return dataReady;
 }
+/** The stops are found by town too: the list of towns first, but never waiting long for it. */
+let townsAsked=null;
+async function towns(){
+ if(!globalThis.LineaUI||LineaUI.comuni||!globalThis.DataStore)return;
+ if(!townsAsked)townsAsked=DataStore.get('comuni.json').then(d=>{if(d&&!LineaUI.comuni)LineaUI.setComuni(d)}).catch(e=>console.warn('comuni.json',e)).finally(()=>{townsAsked=null});
+ await Promise.race([townsAsked,new Promise(r=>setTimeout(r,2500))]);
+}
 async function index(){
  let data=null;try{data=await load()}catch(e){console.warn('vie.json',e)}
+ await towns();
  const f=typeof feed!=='undefined'?feed:null;
- if(!ix||ixFeed!==f||!ix.data&&data){ix=DoveVa.index(data,f,(la,lo)=>Comuni.townOf(globalThis.LineaUI?.comuni,la,lo));ixFeed=f}
+ if(!ix||ixFeed!==f||!ix.data&&data){ix=DoveVa.index(data,f,(la,lo)=>globalThis.LineaUI?.comuni?Comuni.townOf(LineaUI.comuni,la,lo):null);ixFeed=f}
  return ix;
 }
 function trip(at){
@@ -123,6 +131,7 @@ async function searchView(q,at){
   blocks.push(MAP_ROW);
  }else{
   state.results=DoveVa.search(i,q,t);
+  if(state.results.fixed)blocks.push({k:'sec',t:'Risultati per «'+state.results.fixed+'»'});
   state.results.forEach((e,n)=>blocks.push(DoveVa.row(i,e,'pick:'+n)));
   if(!state.results.length)blocks.push({k:'warn',t:'Nessun posto trovato con questo nome',s:i.data?'':'L’elenco di vie e luoghi non è disponibile'});
   const civic=DoveVa.parse(q).civic,net=netRow(q);
