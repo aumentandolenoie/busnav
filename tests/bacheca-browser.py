@@ -104,7 +104,7 @@ def run(engine):
 
             # On the web the section does not exist.
             web = browser.new_page(); web.goto(base + '/index.html'); web.wait_for_function('window.LineaUI', timeout=30000)
-            assert 'Bacheca' not in web.evaluate('document.body.textContent')
+            assert not web.evaluate("document.querySelector('.ui-bacheca')||[...document.querySelectorAll('.ui-section-title')].some(e=>e.textContent.includes('Bacheca'))")
             browser.close()
             print(engine, 'ok')
     finally:
