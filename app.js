@@ -2644,9 +2644,26 @@ function currentShift(){
  if(s){shiftShown={...s,date:shiftRun.date,legs:s.legs.map(l=>({...l}))};shiftResolveWithGtfs(shiftShown)}
  return shiftShown;
 }
-function startShiftLeg(index){
+// A trip of the shift starts only with its stops: while the timetable is still being read the
+// window waits for it. Without network the driver is told, and can still leave with the GPX alone.
+let stopsWait=0;
+function waitShiftStops(index){
+ const run=shiftRun,ticket=++stopsWait,valid=()=>ticket===stopsWait&&shiftRun===run&&shiftSheetState==='stops';
+ shiftRun.index=index;openShiftSheet('stops');
+ if(!nativeMode)primeSpeech(); // sound on the web needs the tap, not what comes seconds later
+ const box=$('shiftSheetBody').querySelector('#shiftStopsWait'),without=()=>shiftButton('Avvia senza fermate','shift-secondary',()=>{if(valid())startShiftLeg(index,true)});
+ const slow=setTimeout(()=>{if(valid()&&!box.querySelector('button'))box.append(shiftEl('p','shift-place','Ci sta mettendo più del solito: la rete potrebbe essere lenta.'),without())},12000);
+ initializeGTFS().catch(()=>false).then(()=>{
+  clearTimeout(slow);if(!valid())return;
+  if(feed){const shift=currentShift();if(shift)shiftResolveWithGtfs(shift);startShiftLeg(index);return}
+  box.replaceChildren(shiftEl('p','shift-place','Fermate non disponibili: controlla la connessione a internet e riprova.'),
+   shiftButton('Riprova','shift-start',()=>{if(valid())waitShiftStops(index)}),without());
+ });
+}
+function startShiftLeg(index,withoutStops=false){
  const shift=currentShift();if(!shift)return;
  const leg=shift.legs[index];if(!leg)return;
+ if(!feed&&!withoutStops&&leg.kind==='service'){waitShiftStops(index);return}
  shiftRun.index=index;saveShiftRun();shiftAlong=0;shiftArrivedFor=null;
  // Back to back with the next or previous trip on one GPX (Padova → Noale → Treviso).
  const journey=shiftJourney(index,shift);
@@ -2771,7 +2788,11 @@ function openShiftSheet(state){
  const trips=shift.legs.map((l,i)=>[l,i]).filter(([l])=>Turni.driven(l)),pos=trips.findIndex(([,i])=>i===index)+1;
  const progress=shiftEl('div','shift-progress');for(let k=1;k<=trips.length;k++)progress.append(shiftEl('span',k<=pos?'done':''));
  const kicker=shiftEl('small','shift-kicker',(shiftRun.sim?'Simulazione · ':'')+'Turno '+shift.code+' · corsa '+pos+' di '+trips.length);
- if(state==='arrived'||state==='pause'){
+ if(state==='stops'){
+  box.append(kicker,progress,shiftEl('h2','',leg.dep+' '+shiftTitle(leg.desc)));
+  const wait=shiftEl('div','shift-stops-wait');wait.id='shiftStopsWait';wait.setAttribute('role','status');
+  wait.append(shiftEl('p','shift-place shift-loading','Carico le fermate e gli orari, poi la corsa parte da sola…'));box.append(wait);
+ }else if(state==='arrived'||state==='pause'){
   const place=shiftTitle(String(leg.desc).split(/\s*-\s*/).at(-1));
   if(state==='arrived'){
    box.append(kicker,progress,shiftEl('h2','','Capolinea raggiunto'),shiftEl('p','shift-place',place+' · arrivo previsto '+leg.arr));

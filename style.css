@@ -298,6 +298,9 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .shift-sheet-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:22px;background:#e5e5ea;color:#3a3a3f;font-size:26px;line-height:1}
 .shift-kicker{font-size:13px;font-weight:700;color:#5f5f66;text-transform:uppercase;letter-spacing:.4px}
 .shift-progress{display:flex;gap:4px}.shift-progress span{flex:1;height:6px;border-radius:3px;background:#c7c7cc}.shift-progress span.done{background:#0064d2}
+.shift-stops-wait{display:grid;gap:12px}.shift-loading::before{content:"";display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-3px;border:3px solid #c7d7f5;border-top-color:#0b63f6;border-radius:50%;animation:lp-spin .9s linear infinite}
+@keyframes lp-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.shift-loading::before{animation-duration:4s}}
 .shift-place{margin:0;font-size:16px;color:#3a3a3f}
 .shift-next{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:#fff}
 .shift-next small{font-size:13px;font-weight:700;color:#5f5f66}.shift-next strong{font-size:20px;font-weight:800}.shift-next span{font-size:14px;color:#3a3a3f}
@@ -407,7 +410,8 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .drive-stop-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;max-width:48%}
 .drive-stop-distance{font-size:20px;font-weight:800;color:#0f172a;text-align:right}
 .drive-stop-time{font-size:14px;font-weight:600;color:#15803d;text-align:right}
-.drive-stop-time[data-state="late"]{color:#c2410c}.drive-stop-time[data-state="early"]{color:#0b63f6}
+/* On time green, late red, early orange. */
+.drive-stop-time[data-state="late"]{color:#c81e1e}.drive-stop-time[data-state="early"]{color:#bf5000}
 .drive-stop-time[hidden]{display:none}
 .drive-actions{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
 .drive-action{min-height:60px;height:auto;padding:6px 4px;border:0;border-radius:16px;background:#eef2f7;color:#0f172a;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:auto}
@@ -452,7 +456,7 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .drive-night .drive-switch{color:#ffb35c;border-color:#c76d00}
 .drive-night .drive-label,.drive-night .drive-status,.drive-night .drive-speed-now span{color:#a6b0c0}
 .drive-night .drive-stop-distance{color:#eef2f8}
-.drive-night .drive-stop-time{color:#4ade80}
+.drive-night .drive-stop-time{color:#4ade80}.drive-night .drive-stop-time[data-state="late"]{color:#f87171}.drive-night .drive-stop-time[data-state="early"]{color:#fbab3c}
 .drive-night .drive-action{background:#232b3a;color:#eef2f8}
 .drive-night .drive-action-main{background:#2563eb;color:#fff}
 .drive-night .drive-end{background:#2a1517;color:#fca5a5;border-color:#7f1d1d}

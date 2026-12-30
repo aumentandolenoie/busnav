@@ -170,6 +170,8 @@ def run(engine):
             page.wait_for_selector('#shiftResult .shift-actions')
             labels = page.locator('#shiftResult .shift-actions button').all_inner_texts()
             assert labels[0] == 'Continua da adesso · prossima corsa delle 11:20' and labels[1] == 'Avvia dall’inizio · corsa delle 06:10', labels
+            # Timetable read but without these trips: the wait for the stops is in tests/shift-wait-browser.py.
+            page.evaluate("feed={routes:[],routesById:new Map(),tripsByRoute:new Map(),timesByTrip:new Map(),stopsById:new Map(),shapesById:new Map(),calendar:[],calendarDates:[]}")
             page.get_by_role('button', name='Continua da adesso · prossima corsa delle 11:20').click()
             page.wait_for_function("current&&current.academy&&shiftRun&&shiftRun.index>0&&current.academy.id===shiftRun.routeId", timeout=20000)
             assert page.evaluate("shiftShown.legs[shiftRun.index].dep") == '11:20'

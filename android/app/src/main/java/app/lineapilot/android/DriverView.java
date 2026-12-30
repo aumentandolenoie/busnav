@@ -462,7 +462,8 @@ final class DriverView extends FrameLayout {
         lastStop=stop;
         if(stop<session.route.stops.length){stopName.setText(session.route.stops[stop]);stopDistance.setText(metres(Math.max(0,session.route.offsets[stop]-along)));
             if(times!=null&&stop<times.length&&times[stop]!=null){String[] t=StopClock.text(times[stop],stopDelay);stopTime.setText(t[0]);stopTime.setVisibility(VISIBLE);
-                stopTime.setTextColor("late".equals(t[1])?Color.rgb(194,65,12):"early".equals(t[1])?Color.rgb(11,99,246):"ok".equals(t[1])?(night?Color.rgb(74,222,128):Color.rgb(21,128,61)):(night?Color.rgb(166,176,192):Color.rgb(71,85,105)));}
+                // On time green, late red, early orange.
+                stopTime.setTextColor("late".equals(t[1])?(night?Color.rgb(248,113,113):Color.rgb(200,30,30)):"early".equals(t[1])?(night?Color.rgb(251,171,60):Color.rgb(191,80,0)):"ok".equals(t[1])?(night?Color.rgb(74,222,128):Color.rgb(21,128,61)):(night?Color.rgb(166,176,192):Color.rgb(71,85,105)));}
             else stopTime.setVisibility(GONE);}
         else{stopName.setText(session.route.stops.length==0?"Solo percorso GPX":"Capolinea raggiunto");stopDistance.setText(metres(Math.max(0,session.tracker.total()-along))+" al termine");stopTime.setVisibility(GONE);}
     }

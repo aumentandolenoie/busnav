@@ -17,6 +17,9 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private let nextEvent = UILabel()
     private let nextEventBox = UIView()
     private let stopTime = UILabel()
+    // On time green, late red, early orange: readable on the light and on the night panel.
+    private static let lateColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.973, green: 0.443, blue: 0.443, alpha: 1) : UIColor(red: 0.784, green: 0.118, blue: 0.118, alpha: 1) }
+    private static let earlyColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.984, green: 0.671, blue: 0.235, alpha: 1) : UIColor(red: 0.749, green: 0.314, blue: 0, alpha: 1) }
     private let speedNow = UILabel()
     private var speedUnit: UILabel?
     private let speedBox = UIView()
@@ -608,7 +611,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             if let times = route.stopTimes, times.indices.contains(stop), let sched = times[stop] {
                 let t = StopClock.text(scheduled: sched, delay: stopDelay)
                 stopTime.text = t.text; stopTime.isHidden = false
-                stopTime.textColor = t.state == "late" ? .systemOrange : t.state == "early" ? .systemBlue : t.state == "ok" ? .systemGreen : .secondaryLabel
+                stopTime.textColor = t.state == "late" ? Self.lateColor : t.state == "early" ? Self.earlyColor : t.state == "ok" ? .systemGreen : .secondaryLabel
             } else { stopTime.isHidden = true }
         } else {
             stopName.text = route.stops.isEmpty ? "Solo percorso GPX" : "Capolinea raggiunto"
