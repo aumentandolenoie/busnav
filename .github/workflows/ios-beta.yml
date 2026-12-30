@@ -48,8 +48,9 @@ jobs:
         env:
           LINEAPILOT_CHANNEL: beta
         run: bash scripts/prepare-ios.sh
-      - name: Beta identity (bundle id, name, icon)
+      - name: Beta identity (bundle id, name, icon, version number)
         run: |
+          bash scripts/ios_version.sh "$GITHUB_RUN_NUMBER"
           sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER: app.lineapilot.native$/PRODUCT_BUNDLE_IDENTIFIER: app.lineapilot.native.beta/' ios/project.yml
           grep -q 'app.lineapilot.native.beta' ios/project.yml
           sed -i '' 's#<key>CFBundleDisplayName</key><string>LineaPilot</string>#<key>CFBundleDisplayName</key><string>LineaPilot Beta</string>#' ios/Sources/Info.plist
@@ -73,4 +74,4 @@ jobs:
             --notes "Versione Beta, solo per prova. App separata (LineaPilot Beta): si installa accanto a quella ufficiale e riceve solo aggiornamenti Beta. Gli altri autisti non la ricevono."
           gh release upload "$TAG" build/ios/LineaPilot-Beta.ipa --clobber
       - name: Tell the installed apps about the new version
-        run: bash scripts/publish_version.sh ios-beta "ios-beta-${GITHUB_SHA:0:12}" LineaPilot-Beta.ipa
+        run: bash scripts/publish_version.sh ios-beta "ios-beta-${GITHUB_SHA:0:12}" LineaPilot-Beta.ipa build/ios/LineaPilot-Beta.ipa

@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # app-versions.json on main: the newest published build of each channel, read by the apps to
 # offer the update (the list of GitHub releases also holds tests and betas).
-#   scripts/publish_version.sh ios-preview <tag> LineaPilot-unsigned.ipa
+#   scripts/publish_version.sh ios-preview <tag> LineaPilot-unsigned.ipa [built file.ipa]
+# With the built IPA the AltStore source of that channel is updated too.
 set -euo pipefail
-CHANNEL="$1"; TAG="$2"; ASSET="$3"
+CHANNEL="$1"; TAG="$2"; ASSET="$3"; IPA="${4:-}"
+HERE=$(cd "$(dirname "$0")" && pwd)
+SOURCE=altstore.json; [ "$CHANNEL" = ios-beta ] && SOURCE=altstore-beta.json
 DIR=$(mktemp -d)
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -20,6 +23,10 @@ data[channel] = {'tag': tag, 'url': f'https://github.com/aumentandolenoie/busnav
                  'published': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
 path.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n')
 PY
+  if [ -n "$IPA" ]; then
+    python3 "$HERE/altstore_source.py" "$CHANNEL" "$TAG" "https://github.com/aumentandolenoie/busnav/releases/download/$TAG/$ASSET" "$IPA" "$DIR/$SOURCE"
+    git -C "$DIR" add "$SOURCE"
+  fi
   git -C "$DIR" add app-versions.json
   git -C "$DIR" diff --cached --quiet && exit 0
   git -C "$DIR" commit -q -m "Versione pubblicata: $TAG [skip ci]"

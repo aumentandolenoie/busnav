@@ -29,6 +29,7 @@ jobs:
         run: python3 -m pip install scipy
       - name: Test instruction validation
         run: python3 -m unittest discover -s tests -p 'test_road_guidance.py' -v
+          python3 tests/test_altstore_source.py
       - name: Reuse recent validated annotations for the same official GPX
         id: reuse
         env:
@@ -66,7 +67,7 @@ jobs:
         run: |
           TAG="ios-preview-${GITHUB_SHA:0:12}"
           git fetch origin main
-          git diff --exit-code "$GITHUB_SHA" origin/main -- . ':(exclude)reports/**' ':(exclude)road-guidance/*.json' ':(exclude)app-versions.json' ':(exclude)app-status.json'
+          git diff --exit-code "$GITHUB_SHA" origin/main -- . ':(exclude)reports/**' ':(exclude)road-guidance/*.json' ':(exclude)app-versions.json' ':(exclude)altstore*.json' ':(exclude)app-status.json'
           zip -qr navigation-data.zip road-guidance
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --target main --title "LineaPilot · $TAG" --notes "Build in preparazione. GPX Academy intatti. Vedi coverage.json per le istruzioni stradali disponibili."
           gh release upload "$TAG" navigation-data.zip road-guidance/coverage.json --clobber
@@ -110,10 +111,13 @@ jobs:
         run: |
           node --test tests/*.test.cjs
           python3 -m unittest discover -s tests -p 'test_road_guidance.py' -v
+          python3 tests/test_altstore_source.py
           swiftc ios/Sources/GPXTracker.swift ios/Sources/GuidanceCoverage.swift ios/Sources/VoiceCueQueue.swift ios/Sources/DistanceText.swift ios/Sources/TicketData.swift ios/Sources/RouteArrows.swift ios/Sources/StopPins.swift tests/main.swift -o /tmp/gpx-tests
           /tmp/gpx-tests
       - name: Prepare bundled web assets
         run: bash scripts/prepare-ios.sh
+      - name: Version number of this build
+        run: bash scripts/ios_version.sh "$GITHUB_RUN_NUMBER"
       - name: Generate Xcode project
         run: |
           command -v xcodegen >/dev/null || brew install xcodegen
@@ -131,7 +135,7 @@ jobs:
 
       - name: Tell the installed apps about the new version
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: bash scripts/publish_version.sh ios-preview "ios-preview-${GITHUB_SHA:0:12}" LineaPilot-unsigned.ipa
+        run: bash scripts/publish_version.sh ios-preview "ios-preview-${GITHUB_SHA:0:12}" LineaPilot-unsigned.ipa build/ios/LineaPilot-unsigned.ipa
       - name: Preserve the full stop audit in the repository
         if: github.event_name != 'pull_request'
         run: |
