@@ -61,7 +61,7 @@ def run(engine):
             assert r['shifts'] == [{'code': 'P063', 'bus': '41166'}] and len(r['trips']) == 10, r
             assert page.evaluate(shown) == ['P063', '2026-12-30', 'weekdayns'], page.evaluate(shown)
             st = page.evaluate('Bacheca.state'); assert st['state'] == 'ok' and st['linked'] and not st['note'], st
-            assert 'vettura 41166' in page.inner_text('.ui-bacheca')
+            assert 'vettura prevista 41166' in page.inner_text('.ui-bacheca')
             assert page.evaluate('shiftRun') is None      # chosen, never started
             out = ROOT / 'build' / 'bacheca'; out.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=str(out / 'oggi.png'), full_page=True)
@@ -79,6 +79,7 @@ def run(engine):
             page.evaluate('Bacheca.check(true)'); answer(page, day('30/12/2026', ['P063'], trips('P063')))
             assert page.evaluate(shown)[0] == 'P004' and page.evaluate('Bacheca.state.offer') == ['P063']
             page.click('.ui-bacheca .ui-primary'); page.wait_for_timeout(300); assert page.evaluate(shown)[0] == 'P063'
+            page_night = max(((c, page.evaluate('c=>Turni.endClock(Turni.find(turniData,"weekdayns",c))', c)) for c in ['P076', 'P037']), key=lambda x: x[1])
             # School calendar when the page has those times.
             wk = json.loads((ROOT / 'turni.json').read_text())['days']; code = next(c for c, s in wk['weekday']['shifts'].items() if c in wk['weekdayns']['shifts'] and [l['dep'] for l in s['legs']] != [l['dep'] for l in wk['weekdayns']['shifts'][c]['legs']] and c.startswith('P'))
             legs = [[code, l['dep'], l['arr'], l['desc'], '1', '0', '', l['line'], '', ''] for l in wk['weekday']['shifts'][code]['legs']]
@@ -99,6 +100,33 @@ def run(engine):
             page.click('.ui-tab[data-view=altro]'); page.click('text=Scollega la Bacheca')
             assert asked(page)[-1] == 'logout' and not page.evaluate('Bacheca.state.linked')
             page.evaluate("lineaPilotNativeReceive('bacheca',{error:true})"); assert page.evaluate('Bacheca.state.state') == ''
+            assert not page.errors, page.errors
+            page.close()
+
+            # A shift that ends after midnight stays until it ends, whatever today's page says.
+            night, end = page_night
+            legs = wk['weekdayns']['shifts'][night]['legs']; nrows = [[night, l['dep'], l['arr'], l['desc'], '1', '0', '', l['line'], '', ''] for l in legs]
+            page = start(clock='2026-12-29T20:00:00'); page.evaluate("localStorage.clear();shiftShown=null;$('shiftSearch').value='';Bacheca.connect()"); answer(page, day('29/12/2026', [night], nrows))
+            assert page.evaluate(shown) == [night, '2026-12-29', 'weekdayns'], (night, page.evaluate(shown)); page.close()
+            for state in ('remembered', 'running', 'lost'):
+                page = start(clock='2026-12-30T00:01:00')      # app closed, updated and opened again
+                assert page.evaluate(shown)[:2] == [night, '2026-12-29'], page.evaluate(shown)
+                if state == 'running':
+                    page.evaluate("shiftRun={code:%r,day:'weekdayns',date:'2026-12-29',index:0,end:%d};saveShiftRun();shiftRun=null" % (night, end))
+                if state == 'lost':     # list not drawn yet when the answer comes
+                    page.evaluate("shiftShown=null")
+                page.evaluate('Bacheca.check(true)'); answer(page, day('30/12/2026', ['P063'], trips('P063')))
+                assert page.evaluate(shown)[0] in (night, None) and 'ancora in corso' in page.evaluate('Bacheca.state.note'), (state, page.evaluate('Bacheca.state.note'))
+                if state != 'lost':
+                    assert page.evaluate(shown)[:2] == [night, '2026-12-29']
+                page.evaluate("localStorage.removeItem('lineapilot-shift-run')"); page.close()
+            # The page still on the evening's day after midnight, nothing chosen: that shift.
+            page = start(clock='2026-12-30T00:01:00'); page.evaluate("localStorage.removeItem('lineapilot-ui-shift');shiftShown=null;$('shiftSearch').value=''")
+            page.evaluate('Bacheca.check(true)'); answer(page, day('29/12/2026', [night], nrows)); assert page.evaluate(shown)[:2] == [night, '2026-12-29']
+            # Ended by the driver: the shift of the new day is chosen, without asking the page again.
+            page.evaluate('Bacheca.check(true)'); answer(page, day('30/12/2026', ['P063'], trips('P063'))); assert page.evaluate(shown)[0] == night
+            n = len(asked(page)); page.evaluate('LineaUI.forgetShift()'); page.clock.run_for(61000); page.wait_for_timeout(500)
+            assert page.evaluate(shown)[:2] == ['P063', '2026-12-30'] and len(asked(page)) == n, page.evaluate(shown)
             assert not page.errors, page.errors
             page.close()
 

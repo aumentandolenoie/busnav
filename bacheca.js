@@ -80,15 +80,28 @@ if(typeof nativeMode==='undefined'||!nativeMode)return; // a web page cannot rea
 
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}};
 // state: '' | 'checking' | 'login' | 'error' | 'ok' ; info: what the page said today
-let state='',info=null,note='',asked=0,timer=null,offer=null;
+let state='',info=null,note='',asked=0,timer=null,offer=null,waiting=false;
 const linked=()=>!!store.get().linked;
 const script='('+extract.toString()+')()';
 const post=act=>nativePost({type:'bacheca',act,url:URL_OGGI,script});
 const redraw=()=>{renderRow();globalThis.LineaUI?.refresh()};
+// A shift that goes on after midnight stays until it ends ("Termina turno" or its last trip),
+// whatever the Bacheca says for the new day: on the screen, started, or only remembered (app
+// just opened or updated, its list not drawn yet).
+const nightShift=()=>{
+ const t=todayISO();
+ if(shiftShown&&shiftShown.date<t&&shiftIsNow(shiftShown)&&!ended(shiftShown))return shiftShown.code;
+ const run=savedShiftRun();if(run&&run.date<t)return run.code;
+ const s=remembered();return s?.code&&s.date<t&&!s.ended&&shiftDayOpen(s.date,s.end||0)?s.code:null;
+};
+const remembered=()=>{try{return JSON.parse(localStorage.getItem('lineapilot-ui-shift')||'null')}catch{return null}};
+const ended=s=>{const m=remembered();return !!m&&m.ended&&m.code===s.code&&m.date===s.date};
 const driving=()=>!!(navigationFullscreen||nativeActive||shiftRun);
 
 function check(force){
  if(!linked()||driving()||state==='checking')return;
+ // The night shift is over: the one already read for today, without asking the page again.
+ if(waiting&&!force&&info?.date===todayISO()&&!nightShift()&&!savedShiftRun()){waiting=false;choose().catch(e=>console.warn('bacheca',e));return}
  if(!force&&info?.date===todayISO()&&Date.now()-asked<3*3600e3)return;
  if(!force&&state!=='ok'&&Date.now()-asked<10*60e3&&asked)return;
  asked=Date.now();state='checking';redraw();post('check');
@@ -96,7 +109,7 @@ function check(force){
 }
 function connect(){state='checking';redraw();post('login')}
 function disconnect(){
- clearTimeout(timer);post('logout');store.set({});state='';info=null;note='';offer=null;asked=0;redraw();toast('Bacheca scollegata: accesso cancellato da questo telefono');
+ clearTimeout(timer);post('logout');store.set({});state='';info=null;note='';offer=null;waiting=false;asked=0;redraw();toast('Bacheca scollegata: accesso cancellato da questo telefono');
 }
 /** Shifts of the page that are in the app; the first one is chosen when nothing else is. */
 async function use(code){
@@ -105,7 +118,7 @@ async function use(code){
  const m=match(Turni,data,info.date,code,info.trips.filter(t=>!t.shift||Turni.code(t.shift)===Turni.code(code)),shiftNonSchool());
  setShiftDate(info.date);syncShiftSchool();
  if(m&&(m.key==='weekday'||m.key==='weekdayns')&&$('shiftSchool'))$('shiftSchool').value=m.nonSchool?'nonschool':'school';
- $('shiftSearch').value=code;offer=null;
+ $('shiftSearch').value=code;offer=null;waiting=false;
  await searchShift();
  const n=m?m.diff:null;
  note=!m||!shiftShown?'Il turno '+code+' non è tra quelli dell’app: segui la Bacheca'
@@ -119,16 +132,25 @@ async function received(data){
  const r=data?.error?null:read(data?.page);
  if(!r){state='error';redraw();return}
  if(r.login){state='login';redraw();return}
- store.set({linked:true});state='ok';info=r;note='';offer=null;asked=Date.now();
+ store.set({linked:true});state='ok';info=r;note='';offer=null;waiting=false;asked=Date.now();
  if(r.none){info=null;note='Nella Bacheca non c’è un turno leggibile per oggi';redraw();return}
- if(r.date!==todayISO()){note='La Bacheca mostra il servizio del '+r.date.split('-').reverse().join('/');redraw();return}
- const turni=await loadTurni();if(!turni)return;
+ await choose();
+}
+async function choose(){
+ const r=info,turni=await loadTurni();if(!turni||!r||r!==info)return;
  const codes=[...new Set(r.shifts.map(s=>s.code))].filter(c=>/\d/.test(c));
+ if(r.date!==todayISO()){
+  // Just after midnight the page can still show the evening's shift: good while it goes on.
+  const m=codes[0]&&match(Turni,turni,r.date,codes[0],r.trips,shiftNonSchool());
+  if(!m||!shiftDayOpen(r.date,Turni.endClock(m.shift))){note='La Bacheca mostra il servizio del '+r.date.split('-').reverse().join('/');redraw();return}
+ }
  if(!codes.length){note=r.shifts.length?'Oggi la Bacheca indica: '+r.shifts.map(s=>s.code).join(', '):'Nessun turno per oggi nella Bacheca';redraw();return}
  const same=c=>shiftShown&&shiftShown.date===r.date&&Turni.code(shiftShown.code)===Turni.code(c);
- // Never over a shift being driven, one after midnight still open, or one chosen by hand.
- if(driving()||savedShiftRun()){redraw();return}
- if(codes.length>1&&!codes.some(same)||shiftShown&&!codes.some(same)&&shiftShown.date<=r.date&&shiftIsNow(shiftShown)){offer=codes;redraw();return}
+ const night=r.date===todayISO()?nightShift():null;
+ if(night){waiting=true;note='Il turno '+night+' è ancora in corso: '+codes.join(', ')+' di oggi verrà scelto quando finisce';redraw();return}
+ // Never over a shift being driven or one chosen by hand.
+ if(driving()||savedShiftRun()){waiting=true;redraw();return}
+ if(codes.length>1&&!codes.some(same)||shiftShown&&!codes.some(same)&&shiftShown.date===r.date&&!ended(shiftShown)){offer=codes;redraw();return}
  await use(codes.find(same)||codes[0]);
 }
 const time=()=>{const d=new Date(asked);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -139,7 +161,7 @@ function text(){
  if(!linked())return 'Collega la Bacheca per avere il turno del giorno già scelto';
  if(state!=='ok')return 'Collegata';
  const bus=[...new Set((info?.shifts||[]).map(s=>s.bus).filter(Boolean))].join(', ');
- return 'Letta alle '+time()+(info?.shifts.length?' · '+info.shifts.map(s=>s.code).join(', '):'')+(bus?' · vettura '+bus:'');
+ return 'Letta alle '+time()+(info?.shifts.length?' · '+info.shifts.map(s=>s.code).join(', '):'')+(bus?' · vettura prevista '+bus:'');
 }
 const act=()=>state==='login'||!linked()?connect():check(true);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -165,6 +187,7 @@ api.altro=card=>{place=card;renderRow()};
 api.native=data=>received(data).catch(e=>{console.warn('bacheca',e);state='error';redraw()});api.check=check;api.connect=connect;api.disconnect=disconnect;
 Object.defineProperty(api,'state',{get:()=>({state,note,offer,linked:linked(),info})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(check,1200)});
+setInterval(()=>{if(waiting&&!document.hidden)check()},60000);
 // After the shift remembered for today has been put back.
 Promise.resolve(academyReady).then(()=>setTimeout(check,800));
 })(typeof globalThis!=='undefined'?globalThis:this);
