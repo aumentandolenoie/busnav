@@ -44,6 +44,8 @@ def run(engine):
             page.goto(base + '/index.html')
             sv.all_views(page)
             page.wait_for_function("Catalog.ready", timeout=30000)
+            # Timetable read but without these trips: the wait for the stops is in tests/shift-wait-browser.py.
+            page.evaluate("feed={routes:[],routesById:new Map(),tripsByRoute:new Map(),timesByTrip:new Map(),stopsById:new Map(),shapesById:new Map(),calendar:[],calendarDates:[]}")
             open_shift(page, base, 'P034')
             listing = page.inner_text('#shiftResult')
             # Noale → Treviso has two GPX (with or without Hub Madonnina): until one is chosen
