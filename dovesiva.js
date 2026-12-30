@@ -114,6 +114,7 @@
   }
   return old[b.length];
  }
+ const single=w=>w.replace(/(.)\1+/g,'$1'); // double letters: the commonest mistake
  /** Up to a few phrases with the unknown words replaced by the nearest known ones. */
  function corrections(ix,phrase,strict){ // strict: a word that only begins a known one is doubtful too
   if(!ix.words){ix.words=new Set((ix.data?.comuni||[]).flatMap(c=>fold(c).split(' ')));for(const e of ix.entries)for(const w of e.w)if(w.length>3)ix.words.add(w)}
@@ -126,7 +127,7 @@
      if(strict?w===x:w.startsWith(x)){known=true;break}
      if(w[0]!==x[0])continue;
      // the whole word, or its beginning while it is still being typed
-     const d=Math.min(typos(x,w,max),w.length>x.length+1?typos(x,w.slice(0,x.length),max)+.5:9);
+     const d=single(x)===single(w)?.4:Math.min(typos(x,w,max),w.length>x.length+1?typos(x,w.slice(0,x.length),max)+.5:9);
      if(d<best){best=d;list=[w]}else if(d===best&&d<=max)list.push(w);
     }
     if(!known){if(!list.length)return [];near=list.sort((a,b)=>a.length-b.length).slice(0,3);changed=true}
