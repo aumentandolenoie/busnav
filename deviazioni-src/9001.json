@@ -1,15 +1,15 @@
 {
   "number": 9001,
-  "label": "Avviso del 5/12",
-  "date": "2026-12-05",
+  "label": "Avviso del 30/12",
+  "date": "2026-12-30",
   "title": "Chiusura viale Margherita direzione Vicenza (lavori urgenti)",
   "lines": ["80 Padova - Vicenza", "45 Padova - Monteberico"],
   "replaces": [],
-  "relation": "Avviso urgente senza numero: non annulla, sostituisce o proroga comunicazioni precedenti. Senza scadenza: si nasconde quando arriva la riapertura.",
+  "relation": "Avviso urgente senza numero. Sostituisce l’avviso del 5 dicembre, uguale ma senza scadenza: ora vale solo per il 30 dicembre.",
   "summary": "Viale Margherita chiuso in direzione Vicenza per lavori urgenti. Dopo la fermata del Museo tornare in viale Margherita e proseguire per viale dello Stadio, passare il sottopasso fino alla rotatoria: essendo stretta, girarle attorno e uscire a destra.",
-  "windowsText": "Dal 5 dicembre 2026, fino a nuovo avviso",
+  "windowsText": "Solo il 30 dicembre 2026, fino a fine servizio",
   "windows": [
-    {"from": "2026-12-05T00:00", "to": null}
+    {"from": "2026-12-30T00:00", "to": "2026-12-31T02:00"}
   ],
   "detours": [
     {
