@@ -305,6 +305,7 @@ body.navigating .toast.show{position:absolute;z-index:760;inset:auto;left:calc(v
 .shift-next{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:#fff}
 .shift-next small{font-size:13px;font-weight:700;color:#5f5f66}.shift-next strong{font-size:20px;font-weight:800}.shift-next span{font-size:14px;color:#3a3a3f}
 .shift-vehicle{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:#fff0dd}.shift-vehicle strong{color:#6e3800}.shift-vehicle span{color:#5a2e00}
+.bacheca-alert{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.bacheca-alert button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#6e3800;color:#fff;font-weight:700;font-size:15px}
 .shift-between{margin:0;padding:8px 12px;border-radius:12px;background:#ececf0;color:#3a3a3f;font-size:14px}
 .shift-clock{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:22px;background:#1f4537;color:#fff}.shift-clock strong{font-size:40px;font-weight:800}.shift-clock small{font-size:16px;font-weight:700}
 .shift-links{display:flex;justify-content:space-between;gap:8px}
