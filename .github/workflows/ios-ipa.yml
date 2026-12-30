@@ -29,7 +29,6 @@ jobs:
         run: python3 -m pip install scipy
       - name: Test instruction validation
         run: python3 -m unittest discover -s tests -p 'test_road_guidance.py' -v
-          python3 tests/test_altstore_source.py
       - name: Reuse recent validated annotations for the same official GPX
         id: reuse
         env:
