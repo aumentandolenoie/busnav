@@ -94,7 +94,47 @@
   for(const e of out){e.w=e.f.split(' ');e.size=fold(e.name).split(' ').filter(x=>!EMPTY.has(x)).length}
   return {entries:out,data,townOf};
  }
- const town=(ix,e)=>{if(e.c===null){e.c=ix.townOf?.(e.at[0],e.at[1])||'';e.cf=fold(e.c)}return e.c};
+ // Town borders not loaded yet (townOf gives null): asked again next time, never kept as "none".
+ const town=(ix,e)=>{
+  if(e.c===null){const t=ix.townOf?ix.townOf(e.at[0],e.at[1]):'';e.cf=fold(t||'');if(t===null)return '';e.c=t||''}
+  return e.c;
+ };
+ /** Letters to change, add, drop or swap to go from a to b; more than max is just max+1. */
+ function typos(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let older=null,old=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+   const row=[i];let low=i;
+   for(let j=1;j<=b.length;j++){
+    let v=Math.min(old[j]+1,row[j-1]+1,old[j-1]+(a[i-1]===b[j-1]?0:1));
+    if(older&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,older[j-2]+1);
+    row.push(v);if(v<low)low=v;
+   }
+   if(low>max)return max+1;older=old;old=row;
+  }
+  return old[b.length];
+ }
+ /** Up to a few phrases with the unknown words replaced by the nearest known ones. */
+ function corrections(ix,phrase,strict){ // strict: a word that only begins a known one is doubtful too
+  if(!ix.words){ix.words=new Set((ix.data?.comuni||[]).flatMap(c=>fold(c).split(' ')));for(const e of ix.entries)for(const w of e.w)if(w.length>3)ix.words.add(w)}
+  let out=[''],changed=false;
+  for(const x of phrase.split(' ').filter(Boolean)){
+   let near=[x];
+   if(x.length>3&&!/\d/.test(x)&&!EMPTY.has(x)){
+    const max=x.length>8?2:1;let best=max+1,list=[],known=false;
+    for(const w of ix.words){
+     if(strict?w===x:w.startsWith(x)){known=true;break}
+     if(w[0]!==x[0])continue;
+     // the whole word, or its beginning while it is still being typed
+     const d=Math.min(typos(x,w,max),w.length>x.length+1?typos(x,w.slice(0,x.length),max)+.5:9);
+     if(d<best){best=d;list=[w]}else if(d===best&&d<=max)list.push(w);
+    }
+    if(!known){if(!list.length)return [];near=list.sort((a,b)=>a.length-b.length).slice(0,3);changed=true}
+   }
+   out=out.flatMap(o=>near.map(w=>(o+' '+w).trim())).slice(0,6);
+  }
+  return changed?out:[];
+ }
  function where(ix,e){
   if(e.at)return e.at;
   return e.at=decode(ix.data.vie[e.n][2].split(' ').sort((a,b)=>b.length-a.length)[0])[0];
@@ -104,7 +144,14 @@
   const m=/^(.*\D)[\s,]+(\d{1,4}(?:\s?\/?\s?[a-z])?)\s*$/i.exec(String(q||'').trim());
   return {text:m?m[1].trim():String(q||'').trim(),civic:m?m[2].replace(/\s+/g,''):''};
  }
+ /** Places for what was typed; when nothing has that name, for the nearest spelling ("fixed"). */
  function search(ix,q,trip,limit=8){
+  const found=find(ix,q,trip,limit);if(found.length)return found;
+  const text=fold(parse(q).text);if(text.length<5)return found;
+  for(const c of [...corrections(ix,text,false),...corrections(ix,text,true)]){const r=find(ix,c,trip,limit);if(r.length){r.fixed=c;return r}}
+  return found;
+ }
+ function find(ix,q,trip,limit){
   const {text}=parse(q),full=fold(q),short=fold(text);if(short.length<2)return [];
   const words=t=>{const all=t.split(' ').filter(Boolean),w=all.filter(x=>!EMPTY.has(x)||all.length===1);return w.length?w:all};
   const track=trip?.points?.length?trip.points.filter((_,i,a)=>i%Math.max(1,Math.floor(a.length/60))===0):[];
