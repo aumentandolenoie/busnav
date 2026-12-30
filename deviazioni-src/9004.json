@@ -8,13 +8,13 @@
     "Altre linee da Montegrotto che usano via Claudiana"
   ],
   "replaces": [],
-  "relation": "Avviso urgente senza numero: non annulla, sostituisce o proroga comunicazioni precedenti. Senza scadenza: si nasconde quando arriva la riapertura.",
+  "relation": "Avviso urgente senza numero: non annulla, sostituisce o proroga comunicazioni precedenti. Lavori finiti la mattina del 30 dicembre: si torna al normale percorso.",
   "summary": "Via Claudiana chiusa a Montegrotto. In direzione Padova, allo stop di via Claudiana girare a destra in via Plinia, poi normale percorso di linea. In direzione Turri normale percorso di linea.",
-  "windowsText": "Dal 30 dicembre 2026, fino a nuovo avviso",
+  "windowsText": "Solo il 30 dicembre 2026, fino alle 10:40: lavori finiti",
   "windows": [
     {
       "from": "2026-12-30T00:00",
-      "to": null
+      "to": "2026-12-30T10:40"
     }
   ],
   "detours": [
