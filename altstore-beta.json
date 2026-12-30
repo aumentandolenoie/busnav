@@ -1,0 +1,36 @@
+{
+ "name": "LineaPilot Beta",
+ "iconURL": "https://raw.githubusercontent.com/aumentandolenoie/busnav/main/icons/icon-512-beta.png",
+ "tintColor": "#0B63F6",
+ "apps": [
+  {
+   "name": "LineaPilot Beta",
+   "bundleIdentifier": "app.lineapilot.native.beta",
+   "developerName": "LineaPilot",
+   "subtitle": "Navigazione per autisti",
+   "localizedDescription": "Versione di prova di LineaPilot: si installa accanto a quella stabile.",
+   "iconURL": "https://raw.githubusercontent.com/aumentandolenoie/busnav/main/icons/icon-512-beta.png",
+   "tintColor": "#0B63F6",
+   "category": "utilities",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "buildVersion": "1",
+     "date": "2026-12-30T00:08:45Z",
+     "localizedDescription": "Versione 4eacccbd10fa",
+     "downloadURL": "https://github.com/aumentandolenoie/busnav/releases/download/ios-beta-4eacccbd10fa/LineaPilot-Beta.ipa",
+     "size": 8654106,
+     "minOSVersion": "16.0"
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {
+     "NSLocationAlwaysAndWhenInUseUsageDescription": "LineaPilot può continuare a usare la posizione durante una corsa attiva anche con lo schermo bloccato.",
+     "NSLocationWhenInUseUsageDescription": "LineaPilot usa il GPS per seguire il percorso Academy e annunciare le fermate e le svolte."
+    }
+   }
+  }
+ ],
+ "news": []
+}
