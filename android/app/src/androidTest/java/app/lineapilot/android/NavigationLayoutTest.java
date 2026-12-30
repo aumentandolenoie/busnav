@@ -44,7 +44,7 @@ import static org.junit.Assert.*;
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             scenario.onActivity(a->{
                 assertNotNull(a.session);DriverView screen=a.session.screen;
-                List<View> controls=new ArrayList<>();collect(screen,controls);assertEquals(7,controls.size());
+                List<View> controls=new ArrayList<>();collect(screen,controls);assertEquals(8,controls.size());assertTrue(controls.contains(screen.findViewWithTag("nav-where")));
                 Rect bounds=new Rect();assertTrue(screen.getGlobalVisibleRect(bounds));List<Rect> rectangles=new ArrayList<>();float d=a.getResources().getDisplayMetrics().density;
                 for(View control:controls){Rect r=new Rect();assertTrue(control.getGlobalVisibleRect(r));int[] position=new int[2];control.getLocationOnScreen(position);Rect full=new Rect(position[0],position[1],position[0]+control.getWidth(),position[1]+control.getHeight());assertEquals("Clipped control: "+control.getTag(),full,r);assertTrue("Outside safe content: "+control.getTag(),bounds.contains(full));assertTrue(control.getWidth()>=48*d-1);assertTrue(control.getHeight()>=48*d-1);assertTrue("Outside safe content: "+control.getTag(),bounds.contains(r));for(Rect other:rectangles)assertFalse("Overlapping controls",Rect.intersects(r,other));rectangles.add(r);}
                 android.widget.TextView sign=screen.findViewWithTag("nav-speed-limit");
@@ -140,7 +140,7 @@ import static org.junit.Assert.*;
                 assertTrue("Landscape panels overlap",top.getBottom()<bottom.getTop());
                 Rect safe=new Rect();assertTrue(screen.getGlobalVisibleRect(safe));
                 List<View> controls=new ArrayList<>();collect(screen,controls);
-                assertEquals(7,controls.size());
+                assertEquals(8,controls.size());
                 controls.add(screen.findViewWithTag("nav-speed-limit"));
                 List<Rect> used=new ArrayList<>();
                 for(View control:controls){
