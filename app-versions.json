@@ -5,18 +5,18 @@
   "url": "https://github.com/aumentandolenoie/busnav/releases/download/android-beta-4eacccbd10fa/LineaPilot-Beta.apk"
  },
  "android-preview": {
-  "published": "2026-12-30T20:02:21Z",
-  "tag": "android-preview-7ee4f66f9d32",
-  "url": "https://github.com/aumentandolenoie/busnav/releases/download/android-preview-7ee4f66f9d32/LineaPilot-debug.apk"
+  "published": "2026-12-30T23:28:12Z",
+  "tag": "android-preview-46cd551f9617",
+  "url": "https://github.com/aumentandolenoie/busnav/releases/download/android-preview-46cd551f9617/LineaPilot-debug.apk"
  },
  "ios-beta": {
-  "published": "2026-12-30T00:08:45Z",
-  "tag": "ios-beta-4eacccbd10fa",
-  "url": "https://github.com/aumentandolenoie/busnav/releases/download/ios-beta-4eacccbd10fa/LineaPilot-Beta.ipa"
+  "published": "2026-12-31T00:02:03Z",
+  "tag": "ios-beta-729edc4d9ba9",
+  "url": "https://github.com/aumentandolenoie/busnav/releases/download/ios-beta-729edc4d9ba9/LineaPilot-Beta.ipa"
  },
  "ios-preview": {
-  "published": "2026-12-30T20:09:50Z",
-  "tag": "ios-preview-7ee4f66f9d32",
-  "url": "https://github.com/aumentandolenoie/busnav/releases/download/ios-preview-7ee4f66f9d32/LineaPilot-unsigned.ipa"
+  "published": "2026-12-30T23:23:22Z",
+  "tag": "ios-preview-85107ed9ee8b",
+  "url": "https://github.com/aumentandolenoie/busnav/releases/download/ios-preview-85107ed9ee8b/LineaPilot-unsigned.ipa"
  }
 }
