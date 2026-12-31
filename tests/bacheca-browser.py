@@ -179,6 +179,25 @@ def run(engine):
             assert page.evaluate("[Bacheca.state.state,Bacheca.bus(shiftShown,shiftShown.legs[5])]") == ['ok', '46020']
             page.evaluate('Bacheca.check(true)'); answer(page, day(['P063'], trips('P063')))
             assert 'ora indica il turno P063' in page.evaluate('Bacheca.state.note') and page.evaluate(shown)[0] == 'P032'
+            # Signed out by the site: said above the shift and at the terminus, with the time of the bus.
+            page.evaluate("closeShiftSheet();LineaUI.refresh()"); page.clock.run_for(1000)
+            page.evaluate('Bacheca.check(true)'); answer(page, day(['P032'], trips('P032', bus=new))); assert not page.query_selector('#uiHome > .bacheca-warning')
+            page.clock.run_for(11 * 60000); page.evaluate("openShiftSheet('arrived')"); answer(page, LOGIN)
+            assert 'Bacheca scollegata' in page.inner_text('#shiftSheet') and 'potrebbe essere cambiata' in page.inner_text('#shiftSheet')
+            page.evaluate("closeShiftSheet();LineaUI.refresh()"); page.wait_for_timeout(4000); page.evaluate("scrollTo(0,0)"); page.screenshot(path=str(out / 'scollegata.png'))
+            box = page.query_selector('#uiHome > .bacheca-warning').bounding_box(); hero = page.query_selector('.ui-home .ui-hero, .ui-home .ui-card').bounding_box()
+            assert box['y'] + box['height'] <= hero['y'] and box['y'] < 400 and page.evaluate("uiHome.firstElementChild.className") == 'bacheca-warning out'
+            # Opened again: said at once, before the page answers; a closed sign-in keeps it.
+            again = start(clock='2026-12-31T13:00:00'); assert 'Bacheca scollegata' in again.inner_text('#uiHome > .bacheca-warning'); again.close()
+            page.evaluate("Bacheca.connect();lineaPilotNativeReceive('bacheca',{closed:true})"); assert page.query_selector('#uiHome > .bacheca-warning')
+            page.click('#uiHome > .bacheca-warning button'); assert asked(page)[-1] == 'login'
+            answer(page, day(['P032'], trips('P032', bus=new))); page.wait_for_timeout(500); assert not page.query_selector('#uiHome > .bacheca-warning')
+            # No network: not for one reading missed, only when the bus is older than half an hour.
+            page.evaluate("Bacheca.check(true);lineaPilotNativeReceive('bacheca',{error:true})"); assert not page.query_selector('#uiHome > .bacheca-warning')
+            page.clock.run_for(5000)
+            for _ in range(4): page.clock.run_for(11 * 60000); page.evaluate("lineaPilotNativeReceive('bacheca',{error:true})")
+            page.wait_for_timeout(500); assert 'Bacheca non raggiungibile' in page.inner_text('#uiHome > .bacheca-warning')
+            page.evaluate('Bacheca.check(true)'); answer(page, day(['P032'], trips('P032', bus=new))); page.wait_for_timeout(500); assert not page.query_selector('#uiHome > .bacheca-warning')
             # Tomorrow's tab open while signing in: not read as today.
             site.set_content(day(['P004'], trips('P004'), active='Domani'))
             script = page.evaluate("window.__sent.filter(m=>m.script).at(-1).script")

@@ -119,7 +119,7 @@ if(typeof nativeMode==='undefined'||!nativeMode)return; // a web page cannot rea
 
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}};
 // state: '' | 'checking' | 'login' | 'error' | 'ok' ; info: what the page said today
-let state='',info=null,note='',asked=0,readAt=0,timer=null,offer=null,waiting=false,chosen='',quiet=false;
+let state='',info=null,note='',asked=0,readAt=0,timer=null,offer=null,waiting=false,chosen='',quiet=false,missed=false;
 const EVERY=10*60e3; // the buses can change during the day
 const linked=()=>!!store.get().linked;
 const script='('+extract.toString()+')()';
@@ -152,10 +152,10 @@ function check(force,wait=EVERY){
  clearTimeout(timer);timer=setTimeout(()=>{if(state==='checking')failed()},45000);
 }
 // A regular reading that fails leaves what was read before, with its time.
-function failed(){state=quiet||readAt&&info?.date===todayISO()?'ok':'error';redraw()}
-function connect(){quiet=false;state='checking';redraw();post('login')}
+function failed(){missed=true;state=quiet||readAt&&info?.date===todayISO()?'ok':'error';redraw(true);sheetAgain()}
+function connect(){quiet=false;state='checking';redraw(!!warning());post('login')}
 function disconnect(){
- clearTimeout(timer);post('logout');store.set({});state='';info=null;note='';offer=null;waiting=false;asked=0;readAt=0;chosen='';redraw(true);toast('Bacheca scollegata: accesso cancellato da questo telefono');
+ clearTimeout(timer);post('logout');store.set({});state='';info=null;note='';offer=null;waiting=false;asked=0;readAt=0;chosen='';missed=false;redraw(true);toast('Bacheca scollegata: accesso cancellato da questo telefono');
 }
 /** Shifts of the page that are in the app; the first one is chosen when nothing else is. */
 async function use(code){
@@ -211,11 +211,13 @@ api.alert=()=>{
 async function received(data){
  clearTimeout(timer);
  if(!linked()&&!data?.page&&state!=='checking')return; // late answer after "Scollega"
- if(data?.closed){state=linked()?'login':'';redraw();return}
+ if(data?.closed){if(linked())signedOut();else{state='';redraw()}return}
  const r=data?.error?null:read(data?.page);
  if(!r){failed();return}
- if(r.login){state='login';redraw();return}
- store.set({...store.get(),linked:true});state='ok';asked=Date.now();
+ if(r.login){if(linked())signedOut();else{state='login';redraw()}return}
+ const warned=!!warning();
+ store.set({...store.get(),linked:true,out:false,read:Date.now()});state='ok';asked=Date.now();missed=false;
+ if(warned){redraw(true);sheetAgain()} // the notice goes away at once
  if(r.none){if(quiet){redraw();return}info=null;readAt=0;note='Nella Bacheca non c’è un turno leggibile per oggi';offer=null;waiting=false;redraw();return}
  // Around midnight the page can still show the day before under "Oggi": read again later.
  const same=daysKept()[yesterdayISO()],late=shiftClockNow()<30&&r.date===todayISO()&&same&&r.trips.length&&!daysKept()[r.date];
@@ -255,14 +257,39 @@ async function choose(){
 const time=()=>{const d=new Date(readAt);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function text(){
  if(state==='checking'&&!quiet)return 'Controllo il turno di oggi…';
- if(state==='login')return 'Accesso scaduto: tocca per accedere di nuovo';
+ if(state==='login'||store.get().out)return 'Accesso scaduto: tocca per accedere di nuovo';
  if(state==='error')return 'Bacheca non raggiungibile: tocca per riprovare';
  if(!linked())return 'Collega la Bacheca per avere il turno del giorno già scelto';
  if(state!=='ok'&&!(state==='checking'&&quiet)||!info)return 'Collegata: tocca per leggere il turno di oggi';
  const bus=[...new Set(info.trips.map(t=>t.bus).filter(Boolean))].join(', ');
  return 'Letta alle '+time()+(info?.shifts.length?' · '+info.shifts.map(s=>s.code).join(', '):'')+(bus?' · '+(bus.includes(',')?'vetture ':'vettura ')+bus:'');
 }
-const act=()=>state==='login'||!linked()?connect():check(true);
+const act=()=>state==='login'||store.get().out||!linked()?connect():check(true);
+// The site signs the driver out after a while. Remembered, so that it is said as soon as the
+// app is opened, before asking the page again, and until a reading succeeds.
+function signedOut(){
+ const v=store.get(),first=!v.out;v.out=true;store.set(v);state='login';redraw(true);
+ if(first){toast('Bacheca scollegata: accedi di nuovo per avere la vettura aggiornata');sheetAgain()}
+}
+const sheetAgain=()=>{if((shiftSheetState==='arrived'||shiftSheetState==='pause')&&shiftRun&&!shiftRun.sim&&!$('shiftSheet').hidden)openShiftSheet(shiftSheetState)};
+/** What the driver must know before trusting the bus: {title,text,button} or null. */
+function warning(){
+ if(!linked())return null;
+ const v=store.get(),out=!!v.out,old=Date.now()-(v.read||0);
+ if(!out&&!(missed&&old>30*60e3))return null; // one reading missed is not worth a notice
+ const d=new Date(v.read||0),at=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ return {out,title:out?'Bacheca scollegata':'Bacheca non raggiungibile',button:out?'Accedi':'Riprova',
+  text:v.read&&todayISO(d)===todayISO()?'La vettura è quella letta alle '+at+': potrebbe essere cambiata':'Turno e vettura di oggi non sono ancora stati controllati'};
+}
+api.warning=()=>{
+ const w=warning();if(!w)return null;
+ const box=el('div','bacheca-warning'+(w.out?' out':''));box.setAttribute('role','status');
+ const t=el('span');t.append(el('strong','',w.title),el('small','',w.text));
+ const b=el('button','',state==='checking'?'Attendi…':w.button);b.type='button';b.disabled=state==='checking';
+ b.addEventListener('click',()=>w.out?connect():check(true));box.append(t,b);return box;
+};
+/** Above the shift on Oggi: seen without scrolling. */
+api.top=home=>{const w=api.warning();if(w)home.append(w)};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 function row(){
  const b=el('button','ui-row');b.type='button';const t=el('span','ui-row-text');

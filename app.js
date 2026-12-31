@@ -2785,7 +2785,7 @@ function shiftNextCard(shift,next){
 }
 function shiftBetween(shift,from,to,box){
  const info=Turni.between(shift,from,to);
- const seen=globalThis.Bacheca?.alert?.();if(seen)box.append(seen);
+ for(const notice of [globalThis.Bacheca?.warning?.(),globalThis.Bacheca?.alert?.()])if(notice)box.append(notice);
  const other=vehicleChange(shift,shift.legs[from],shift.legs[to]);
  if(other){const v=shiftEl('div','shift-vehicle');v.append(shiftEl('strong','','Cambio vettura'),shiftEl('span','','Passa a: '+other));box.append(v)}
  for(const leg of info.legs)box.append(shiftEl('p','shift-between',leg.dep+' · '+shiftInfoText(leg,shift)));
