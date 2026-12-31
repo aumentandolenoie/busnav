@@ -157,8 +157,9 @@ def run(engine):
                     ('A', '46015', '17:30', '18:30', 'Monteortone - Padova (via Giarre)', '10', 'P032'), ('', '46015', '18:54', '19:00', 'PADOVA DEPOSITO - PADOVA AUTOSTAZIONE', '13', 'P032')], r['trips']
                 assert page.evaluate(shown) == ['P032', '2026-12-31', 'weekdayns'] and not page.evaluate('Bacheca.state.note'), (page.evaluate(shown), page.evaluate('Bacheca.state.note'), page.evaluate('Bacheca.state.offer'))
                 if not flat: page.close()
-            assert 'Vettura 87098' in page.inner_text('.ui-hero') and 'cambio: vettura 46015' in page.inner_text('.ui-timeline')
-            assert 'vetture 87098, 46015' in page.evaluate("shiftResult.textContent") and '46010' not in page.evaluate("shiftResult.textContent")
+            assert 'Vettura 87098 · turno vettura T87098' in page.inner_text('.ui-hero') and 'cambio: vettura 46015 · turno vettura 46010' in page.inner_text('.ui-timeline')
+            assert 'vetture 87098, 46015 · turni vettura T87098, 46010' in page.evaluate("shiftResult.textContent"), page.evaluate("shiftResult.textContent")
+            page.wait_for_timeout(300); page.screenshot(path=str(out / 'turno.png'))
             # Every 10 minutes by itself; a field being written keeps the keyboard; same page, nothing redrawn.
             n = len(asked(page)); page.clock.run_for(9 * 60000); assert len(asked(page)) == n
             page.evaluate("window.__hero=document.querySelector('.ui-hero')"); page.clock.run_for(70000); assert asked(page)[n:] == ['check'], asked(page)[n:]
@@ -169,7 +170,7 @@ def run(engine):
             assert 'Passa a: vettura 46015' in page.inner_text('#shiftSheet')
             answer(page, day(['P032'], trips('P032', bus=new)))
             want = 'Vettura cambiata: 46020 al posto di 46015 dalle 16:19'
-            assert want in page.inner_text('#shiftSheet') and 'Passa a: vettura 46020' in page.inner_text('#shiftSheet'), page.inner_text('#shiftSheet')
+            assert want in page.inner_text('#shiftSheet') and 'Passa a: vettura 46020 · turno vettura 46010' in page.inner_text('#shiftSheet'), page.inner_text('#shiftSheet')
             page.wait_for_timeout(300); page.screenshot(path=str(out / 'capolinea.png'))
             assert page.evaluate('shiftRun.index') == 2      # the shift goes on
             page.click('#shiftSheet .bacheca-alert button'); assert not page.query_selector('.bacheca-alert')

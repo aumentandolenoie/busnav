@@ -279,7 +279,7 @@ function renderShiftCard(home){
   way.append(el('span','',leg.dep+' '+(places[0]||shiftTitle(leg.desc))),el('span','ui-arrow','→'),el('span','',end.arr+' '+(places[places.length-1]||'')));
   hero.append(way);
   const corsia=shiftCorsia(leg,route);
-  const notes=[corsia?corsia.toUpperCase():'',legBus(shift,leg)?'Vettura '+legBus(shift,leg):'',route?'':'GPX da scegliere',journey&&journey.part===0?'due corse unite':''].filter(Boolean).join(' · ');
+  const notes=[corsia?corsia.toUpperCase():'',vehicleText(shift,leg).replace(/^./,c=>c.toUpperCase()),route?'':'GPX da scegliere',journey&&journey.part===0?'due corse unite':''].filter(Boolean).join(' · ');
   if(notes)hero.append(el('p','ui-hero-note',notes));
   const act=typeof shiftActions==='function'?shiftActions():null;
   const actions=el('div','ui-actions');
@@ -327,7 +327,7 @@ function shiftTimeline(shift,current,nowMin){
   }
   const change=vehicleChange(shift,prev,leg);
   const past=nowMin!==null&&Turni.clock(shift,leg.arr)<=nowMin&&i<current;
-  let sub=[change?'cambio: '+change:!prev&&legBus(shift,leg)?vehicleText(shift,leg):''];
+  let sub=[change?'cambio: '+change:!prev?vehicleText(shift,leg):leg.vehicle&&leg.vehicle!==prev.vehicle?'turno vettura '+leg.vehicle:''];
   if(leg.kind==='service'){
    let d=null;try{d=typeof shiftDetour==='function'?shiftDetour(leg,shift):null}catch(e){}
    if(d)sub.push('con deviazione '+[...new Set(d.parts.map(p=>Deviazioni.label(p.communication)))].join(' e '));

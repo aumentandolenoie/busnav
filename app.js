@@ -2365,9 +2365,9 @@ function shiftTitle(text){return Turni.tripText(text).toLocaleLowerCase('it').re
 function shiftCorsia(leg,route){return route&&globalThis.Corsie&&/^\s*(PD|PADOVA)\b/i.test(leg.desc)?Corsie.label(route,ticketData):''}
 function shiftEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 // The bus to drive comes from the Bacheca (bacheca.js); the shift documents only have the
-// "turno vettura", which is not the number of the bus.
+// "turno vettura", which is not the number of the bus and never changes: both are shown.
 function legBus(shift,leg){return globalThis.Bacheca?.bus?.(shift,leg)||''}
-function vehicleText(shift,leg){const b=legBus(shift,leg);return b?'vettura '+b:leg.vehicle?'turno vettura '+leg.vehicle:''}
+function vehicleText(shift,leg){const b=legBus(shift,leg);return [b?'vettura '+b:'',leg.vehicle?'turno vettura '+leg.vehicle:''].filter(Boolean).join(' · ')}
 function vehicleChange(shift,a,b){
  if(!a||!b)return '';const x=legBus(shift,a),y=legBus(shift,b);
  return (x&&y?x!==y:a.vehicle&&b.vehicle&&a.vehicle!==b.vehicle)?vehicleText(shift,b):'';
@@ -2490,7 +2490,7 @@ function renderShift(){
  const info=Turni.summary(shift),day=turniData.days[shift.day],buses=[...new Set(shift.legs.map(l=>legBus(shift,l)).filter(Boolean))];
  const card=shiftEl('div','shift-summary');
  const head=shiftEl('div','shift-summary-head');head.append(shiftEl('strong','',shift.code),shiftEl('span','',info.start+' → '+info.end));
- card.append(head,shiftEl('span','',info.trips+(info.trips===1?' corsa':' corse')+(buses.length?' · '+(buses.length===1?'vettura ':'vetture ')+buses.join(', '):info.vehicles.length?' · turno vettura '+info.vehicles.join(', '):'')+(info.pause>=20?' · pausa '+Turni.duration(info.pause):'')));
+ card.append(head,shiftEl('span','',info.trips+(info.trips===1?' corsa':' corse')+(buses.length?' · '+(buses.length===1?'vettura ':'vetture ')+buses.join(', '):'')+(info.vehicles.length?' · '+(info.vehicles.length===1?'turno vettura ':'turni vettura ')+info.vehicles.join(', '):'')+(info.pause>=20?' · pausa '+Turni.duration(info.pause):'')));
  const ev=w=>shift.events?.find(e=>e.what.startsWith(w))?.time;
  if(ev('Pre turno'))card.append(shiftEl('span','','Presa servizio '+ev('Pre turno')+(ev('Post turno')?' · fine '+ev('Post turno'):'')+(shift.depot?' · deposito '+shiftTitle(shift.depot):'')));
  // Urban (G…) and extraurban shifts come from different documents, each with its date.
@@ -2770,7 +2770,7 @@ function shiftNextCard(shift,next){
  card.append(shiftEl('strong','',leg.dep+' '+shiftTitle(leg.desc)));
  const indicator=route?routeIndicator(route):'';
  if(indicator||shiftCorsia(leg,route)){const badge=shiftEl('div','shift-indicator');if(indicator)badge.append(shiftEl('b','',indicator));const c=shiftCorsia(leg,route);if(c)badge.append(shiftEl('span','',c));card.append(badge)}
- card.append(shiftEl('span','',[route?'GPX '+route.id:'GPX da scegliere','arrivo '+leg.arr,legBus(shift,leg)?'vettura '+legBus(shift,leg):''].filter(Boolean).join(' · ')));
+ card.append(shiftEl('span','',[route?'GPX '+route.id:'GPX da scegliere','arrivo '+leg.arr,vehicleText(shift,leg)].filter(Boolean).join(' · ')));
  const plan=shiftPlan(leg,shift);
  if(plan.market){
   const m=shiftEl('div','shift-market'+(plan.marketOff?' off':''));
