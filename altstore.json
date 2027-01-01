@@ -14,6 +14,15 @@
    "category": "utilities",
    "versions": [
     {
+     "version": "1.0.209",
+     "buildVersion": "209",
+     "date": "2027-01-01T21:04:03Z",
+     "localizedDescription": "Versione f083c4ee2db8",
+     "downloadURL": "https://github.com/aumentandolenoie/busnav/releases/download/ios-preview-f083c4ee2db8/LineaPilot-unsigned.ipa",
+     "size": 8661335,
+     "minOSVersion": "16.0"
+    },
+    {
      "version": "1.0.208",
      "buildVersion": "208",
      "date": "2026-12-30T23:23:22Z",
