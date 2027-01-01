@@ -186,7 +186,7 @@ def run(engine):
             assert 'Bacheca scollegata' in page.inner_text('#shiftSheet') and 'potrebbe essere cambiata' in page.inner_text('#shiftSheet')
             page.evaluate("closeShiftSheet();LineaUI.refresh()"); page.wait_for_timeout(4000); page.evaluate("scrollTo(0,0)"); page.screenshot(path=str(out / 'scollegata.png'))
             box = page.query_selector('#uiHome > .bacheca-warning').bounding_box(); hero = page.query_selector('.ui-home .ui-hero, .ui-home .ui-card').bounding_box()
-            assert box['y'] + box['height'] <= hero['y'] and box['y'] < 400 and page.evaluate("uiHome.firstElementChild.className") == 'bacheca-warning out'
+            assert box['y'] + box['height'] <= hero['y'] and box['y'] < 400 and page.evaluate("uiHome.children[1].className") == 'bacheca-warning out'
             # Opened again: said at once, before the page answers; a closed sign-in keeps it.
             again = start(clock='2026-12-31T13:00:00'); assert 'Bacheca scollegata' in again.inner_text('#uiHome > .bacheca-warning'); again.close()
             page.evaluate("Bacheca.connect();lineaPilotNativeReceive('bacheca',{closed:true})"); assert page.query_selector('#uiHome > .bacheca-warning')
@@ -214,9 +214,10 @@ def run(engine):
             page = start(clock='2027-01-01T19:50:00'); page.evaluate("localStorage.clear();closeShiftSheet();shiftShown=null;$('shiftSearch').value='';Bacheca.connect()")
             r = answer(page, off('801')); assert r['rest'] is True and not r['trips'] and r['shifts'] == [{'code': '801'}], r
             box = page.inner_text('#uiHome > .bacheca-rest'); assert 'Oggi sei di riposo' in box and 'Turno 801' in box, box
-            assert page.evaluate("uiHome.firstElementChild.classList.contains('bacheca-rest')&&!shiftShown&&!$('shiftSearch').value") and 'riposo' in page.inner_text('.ui-bacheca') and not page.evaluate('Bacheca.state.note')
+            assert page.evaluate("uiHome.children[1].classList.contains('bacheca-rest')&&!shiftShown&&!$('shiftSearch').value") and 'riposo' in page.inner_text('.ui-bacheca') and not page.evaluate('Bacheca.state.note')
             assert page.evaluate("[...document.querySelectorAll('.bacheca-rest,.bacheca-rest strong,.bacheca-rest small')].map((e,i)=>getComputedStyle(e)[i?'color':'backgroundColor'])") == ['rgb(20, 83, 45)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)']
             page.wait_for_timeout(4000); page.screenshot(path=str(out / 'riposo.png'))
+            assert page.evaluate("uiHome.firstElementChild.className") == 'shifts-warning'
             page.evaluate('Bacheca.check(true)'); r = answer(page, off('P063', '<span>TIPO CORSA 13</span>')); assert r['rest'] and not page.evaluate('shiftShown')
             again = start(clock='2027-01-01T21:00:00'); assert again.query_selector('#uiHome > .bacheca-rest')     # opened again
             again.evaluate('Bacheca.check(true)'); answer(again, day(['P004'], trips('P004', cal='holiday')) if 'P004' in json.loads((ROOT / 'turni.json').read_text())['days'].get('holiday', {}).get('shifts', {}) else day(['RIPOSO'], []))

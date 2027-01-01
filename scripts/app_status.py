@@ -6,6 +6,7 @@
   python3 scripts/app_status.py chiusa tutte --conferma CHIUDI [--messaggio "..."]
   python3 scripts/app_status.py versione-minima colleghi --data 2027-01-20 [--messaggio "..."]
   python3 scripts/app_status.py togli-versione-minima colleghi
+  python3 scripts/app_status.py togli-avviso-turni tutte   (or metti-avviso-turni)
 
 "versione-minima" is the newest build published now (app-versions.json): the older ones show
 "Aggiorna entro il ..." and stop on that day. The web app updates by itself and has none.
@@ -52,6 +53,8 @@ def change(status, action, where, date=None, message='', confirm='', versions=No
                 c['closesOn'] = date
         elif action == 'togli-versione-minima':
             c.pop('minimum', None)
+        elif action in ('metti-avviso-turni', 'togli-avviso-turni'):
+            c['shiftsWarning'] = action == 'metti-avviso-turni'
         elif name != 'web':
             tag = versions[name]['tag']
             c['minimum'] = {'tag': tag, 'builtAfter': time_of(tag), 'from': date, 'message': message}
@@ -61,7 +64,7 @@ def change(status, action, where, date=None, message='', confirm='', versions=No
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('azione', choices=['attiva', 'in-chiusura', 'chiusa', 'versione-minima', 'togli-versione-minima'])
+    p.add_argument('azione', choices=['attiva', 'in-chiusura', 'chiusa', 'versione-minima', 'togli-versione-minima', 'metti-avviso-turni', 'togli-avviso-turni'])
     p.add_argument('dove', choices=list(WHERE))
     p.add_argument('--data')
     p.add_argument('--messaggio', default='')
