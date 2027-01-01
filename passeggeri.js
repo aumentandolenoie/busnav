@@ -134,13 +134,25 @@ function routeBox(pad=.1){
  const p=current?.points||[];if(!p.length)return [44.9,11,46,12.8];
  return [Math.min(...p.map(x=>x.lat))-pad,Math.min(...p.map(x=>x.lng))-pad,Math.max(...p.map(x=>x.lat))+pad,Math.max(...p.map(x=>x.lng))+pad].map(x=>+x.toFixed(4));
 }
+/** The same words for the whole route and for the next towns on it: in the city of the map
+ *  Apple gives only one "hotel milano", the one of Padova, and not the one of Abano ahead. */
+function phoneAsks(q,at){
+ const asks=[{q,box:routeBox()}],t=trip(at),comuni=globalThis.LineaUI?.comuni;if(!comuni||!t.points.length)return asks;
+ const ahead=new Map(),every=Math.max(1,Math.floor(t.points.length/150)),said=' '+DoveVa.fold(q)+' ';
+ t.points.forEach((p,i)=>{if(i%every&&i!==t.points.length-1||(t.dists[i]??0)<t.along)return;const c=Comuni.townOf(comuni,p[0],p[1]);if(c)(ahead.get(c)||ahead.set(c,[]).get(c)).push(p)});
+ let list=[...ahead];
+ if(list.some(([c])=>said.includes(' '+DoveVa.fold(c).split(' ')[0]+' ')))return asks; // the town is in the words already
+ if(list.length>3)list=[...new Set([1,Math.round(list.length/2),list.length-1])].map(i=>list[i]); // long lines: the next, half way, the last
+ for(const [c,p] of list)asks.push({q:q+' '+c,box:[Math.min(...p.map(x=>x[0]))-.03,Math.min(...p.map(x=>x[1]))-.03,Math.max(...p.map(x=>x[0]))+.03,Math.max(...p.map(x=>x[1]))+.03].map(x=>+x.toFixed(4))});
+ return asks;
+}
 /** Raw places of the phone, or null when it cannot answer (no network, web). */
-function askPhone(q){
+function askPhone(q,at){
  if(!nativeMode)return Promise.resolve(null);
  const id=++asking;
  return new Promise(done=>{
   waiting.set(id,done);setTimeout(()=>P.found({id,error:true}),7000);
-  if(!nativePost({type:'placeSearch',id,q,box:routeBox()}))P.found({id,error:true});
+  if(!nativePost({type:'placeSearch',id,asks:phoneAsks(q,at)}))P.found({id,error:true});
  });
 }
 const GENERIC=new Set('hotel albergo terme ristorante pizzeria bar via viale piazza corso vicolo largo strada il lo la i gli le l di del della dei delle d da a ad al in e'.split(' '));
@@ -151,9 +163,12 @@ function phoneResults(list,q,t,known){
  const every=pts?Math.max(1,Math.floor(pts.length/400)):1,road=pts?pts.map((p,i)=>({p,d:t.dists[i]??0})).filter((_,i)=>i%every===0||i===pts.length-1):[];
  const far=(at,ahead)=>{let m=Infinity;for(const r of road)if(!ahead||r.d>=t.along)m=Math.min(m,DoveVa.metres(at,r.p));return m};
  let out=(list||[]).map(x=>{
-  const at=[+x.lat,+x.lon],street=String(x.street||'').slice(0,90),name=String(x.name||street).slice(0,90),town=String(x.town||'').slice(0,50);
+  const at=[+x.lat,+x.lon],street=String(x.street||'').slice(0,90),town=String(x.town||'').slice(0,50),kind=String(x.kind||'').slice(0,20);
+  let name=String(x.name||street).slice(0,90);if(!street&&!kind&&name===town)name=''; // only the town: not an answer
+  // Apple calls the hotel just "Milano".
+  const plain=name&&kind&&!DoveVa.fold(name).includes(DoveVa.fold(kind));if(plain&&kind==='Hotel')name='Hotel '+name;
   const has=(' '+DoveVa.fold(name+' '+street+' '+town)+' ');
-  return {type:'point',name,sub:[DoveVa.fold(street)===DoveVa.fold(name)?'':street,town].filter(Boolean).join(' · '),at,all:words.every(w=>has.includes(' '+w)),near:0};
+  return {type:'point',name,sub:[plain&&kind!=='Hotel'?kind:'',DoveVa.fold(street)===DoveVa.fold(name)?'':street,town].filter(Boolean).join(' · '),at,all:words.every(w=>has.includes(' '+w)),near:0};
  }).filter(e=>e.name&&e.at.every(Number.isFinite));
  if(road.length)out=out.filter(e=>(e.near=far(e.at))<=25000);
  if(out.some(e=>e.all))out=out.filter(e=>e.all);
@@ -169,7 +184,7 @@ async function moreView(view,at){
  if(!nativeMode||!view?.search||state.dest||DoveVa.fold(q).replace(/ /g,'').length<4)return null;
  await new Promise(r=>setTimeout(r,450)); // the driver is still typing: one question, not one a letter
  if(state.results!==results)return null;
- const list=await askPhone(q);if(!list||state.results!==results)return null;
+ const list=await askPhone(q,at);if(!list||state.results!==results)return null;
  const i=await index(),known=results.filter(e=>e.type==='luogo').map(e=>{const d=DoveVa.destination(i,e);return {name:e.name,at:d.at}});
  const found=phoneResults(list,q,trip(at),known);if(!found.length||state.results!==results)return null;
  const from=results.length;results.push(...found);
@@ -197,7 +212,7 @@ async function searchView(q,at){
  return {search:true,title:'Dove va il passeggero?',q,blocks,buttons:[],foot:''};
 }
 async function netView(q,at){
- const [south,west,north,east]=routeBox(),box=[west,north,east,south],phone=askPhone(q);state.dest=null;
+ const [south,west,north,east]=routeBox(),box=[west,north,east,south],phone=askPhone(q,at);state.dest=null;
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),9000);let list=null;
  try{
   const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=it&accept-language=it&viewbox='+box.map(x=>x.toFixed(4)).join(',')+'&q='+encodeURIComponent(q),{signal:c.signal});

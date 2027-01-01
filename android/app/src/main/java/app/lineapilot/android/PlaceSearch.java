@@ -18,15 +18,17 @@ final class PlaceSearch {
     private final ExecutorService work = Executors.newSingleThreadExecutor();
 
     void search(Context c, JSONObject body, Consumer<JSONObject> done) {
-        final int id = body.optInt("id"); final String text = body.optString("q"); final JSONArray box = body.optJSONArray("box");
-        if (text.isEmpty() || box == null || box.length() != 4 || !Geocoder.isPresent()) { done.accept(failed(id)); return; }
+        final int id = body.optInt("id"); final JSONArray asks = body.optJSONArray("asks");
+        if (asks == null || asks.length() == 0 || !Geocoder.isPresent()) { done.accept(failed(id)); return; }
         final Geocoder geocoder = new Geocoder(c.getApplicationContext(), Locale.ITALY);
         work.execute(() -> {
-            JSONObject out;
-            try {
+            // The same words for the whole route and for the next towns on it (passeggeri.js).
+            JSONArray list = new JSONArray(); int answered = 0;
+            for (int n = 0; n < Math.min(5, asks.length()); n++) try {
+                JSONObject one = asks.getJSONObject(n); String text = one.getString("q"); JSONArray box = one.getJSONArray("box");
                 List<Address> found = geocoder.getFromLocationName(text.length() > 120 ? text.substring(0, 120) : text, 10,
                     box.getDouble(0), box.getDouble(1), box.getDouble(2), box.getDouble(3));
-                JSONArray list = new JSONArray();
+                answered++;
                 if (found != null) for (Address a : found) {
                     if (!a.hasLatitude() || !a.hasLongitude()) continue;
                     String name = name(a.getFeatureName(), a.getThoroughfare(), a.getLocality());
@@ -35,8 +37,9 @@ final class PlaceSearch {
                     list.put(new JSONObject().put("name", name.isEmpty() ? street : name).put("street", street)
                         .put("town", a.getLocality() == null ? "" : a.getLocality()).put("lat", a.getLatitude()).put("lon", a.getLongitude()));
                 }
-                out = new JSONObject().put("id", id).put("source", "android").put("results", list);
-            } catch (java.io.IOException | JSONException | IllegalArgumentException e) { out = failed(id); }
+            } catch (java.io.IOException | JSONException | IllegalArgumentException ignored) {}
+            JSONObject out = failed(id);
+            if (answered > 0) try { out = new JSONObject().put("id", id).put("source", "android").put("results", list); } catch (JSONException ignored) {}
             done.accept(out);
         });
     }
