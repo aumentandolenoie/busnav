@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01T19:23:33Z",
+ "updatedAt": "2027-01-01T20:33:53Z",
  "channels": {
   "web": {
    "state": "active",
@@ -8,11 +8,23 @@
   },
   "ios-preview": {
    "state": "active",
-   "message": ""
+   "message": "",
+   "minimum": {
+    "tag": "avviso-turni",
+    "builtAfter": "2027-01-01T19:23:34Z",
+    "from": "2027-12-31",
+    "message": "ATTENZIONE: i turni nell’app non corrispondono a quelli assegnati. Avvia solo corse singole e attieniti a quello che viene comunicato nella Bacheca."
+   }
   },
   "android-preview": {
    "state": "active",
-   "message": ""
+   "message": "",
+   "minimum": {
+    "tag": "avviso-turni",
+    "builtAfter": "2027-01-01T19:23:34Z",
+    "from": "2027-12-31",
+    "message": "ATTENZIONE: i turni nell’app non corrispondono a quelli assegnati. Avvia solo corse singole e attieniti a quello che viene comunicato nella Bacheca."
+   }
   },
   "ios-beta": {
    "state": "active",
