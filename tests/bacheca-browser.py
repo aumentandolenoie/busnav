@@ -215,6 +215,7 @@ def run(engine):
             r = answer(page, off('801')); assert r['rest'] is True and not r['trips'] and r['shifts'] == [{'code': '801'}], r
             box = page.inner_text('#uiHome > .bacheca-rest'); assert 'Oggi sei di riposo' in box and 'Turno 801' in box, box
             assert page.evaluate("uiHome.firstElementChild.classList.contains('bacheca-rest')&&!shiftShown&&!$('shiftSearch').value") and 'riposo' in page.inner_text('.ui-bacheca') and not page.evaluate('Bacheca.state.note')
+            assert page.evaluate("[...document.querySelectorAll('.bacheca-rest,.bacheca-rest strong,.bacheca-rest small')].map((e,i)=>getComputedStyle(e)[i?'color':'backgroundColor'])") == ['rgb(20, 83, 45)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)']
             page.wait_for_timeout(4000); page.screenshot(path=str(out / 'riposo.png'))
             page.evaluate('Bacheca.check(true)'); r = answer(page, off('P063', '<span>TIPO CORSA 13</span>')); assert r['rest'] and not page.evaluate('shiftShown')
             again = start(clock='2027-01-01T21:00:00'); assert again.query_selector('#uiHome > .bacheca-rest')     # opened again
