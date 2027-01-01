@@ -14,6 +14,15 @@
    "category": "utilities",
    "versions": [
     {
+     "version": "1.0.87",
+     "buildVersion": "87",
+     "date": "2027-01-01T17:15:31Z",
+     "localizedDescription": "Versione 0219749fd23d",
+     "downloadURL": "https://github.com/aumentandolenoie/busnav/releases/download/ios-beta-0219749fd23d/LineaPilot-Beta.ipa",
+     "size": 8702280,
+     "minOSVersion": "16.0"
+    },
+    {
      "version": "1.0.86",
      "buildVersion": "86",
      "date": "2026-12-31T09:23:47Z",
