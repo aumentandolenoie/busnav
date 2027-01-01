@@ -39,10 +39,10 @@ final class StopsListViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Fermate"
+        title = ScreenSpec.current.text("stops.title","Fermate")
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "stop")
         tableView.accessibilityIdentifier = "stopsList"
-        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Chiudi", style: .done, target: self, action: #selector(close))
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: ScreenSpec.current.text("close","Chiudi"), style: .done, target: self, action: #selector(close))
         // Every comune of the route, frazioni in brackets: the whole text, on as many lines as needed.
         let towns = groups.map(\.town).filter { !$0.isEmpty }
         let unique = towns.enumerated().filter { towns.firstIndex(of: $0.element) == $0.offset }.map(\.element)
@@ -56,7 +56,7 @@ final class StopsListViewController: UITableViewController {
             summaryLabel = label
             tableView.tableHeaderView = box
         }
-        let foot = UILabel(); foot.text = "Tocca la campanella per farti avvisare a quella fermata"
+        let foot = UILabel(); foot.text = ScreenSpec.current.text("stops.foot","Tocca la campanella per farti avvisare a quella fermata")
         foot.font = .systemFont(ofSize: 12); foot.textColor = .secondaryLabel; foot.textAlignment = .center
         foot.frame = CGRect(x: 0, y: 0, width: 300, height: 36)
         tableView.tableFooterView = foot

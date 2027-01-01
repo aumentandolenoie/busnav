@@ -1,0 +1,493 @@
+{
+ "key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVgNf3Q0RZzz+xOYoTrU4xGUyLAgBjDvNFc+tfSr3e9XNYKUe7xfWUhdDQc7oDCyGnLo8HKIq5hgzfGgW4ZHT1w==",
+ "bundle": {
+  "channel": "beta",
+  "version": 100,
+  "bridge": 1,
+  "files": {
+   "index.html": "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572",
+   "app.js": "78795f56a9d1eab7bd00855dc74dfe14b734b368460b47c36870da7aa14292f6",
+   "style.css": "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b"
+  }
+ },
+ "served": {
+  "v200": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiAyMDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICJlZjNhZGRkNTJmZTc1MzZiZjg2NWMyNmZmMjUyNzczMzJmZjFjNzRjYTVkMzM2NTA3MGQ2YzYxMDViMmEwMzJjIiwgInNpemUiOiAxMH0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fX19\", \"signature\": \"MEUCIQCX9PI+hqyhYKPJ1L7pIllAqJ0sOhqKz2myPX3tT59FiQIgCr3ISzkK0h0xC6xFkTTL5a/T0KAVAY0g0ZfTGmBELWc=\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "ef3addd52fe7536bf865c26ff25277332ff1c74ca5d3365070d6c6105b2a032c": "codice 200",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "v300": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiAzMDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICI2YjBhNGY0ZTZiODY5YjkwMDQ2MDg2ZDY2N2RiZmU0NDQwZDczOGJjM2U0YWJiMWQ4NzRkY2FkZDBhZWI5MGI3IiwgInNpemUiOiAxMH0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fSwgIm51b3ZvL3BlenpvLmpzIjogeyJzaGEyNTYiOiAiNTVmYWU5Nzk1NDEwNjhjZjA0ZmZhZGUyNjE1NTdmOTMyYWIxY2EwY2I4ZTU3MzY1ZjNlYThjYTJhZmNhYmVhMiIsICJzaXplIjogOX19fQ==\", \"signature\": \"MEUCIQDWaHZBkYJBg+YDutpqC4fQn3fKbLejvE2/0asmX6vvKwIgPgHMcLY6r35vUhZhKxqoT3bvDCY4gpWvxqwXGjRl0uI=\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "6b0a4f4e6b869b90046086d667dbfe4440d738bc3e4abb1d874dcadd0aeb90b7": "codice 300",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100",
+    "55fae979541068cf04ffade261557f932ab1ca0cb8e57365f3ea8ca2afcabea2": "nuovo 300"
+   }
+  },
+  "v400": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA0MDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICI3ZGQ1NWE0NWVlYjBjMTQ3ZDUyMzMwMDYzOTM1M2RmYzExNjliNjJiZWVhZGM1NWQyNjExNDYzNmI4ZDIzNGUwIiwgInNpemUiOiAxMH0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fX19\", \"signature\": \"MEQCIH97190s+6CmxnT8xp3aLm2/vXZhOuxQlo7adv8Qn0bzAiAegTk+TO/0CZ+RxUO2PEevZ+96aNytdD8TqpUGUtcYrQ==\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "7dd55a45eeb0c147d523300639353dfc1169b62beeadc55d26114636b8d234e0": "codice 400",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "v500": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA1MDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICJlZjNhZGRkNTJmZTc1MzZiZjg2NWMyNmZmMjUyNzczMzJmZjFjNzRjYTVkMzM2NTA3MGQ2YzYxMDViMmEwMzJjIiwgInNpemUiOiAxMH0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fX19\", \"signature\": \"MEUCIBFewXSP5K72Ph/FkT3R+PpfRXNWZ7v90kbr8kbhTpf9AiEAoZtT20AtYrFMCFeFQOimq9GLAl9Rg59crFiwSSNteRo=\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "ef3addd52fe7536bf865c26ff25277332ff1c74ca5d3365070d6c6105b2a032c": "codice 200",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "vecchia": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA1MCwgImJyaWRnZSI6IDEsICJmaWxlcyI6IHsiaW5kZXguaHRtbCI6IHsic2hhMjU2IjogIjY3NWY2NzdiMzM4ODM0MmRiYjFiY2M0ZDlmOTMxN2UzMGVmNGY2MTZmNTVhZGZlMTdhODJkNDA5YzMwZmI1NzIiLCAic2l6ZSI6IDEwfSwgImFwcC5qcyI6IHsic2hhMjU2IjogIjI0Mjk1Yjk1YTM1M2ZhY2YxMzVmMjk0NzIyNTBkNzY0ZDUwOGZlNzc5ZjNmMWQ0MTIwMDY3NGYxYzllOGExNmEiLCAic2l6ZSI6IDl9LCAic3R5bGUuY3NzIjogeyJzaGEyNTYiOiAiYTg2ODdiZjJkNGY2ODJkOTY4ZGQzMTIyMTdlMjNhYWU1ZTM3ZWQ4MWUwNTM5YTc5YmMxNDM5ZmZkMjczNWMxYiIsICJzaXplIjogOX19fQ==\", \"signature\": \"MEQCIG0IkkMpmxE6fyQppR0tp+FGzynt/VJDW3q5kihryC+5AiAohgaBxcZFjt5WLaNYG9TuIQqSvix5A6jC3d6T9QC2Sw==\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "24295b95a353facf135f29472250d764d508fe779f3f1d41200674f1c9e8a16a": "codice 50",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "altra-chiave": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA5MDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICIyZDcxMTY0MmI3MjZiMDQ0MDE2MjdjYTlmYmFjMzJmNWM4NTMwZmIxOTAzY2M0ZGIwMjI1ODcxNzkyMWE0ODgxIiwgInNpemUiOiAxfSwgInN0eWxlLmNzcyI6IHsic2hhMjU2IjogImE4Njg3YmYyZDRmNjgyZDk2OGRkMzEyMjE3ZTIzYWFlNWUzN2VkODFlMDUzOWE3OWJjMTQzOWZmZDI3MzVjMWIiLCAic2l6ZSI6IDl9fX0=\", \"signature\": \"MEYCIQCReGGsqhLjFps44bd2uxZDqzM5C7XLsyk70BEVa9oZjAIhALS8ZKvITcgGhVLEFihAE6/8InzodySoX8SHSKIq6v5F\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": "x",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "ritoccata": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiAgOTAwLCAiYnJpZGdlIjogMSwgImZpbGVzIjogeyJpbmRleC5odG1sIjogeyJzaGEyNTYiOiAiNjc1ZjY3N2IzMzg4MzQyZGJiMWJjYzRkOWY5MzE3ZTMwZWY0ZjYxNmY1NWFkZmUxN2E4MmQ0MDljMzBmYjU3MiIsICJzaXplIjogMTB9LCAiYXBwLmpzIjogeyJzaGEyNTYiOiAiMmQ3MTE2NDJiNzI2YjA0NDAxNjI3Y2E5ZmJhYzMyZjVjODUzMGZiMTkwM2NjNGRiMDIyNTg3MTc5MjFhNDg4MSIsICJzaXplIjogMX0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fX19\", \"signature\": \"MEQCIF/HoYhmqOdvDvffSQdgNdVWjXFQblQpxLMJDZRYI4c7AiAbuOeU4+a0+Iyf+81bZ23wssWVjaV8eHpnphhw6nYCqw==\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": "x",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "file-diverso": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA5MDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICIyZDcxMTY0MmI3MjZiMDQ0MDE2MjdjYTlmYmFjMzJmNWM4NTMwZmIxOTAzY2M0ZGIwMjI1ODcxNzkyMWE0ODgxIiwgInNpemUiOiAxfSwgInN0eWxlLmNzcyI6IHsic2hhMjU2IjogImE4Njg3YmYyZDRmNjgyZDk2OGRkMzEyMjE3ZTIzYWFlNWUzN2VkODFlMDUzOWE3OWJjMTQzOWZmZDI3MzVjMWIiLCAic2l6ZSI6IDl9fX0=\", \"signature\": \"MEQCIEwa2i9G++poq5CnZ5Gikwx97+HLUkE01hqyFnRr19bPAiBReHj90qEO2y3Y95iJjs1pfH+BtP0WuYzWVjnyUDfJVQ==\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100!",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": "x!",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100!"
+   }
+  },
+  "altro-canale": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJwcmV2aWV3IiwgInZlcnNpb24iOiA5MDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICIyZDcxMTY0MmI3MjZiMDQ0MDE2MjdjYTlmYmFjMzJmNWM4NTMwZmIxOTAzY2M0ZGIwMjI1ODcxNzkyMWE0ODgxIiwgInNpemUiOiAxfSwgInN0eWxlLmNzcyI6IHsic2hhMjU2IjogImE4Njg3YmYyZDRmNjgyZDk2OGRkMzEyMjE3ZTIzYWFlNWUzN2VkODFlMDUzOWE3OWJjMTQzOWZmZDI3MzVjMWIiLCAic2l6ZSI6IDl9fX0=\", \"signature\": \"MEQCIHG6JT5hU2CR485IQJ77siZiUw67364UVSzV6NJhJI8GAiAa/txvYtIGmXuLRgfbMHw53NbCAc4/kFAeMbKmUCJZSg==\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": "x",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "app-troppo-vecchia": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA5MDAsICJicmlkZ2UiOiA5OSwgImZpbGVzIjogeyJpbmRleC5odG1sIjogeyJzaGEyNTYiOiAiNjc1ZjY3N2IzMzg4MzQyZGJiMWJjYzRkOWY5MzE3ZTMwZWY0ZjYxNmY1NWFkZmUxN2E4MmQ0MDljMzBmYjU3MiIsICJzaXplIjogMTB9LCAiYXBwLmpzIjogeyJzaGEyNTYiOiAiMmQ3MTE2NDJiNzI2YjA0NDAxNjI3Y2E5ZmJhYzMyZjVjODUzMGZiMTkwM2NjNGRiMDIyNTg3MTc5MjFhNDg4MSIsICJzaXplIjogMX0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fX19\", \"signature\": \"MEUCIQCCDlg+olHo9HnkaxRtXIcqoT1lhGLz8rXhUPau2xx8aAIgUH9VOvaPiR4jnMTK6qVEPRv632wyAr4lQ1zDwhHbL64=\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": "x",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100"
+   }
+  },
+  "percorso": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA5MDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICI3ODc5NWY1NmE5ZDFlYWI3YmQwMDg1NWRjNzRkZmUxNGI3MzRiMzY4NDYwYjQ3YzM2ODcwZGE3YWExNDI5MmY2IiwgInNpemUiOiAxMH0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fSwgIi4uL2FwcC5qcyI6IHsic2hhMjU2IjogIjJkNzExNjQyYjcyNmIwNDQwMTYyN2NhOWZiYWMzMmY1Yzg1MzBmYjE5MDNjYzRkYjAyMjU4NzE3OTIxYTQ4ODEiLCAic2l6ZSI6IDF9fX0=\", \"signature\": \"MEUCIDp9v506I+0IvjNG+ZTH4glT9/v5mTKX60C20QYJTusHAiEA82xZHA2Hij4H9zhsCXVOaV9yMNY1WvUl7h+MS8AZ3a0=\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "78795f56a9d1eab7bd00855dc74dfe14b734b368460b47c36870da7aa14292f6": "codice 100",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": "x"
+   }
+  },
+  "identita": {
+   "update": "{\"manifest\": \"eyJhcHAiOiAibGluZWFwaWxvdCIsICJmb3JtYXQiOiAxLCAiY2hhbm5lbCI6ICJiZXRhIiwgInZlcnNpb24iOiA5MDAsICJicmlkZ2UiOiAxLCAiZmlsZXMiOiB7ImluZGV4Lmh0bWwiOiB7InNoYTI1NiI6ICI2NzVmNjc3YjMzODgzNDJkYmIxYmNjNGQ5ZjkzMTdlMzBlZjRmNjE2ZjU1YWRmZTE3YTgyZDQwOWMzMGZiNTcyIiwgInNpemUiOiAxMH0sICJhcHAuanMiOiB7InNoYTI1NiI6ICI3ODc5NWY1NmE5ZDFlYWI3YmQwMDg1NWRjNzRkZmUxNGI3MzRiMzY4NDYwYjQ3YzM2ODcwZGE3YWExNDI5MmY2IiwgInNpemUiOiAxMH0sICJzdHlsZS5jc3MiOiB7InNoYTI1NiI6ICJhODY4N2JmMmQ0ZjY4MmQ5NjhkZDMxMjIxN2UyM2FhZTVlMzdlZDgxZTA1MzlhNzliYzE0MzlmZmQyNzM1YzFiIiwgInNpemUiOiA5fSwgImJ1aWxkLmpzIjogeyJzaGEyNTYiOiAiMmQ3MTE2NDJiNzI2YjA0NDAxNjI3Y2E5ZmJhYzMyZjVjODUzMGZiMTkwM2NjNGRiMDIyNTg3MTc5MjFhNDg4MSIsICJzaXplIjogMX19fQ==\", \"signature\": \"MEUCIHV63AReDGrKV9gYuWm8JZDc4eYVepezTzUvd8bZdJ44AiEAjApNq0ZJC13eTNJxKA9EfmsSsCLH0PN0eIsiZgWFApA=\"}",
+   "files": {
+    "675f677b3388342dbb1bcc4d9f9317e30ef4f616f55adfe17a82d409c30fb572": "pagina 100",
+    "78795f56a9d1eab7bd00855dc74dfe14b734b368460b47c36870da7aa14292f6": "codice 100",
+    "a8687bf2d4f682d968dd312217e23aae5e37ed81e0539a79bc1439ffd2735c1b": "stile 100",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881": "x"
+   }
+  }
+ },
+ "steps": [
+  {
+   "do": "begin",
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0,
+    "files": {
+     "app.js": "",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "serve": "vecchia",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "altra-chiave",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "ritoccata",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "file-diverso",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "altro-canale",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "app-troppo-vecchia",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "percorso",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "identita",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "assente",
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "v200",
+   "do": "check",
+   "busy": true,
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  },
+  {
+   "serve": "v200",
+   "do": "check",
+   "ready": true,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 200,
+    "files": {
+     "app.js": "",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 200
+   }
+  },
+  {
+   "do": "begin",
+   "then": {
+    "current": 200,
+    "good": 0,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "started",
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "reopen",
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "serve": "v300",
+   "do": "check",
+   "ready": true,
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 300
+   }
+  },
+  {
+   "do": "begin",
+   "then": {
+    "current": 300,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 300",
+     "style.css": null,
+     "nuovo/pezzo.js": "nuovo 300"
+    }
+   }
+  },
+  {
+   "do": "failed",
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 0
+   }
+  },
+  {
+   "serve": "v400",
+   "do": "check",
+   "ready": true,
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 400
+   }
+  },
+  {
+   "do": "reopen",
+   "then": {
+    "current": 400,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 400",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "reopen",
+   "then": {
+    "current": 400,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 400",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "reopen",
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "serve": "v500",
+   "do": "check",
+   "ready": true,
+   "then": {
+    "current": 200,
+    "good": 200,
+    "next": 500
+   }
+  },
+  {
+   "do": "begin",
+   "then": {
+    "current": 500,
+    "good": 200,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "started",
+   "then": {
+    "current": 500,
+    "good": 500,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "damage",
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0,
+    "files": {
+     "app.js": "",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "check",
+   "ready": true,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 500
+   }
+  },
+  {
+   "do": "begin",
+   "then": {
+    "current": 500,
+    "good": 0,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "started",
+   "then": {
+    "current": 500,
+    "good": 500,
+    "next": 0,
+    "files": {
+     "app.js": "codice 200",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "reset",
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0,
+    "files": {
+     "app.js": "",
+     "style.css": null,
+     "nuovo/pezzo.js": null
+    }
+   }
+  },
+  {
+   "do": "check",
+   "ready": false,
+   "then": {
+    "current": 0,
+    "good": 0,
+    "next": 0
+   }
+  }
+ ]
+}

@@ -27,9 +27,8 @@ jobs:
           /tmp/gpx-tests
       - name: Generate native project
         run: |
-          bash scripts/prepare-ios.sh
-          command -v xcodegen >/dev/null || brew install xcodegen
-          (cd ios && xcodegen generate)
+          bash scripts/prepare-app.sh ios
+          bash scripts/get_xcodegen.sh
       - name: Check native touch targets and safe areas on iOS Simulator
         env:
           ONLY: ${{ inputs.only }}

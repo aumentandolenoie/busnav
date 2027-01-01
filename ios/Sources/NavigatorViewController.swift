@@ -16,6 +16,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
         return reader
     }()
     private let places = PlaceSearch()
+    private let updates = CodeUpdate(web: Bundle.main.resourceURL!.appendingPathComponent("Web", isDirectory: true), folder: CodeUpdate.standardFolder)
     private var lastLocation: CLLocation?
     private var gtfsDownload: URLSessionDataTask?
     private let gtfsURL = URL(string: "https://proxy.busone.app/biv/gtfs.zip")!
@@ -23,7 +24,8 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
     override func viewDidLoad() {
         super.viewDidLoad()
         let configuration = WKWebViewConfiguration()
-        configuration.setURLSchemeHandler(BundledSite(), forURLScheme: "lineapilot")
+        updates.begin()
+        configuration.setURLSchemeHandler(BundledSite(updates: updates), forURLScheme: "lineapilot")
         configuration.userContentController.add(self, name: "lineaPilot")
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.translatesAutoresizingMaskIntoConstraints = false
@@ -86,6 +88,42 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
 
     private func loadPage() {
         webView.load(URLRequest(url: URL(string: "lineapilot://app/index.html")!))
+        watchStart()
+    }
+
+    // MARK: - Updates of the page without a new installation (CodeUpdate)
+    private var startTimer: Timer?
+    private var lastCodeCheck = Date.distantPast
+    /// A new version that does not say it has started within 25 s on screen is taken away.
+    private func watchStart() {
+        startTimer?.invalidate(); startTimer = nil
+        guard updates.waiting else { return }
+        var seconds = 0
+        startTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] timer in
+            guard let self, self.updates.waiting else { timer.invalidate(); return }
+            guard UIApplication.shared.applicationState == .active else { return }
+            seconds += 1
+            if seconds >= 25 { timer.invalidate(); self.updates.failed(); self.loadPage() }
+        }
+    }
+    /// At the opening and at every return to the app, at most every 10 minutes, never during a trip.
+    private func checkCode(force: Bool = false) {
+        guard drive == nil, force || Date().timeIntervalSince(lastCodeCheck) > 600 else { return }
+        lastCodeCheck = Date()
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let ready = await self.updates.check { [weak self] in self?.drive != nil }
+            self.tellCode(checked: force || ready)
+        }
+    }
+    /// The page knows which version is in use and decides when to take the one that is ready.
+    private func tellCode(updated: Bool = false, checked: Bool = false) {
+        deliver(event: "code", data: ["version": updates.state.current, "next": updates.state.next, "installed": updates.bundled?.version ?? 0,
+                                      "enabled": updates.enabled, "updated": updated, "checked": checked])
+    }
+    private func changeCode(_ change: () -> Void) {
+        guard drive == nil, !bacheca.showing else { return }
+        bacheca.cancel(); change(); loadPage()
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
@@ -131,6 +169,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
 
     @objc private func didBecomeActive() {
         refreshVoiceCatalog()
+        checkCode()
         if let lastLocation { deliverLocation(lastLocation) }
         // Terminus reached while the phone was locked: the shift sheet opens now.
         flushPending()
@@ -187,6 +226,10 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
                 self.deliver(event: "doveVa", data: ["seq": seq, "act": act, "q": query, "along": screen.alongNow, "stop": screen.stopNow,
                                                      "delay": screen.delayNow, "pins": Array(self.navigation.pins.on)])
             }
+            screen.onAction = { [weak self, weak screen] id in
+                guard let self, let screen else { return }
+                self.deliver(event: "driveAction", data: ["id": id, "along": screen.alongNow, "stop": screen.stopNow, "delay": screen.delayNow])
+            }
             screen.onRepeat = { [weak self] in self?.navigation.repeatInstruction() }
             // Detour ↔ normal GPX: the web layer picks the other GPX and starts it again.
             let alternative = body["alternative"] as? [String: Any]
@@ -242,6 +285,18 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
             }
         case "webReady":
             pageLoaded()
+        case "screen":
+            ScreenSpec.current = ScreenSpec(body["screen"] as? [String: Any])
+        case "driveBanner":
+            drive?.banner(body) { [weak self] message in self?.post(message) }
+        case "code":
+            switch body["act"] as? String {
+            case "started": tellCode(updated: updates.started()); checkCode()
+            case "check": checkCode(force: true)
+            case "apply": if updates.state.next != 0 { changeCode { updates.begin() } }
+            case "reset": changeCode { updates.reset() }
+            default: break
+            }
         case "webResumed":
             pageResumed()
         case "stop":
@@ -261,7 +316,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
         case "downloadGTFS":
             guard let id = body["id"] as? String, id.hasPrefix("gtfs-"),
                   id.count < 96, id.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }) else { return }
-            downloadGTFS(requestId: id, refresh: body["refresh"] as? Bool ?? false)
+            downloadGTFS(requestId: id, refresh: body["refresh"] as? Bool ?? false, from: (body["url"] as? String).flatMap(URL.init(string:)))
         case "listVoices":
             deliver(event: "voices", data: ["voices": navigation.italianVoices()])
         case "openUpdate":
@@ -310,7 +365,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
         return folder.appendingPathComponent("lineapilot-busitalia-gtfs.zip")
     }
 
-    private func downloadGTFS(requestId: String, refresh: Bool) {
+    private func downloadGTFS(requestId: String, refresh: Bool, from address: URL?) {
         gtfsDownload?.cancel()
         // Native cache is essential when the WKWebView's IndexedDB storage is
         // unavailable (notably inside some app containers).
@@ -320,7 +375,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
             sendGTFSChunks(cached, requestId: requestId, offset: 0)
             return
         }
-        var request = URLRequest(url: gtfsURL)
+        var request = URLRequest(url: address?.scheme == "https" ? address! : gtfsURL)
         request.setValue("LineaPilot; https://github.com/aumentandolenoie/busnav", forHTTPHeaderField: "X-BusOne-Client")
         request.setValue("personal", forHTTPHeaderField: "X-BusOne-Use")
         request.timeoutInterval = 60

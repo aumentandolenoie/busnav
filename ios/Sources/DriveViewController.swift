@@ -49,7 +49,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             item.height.constant = compact ? 44 : 60
         }
         if var c = endButton?.configuration {
-            c.title = compact ? nil : "Termina corsa"; c.imagePadding = compact ? 0 : 6
+            c.title = compact ? nil : spec.text("drive.end","Termina corsa"); c.imagePadding = compact ? 0 : 6
             c.contentInsets = compact ? .zero : NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
             endButton?.configuration = c
         }
@@ -85,6 +85,10 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private var topPanel: UIView!
     private var bottomPanel: UIView!
     private let route: NativeRoute
+    /// Texts, colours, sizes and buttons decided by the shared part of the app.
+    private let spec = ScreenSpec.current
+    /// A big button this build does not know: the page answers (LineaDrive in avvio.js).
+    var onAction: ((String) -> Void)?
     private let geometry: GPXTracker
     private var following = true
     private var lastHeading = 0.0
@@ -161,21 +165,21 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         symbol.image = UIImage(systemName:"arrow.up"); symbol.tintColor = .white
         symbol.contentMode = .scaleAspectFit
         symbol.widthAnchor.constraint(equalToConstant:44).isActive = true
-        instruction.font = UIFontMetrics(forTextStyle:.title2).scaledFont(for:.systemFont(ofSize:21,weight:.semibold),maximumPointSize:30); instruction.adjustsFontForContentSizeCategory = true; instruction.numberOfLines = 3; instruction.textColor = .white
+        instruction.font = UIFontMetrics(forTextStyle:.title2).scaledFont(for:.systemFont(ofSize:spec.size("instruction",21),weight:.semibold),maximumPointSize:spec.size("instruction",21)*10/7); instruction.adjustsFontForContentSizeCategory = true; instruction.numberOfLines = 3; instruction.textColor = .white
         // long instructions and big text sizes: smaller letters rather than "Alla pros…"
         instruction.adjustsFontSizeToFitWidth = true; instruction.minimumScaleFactor = 0.6; instruction.lineBreakMode = .byTruncatingTail
-        instruction.text = route.turns.contains(where: { $0.verifiedRoad == true }) ? "Segui il percorso ufficiale" : "Manovre stradali non disponibili"
-        turnDistance.font = UIFontMetrics(forTextStyle:.largeTitle).scaledFont(for:.systemFont(ofSize:40,weight:.heavy),maximumPointSize:50); turnDistance.adjustsFontForContentSizeCategory = true; turnDistance.textColor = .white
+        instruction.text = route.turns.contains(where: { $0.verifiedRoad == true }) ? spec.text("drive.follow","Segui il percorso ufficiale") : spec.text("drive.noTurns","Manovre stradali non disponibili")
+        turnDistance.font = UIFontMetrics(forTextStyle:.largeTitle).scaledFont(for:.systemFont(ofSize:spec.size("distance",40),weight:.heavy),maximumPointSize:spec.size("distance",40)*1.25); turnDistance.adjustsFontForContentSizeCategory = true; turnDistance.textColor = .white
         turnDistance.adjustsFontSizeToFitWidth = true; turnDistance.minimumScaleFactor = 0.5
-        turnDistance.text = "Attesa GPS"
+        turnDistance.text = spec.text("drive.wait","Attesa GPS")
         let text = UIStackView(arrangedSubviews:[turnDistance,instruction]); text.axis = .vertical; text.spacing = 3
         text.setContentCompressionResistancePriority(.defaultLow,for:.horizontal)
         let row = UIStackView(arrangedSubviews:[symbol,text]); row.spacing = 14; row.alignment = .center
         // "Prossima cosa da fare": orange line under the instruction (hidden when nothing is near).
-        nextEvent.font = UIFontMetrics(forTextStyle:.callout).scaledFont(for:.systemFont(ofSize:16,weight:.bold),maximumPointSize:24); nextEvent.adjustsFontForContentSizeCategory = true
+        nextEvent.font = UIFontMetrics(forTextStyle:.callout).scaledFont(for:.systemFont(ofSize:spec.size("event",16),weight:.bold),maximumPointSize:spec.size("event",16)*1.5); nextEvent.adjustsFontForContentSizeCategory = true
         nextEvent.textColor = UIColor(red:0.10,green:0.07,blue:0.02,alpha:1); nextEvent.numberOfLines = 2
         nextEvent.adjustsFontSizeToFitWidth = true; nextEvent.minimumScaleFactor = 0.7
-        nextEventBox.backgroundColor = Self.orange; nextEventBox.layer.cornerRadius = 12; nextEventBox.isHidden = true
+        nextEventBox.backgroundColor = spec.color("event",Self.orange); nextEventBox.layer.cornerRadius = 12; nextEventBox.isHidden = true
         nextEventBox.accessibilityIdentifier = "nextEvent"
         nextEvent.translatesAutoresizingMaskIntoConstraints = false; nextEventBox.addSubview(nextEvent)
         NSLayoutConstraint.activate([
@@ -186,13 +190,13 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         topPanel = panel(top,dark:true)
         topPanel.accessibilityIdentifier = "instructionPanel"
         view.addSubview(topPanel)
-        let label = UILabel(); label.text = "PROSSIMA FERMATA"; label.font = .systemFont(ofSize:12,weight:.bold); label.textColor = .secondaryLabel
-        stopName.text = route.stops.first ?? "Solo percorso GPX"; stopName.font = UIFontMetrics(forTextStyle:.title2).scaledFont(for:.systemFont(ofSize:24,weight:.heavy),maximumPointSize:34); stopName.adjustsFontForContentSizeCategory = true; stopName.numberOfLines = 2
+        let label = UILabel(); label.text = spec.text("drive.nextStop","PROSSIMA FERMATA"); label.font = .systemFont(ofSize:12,weight:.bold); label.textColor = .secondaryLabel
+        stopName.text = route.stops.first ?? spec.text("drive.onlyGpx","Solo percorso GPX"); stopName.font = UIFontMetrics(forTextStyle:.title2).scaledFont(for:.systemFont(ofSize:spec.size("stopName",24),weight:.heavy),maximumPointSize:spec.size("stopName",24)*17/12); stopName.adjustsFontForContentSizeCategory = true; stopName.numberOfLines = 2
         stopName.adjustsFontSizeToFitWidth = true; stopName.minimumScaleFactor = 0.6; stopName.lineBreakMode = .byTruncatingTail
-        stopDistance.font = UIFontMetrics(forTextStyle:.title3).scaledFont(for:.monospacedDigitSystemFont(ofSize:20,weight:.heavy),maximumPointSize:28); stopDistance.adjustsFontForContentSizeCategory = true
+        stopDistance.font = UIFontMetrics(forTextStyle:.title3).scaledFont(for:.monospacedDigitSystemFont(ofSize:spec.size("stopDistance",20),weight:.heavy),maximumPointSize:spec.size("stopDistance",20)*1.4); stopDistance.adjustsFontForContentSizeCategory = true
         stopDistance.textColor = .label; stopDistance.textAlignment = .right
         stopDistance.adjustsFontSizeToFitWidth = true; stopDistance.minimumScaleFactor = 0.6
-        stopTime.font = UIFontMetrics(forTextStyle:.footnote).scaledFont(for:.systemFont(ofSize:14,weight:.semibold),maximumPointSize:22); stopTime.adjustsFontForContentSizeCategory = true
+        stopTime.font = UIFontMetrics(forTextStyle:.footnote).scaledFont(for:.systemFont(ofSize:spec.size("stopTime",14),weight:.semibold),maximumPointSize:spec.size("stopTime",14)*11/7); stopTime.adjustsFontForContentSizeCategory = true
         stopTime.textAlignment = .right; stopTime.isHidden = true; stopTime.numberOfLines = 2
         stopTime.adjustsFontSizeToFitWidth = true; stopTime.minimumScaleFactor = 0.7
         let side = UIStackView(arrangedSubviews:[stopDistance,stopTime]); side.axis = .vertical; side.alignment = .trailing; side.spacing = 1
@@ -200,14 +204,14 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         side.widthAnchor.constraint(lessThanOrEqualToConstant: 170).isActive = true
         stopName.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         let stopRow = UIStackView(arrangedSubviews:[stopName,side]); stopRow.spacing = 10; stopRow.alignment = .bottom
-        status.font = UIFontMetrics(forTextStyle:.footnote).scaledFont(for:.systemFont(ofSize:13,weight:.medium),maximumPointSize:22); status.adjustsFontForContentSizeCategory = true; status.textColor = .secondaryLabel; status.numberOfLines = 2
-        status.text = "GPX ufficiale · GPS in primo piano"
+        status.font = UIFontMetrics(forTextStyle:.footnote).scaledFont(for:.systemFont(ofSize:spec.size("status",13),weight:.medium),maximumPointSize:spec.size("status",13)*22/13); status.isHidden = !spec.shows("status"); status.adjustsFontForContentSizeCategory = true; status.textColor = .secondaryLabel; status.numberOfLines = 2
+        status.text = spec.text("drive.ready","GPX ufficiale · GPS in primo piano")
         // Three big buttons: Fermate, Ripeti, Biglietti.
         func big(_ title: String, _ image: String, _ id: String, filled: Bool, _ action: Selector) -> UIButton {
             var config = filled ? UIButton.Configuration.filled() : UIButton.Configuration.tinted()
             config.title = title; config.image = UIImage(systemName: image)
             config.imagePlacement = .top; config.imagePadding = 4
-            config.baseBackgroundColor = filled ? .systemBlue : .tertiarySystemFill
+            config.baseBackgroundColor = filled ? spec.color("main",.systemBlue) : .tertiarySystemFill
             config.baseForegroundColor = filled ? .white : .label
             config.background.cornerRadius = 16
             config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = UIFontMetrics(forTextStyle:.subheadline).scaledFont(for:.systemFont(ofSize:13.5,weight:.bold),maximumPointSize:16); return a }
@@ -227,7 +231,20 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         let ticket = big("Biglietti","ticket","ticketButton",filled:false,#selector(toggleTicketSheet)); ticket.accessibilityLabel = "Calcola biglietto a bordo"
         ticket.isEnabled = tickets != nil; ticketButton = ticket
         let whereTo = big("Dove va?","mappin.and.ellipse","whereButton",filled:false,#selector(openWhere)); whereTo.accessibilityLabel = "Dove va il passeggero?"
-        let actions = UIStackView(arrangedSubviews:[list,repeatButton,ticket,whereTo]); actions.distribution = .fillEqually; actions.spacing = 8; actionsStack = actions
+        // Which buttons, in which order and with which words: decided by the shared part (ScreenSpec).
+        let own = ["stops": list, "repeat": repeatButton, "tickets": ticket, "where": whereTo]
+        var row4 = [list, repeatButton, ticket, whereTo]
+        if let wanted = spec.buttons {
+            bigButtons.removeAll { item in own.values.contains(item.button) }
+            row4 = wanted.map { b in
+                let action: Selector = b.id == "stops" ? #selector(showStops) : b.id == "repeat" ? #selector(repeatCue) : b.id == "tickets" ? #selector(toggleTicketSheet) : b.id == "where" ? #selector(openWhere) : #selector(otherAction(_:))
+                let made = big(b.text, UIImage(systemName: b.icon) == nil ? "circle" : b.icon, own[b.id]?.accessibilityIdentifier ?? "action." + b.id, filled: b.main, action)
+                made.accessibilityLabel = b.label; made.isEnabled = own[b.id]?.isEnabled ?? true
+                if b.id == "tickets" { ticketButton = made }
+                return made
+            }
+        }
+        let actions = UIStackView(arrangedSubviews:row4); actions.distribution = .fillEqually; actions.spacing = 8; actionsStack = actions
         // Footer: voice on/off, attribution, "Termina corsa" (red, away from the big buttons).
         // Voice on/off: on the map beside "centre on GPS" (the stop panel keeps the big buttons).
         let sound = UIButton(type:.system); sound.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); sound.accessibilityLabel = "Attiva o disattiva annunci"; sound.accessibilityIdentifier = "toggleVoice"; touchTarget(sound,width:48); sound.addTarget(self,action:#selector(toggleVoice(_:)),for:.touchUpInside)
@@ -235,7 +252,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         sound.backgroundColor = .systemBackground; sound.layer.cornerRadius = 24
         sound.layer.shadowColor = UIColor.black.cgColor; sound.layer.shadowOpacity = 0.18; sound.layer.shadowRadius = 6; sound.layer.shadowOffset = CGSize(width:0,height:2)
         var endConfig = UIButton.Configuration.bordered()
-        endConfig.title = "Termina corsa"; endConfig.image = UIImage(systemName:"xmark"); endConfig.imagePadding = 6
+        endConfig.title = spec.text("drive.end","Termina corsa"); endConfig.image = UIImage(systemName:"xmark"); endConfig.imagePadding = 6
         endConfig.baseForegroundColor = .systemRed; endConfig.baseBackgroundColor = UIColor.systemRed.withAlphaComponent(0.10)
         endConfig.background.cornerRadius = 14
         endConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = .systemFont(ofSize:15,weight:.bold); return a }
@@ -265,7 +282,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         roadStatus.numberOfLines = 2
         roadStatus.textColor = .label
         roadStatus.isHidden = true
-        let info = UILabel(); info.text = routeInfo; info.isHidden = (routeInfo ?? "").isEmpty
+        let info = UILabel(); info.text = routeInfo; info.isHidden = (routeInfo ?? "").isEmpty || !spec.shows("routeInfo")
         info.font = .systemFont(ofSize:13,weight:.bold); info.textColor = .systemBlue; info.textAlignment = .right
         info.lineBreakMode = .byTruncatingTail; info.accessibilityIdentifier = "routeInfo"
         info.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
@@ -401,7 +418,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private func panel(_ content: UIView,dark: Bool,trailing: UIButton? = nil,footer: UIView? = nil) -> UIView {
         let panel = UIVisualEffectView(effect:UIBlurEffect(style:dark ? .systemChromeMaterialDark : .systemMaterial))
         panel.translatesAutoresizingMaskIntoConstraints = false; panel.layer.cornerRadius = 24; panel.clipsToBounds = true
-        if dark { panel.contentView.backgroundColor = Self.slate }
+        if dark { panel.contentView.backgroundColor = spec.color("top",Self.slate) }
         else { panel.contentView.backgroundColor = .systemBackground }
         let scroll = UIScrollView(); scroll.translatesAutoresizingMaskIntoConstraints = false
         scroll.contentInsetAdjustmentBehavior = .never; scroll.showsVerticalScrollIndicator = true
@@ -531,7 +548,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     func location(_ location: CLLocation) {
         fix = location
         let kmh = location.speed >= 0 ? Int((location.speed * 3.6).rounded()) : nil
-        speedNow.text = kmh.map(String.init); speedNow.isHidden = kmh == nil; speedUnit?.isHidden = kmh == nil
+        speedNow.text = kmh.map(String.init); speedNow.isHidden = kmh == nil || !spec.shows("speed"); speedUnit?.isHidden = speedNow.isHidden
         speedNow.accessibilityLabel = kmh.map { "Velocità \($0) chilometri orari" }
         updateSpeedBox()
         applyNightColors()
@@ -545,7 +562,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     /// "Tra 1,2 km: Fine deviazione" (NativeNavigation, same list as the web app), nil = nothing near.
     func nextEventText(_ text: String?) {
         nextEvent.text = text
-        let hide = (text ?? "").isEmpty
+        let hide = (text ?? "").isEmpty || !spec.shows("event")
         if nextEventBox.isHidden != hide { nextEventBox.isHidden = hide; view.setNeedsLayout() }
     }
     /// Day: light; from sunset to sunrise at the place driven: dark (map and panels).
@@ -565,7 +582,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         } : nil
         speedSign.text = limit.map { String($0) }
         speedSign.accessibilityLabel = limit.map { "Limite di velocità \($0) chilometri orari" }
-        speedSign.isHidden = limit == nil
+        speedSign.isHidden = limit == nil || !spec.shows("limit")
         updateSpeedBox()
         var roadDetails: [String] = []
         if reliable, deviation < 45 {
@@ -579,8 +596,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         refreshHeading()
         defer { orientPuck() }
         if !reliable {
-            instruction.text = deviation > 85 ? "Fuori dal percorso ufficiale" : "Verifica posizione GPS"
-            turnDistance.text = "Annunci sospesi"; symbol.image = UIImage(systemName:"exclamationmark.triangle")
+            instruction.text = deviation > 85 ? spec.text("drive.offRoute","Fuori dal percorso ufficiale") : spec.text("drive.checkGps","Verifica posizione GPS")
+            turnDistance.text = spec.text("drive.suspended","Annunci sospesi"); symbol.image = UIImage(systemName:"exclamationmark.triangle")
             updateCamera()
             return
         }
@@ -589,8 +606,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             instruction.text = next.text
             symbol.image = UIImage(systemName: next.kind == "roundabout" ? "arrow.triangle.2.circlepath" : next.side == "sinistra" ? "arrow.turn.up.left" : "arrow.turn.up.right") ?? UIImage(systemName:"arrow.up")
         } else {
-            instruction.text = route.supportsGuidance(at: along) ? "Segui il GPX ufficiale" : "Manovre non disponibili qui: segui il GPX ufficiale"
-            turnDistance.text = route.supportsGuidance(at: along) ? distance(geometry.distances.last!-along) : "Tratto non coperto"
+            instruction.text = route.supportsGuidance(at: along) ? spec.text("drive.followGpx","Segui il GPX ufficiale") : spec.text("drive.noGuidance","Manovre non disponibili qui: segui il GPX ufficiale")
+            turnDistance.text = route.supportsGuidance(at: along) ? distance(geometry.distances.last!-along) : spec.text("drive.uncovered","Tratto non coperto")
             symbol.image = UIImage(systemName:"arrow.up")
         }
         nextStop = stop
@@ -610,12 +627,12 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             stopName.text = route.stops[stop]; stopDistance.text = distance(max(0,route.offsets[stop]-along))
             if let times = route.stopTimes, times.indices.contains(stop), let sched = times[stop] {
                 let t = StopClock.text(scheduled: sched, delay: stopDelay)
-                stopTime.text = t.text; stopTime.isHidden = false
-                stopTime.textColor = t.state == "late" ? Self.lateColor : t.state == "early" ? Self.earlyColor : t.state == "ok" ? .systemGreen : .secondaryLabel
+                stopTime.text = t.text; stopTime.isHidden = !spec.shows("stopTime")
+                stopTime.textColor = t.state == "late" ? spec.color("late",Self.lateColor) : t.state == "early" ? spec.color("early",Self.earlyColor) : t.state == "ok" ? spec.color("onTime",.systemGreen) : .secondaryLabel
             } else { stopTime.isHidden = true }
         } else {
-            stopName.text = route.stops.isEmpty ? "Solo percorso GPX" : "Capolinea raggiunto"
-            stopDistance.text = distance(max(0,geometry.distances.last!-along))+" al termine"
+            stopName.text = route.stops.isEmpty ? spec.text("drive.onlyGpx","Solo percorso GPX") : spec.text("drive.terminus","Capolinea raggiunto")
+            stopDistance.text = distance(max(0,geometry.distances.last!-along))+" "+spec.text("drive.toEnd","al termine")
             stopTime.isHidden = true
         }
         updateCamera()
@@ -708,7 +725,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         if !map.annotations.contains(where: { $0 === shownStop }) { map.addAnnotation(shownStop) }
         map.setCamera(MKMapCamera(lookingAtCenter: coordinate, fromDistance: 700, pitch: 0, heading: map.camera.heading), animated: true)
         map.selectAnnotation(shownStop, animated: true)
-        status.text = "Fermata sulla mappa · tocca la freccia per tornare alla tua posizione"
+        status.text = spec.text("drive.stopOnMap","Fermata sulla mappa · tocca la freccia per tornare alla tua posizione")
     }
     // MARK: - Passengers: bells on the stops and "Dove va?"
     private func makePinChip() -> UIView {
@@ -737,11 +754,11 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             box.accessibilityIdentifier = "pinBanner"; box.translatesAutoresizingMaskIntoConstraints = false
             let icon = UIImageView(image: UIImage(systemName: "bell.fill")); icon.tintColor = dark; icon.contentMode = .scaleAspectFit
             icon.widthAnchor.constraint(equalToConstant: 30).isActive = true; icon.heightAnchor.constraint(equalToConstant: 34).isActive = true
-            let head = UILabel(); head.text = "Avvisa i passeggeri"; head.font = .systemFont(ofSize: 19, weight: .heavy); head.textColor = dark
+            let head = UILabel(); head.text = spec.text("pins.title","Avvisa i passeggeri"); head.font = .systemFont(ofSize: 19, weight: .heavy); head.textColor = dark
             head.adjustsFontSizeToFitWidth = true; head.minimumScaleFactor = 0.7
             pinNotice.font = .systemFont(ofSize: 15, weight: .semibold); pinNotice.textColor = dark; pinNotice.numberOfLines = 2
             let texts = UIStackView(arrangedSubviews: [head, pinNotice]); texts.axis = .vertical; texts.spacing = 2
-            var c = UIButton.Configuration.filled(); c.title = "Fatto"; c.baseBackgroundColor = dark; c.baseForegroundColor = .white; c.background.cornerRadius = 14
+            var c = UIButton.Configuration.filled(); c.title = spec.text("pins.done","Fatto"); c.baseBackgroundColor = dark; c.baseForegroundColor = .white; c.background.cornerRadius = 14
             c.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { var a = $0; a.font = .systemFont(ofSize: 16, weight: .bold); return a }
             let done = UIButton(configuration: c, primaryAction: UIAction { [weak self] _ in
                 guard let self, let i = self.pins.alert else { return }
@@ -797,8 +814,8 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     private func startPicking(_ sheet: WhereViewController) {
         following = false; topPanel.isHidden = true; bottomPanel.isHidden = true; pinBanner?.isHidden = true
         let bar = UIView(); bar.backgroundColor = .systemBlue; bar.layer.cornerRadius = 18; bar.translatesAutoresizingMaskIntoConstraints = false; bar.accessibilityIdentifier = "pickBar"
-        let text = UILabel(); text.text = "Tocca il punto sulla mappa"; text.textColor = .white; text.font = .systemFont(ofSize: 17, weight: .bold); text.adjustsFontSizeToFitWidth = true
-        var c = UIButton.Configuration.filled(); c.title = "Annulla"; c.baseBackgroundColor = .white; c.baseForegroundColor = .systemBlue
+        let text = UILabel(); text.text = spec.text("pick.title","Tocca il punto sulla mappa"); text.textColor = .white; text.font = .systemFont(ofSize: 17, weight: .bold); text.adjustsFontSizeToFitWidth = true
+        var c = UIButton.Configuration.filled(); c.title = spec.text("pick.cancel","Annulla"); c.baseBackgroundColor = .white; c.baseForegroundColor = .systemBlue
         let cancel = UIButton(configuration: c, primaryAction: UIAction { [weak self] _ in self?.endPicking(nil) }); cancel.heightAnchor.constraint(equalToConstant: 44).isActive = true
         cancel.setContentCompressionResistancePriority(.required, for: .horizontal); cancel.setContentHuggingPriority(.required, for: .horizontal)
         let row = UIStackView(arrangedSubviews: [text, cancel]); row.spacing = 12; row.alignment = .center; row.translatesAutoresizingMaskIntoConstraints = false
@@ -818,6 +835,14 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
         if let point, CLLocationCoordinate2DIsValid(point) { p.sheet.picked(latitude: point.latitude, longitude: point.longitude) }
     }
     @objc private func repeatCue() { onRepeat?() }
+    @objc private func otherAction(_ sender: UIButton) { onAction?(String((sender.accessibilityIdentifier ?? "").dropFirst("action.".count))) }
+    /// A question or a notice of the shared part, drawn like the detour question ("change" empty: notice only).
+    func banner(_ body: [String: Any], post: @escaping ([String: Any]) -> Void) {
+        guard let title = body["title"] as? String, !title.isEmpty else { closeQuestion(); return }
+        let message = body["post"] as? [String: Any]
+        askAlternative(title: title, question: body["question"] as? String ?? "", stay: body["stay"] as? String ?? spec.text("close", "Chiudi"),
+                       change: body["change"] as? String ?? "", onChange: { if let message { post(message) } })
+    }
     @objc private func switchRoute() { onSwitchRoute?() }
 
     /// Near the point where detour and normal GPX part: which one to follow.
@@ -846,7 +871,7 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
             b.heightAnchor.constraint(equalToConstant:48).isActive = true
             return b
         }
-        let buttons = UIStackView(arrangedSubviews:[button(stay,filled:false,action:#selector(questionStay)),button(change,filled:true,action:#selector(questionChangeTapped))])
+        let buttons = UIStackView(arrangedSubviews:[button(stay,filled:false,action:#selector(questionStay))] + (change.isEmpty ? [] : [button(change,filled:true,action:#selector(questionChangeTapped))]))
         buttons.spacing = 8; buttons.distribution = .fillEqually
         let bar = UIProgressView(progressViewStyle:.bar); bar.progressTintColor = .systemOrange; bar.progress = 1
         let stack = UIStackView(arrangedSubviews:[head,text,buttons,bar]); stack.axis = .vertical; stack.spacing = 8
@@ -871,9 +896,9 @@ final class DriveViewController: UIViewController, MKMapViewDelegate, UIGestureR
     @objc private func toggleVoice(_ sender:UIButton) { voice.toggle(); sender.setImage(UIImage(systemName:voice ? "speaker.wave.2.fill" : "speaker.slash.fill"),for:.normal); onVoiceToggle?(voice) }
     /// "Termina corsa" asks first: a tap by mistake must not end the navigation.
     @objc private func finish() {
-        let alert = UIAlertController(title: "Terminare la corsa?", message: "La navigazione si chiude e torni alle linee.", preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Continua la guida", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Termina corsa", style: .destructive) { [weak self] _ in self?.endNow() })
+        let alert = UIAlertController(title: spec.text("end.title","Terminare la corsa?"), message: spec.text("end.text","La navigazione si chiude e torni alle linee."), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: spec.text("end.no","Continua la guida"), style: .cancel))
+        alert.addAction(UIAlertAction(title: spec.text("drive.end","Termina corsa"), style: .destructive) { [weak self] _ in self?.endNow() })
         present(alert, animated: true)
     }
     private func endNow() { onEnd?(); (presentingViewController ?? self).dismiss(animated:true) }

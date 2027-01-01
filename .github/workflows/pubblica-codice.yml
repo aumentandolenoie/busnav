@@ -1,0 +1,34 @@
+name: Aggiornamento automatico (senza nuova installazione)
+# Publishes the shared part (pages, code, texts, drive screen description) to the apps already
+# installed: they take it at the next opening. Nothing native changes: for that a build is needed.
+# Run on the branch to publish: beta -> LineaPilot Beta. To go back to an earlier version, give
+# its commit in "versione": it is published again as the newest.
+on:
+  workflow_dispatch:
+    inputs:
+      versione:
+        description: 'Commit da pubblicare (vuoto = l’ultimo di questo ramo)'
+        type: string
+        default: ''
+  push:
+    # only to make GitHub list this workflow the first time; it publishes nothing
+    branches: [registra-aggiornamenti]
+permissions:
+  contents: write
+concurrency:
+  group: pubblica-codice
+jobs:
+  pubblica:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/beta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.versione || github.ref }}
+      - name: Test
+        run: node --test tests/*.test.cjs
+      - name: Firma e pubblica
+        env:
+          CODE_SIGNING_KEY: ${{ secrets.CODE_SIGNING_KEY }}
+        run: bash scripts/publish_code.sh beta

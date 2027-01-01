@@ -114,13 +114,12 @@ jobs:
           swiftc ios/Sources/GPXTracker.swift ios/Sources/GuidanceCoverage.swift ios/Sources/VoiceCueQueue.swift ios/Sources/DistanceText.swift ios/Sources/TicketData.swift ios/Sources/RouteArrows.swift ios/Sources/StopPins.swift tests/main.swift -o /tmp/gpx-tests
           /tmp/gpx-tests
       - name: Prepare bundled web assets
-        run: bash scripts/prepare-ios.sh
+        run: bash scripts/prepare-app.sh ios
       - name: Version number of this build
         run: bash scripts/ios_version.sh "$GITHUB_RUN_NUMBER"
       - name: Generate Xcode project
         run: |
-          command -v xcodegen >/dev/null || brew install xcodegen
-          (cd ios && xcodegen generate)
+          bash scripts/get_xcodegen.sh
       - name: Compile and validate unsigned device IPA for LiveContainer
         run: bash scripts/build-ios-unsigned.sh
       - name: Publish installable LiveContainer package

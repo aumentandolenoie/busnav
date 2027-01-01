@@ -4,7 +4,7 @@ Questo progetto **non sostituisce** la PWA Vercel. La root conserva i **787 GPX 
 
 ## Architettura
 
-- La UI HTML/Leaflet è copiata nel bundle IPA (cartella `Web`) dallo script `scripts/prepare-ios.sh`; i dati sono gli stessi della PWA.
+- La UI HTML/Leaflet è copiata nel bundle IPA (cartella `Web`) dallo script `scripts/prepare-app.sh ios`; i dati sono gli stessi della PWA.
 - Una `WKWebView` carica i file locali tramite il protocollo `lineapilot://app/` usando `WKURLSchemeHandler`.
 - Cliccando **Avvia GPS** nell'app, JavaScript invia al motore Swift il GPX selezionato, le distanze delle fermate **Busitalia** e le svolte indicative. La PWA tradizionale continua a utilizzare `navigator.geolocation`.
 - Swift `CLLocationManager` continua a calcolare progressione/fermate e pronuncia i nomi con `AVSpeechSynthesizer`, senza dipendere dalla WebView quando iOS sospende JavaScript. La WebView è aggiornata in primo piano.

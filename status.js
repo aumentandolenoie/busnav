@@ -7,8 +7,9 @@
    Nothing ever appears over a trip or a shift under way: it waits for its end. */
 (function(root){
  'use strict';
- const DAY=864e5,OFFLINE_DAYS=30,OFFLINE_NOTICE_DAYS=25,STATES=['active','closing','closed'];
- const SOURCES=['https://raw.githubusercontent.com/aumentandolenoie/busnav/main/app-status.json','https://busnav-jet.vercel.app/app-status.json'];
+ const CONFIG=root.LineaConfig||(typeof require==='function'?require('./config.js'):null);
+ const DAY=864e5,OFFLINE_DAYS=CONFIG.offline.blockDays,OFFLINE_NOTICE_DAYS=CONFIG.offline.noticeDays,NOTICES=CONFIG.notices,STATES=['active','closing','closed'];
+ const SOURCES=CONFIG.links.status;
  const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
  const dayOf=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  const italian=d=>d.split('-').reverse().join('/');
@@ -22,10 +23,10 @@
  function evaluate(status,{channel,builtAt=null,now=Date.now(),lastOk=now}){
   const c=status?.channels?.[channel],today=dayOf(now),note=c?.message||'';
   if(c&&(c.state==='closed'||c.state==='closing'&&today>=c.closesOn))
-   return {kind:'block',why:'closed',title:'LineaPilot non è più disponibile',text:note||'Il servizio è stato chiuso. Grazie per averlo usato.'};
+   return {kind:'block',why:'closed',title:NOTICES.closed.title,text:note||NOTICES.closed.text};
   const min=c?.minimum,old=min&&builtAt&&Date.parse(builtAt)<Date.parse(min.builtAfter);
   if(old&&today>=min.from)
-   return {kind:'block',why:'update',title:'Aggiorna LineaPilot',text:min.message||'Questa versione non è più utilizzabile. Installa l’ultima versione per continuare.'};
+   return {kind:'block',why:'update',title:NOTICES.update.title,text:min.message||NOTICES.update.text};
   const quiet=now-lastOk;
   if(quiet>OFFLINE_DAYS*DAY)
    return {kind:'block',why:'offline',title:'Collegati a internet',text:'L’app non riesce a verificare il suo stato da più di '+OFFLINE_DAYS+' giorni. Collegati a internet e tocca Riprova.'};
@@ -39,7 +40,7 @@
  }
 
  // ---- device and page
- const KEY='lineapilot-app-status',PAUSE_MS=6*3600e3;
+ const KEY='lineapilot-app-status',PAUSE_MS=CONFIG.every.noticePause*60e3;
  // "Più tardi": hidden for this opening, or 6 hours for an app left open; back at the next start.
  let later={key:'',until:0};
  let saved=null,options=null,shown='',checking=null,lastTry=0;
@@ -84,7 +85,7 @@
   shiftsWarning(){
    if(!warns())return null;
    const n=el('div','shifts-warning');n.setAttribute('role','note');
-   n.append(el('strong','','I turni nell’app non corrispondono a quelli assegnati'),el('p','','Avvia solo corse singole e attieniti a quello che viene comunicato nella Bacheca.'));
+   n.append(el('strong','',NOTICES.shifts.title),el('p','',NOTICES.shifts.text));
    return n;
   },
   /** Called before a trip starts: a blocked app says why instead. */
@@ -93,7 +94,7 @@
    options={builtAt:null,...o};load();apply();
    options.builtAt=await Promise.resolve(o.builtAt).catch(()=>null);apply();
    check();
-   setInterval(()=>{apply();if(!document.hidden&&Date.now()-lastTry>3600e3)check()},15000);
+   setInterval(()=>{apply();if(!document.hidden&&Date.now()-lastTry>CONFIG.every.status*60e3)check()},15000);
    document.addEventListener('visibilitychange',()=>{if(document.hidden)return;apply();if(Date.now()-lastTry>10*60e3)check()});
    addEventListener('online',()=>check());
   }};

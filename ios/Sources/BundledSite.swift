@@ -5,6 +5,9 @@ import UniformTypeIdentifiers
 // Bundled resources are served under a single custom origin. The GTFS ZIP is
 // downloaded by native URLSession to avoid WKWebView custom-scheme CORS failures.
 final class BundledSite: NSObject, WKURLSchemeHandler {
+    /// Newer copies of the files of the page, downloaded after the installation.
+    private let updates: CodeUpdate?
+    init(updates: CodeUpdate? = nil) { self.updates = updates }
     private var downloads: [ObjectIdentifier: URLSessionDataTask] = [:]
     private let feed = URL(string: "https://proxy.busone.app/biv/gtfs.zip")!
 
@@ -23,12 +26,12 @@ final class BundledSite: NSObject, WKURLSchemeHandler {
             return
         }
         let bundle = Bundle.main.resourceURL!.appendingPathComponent("Web", isDirectory: true)
-        let file = bundle.appendingPathComponent(raw)
+        let file = updates?.file(raw) ?? bundle.appendingPathComponent(raw)
         guard let data = try? Data(contentsOf: file) else {
             fail(urlSchemeTask, "File not found: \(raw)")
             return
         }
-        let ext = file.pathExtension.lowercased()
+        let ext = (raw as NSString).pathExtension.lowercased()
         let mime: String
         switch ext {
         case "html": mime = "text/html"

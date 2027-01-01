@@ -27,7 +27,7 @@ final class TicketDialog {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(c, 20), dp(c, 8), dp(c, 20), dp(c, 4));
         line = spinner(c, "ticket-line"); from = spinner(c, "ticket-from"); to = spinner(c, "ticket-to");
-        box.addView(row(c, "Linea", line)); box.addView(row(c, "Salita", from)); box.addView(row(c, "Discesa", to));
+        box.addView(row(c, ScreenSpec.current.text("tickets.line","Linea"), line)); box.addView(row(c, ScreenSpec.current.text("tickets.from","Salita"), from)); box.addView(row(c, ScreenSpec.current.text("tickets.to","Discesa"), to));
         result = new TextView(c);
         result.setTag("ticket-result");
         result.setPadding(0, dp(c, 10), 0, dp(c, 4));
@@ -42,11 +42,11 @@ final class TicketDialog {
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(-1, -2); np.setMargins(0, 0, 0, dp(c, 6));
         box.addView(fareNote, np);
         TextView note = new TextView(c);
-        note.setText("Prezzi a bordo, corsa semplice · polimetriche Busitalia 10/2024");
+        note.setText(ScreenSpec.current.text("tickets.note","Prezzi a bordo, corsa semplice · polimetriche Busitalia 10/2024"));
         note.setTextSize(11); note.setTextColor(Color.GRAY);
         box.addView(note);
-        dialog = new AlertDialog.Builder(c).setTitle("Biglietto a bordo").setView(box)
-                .setPositiveButton("Chiudi", null).create();
+        dialog = new AlertDialog.Builder(c).setTitle(ScreenSpec.current.text("tickets.title","Biglietto a bordo")).setView(box)
+                .setPositiveButton(ScreenSpec.current.text("close","Chiudi"), null).create();
         dialog.setCanceledOnTouchOutside(true);
         Window w = dialog.getWindow();
         if (w != null) { w.setDimAmount(0.15f); w.setGravity(Gravity.BOTTOM); }
@@ -104,14 +104,14 @@ final class TicketDialog {
             List<String> items = new ArrayList<>();
             if (l == null) { items.add("—"); fill(c, s, items, 0); s.setEnabled(false); continue; }
             s.setEnabled(true);
-            if (current < 0) items.add(s == from ? "Scegli la salita" : "Scegli la discesa");
+            if (current < 0) items.add(s == from ? ScreenSpec.current.text("tickets.chooseFrom","Scegli la salita") : ScreenSpec.current.text("tickets.chooseTo","Scegli la discesa"));
             for (int i = 0; i < l.names.length; i++) items.add((i + 1) + " · " + l.names[i]);
             fill(c, s, items, current < 0 ? 0 : current);
         }
         String text, howTo = ""; boolean priced = false;
-        if (l == null) text = "Scegli la linea della polimetrica";
-        else if (fromIndex < 0) text = "Scegli la salita";
-        else if (toIndex < 0) text = "Scegli la discesa";
+        if (l == null) text = ScreenSpec.current.text("tickets.chooseLine","Scegli la linea della polimetrica");
+        else if (fromIndex < 0) text = ScreenSpec.current.text("tickets.chooseFrom","Scegli la salita");
+        else if (toIndex < 0) text = ScreenSpec.current.text("tickets.chooseTo","Scegli la discesa");
         else {
             String code = data.code(lineIndex, fromIndex, toIndex);
             text = data.fareText(lineIndex, fromIndex, toIndex);

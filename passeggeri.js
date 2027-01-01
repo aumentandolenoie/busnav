@@ -215,7 +215,7 @@ async function netView(q,at){
  const [south,west,north,east]=routeBox(),box=[west,north,east,south],phone=askPhone(q,at);state.dest=null;
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),9000);let list=null;
  try{
-  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=it&accept-language=it&viewbox='+box.map(x=>x.toFixed(4)).join(',')+'&q='+encodeURIComponent(q),{signal:c.signal});
+  const r=await fetch(LineaConfig.links.places+'?format=jsonv2&addressdetails=1&limit=6&countrycodes=it&accept-language=it&viewbox='+box.map(x=>x.toFixed(4)).join(',')+'&q='+encodeURIComponent(q),{signal:c.signal});
   if(r.ok)list=await r.json();
  }catch(e){console.warn('Ricerca in internet',e)}finally{clearTimeout(timer)}
  const base={search:true,title:'Dove va il passeggero?',q,buttons:[],foot:'Risultati © OpenStreetMap contributors'};

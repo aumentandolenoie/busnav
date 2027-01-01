@@ -392,9 +392,9 @@ test('Academy remains the ONLY navigation route for web and native while Italian
  assert.match(swift,/verifiedRoad: Bool\?/);
  assert.match(swift,/Tra circa/);
  assert.match(swift,/let hit = tracker\?\.update/);
- const prepare=fs.readFileSync('scripts/prepare-ios.sh','utf8');
+ const prepare=fs.readFileSync('scripts/prepare-app.sh','utf8');
  assert.match(prepare,/road-guidance/);
- assert.match(prepare,/official-routes\.json/);
+ assert.match(prepare,/build_catalog\.py --check/);
 });
 
 test('native Italian voices and manual update download are available',()=>{
@@ -423,7 +423,7 @@ test('Android project preserves Academy route and handles voice and geolocation'
  for(const f of ['android/build.gradle','android/app/build.gradle',
   'android/app/src/main/AndroidManifest.xml',
   'android/app/src/main/java/app/lineapilot/android/MainActivity.java',
-  'scripts/prepare-android.sh','.github/workflows/android-apk.yml']){
+  'scripts/prepare-app.sh','.github/workflows/android-apk.yml']){
   assert.ok(fs.existsSync(f),'Missing Android file '+f);
  }
  const android=fs.readFileSync('android/app/src/main/java/app/lineapilot/android/MainActivity.java','utf8');
@@ -439,9 +439,7 @@ test('Android project preserves Academy route and handles voice and geolocation'
  assert.match(android,/onBackPressed\(\) \{\s*if\(session!=null\)\{session\.screen\.confirmEnd\(\);return;\}/);
  assert.match(android,/onRenderProcessGone/);
  assert.match(fs.readFileSync('ios/Sources/NavigatorViewController.swift','utf8'),/webViewWebContentProcessDidTerminate/);
- const script=fs.readFileSync('scripts/prepare-android.sh','utf8');
- assert.match(script,/official-routes\.json/);
- assert.match(script,/android-\$\{LINEAPILOT_CHANNEL:-preview\}-/);
+ assert.match(fs.readFileSync('scripts/app_files.py','utf8'),/\{platform\}-\{channel\}-\{sha\[:12\]\}/);
 });
 
 test('automatic Italian Apple voice prefers enhanced quality and update checks resume safely',()=>{

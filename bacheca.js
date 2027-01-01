@@ -8,7 +8,8 @@
  * right the «turno vettura» of the shift documents. */
 (function(root){
 'use strict';
-const URL_OGGI='https://bachecabiv.fsbusitalia.com/Mobile/Servizio';
+const CONFIG=root.LineaConfig||(typeof require==='function'?require('./config.js'):null);
+const URL_OGGI=CONFIG.links.bacheca;
 const KEY='lineapilot-bacheca';
 
 /** Runs inside the page of the Bacheca. Returns a JSON string: {login} | {ready,date,shifts,trips}. */
@@ -123,7 +124,7 @@ if(typeof nativeMode==='undefined'||!nativeMode)return; // a web page cannot rea
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}}};
 // state: '' | 'checking' | 'login' | 'error' | 'ok' ; info: what the page said today
 let state='',info=null,note='',asked=0,readAt=0,timer=null,offer=null,waiting=false,chosen='',quiet=false,missed=false;
-const EVERY=10*60e3; // the buses can change during the day
+const EVERY=CONFIG.every.bacheca*60e3; // the buses can change during the day
 const linked=()=>!!store.get().linked;
 const script='('+extract.toString()+')()';
 const post=act=>nativePost({type:'bacheca',act,url:URL_OGGI,script});

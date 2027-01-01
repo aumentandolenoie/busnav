@@ -3,9 +3,9 @@
    once, also without network, and never mixes files of two versions. BUILD is the digest of
    the files (scripts/build_sw.cjs): when it changes the browser installs the new version in
    the background, used from the next opening. Data files are kept by datastore.js. */
-const BUILD='ab9d188ba428';
+const BUILD='84548e220243';
 const CACHE='lineapilot-shell-'+BUILD;
-const CORE=['./','./index.html','./style.css','./ui.css','./vendor/leaflet.css','./vendor/leaflet.js','./vendor/leaflet-rotate.js','./vendor/jszip.js','./datastore.js','./catalog.js','./status.js','./gpx-tracker.js','./app.js','./route-stops.js','./route-arrows.js','./tickets.js','./corsie.js','./turni.js','./deviazioni.js','./comuni.js','./dovesiva.js','./ui.js','./passeggeri.js','./bacheca.js','./icon.svg','./apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png','./manifest.webmanifest'];
+const CORE=['./','./index.html','./style.css','./ui.css','./build.js','./config.js','./vendor/leaflet.css','./vendor/leaflet.js','./vendor/leaflet-rotate.js','./vendor/jszip.js','./datastore.js','./catalog.js','./status.js','./gpx-tracker.js','./app.js','./route-stops.js','./route-arrows.js','./tickets.js','./corsie.js','./turni.js','./deviazioni.js','./comuni.js','./dovesiva.js','./ui.js','./passeggeri.js','./bacheca.js','./avvio.js','./icon.svg','./apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png','./manifest.webmanifest'];
 const FILES=new Set(CORE.map(f=>new URL(f,self.location).pathname));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE)
  .then(cache=>cache.addAll(CORE.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));

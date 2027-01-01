@@ -51,22 +51,22 @@ final class WhereDialog {
         box.setBackground(round(night ? 0xff161b26 : Color.WHITE, 22));
         LinearLayout head = row();
         head.setGravity(Gravity.TOP);
-        back = pill("‹", "Torna alla ricerca", "where-back"); back.setTextSize(24);
+        back = pill("‹", ScreenSpec.current.text("where.back","Torna alla ricerca"), "where-back"); back.setTextSize(24);
         back.setOnClickListener(v -> ask("back"));
         LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(dp(48), dp(48)); bl.setMargins(0, 0, dp(10), 0);
         head.addView(back, bl);
         LinearLayout names = column();
-        title = text("Dove va il passeggero?", 20, ink(), true); title.setTag("where-title");
+        title = text(ScreenSpec.current.text("where.title","Dove va il passeggero?"), 20, ink(), true); title.setTag("where-title");
         sub = text("", 14, muted(), false);
         names.addView(title); names.addView(sub);
         head.addView(names, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView close = pill("Chiudi", "Chiudi", "where-close");
+        TextView close = pill(ScreenSpec.current.text("close","Chiudi"), ScreenSpec.current.text("close","Chiudi"), "where-close");
         close.setOnClickListener(v -> dismiss());
         head.addView(close, new LinearLayout.LayoutParams(-2, dp(48)));
         box.addView(head);
         form = row();
         input = new EditText(c);
-        input.setTag("where-input"); input.setHint("Hotel, via, fermata…"); input.setSingleLine(true);
+        input.setTag("where-input"); input.setHint(ScreenSpec.current.text("where.search","Hotel, via, fermata…")); input.setSingleLine(true);
         input.setTextSize(18); input.setTextColor(ink()); input.setHintTextColor(muted());
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -114,8 +114,8 @@ final class WhereDialog {
         }
         late = () -> {
             try {
-                show(seq, new JSONObject().put("search", true).put("title", "Dove va il passeggero?").put("blocks", new JSONArray()
-                    .put(new JSONObject().put("k", "warn").put("t", "La ricerca non risponde").put("s", "Riprova tra qualche secondo"))));
+                show(seq, new JSONObject().put("search", true).put("title", ScreenSpec.current.text("where.title","Dove va il passeggero?")).put("blocks", new JSONArray()
+                    .put(new JSONObject().put("k", "warn").put("t", ScreenSpec.current.text("where.error","La ricerca non risponde")).put("s", ScreenSpec.current.text("where.retry","Riprova tra qualche secondo")))));
             } catch (org.json.JSONException ignored) {}
         };
     }
@@ -211,7 +211,7 @@ final class WhereDialog {
         String a = b.optString("a"); boolean main = b.optBoolean("main");
         int stop = a.startsWith("pin:") ? Integer.parseInt(a.substring(4)) : -1; boolean on = stop >= 0 && host.pinned(stop);
         Button v = new Button(c);
-        v.setText(on ? "Avviso acceso" : b.optString("t")); v.setAllCaps(false); v.setTypeface(Typeface.DEFAULT_BOLD); v.setTextSize(16);
+        v.setText(on ? ScreenSpec.current.text("where.pinned","Avviso acceso") : b.optString("t")); v.setAllCaps(false); v.setTypeface(Typeface.DEFAULT_BOLD); v.setTextSize(16);
         v.setSingleLine(true); v.setStateListAnimator(null); v.setTag("where-button-" + index); v.setPadding(dp(14), 0, dp(14), 0);
         v.setTextColor(on ? 0xff6b3a05 : main ? Color.WHITE : ink());
         v.setBackground(round(on ? 0xffffe3a3 : main ? blue() : night ? 0xff262f40 : 0xffeef2f7, 15));

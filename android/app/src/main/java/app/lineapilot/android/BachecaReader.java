@@ -31,6 +31,9 @@ final class BachecaReader {
 
     BachecaReader(Activity activity, ViewGroup root, Result result) { this.activity = activity; this.root = root; this.result = result; }
 
+    /** The sign-in window is open. */
+    boolean showing() { return dialog != null; }
+
     static boolean allowed(String scheme, String host) {
         if (!"https".equals(scheme) || host == null) return false;
         String h = host.toLowerCase(java.util.Locale.ROOT);

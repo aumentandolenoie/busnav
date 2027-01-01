@@ -106,7 +106,7 @@ jobs:
           python3 scripts/download_gtfs_for_audit.py build/android-audit-feed.json --snapshot tests/fixtures/busitalia-patterns-2026-11-08.zip
           node scripts/audit_stops.cjs build/android-audit-feed.json build/android-stop-coverage.json
       - name: Prepara web app offline e GPX Academy originali
-        run: bash scripts/prepare-android.sh
+        run: bash scripts/prepare-app.sh android
       - name: Firma fissa
         env:
           ANDROID_SIGNING: ${{ secrets.ANDROID_SIGNING }}

@@ -28,12 +28,12 @@ final class WhereViewController: UIViewController, UITextFieldDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        heading.font = .systemFont(ofSize: 20, weight: .heavy); heading.numberOfLines = 2; heading.text = "Dove va il passeggero?"
+        heading.font = .systemFont(ofSize: 20, weight: .heavy); heading.numberOfLines = 2; heading.text = ScreenSpec.current.text("where.title","Dove va il passeggero?")
         heading.accessibilityIdentifier = "whereTitle"
         sub.font = .systemFont(ofSize: 14); sub.textColor = .secondaryLabel; sub.numberOfLines = 2
-        back.setImage(UIImage(systemName: "chevron.left"), for: .normal); back.accessibilityLabel = "Torna alla ricerca"
+        back.setImage(UIImage(systemName: "chevron.left"), for: .normal); back.accessibilityLabel = ScreenSpec.current.text("where.back","Torna alla ricerca")
         back.addTarget(self, action: #selector(goBack), for: .touchUpInside)
-        let close = UIButton(type: .system); close.setTitle("Chiudi", for: .normal); close.accessibilityIdentifier = "whereClose"
+        let close = UIButton(type: .system); close.setTitle(ScreenSpec.current.text("close","Chiudi"), for: .normal); close.accessibilityIdentifier = "whereClose"
         close.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold); close.setContentCompressionResistancePriority(.required, for: .horizontal)
         close.addTarget(self, action: #selector(finish), for: .touchUpInside)
         for b in [back, close] {
@@ -43,7 +43,7 @@ final class WhereViewController: UIViewController, UITextFieldDelegate {
         }
         let names = UIStackView(arrangedSubviews: [heading, sub]); names.axis = .vertical; names.spacing = 2
         let head = UIStackView(arrangedSubviews: [back, names, close]); head.spacing = 8; head.alignment = .top
-        field.placeholder = "Hotel, via, fermata…"; field.font = .systemFont(ofSize: 18, weight: .semibold)
+        field.placeholder = ScreenSpec.current.text("where.search","Hotel, via, fermata…"); field.font = .systemFont(ofSize: 18, weight: .semibold)
         field.returnKeyType = .search; field.autocorrectionType = .no; field.autocapitalizationType = .none; field.spellCheckingType = .no
         field.clearButtonMode = .whileEditing; field.delegate = self; field.accessibilityIdentifier = "whereInput"
         field.backgroundColor = .secondarySystemBackground; field.layer.cornerRadius = 14; field.layer.borderWidth = 2; field.layer.borderColor = UIColor.systemBlue.cgColor
@@ -89,8 +89,8 @@ final class WhereViewController: UIViewController, UITextFieldDelegate {
         seq += 1; let mine = seq
         lateWork?.cancel()
         let late = DispatchWorkItem { [weak self] in
-            self?.show(mine, ["search": true, "title": "Dove va il passeggero?",
-                              "blocks": [["k": "warn", "t": "La ricerca non risponde", "s": "Riprova tra qualche secondo"]]])
+            self?.show(mine, ["search": true, "title": ScreenSpec.current.text("where.title","Dove va il passeggero?"),
+                              "blocks": [["k": "warn", "t": ScreenSpec.current.text("where.error","La ricerca non risponde"), "s": ScreenSpec.current.text("where.retry","Riprova tra qualche secondo")]]])
         }
         lateWork = late; DispatchQueue.main.asyncAfter(deadline: .now() + 12, execute: late)
         onAsk?(mine, act, field.text ?? "")
@@ -202,7 +202,7 @@ final class WhereViewController: UIViewController, UITextFieldDelegate {
         let a = b["a"] as? String ?? "", main = b["main"] as? Bool ?? false
         let pin = a.hasPrefix("pin:") ? Int(a.dropFirst(4)) : nil, on = pin.map { isPinned?($0) ?? false } ?? false
         var c = UIButton.Configuration.filled()
-        c.title = on ? "Avviso acceso" : b["t"] as? String
+        c.title = on ? ScreenSpec.current.text("where.pinned","Avviso acceso") : b["t"] as? String
         if pin != nil { c.image = UIImage(systemName: on ? "bell.fill" : "bell"); c.imagePadding = 8 }
         c.baseBackgroundColor = on ? Self.amberFill : main ? .systemBlue : .secondarySystemFill
         c.baseForegroundColor = on ? Self.amberInk : main ? .white : .label

@@ -1,7 +1,7 @@
 /* LineaPilot v0.1 — prototype; not a certified road navigator. */
 'use strict';
 const $=id=>document.getElementById(id);
-const FEED='https://proxy.busone.app/biv/gtfs.zip';
+const FEED=LineaConfig.links.gtfs,words=LineaConfig.text;
 // iOS native bridge is present ONLY in the Swift wrapper. The web PWA remains unchanged.
 const nativeMode=!!window.webkit?.messageHandlers?.lineaPilot||!!window.LineaPilotAndroid?.postMessage;
 let nativeActive=false;
@@ -19,11 +19,13 @@ window.lineaPilotNativeReceive=(type,data)=>{
  if(type==='releases'){processAppReleases(data?.releases||[],updateCheckManual);return}
  if(type==='updateError'){$('updateStatus').textContent='Verifica aggiornamenti non riuscita: '+(data?.message||'Errore rete');return}
  if(type==='bacheca'){globalThis.Bacheca?.native?.(data);return}
+ if(type==='code'){globalThis.LineaCode?.received(data);return}
  if(type==='placeSearch'){globalThis.Passeggeri?.found(data);return}
  if(!nativeActive)return;
  if(type==='arrived'){if(shiftRun)shiftArrived(4000);return}
  if(type==='split'){if(shiftRun)shiftSplitReached();return}
  if(type==='switchRoute'){globalThis.Passeggeri?.fromNative(data?.pins);switchRouteAlternative(data);return}
+ if(type==='driveAction'){globalThis.LineaDrive?.action(data);return}
  if(type==='doveVa'){globalThis.Passeggeri?.native(data);return}
  if(type==='location'&&data&&Number.isFinite(data.lat)&&Number.isFinite(data.lng)){
   // Native drive screen, stop progression and speech share one GPXTracker.
@@ -121,7 +123,7 @@ if(window.LineaPilotAndroid)loadItalianVoices();
 
 // App installation updates are explicit opt-in downloads, never silent installs.
 // GitHub 'latest' ignores prereleases: use the releases list for test IPA/APK.
-const RELEASES_URL='https://api.github.com/repos/aumentandolenoie/busnav/releases?per_page=40';
+const RELEASES_URL=LineaConfig.links.releases;
 let availableUpdate=null,updateCheckManual=false,lastUpdateCheck=0;
 // Re-check on app resume without flooding GitHub API during GPS navigation.
 // Build tag "ios-preview-<sha>" (the app colleagues install), "ios-beta-<sha>"
@@ -152,7 +154,7 @@ function processAppReleases(releases,manual=false){
 }
 // "Più tardi" hides the notice for this opening only (or 6 hours, for an app left open):
 // it was hidden for good and the update forgotten.
-const NOTICE_PAUSE_MS=6*3600e3;let updateLater={tag:'',until:0};
+const NOTICE_PAUSE_MS=LineaConfig.every.noticePause*60e3;let updateLater={tag:'',until:0};
 function offerAppUpdate(tag,url,manual){
  availableUpdate={tag,url};
  if(!manual&&updateLater.tag===tag&&Date.now()<updateLater.until)return;
@@ -164,7 +166,7 @@ function offerAppUpdate(tag,url,manual){
 // app-versions.json (main, written when a build is published): the newest build of every
 // channel. The list of GitHub releases mixes tests and betas and only its first 40 entries
 // were read, so an app a few versions old was never told about the new one.
-const VERSIONS_URL='https://raw.githubusercontent.com/aumentandolenoie/busnav/main/app-versions.json';
+const VERSIONS_URL=LineaConfig.links.versions;
 async function newestFromVersions(manual){
  const tag=String(window.LINEAPILOT_BUILD_TAG||''),build=buildChannel(tag);
  const c=typeof AbortController==='function'?new AbortController():null,timer=setTimeout(()=>c?.abort(),15000);
@@ -223,7 +225,7 @@ let nextStopIdx=0,lastFix=null,lastSpokenStop=-1,lastSpokenTurn=-1,lastProgress=
 const TURNI_URL='turni.json';
 // Company communications that change the shifts (modified, new, suppressed from a date).
 // Bundled and also read online, so a new communication needs no app update.
-const VARIAZIONI_URL='turni-variazioni.json',VARIAZIONI_REMOTE='https://raw.githubusercontent.com/aumentandolenoie/busnav/main/turni-variazioni.json';
+const VARIAZIONI_URL='turni-variazioni.json',VARIAZIONI_REMOTE=LineaConfig.links.data+'turni-variazioni.json';
 let variazioniData=null;
 let turniData=null,turniPromise=null,shiftShown=null,shiftRun=null,shiftSheetState=null,shiftTimer=null,shiftAlong=0,shiftArrivedFor=null;
 const shiftChoices=(()=>{try{return JSON.parse(localStorage.getItem('lineapilot-shift-choices')||'{}')||{}}catch{return {}}})();
@@ -231,7 +233,7 @@ let roadGuidanceLoadId=0,roadGuidanceReady=Promise.resolve();
 // Temporary detours from company communications (deviazioni.json, see deviazioni.js and
 // "Deviazioni temporanee" at the end of this file). The copy published online on GitHub
 // is used when newer than the bundled one, so a new communication needs no app update.
-const DEVIAZIONI_URL='deviazioni.json',DEVIAZIONI_REMOTE='https://raw.githubusercontent.com/aumentandolenoie/busnav/main/deviazioni.json';
+const DEVIAZIONI_URL='deviazioni.json',DEVIAZIONI_REMOTE=LineaConfig.links.data+'deviazioni.json';
 let deviazioniData=null,detourContext=null,detourPreview=null,detourPreviewPicking=false;const detourManualOff=new Set(),detourRoutes=new Map();
 function academyFingerprint(points){
  let h=2166136261;
@@ -419,7 +421,7 @@ function watchWebGps(){
 function showGpsLost(){
  gpsLost=true;voicePositionOk=false;hideRoadSafety();lastPositionSample=null;
  setDriveTurn('Segnale GPS assente','Annunci sospesi: segui il percorso ufficiale','warning');
- const next=current?.stops?.[nextStopIdx];setDriveStop(next?next.stop.stop_name:current?.stops?.length?'Capolinea raggiunto':'Solo percorso GPX','');
+ const next=current?.stops?.[nextStopIdx];setDriveStop(next?next.stop.stop_name:current?.stops?.length?words('drive.terminus'):words('drive.onlyGpx'),'');
  $('driveSpeed').hidden=true;$('gpsStatus').textContent='GPS assente';driveNextEvent='';renderDriveStatus();
 }
 function gpsTick(){
@@ -652,8 +654,8 @@ function enterNavigationView(){
  refreshRouteSwitch();
  const info=routeInfoText(current?.academy);$('driveRouteInfo').textContent=info;$('driveRouteInfo').hidden=!info;
  const verified=turns.some(t=>t.verifiedRoad);
- setDriveTurn('Attesa GPS',verified?'Segui il percorso ufficiale':'Manovre stradali non disponibili','up');
- setDriveStop(current?.stops?.[0]?.stop?.stop_name||'Solo percorso GPX','');
+ setDriveTurn(words('drive.wait'),verified?words('drive.follow'):words('drive.noTurns'),'up');
+ setDriveStop(current?.stops?.[0]?.stop?.stop_name||words('drive.onlyGpx'),'');
  $('followToggle').checked=true;
  // Keep the map locked to the route while driving. No free dragging that
  // leaves the position icon away from the map's tracked center.
@@ -1438,7 +1440,7 @@ loadJSONLocal('stop-fixes.json').then(d=>{stopFixes=d;if(typeof renderDetourList
 async function refreshStopFixes(){
  if(globalThis.DataStore)return;
  try{
-  const r=await fetch('https://raw.githubusercontent.com/aumentandolenoie/busnav/main/stop-fixes.json?t='+Date.now(),{cache:'no-store'});
+  const r=await fetch(LineaConfig.links.data+'stop-fixes.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)return;
   const remote=await r.json();
   if(!remote?.stops||JSON.stringify(remote.stops)===JSON.stringify(stopFixes?.stops))return;
@@ -1814,7 +1816,7 @@ function updateRoadSafety(along,accuracy,deviation,speed){
 function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHeading=null){lastNavPoint=p;
  if(!current)return;
  const {points,dists,offsets,stops}=current;
- if(!isDemo&&accuracy>110){voicePositionOk=false;hideRoadSafety();setDriveTurn('Annunci sospesi','Verifica posizione GPS','warning');$('gpsStatus').textContent='GPS poco preciso ±'+Math.round(accuracy)+' m';return}
+ if(!isDemo&&accuracy>110){voicePositionOk=false;hideRoadSafety();setDriveTurn(words('drive.suspended'),words('drive.checkGps'),'warning');$('gpsStatus').textContent='GPS poco preciso ±'+Math.round(accuracy)+' m';return}
  lastFix=p;
  if(!isDemo){realGpsFix={lat:p.lat,lng:p.lng};realGpsFixAt=Date.now();}
  const speed=speedEstimate(p,reportedSpeed,isDemo);
@@ -1825,7 +1827,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  followStableCamera(p,isDemo);
  let near=stableRouteMatch(p,points,dists,speed,isDemo,accuracy);
  if(near.offRoute||near.d>180){
-  voicePositionOk=false;hideRoadSafety();setDriveTurn('Annunci sospesi','Fuori dal percorso ufficiale','warning');
+  voicePositionOk=false;hideRoadSafety();setDriveTurn(words('drive.suspended'),words('drive.offRoute'),'warning');
   $('gpsStatus').textContent='GPS fuori dal GPX · '+Math.round(near.d)+' m';
   $('navStatus').textContent='Posizione distante dal percorso Academy';
   $('turnHint').textContent='Avvisi sospesi finché la posizione non torna affidabile';
@@ -1833,7 +1835,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
   return;
  }
  if(near.recovering||near.waiting){
-  voicePositionOk=false;hideRoadSafety();setDriveTurn('Annunci sospesi',near.d>85?'Fuori dal percorso ufficiale':'Verifica posizione GPS','warning');
+  voicePositionOk=false;hideRoadSafety();setDriveTurn(words('drive.suspended'),near.d>85?words('drive.offRoute'):words('drive.checkGps'),'warning');
   $('gpsStatus').textContent='GPS · riallineamento al GPX';
   $('navStatus').textContent='Verifica avanzamento sul percorso';
   $('turnHint').textContent='Ricalcolo posizione: avvisi in attesa';
@@ -1877,7 +1879,7 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  // Departure from the first stop (capolinea): the first measure of the deviation.
  if(!departureMeasured&&stops.length&&offsets[0]<=50&&along>offsets[0]+35){departureMeasured=true;if(stopDelaySec===null)stopPassed(stops[0],isDemo)}
  if(stops.length&&!done)setDriveStop(stops[nextStopIdx].stop.stop_name,niceDistance(remaining),stopTimeInfo(stops[nextStopIdx]));
- else setDriveStop(stops.length?'Capolinea raggiunto':'Solo percorso GPX',niceDistance(toEnd)+' al termine');
+ else setDriveStop(stops.length?words('drive.terminus'):words('drive.onlyGpx'),niceDistance(toEnd)+' '+words('drive.toEnd'));
  if(stops.length&&!done&&near.d<100){
   planStopVoice(nextStopIdx,remaining,speed,false,isDemo);
  }
@@ -1893,8 +1895,8 @@ function updatePosition(p,accuracy=0,reportedSpeed=null,isDemo=false,reportedHea
  // Driving panel: next verified manoeuvre inside validated guidance, as in the iOS app.
  const driveTurn=turns.find(t=>t.verifiedRoad&&t.at>along&&(!current.guidanceCoverage||covered&&t.at<=covered[1]));
  if(driveTurn)setDriveTurn(niceDistance(driveTurn.at-along),driveTurn.text,driveTurn.kind==='roundabout'?'roundabout':driveTurn.side==='sinistra'?'left':'right');
- else if(!current.guidanceCoverage||covered)setDriveTurn(niceDistance(toEnd),'Segui il GPX ufficiale','up');
- else setDriveTurn('Tratto non coperto','Manovre non disponibili qui: segui il GPX ufficiale','up');
+ else if(!current.guidanceCoverage||covered)setDriveTurn(niceDistance(toEnd),words('drive.followGpx'),'up');
+ else setDriveTurn(words('drive.uncovered'),words('drive.noGuidance'),'up');
  updateRoadSafety(along,isDemo?0:accuracy,near.d,speed);
  // Cues held during a GPS dropout resume as soon as the position is reliable again.
  drainVoice();
@@ -2063,7 +2065,7 @@ async function downloadGTFSBlob(forceDownload=false){
    }
   },180000);
   nativeGtfsPending={id,resolve,reject,parts:[],total:0,timeout};
-  if(!nativePost({type:'downloadGTFS',id,refresh:forceDownload})){
+  if(!nativePost({type:'downloadGTFS',id,url:FEED,refresh:forceDownload})){
    clearTimeout(timeout);nativeGtfsPending=null;
    reject(Error('Comunicazione con il motore iOS non disponibile'));
   }
@@ -3729,3 +3731,5 @@ function shiftSplitReached(){
  if(shiftRun.sim)setShiftClock(Turni.minutes(shift.legs[journey.b].dep));
  refreshReadySummary();
 }
+// Last line: this file has been read to the end (avvio.js).
+window.LINEAPILOT_PRONTA=true;

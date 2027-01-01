@@ -7,7 +7,7 @@ workflows:
       xcode: latest
     scripts:
       - name: Verifica e copia i 787 GPX Academy
-        script: bash scripts/prepare-ios.sh
+        script: bash scripts/prepare-app.sh ios
       - name: Genera il progetto Xcode
         script: |
           command -v xcodegen >/dev/null || brew install xcodegen

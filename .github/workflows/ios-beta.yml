@@ -47,7 +47,7 @@ jobs:
       - name: Prepare bundled web assets (Beta channel)
         env:
           LINEAPILOT_CHANNEL: beta
-        run: bash scripts/prepare-ios.sh
+        run: bash scripts/prepare-app.sh ios
       - name: Beta identity (bundle id, name, icon, version number)
         run: |
           bash scripts/ios_version.sh "$GITHUB_RUN_NUMBER"
@@ -59,8 +59,7 @@ jobs:
           python3 scripts/beta_icon.py ios/Sources/Assets.xcassets/AppIcon.appiconset
       - name: Generate Xcode project
         run: |
-          command -v xcodegen >/dev/null || brew install xcodegen
-          (cd ios && xcodegen generate)
+          bash scripts/get_xcodegen.sh
       - name: Compile unsigned device IPA for LiveContainer
         run: |
           bash scripts/build-ios-unsigned.sh

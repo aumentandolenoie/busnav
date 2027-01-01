@@ -24,7 +24,7 @@ final class TicketSheetView: UIVisualEffectView {
         accessibilityIdentifier = "ticketSheet"
         accessibilityViewIsModal = false
 
-        let title = UILabel(); title.text = "Biglietto a bordo"; title.font = .systemFont(ofSize: 17, weight: .bold)
+        let title = UILabel(); title.text = ScreenSpec.current.text("tickets.title","Biglietto a bordo"); title.font = .systemFont(ofSize: 17, weight: .bold)
         let close = UIButton(type: .system)
         close.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal); close.tintColor = .secondaryLabel
         close.accessibilityLabel = "Chiudi calcolo biglietto"; close.accessibilityIdentifier = "ticketClose"
@@ -37,12 +37,12 @@ final class TicketSheetView: UIVisualEffectView {
         result.accessibilityIdentifier = "ticketResult"
         fareNote.font = .systemFont(ofSize: 14, weight: .medium); fareNote.numberOfLines = 0
         fareNote.accessibilityIdentifier = "ticketFareNote"; fareNote.isHidden = true
-        let note = UILabel(); note.text = "Prezzi a bordo, corsa semplice · polimetriche Busitalia 10/2024"
+        let note = UILabel(); note.text = ScreenSpec.current.text("tickets.note","Prezzi a bordo, corsa semplice · polimetriche Busitalia 10/2024")
         note.font = .systemFont(ofSize: 11); note.textColor = .secondaryLabel; note.numberOfLines = 0
 
         let stack = UIStackView(arrangedSubviews: [head,
-            row("Linea", lineButton, id: "ticketLine"), row("Salita", fromButton, id: "ticketFrom"),
-            row("Discesa", toButton, id: "ticketTo"), result, fareNote, note])
+            row(ScreenSpec.current.text("tickets.line","Linea"), lineButton, id: "ticketLine"), row(ScreenSpec.current.text("tickets.from","Salita"), fromButton, id: "ticketFrom"),
+            row(ScreenSpec.current.text("tickets.to","Discesa"), toButton, id: "ticketTo"), result, fareNote, note])
         stack.axis = .vertical; stack.spacing = 8
         stack.translatesAutoresizingMaskIntoConstraints = false
         // Scrolls when the screen is short or the text is very large.
@@ -120,7 +120,7 @@ final class TicketSheetView: UIVisualEffectView {
         for (button, current, isFrom) in [(fromButton, from, true), (toButton, to, false)] {
             button.isEnabled = !stops.isEmpty
             let name = current.flatMap { stops.indices.contains($0) ? "\($0 + 1) · \(stops[$0].name)" : nil }
-            setTitle(button, name ?? (stops.isEmpty ? "—" : isFrom ? "Scegli la salita" : "Scegli la discesa"))
+            setTitle(button, name ?? (stops.isEmpty ? "—" : isFrom ? ScreenSpec.current.text("tickets.chooseFrom","Scegli la salita") : ScreenSpec.current.text("tickets.chooseTo","Scegli la discesa")))
             button.menu = stops.isEmpty ? nil : UIMenu(title: isFrom ? "Salita" : "Discesa", children: stops.indices.map { i in
                 UIAction(title: "\(i + 1) · \(stops[i].name)", state: i == current ? .on : .off) { [weak self] _ in
                     if isFrom { self?.from = i } else { self?.to = i }
@@ -131,9 +131,9 @@ final class TicketSheetView: UIVisualEffectView {
 
         var text = "", priced = false, howTo = ""
         if data.isEmpty { text = "Polimetriche non disponibili" }
-        else if !lines.indices.contains(line) { text = "Scegli la linea della polimetrica" }
-        else if from == nil { text = "Scegli la salita" }
-        else if to == nil { text = "Scegli la discesa" }
+        else if !lines.indices.contains(line) { text = ScreenSpec.current.text("tickets.chooseLine","Scegli la linea della polimetrica") }
+        else if from == nil { text = ScreenSpec.current.text("tickets.chooseFrom","Scegli la salita") }
+        else if to == nil { text = ScreenSpec.current.text("tickets.chooseTo","Scegli la discesa") }
         else if let from, let to {
             text = data.fareText(line: line, from: from, to: to) ?? (data.labels[""] ?? "")
             priced = (data.code(line: line, from: from, to: to) ?? "") != ""

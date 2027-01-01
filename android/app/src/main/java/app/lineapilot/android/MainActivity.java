@@ -53,6 +53,7 @@ public final class MainActivity extends Activity {
     private GeolocationPermissions.Callback pendingLocation;
     private String pendingOrigin;
     private WebViewAssetLoader assetLoader;
+    private CodeUpdate updates;
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -69,6 +70,7 @@ public final class MainActivity extends Activity {
         root.requestApplyInsets();
         assetLoader = new WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        updates=new CodeUpdate(getAssets()::open,new java.io.File(getFilesDir(),"codice"),CodeUpdate::download);updates.begin();
         createWeb();
         // Touches reach the map only while it is shown; otherwise they go to the page below.
         preview=new FrameLayout(this){@Override public boolean dispatchTouchEvent(android.view.MotionEvent e){return previewVisible&&super.dispatchTouchEvent(e);}};previewMap=new NativeMap(this,savedInstanceState,layoutTest);preview.addView(previewMap,new FrameLayout.LayoutParams(-1,-1));
@@ -93,8 +95,33 @@ public final class MainActivity extends Activity {
                 web.post(() -> web.evaluateJavascript("window.loadItalianVoices && window.loadItalianVoices()", null));
             }
         });
-        web.loadUrl(ORIGIN + "/assets/index.html");
+        loadPage();
     }
+    private void loadPage(){web.loadUrl(ORIGIN+"/assets/index.html");watchStart();}
+
+    // ---- Updates of the page without a new installation (CodeUpdate)
+    private final android.os.Handler codeHandler=new android.os.Handler(android.os.Looper.getMainLooper());
+    private int startSeconds;private boolean onScreen;private long lastCodeCheck;
+    private final Runnable startWatch=new Runnable(){public void run(){
+        if(web==null||!updates.waiting())return;
+        if(onScreen&&++startSeconds>=25){updates.failed();loadPage();return;}
+        codeHandler.postDelayed(this,1000);
+    }};
+    /** A new version that does not say it has started within 25 s on screen is taken away. */
+    private void watchStart(){codeHandler.removeCallbacks(startWatch);startSeconds=0;if(updates.waiting())codeHandler.postDelayed(startWatch,1000);}
+    /** At the opening and at every return to the app, at most every 10 minutes, never during a trip. */
+    private void checkCode(boolean force){
+        long now=android.os.SystemClock.elapsedRealtime();
+        if(session!=null||layoutTest||!force&&lastCodeCheck!=0&&now-lastCodeCheck<600000)return;
+        lastCodeCheck=now;
+        new Thread(()->{boolean ready=updates.check(()->session!=null);runOnUiThread(()->{if(web!=null)tellCode(false,force||ready);});},"codice").start();
+    }
+    /** The page knows which version is in use and decides when to take the one that is ready. */
+    private void tellCode(boolean updated,boolean checked){
+        JSONObject d=new JSONObject();try{d.put("version",updates.current).put("next",updates.next).put("installed",updates.installed()).put("enabled",updates.enabled()).put("updated",updated).put("checked",checked);}catch(org.json.JSONException ignored){}
+        send("code",d);
+    }
+    private void changeCode(Runnable change){if(session!=null||bacheca!=null&&bacheca.showing())return;if(bacheca!=null)bacheca.close();change.run();loadPage();}
 
     /** The page with every screen but the native ones; rebuilt when Android closes it. */
     private void createWeb(){
@@ -113,12 +140,17 @@ public final class MainActivity extends Activity {
                 android.util.Log.w("LineaPilot","Pagina chiusa da Android: la ricarico");
                 webReady=false;root.removeView(view);view.destroy();
                 createWeb();web.setVisibility(session!=null?View.INVISIBLE:View.VISIBLE);layoutPreparation();
-                web.loadUrl(ORIGIN+"/assets/index.html");
+                loadPage();
                 return true;
             }
             @Override public void onPageFinished(WebView view,String url){send("previewReady",new JSONObject());}
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+                Uri url=request.getUrl();String path=url.getPath();
+                if(path!=null&&path.startsWith("/assets/")&&"appassets.androidplatform.net".equals(url.getHost())){
+                    String name=path.substring(8);java.io.File updated=updates.file(name);
+                    if(updated!=null)try{return new WebResourceResponse(CodeUpdate.mime(name),name.endsWith(".png")?null:"utf-8",new java.io.FileInputStream(updated));}catch(java.io.IOException ignored){}
+                }
+                return assetLoader.shouldInterceptRequest(url);
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
@@ -175,7 +207,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onResume() {
-        super.onResume();
+        super.onResume();onScreen=true;if(updates!=null)checkCode(false);
         if(previewMap!=null&&session==null)previewMap.start();
         if(session!=null){session.screen.nativeMap.start();if(session.paused)session.resume();else session.shown();}
         // Only when returning to foreground, with JS-side throttling.
@@ -199,7 +231,7 @@ public final class MainActivity extends Activity {
         if (web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
 
-    @Override protected void onPause(){if(previewLocation!=null)previewLocation.cancel();if(session!=null){if(session.demo||!NavigationService.running)session.pause();session.screen.nativeMap.pause();}if(previewMap!=null)previewMap.pause();super.onPause();}
+    @Override protected void onPause(){onScreen=false;if(previewLocation!=null)previewLocation.cancel();if(session!=null){if(session.demo||!NavigationService.running)session.pause();session.screen.nativeMap.pause();}if(previewMap!=null)previewMap.pause();super.onPause();}
     @Override public void onLowMemory(){super.onLowMemory();if(previewMap!=null)previewMap.lowMemory();if(session!=null)session.screen.nativeMap.lowMemory();}
     /** Called once the GPS is allowed and on: notification and permission to go on in the background. */
     void keepGuideAlive(){
@@ -212,6 +244,7 @@ public final class MainActivity extends Activity {
         if(!NavigationService.running)NavigationService.start(this,session.route.name);
     }
     @Override protected void onDestroy() {
+        codeHandler.removeCallbacks(startWatch);
         NavigationService.stop(this);
         if(session!=null){session.stop();session.screen.nativeMap.destroy();session=null;}
         if(previewMap!=null)previewMap.destroy();
@@ -333,6 +366,16 @@ public final class MainActivity extends Activity {
                 else if("check".equals(act))bacheca.check(body.optString("url"),body.optString("script"));
                 break;
             case "webReady":onWebReady();break;
+            case "screen":ScreenSpec.current=new ScreenSpec(body.optJSONObject("screen"));break;
+            case "driveBanner":if(session!=null)session.screen.banner(body);break;
+            case "code":
+                switch(body.optString("act")){
+                    case "started":tellCode(updates.started(),false);checkCode(false);break;
+                    case "check":checkCode(true);break;
+                    case "apply":if(updates.next!=0)changeCode(updates::begin);break;
+                    case "reset":changeCode(updates::reset);break;
+                }
+                break;
             case "webResumed":onWebResumed();break;
             // The shift sheet (terminus, next trip) keeps the screen on until the driver chooses.
             case "keepAwake":if(body.optBoolean("on")||session!=null)getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);break;

@@ -10,10 +10,11 @@ SOURCE=altstore.json; [ "$CHANNEL" = ios-beta ] && SOURCE=altstore-beta.json
 DIR=$(mktemp -d)
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-git fetch -q origin main
+# (only the last commit: the whole history took almost a minute)
+git fetch -q --depth=1 origin main
 git worktree add -q --detach "$DIR" origin/main
 for attempt in 1 2 3 4 5; do
-  git fetch -q origin main
+  git fetch -q --depth=1 origin main
   git -C "$DIR" reset -q --hard origin/main
   python3 - "$DIR/app-versions.json" "$CHANNEL" "$TAG" "$ASSET" <<'PY'
 import datetime, json, pathlib, sys

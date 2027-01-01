@@ -22,6 +22,8 @@ final class BachecaReader: NSObject, WKNavigationDelegate {
     private var busy = false
 
     init(host: UIViewController) { self.host = host }
+    /// The sign-in window is open.
+    var showing: Bool { screen != nil }
 
     static func allowed(_ url: URL?) -> Bool {
         guard let url, url.scheme == "https", let name = url.host?.lowercased() else { return false }

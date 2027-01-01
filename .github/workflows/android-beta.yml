@@ -49,7 +49,7 @@ jobs:
       - name: Prepare bundled web assets (Beta channel)
         env:
           LINEAPILOT_CHANNEL: beta
-        run: bash scripts/prepare-android.sh
+        run: bash scripts/prepare-app.sh android
       - name: Beta identity (application id, name, icon)
         run: |
           sed -i "s/applicationId 'app.lineapilot.android'/applicationId 'app.lineapilot.android.beta'/" android/app/build.gradle
