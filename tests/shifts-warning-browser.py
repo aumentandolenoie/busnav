@@ -30,6 +30,10 @@ with sync_playwright() as p:
         for c in answer[0]['channels'].values(): c['shiftsWarning'] = False
         answer[0]['updatedAt'] = '2027-02-01T00:00:00Z'; page.evaluate('LineaStatus.check()'); page.wait_for_timeout(400); assert not page.query_selector('.shifts-warning')
         page.reload(); page.wait_for_function('window.LineaUI&&Catalog.ready', timeout=30000); assert not page.query_selector('.shifts-warning')
+        # In the Beta only when the file asks for it.
+        page.evaluate("localStorage.clear()"); answer[0] = None; page.route('**/app-build.json*', lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
+        for c, on in (('ios-beta', False), ('android-beta', False), ('ios-preview', True), ('android-preview', True)):
+            assert page.evaluate("async c=>{await LineaStatus.start({channel:c,builtAt:null,busy:()=>false});return !!LineaStatus.shiftsWarning()}", c) is on, c
         assert not errors, errors
     b.close(); print('ok')
 server.shutdown()

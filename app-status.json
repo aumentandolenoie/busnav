@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-23T06:19:50Z",
+ "updatedAt": "2027-01-01T19:23:33Z",
  "channels": {
   "web": {
    "state": "active",
@@ -16,11 +16,13 @@
   },
   "ios-beta": {
    "state": "active",
-   "message": ""
+   "message": "",
+   "shiftsWarning": false
   },
   "android-beta": {
    "state": "active",
-   "message": ""
+   "message": "",
+   "shiftsWarning": false
   }
  }
 }

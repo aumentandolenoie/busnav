@@ -73,7 +73,8 @@
    return false;
   })().finally(()=>{checking=null;apply();if(before!==warns())root.LineaUI?.refresh?.()});
  }
- const warns=()=>saved?.status?.channels?.[options?.channel]?.shiftsWarning!==false;
+ // The Beta reads the shift from the Bacheca: there the notice is off unless the file asks for it.
+ const warns=()=>saved?.status?.channels?.[options?.channel]?.shiftsWarning??!/-beta$/.test(options?.channel||'');
  const current=()=>evaluate(saved?.status,{channel:options.channel,builtAt:options.builtAt,lastOk:saved?.at});
  const Status={evaluate,valid,check,blocked:false,
   text(){const v=current(),d=new Date(saved.at);return (v.kind==='ok'?'Attiva':v.title)+(saved.status?' · controllata il '+d.toLocaleDateString('it-IT'):'')},
