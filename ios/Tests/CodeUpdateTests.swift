@@ -1,3 +1,4 @@
+import WebKit
 import XCTest
 @testable import LineaPilot
 
@@ -62,4 +63,68 @@ final class CodeUpdateTests: XCTestCase {
         let ready = await u.check { false }
         XCTAssertFalse(ready); XCTAssertNil(u.file("app.js"))
     }
+
+    private func fixture(_ name: String) -> URL { URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../tests/fixtures/" + name).standardized }
+
+    /// The page of the app is served with the updated files, the others stay those of the installed app.
+    @MainActor func testUpdatedFilesAreServedToThePage() async throws {
+        let cases = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: fixture("code-update-cases.json"))) as? [String: Any])
+        try FileManager.default.createDirectory(at: temp, withIntermediateDirectories: true)
+        try JSONSerialization.data(withJSONObject: XCTUnwrap(cases["bundle"])).write(to: temp.appendingPathComponent("code-bundle.json"))
+        try XCTUnwrap(cases["key"] as? String).write(to: temp.appendingPathComponent("update-key.txt"), atomically: true, encoding: .utf8)
+        let v = try XCTUnwrap((cases["served"] as? [String: [String: Any]])?["v200"])
+        let u = CodeUpdate(web: temp, folder: temp.appendingPathComponent("s")) { url in
+            Data(((url.lastPathComponent == "update.json" ? v["update"] as? String : (v["files"] as? [String: String])?[url.lastPathComponent]) ?? "").utf8)
+        }
+        u.begin(); let ready = await u.check { false }; XCTAssertTrue(ready); u.begin()
+        let configuration = WKWebViewConfiguration(); configuration.setURLSchemeHandler(BundledSite(updates: u), forURLScheme: "lineapilot")
+        let web = WKWebView(frame: .zero, configuration: configuration)
+        for (path, wanted) in [("app.js", "codice 200"), ("style.css", "font-family")] {
+            web.load(URLRequest(url: try XCTUnwrap(URL(string: "lineapilot://app/" + path))))
+            var text = ""
+            for _ in 0..<50 where !text.contains(wanted) {
+                try await Task.sleep(nanoseconds: 200_000_000)
+                text = (try? await web.evaluateJavaScript("location.pathname.endsWith('\(path)')?document.documentElement.innerText:''")) as? String ?? ""
+            }
+            XCTAssertTrue(text.contains(wanted), path + ": " + text.prefix(80))
+        }
+    }
+
+    /// The drive screen as described in config.js, then with a new button, other words and hidden parts.
+    @MainActor func testDriveScreenIsTheOneDescribed() throws {
+        defer { ScreenSpec.current = ScreenSpec(nil) }
+        var raw = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: fixture("screen.json"))) as? [String: Any])
+        let route = try JSONDecoder().decode(NativeRoute.self, from: Data(#"{"name":"Prova","points":[[45.40,11.87],[45.41,11.88],[45.42,11.89]],"stops":["Prima","Seconda"],"offsets":[0,1500],"turns":[]}"#.utf8))
+        func open() -> DriveViewController {
+            let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844)), drive = DriveViewController(route: route, voiceEnabled: false)
+            window.rootViewController = drive; window.makeKeyAndVisible(); window.layoutIfNeeded(); self.window = window
+            return drive
+        }
+        func all(_ v: UIView) -> [UIView] { [v] + v.subviews.flatMap(all) }
+        func titles(_ d: DriveViewController) -> [String] {
+            all(d.view).compactMap { $0 as? UIButton }.filter { ["stopsButton", "repeatCue", "ticketButton", "whereButton"].contains($0.accessibilityIdentifier ?? "") || ($0.accessibilityIdentifier ?? "").hasPrefix("action.") }
+                .sorted { $0.convert($0.bounds, to: d.view).minX < $1.convert($1.bounds, to: d.view).minX }.map { $0.configuration?.title ?? "" }
+        }
+        ScreenSpec.current = ScreenSpec(nil)
+        let plain = titles(open())
+        ScreenSpec.current = ScreenSpec(raw)
+        XCTAssertEqual(titles(open()), plain); XCTAssertEqual(plain, ["Fermate", "Ripeti", "Biglietti", "Dove va?"])
+        raw["buttons"] = [["id": "repeat", "text": "Ripeti", "main": true], ["id": "nuovo", "text": "Nuovo", "icon": ["ios": "star"]], ["id": "stops", "text": "Elenco"]]
+        raw["hidden"] = ["status"]
+        raw["texts"] = ["drive.end": "Fine", "drive.wait": ""]
+        ScreenSpec.current = ScreenSpec(raw)
+        let drive = open(); var tapped = ""; drive.onAction = { tapped = $0 }
+        XCTAssertEqual(titles(drive), ["Ripeti", "Nuovo", "Elenco"])
+        try XCTUnwrap(all(drive.view).compactMap { $0 as? UIButton }.first { $0.accessibilityIdentifier == "action.nuovo" }).sendActions(for: .touchUpInside)
+        XCTAssertEqual(tapped, "nuovo")
+        XCTAssertEqual(all(drive.view).compactMap { $0 as? UIButton }.first { $0.accessibilityIdentifier == "endNavigation" }?.configuration?.title, "Fine")
+        XCTAssertTrue(all(drive.view).contains { ($0 as? UILabel)?.text == "Attesa GPS" })   // an empty text keeps the one of the app
+        var posted = ""
+        drive.banner(["title": "Avviso", "question": "Prova", "change": "Sì", "post": ["type": "x"]]) { posted = $0["type"] as? String ?? "" }
+        let yes = try XCTUnwrap(all(drive.view).compactMap { $0 as? UIButton }.first { $0.title(for: .normal) == "Sì" }); yes.sendActions(for: .touchUpInside)
+        XCTAssertEqual(posted, "x")
+        raw["buttons"] = [["id": "stops", "text": "Solo uno"]]
+        XCTAssertNil(ScreenSpec(raw).buttons)
+    }
+    private var window: UIWindow?
 }

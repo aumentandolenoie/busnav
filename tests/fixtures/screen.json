@@ -1,0 +1,119 @@
+{
+ "texts": {
+  "drive.wait": "Attesa GPS",
+  "drive.follow": "Segui il percorso ufficiale",
+  "drive.noTurns": "Manovre stradali non disponibili",
+  "drive.suspended": "Annunci sospesi",
+  "drive.offRoute": "Fuori dal percorso ufficiale",
+  "drive.checkGps": "Verifica posizione GPS",
+  "drive.followGpx": "Segui il GPX ufficiale",
+  "drive.noGuidance": "Manovre non disponibili qui: segui il GPX ufficiale",
+  "drive.uncovered": "Tratto non coperto",
+  "drive.nextStop": "PROSSIMA FERMATA",
+  "drive.onlyGpx": "Solo percorso GPX",
+  "drive.terminus": "Capolinea raggiunto",
+  "drive.toEnd": "al termine",
+  "drive.ready": "GPX ufficiale · GPS in primo piano",
+  "drive.stopOnMap": "Fermata sulla mappa · tocca la freccia per tornare alla tua posizione",
+  "drive.end": "Termina corsa",
+  "end.title": "Terminare la corsa?",
+  "end.text": "La navigazione si chiude e torni alle linee.",
+  "end.no": "Continua la guida",
+  "pins.title": "Avvisa i passeggeri",
+  "pins.done": "Fatto",
+  "pick.title": "Tocca il punto sulla mappa",
+  "pick.cancel": "Annulla",
+  "stops.title": "Fermate",
+  "stops.foot": "Tocca la campanella per farti avvisare a quella fermata",
+  "close": "Chiudi",
+  "where.title": "Dove va il passeggero?",
+  "where.search": "Hotel, via, fermata…",
+  "where.back": "Torna alla ricerca",
+  "where.error": "La ricerca non risponde",
+  "where.retry": "Riprova tra qualche secondo",
+  "where.pinned": "Avviso acceso",
+  "tickets.title": "Biglietto a bordo",
+  "tickets.line": "Linea",
+  "tickets.from": "Salita",
+  "tickets.to": "Discesa",
+  "tickets.note": "Prezzi a bordo, corsa semplice · polimetriche Busitalia 10/2024",
+  "tickets.chooseLine": "Scegli la linea della polimetrica",
+  "tickets.chooseFrom": "Scegli la salita",
+  "tickets.chooseTo": "Scegli la discesa"
+ },
+ "colors": {
+  "top": [
+   "#0f172a",
+   "#000000"
+  ],
+  "event": [
+   "#ff8c00",
+   "#c76d00"
+  ],
+  "main": [
+   "#0b63f6",
+   "#2563eb"
+  ],
+  "late": [
+   "#c81e1e",
+   "#f87171"
+  ],
+  "early": [
+   "#bf5000",
+   "#fbab3c"
+  ],
+  "onTime": [
+   "#15803d",
+   "#4ade80"
+  ]
+ },
+ "sizes": {
+  "distance": 40,
+  "instruction": 21,
+  "event": 16,
+  "stopName": 24,
+  "stopDistance": 20,
+  "stopTime": 14,
+  "status": 13
+ },
+ "hidden": [],
+ "buttons": [
+  {
+   "id": "stops",
+   "text": "Fermate",
+   "label": "Elenco fermate",
+   "icon": {
+    "ios": "list.bullet",
+    "android": "list"
+   }
+  },
+  {
+   "id": "repeat",
+   "text": "Ripeti",
+   "label": "Ripeti indicazione",
+   "icon": {
+    "ios": "arrow.counterclockwise",
+    "android": "repeat"
+   },
+   "main": true
+  },
+  {
+   "id": "tickets",
+   "text": "Biglietti",
+   "label": "Calcola biglietto a bordo",
+   "icon": {
+    "ios": "ticket",
+    "android": "ticket"
+   }
+  },
+  {
+   "id": "where",
+   "text": "Dove va?",
+   "label": "Dove va il passeggero?",
+   "icon": {
+    "ios": "mappin.and.ellipse",
+    "android": "pin"
+   }
+  }
+ ]
+}

@@ -528,3 +528,16 @@ test('market-day detours show the day of their Academy folder',()=>{
  assert.deepEqual([...days].sort(),['Lunedì','Martedì','Sabato','Venerdì']);
  assert.equal(routes.filter(r=>!/mercat/i.test(r.line)&&academyMarketDay(r)).length,0);
 });
+
+test('config.js: the drive screen given to the phones is the one of their tests, every text used in the native screens is there',()=>{
+ const config=require('../config.js');
+ assert.deepEqual(JSON.parse(fs.readFileSync('tests/fixtures/screen.json','utf8')),config.screen,'node -e "..." : vedi tests/fixtures/screen.json');
+ const dir='android/app/src/main/java/app/lineapilot/android/',native=['ios/Sources/','android/app/src/main/java/app/lineapilot/android/'].flatMap(d=>fs.readdirSync(d).map(f=>d+f)).filter(f=>/\.(swift|java)$/.test(f)).map(f=>fs.readFileSync(f,'utf8')).join('\n');
+ for(const [,key] of native.matchAll(/(?:spec|ScreenSpec\.current)\.text\("([^"]+)"/g))assert.ok(config.screen.texts[key],key);
+ for(const [,key] of native.matchAll(/spec\.color\("([^"]+)"/g))assert.equal(config.screen.colors[key]?.length,2,key);
+ for(const u of Object.values(config.links).flat())assert.match(u,/^https:\/\//);
+ // the installed app and the page speak the same version of the messages
+ const bridge=/^BRIDGE = (\d+)/m.exec(fs.readFileSync('scripts/app_files.py','utf8'))[1];
+ assert.match(fs.readFileSync('ios/Sources/CodeUpdate.swift','utf8'),new RegExp('static let bridge = '+bridge+'\\b'));
+ assert.match(fs.readFileSync(dir+'CodeUpdate.java','utf8'),new RegExp('int BRIDGE = '+bridge+';'));
+});
