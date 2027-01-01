@@ -137,7 +137,10 @@ final class WhereDialog {
     void show(int answered, JSONObject v) {
         if (answered != seq) return;
         handler.removeCallbacks(late);
-        view = v; scroll.scrollTo(0, 0); render();
+        view = v;
+        // "more": results added below the ones already shown, the list stays where it is.
+        if (!v.optBoolean("more")) scroll.scrollTo(0, 0);
+        render();
     }
 
     void render() {

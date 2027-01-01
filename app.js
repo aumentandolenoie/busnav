@@ -19,6 +19,7 @@ window.lineaPilotNativeReceive=(type,data)=>{
  if(type==='releases'){processAppReleases(data?.releases||[],updateCheckManual);return}
  if(type==='updateError'){$('updateStatus').textContent='Verifica aggiornamenti non riuscita: '+(data?.message||'Errore rete');return}
  if(type==='bacheca'){globalThis.Bacheca?.native?.(data);return}
+ if(type==='placeSearch'){globalThis.Passeggeri?.found(data);return}
  if(!nativeActive)return;
  if(type==='arrived'){if(shiftRun)shiftArrived(4000);return}
  if(type==='split'){if(shiftRun)shiftSplitReached();return}

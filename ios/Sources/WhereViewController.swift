@@ -100,7 +100,9 @@ final class WhereViewController: UIViewController, UITextFieldDelegate {
         guard answered == seq else { return }
         lateWork?.cancel(); model = view
         guard isViewLoaded else { return }
-        scroll.setContentOffset(.zero, animated: false); render()
+        // "more": results added below the ones already shown, the list stays where it is.
+        if view["more"] as? Bool != true { scroll.setContentOffset(.zero, animated: false) }
+        render()
     }
 
     private func render() {

@@ -41,6 +41,7 @@ public final class MainActivity extends Activity {
     private PreviewLocation previewLocation;
     boolean layoutTest;
     private BachecaReader bacheca;
+    private final PlaceSearch places=new PlaceSearch();
     private AudioManager audio;
     private AudioFocusRequest focus;
     private boolean navigationFocus;
@@ -215,7 +216,7 @@ public final class MainActivity extends Activity {
         if(session!=null){session.stop();session.screen.nativeMap.destroy();session=null;}
         if(previewMap!=null)previewMap.destroy();
         if (tts != null) { tts.stop(); tts.shutdown(); }
-        if(bacheca!=null)bacheca.close();
+        places.close();if(bacheca!=null)bacheca.close();
         if (web != null) { web.destroy(); }
         super.onDestroy();
     }
@@ -322,6 +323,7 @@ public final class MainActivity extends Activity {
             case "doveVa":if(session!=null&&body.optJSONObject("view")!=null)session.screen.whereAnswer(body.optInt("seq"),body.optJSONObject("view"));break;
             case "stop":endNavigation(false);NavigationService.stop(this);resumeRun=null;break;
             // Shift of the day from the company page; never during a trip.
+            case "placeSearch":places.search(this,body,data->send("placeSearch",data));break;
             case "bacheca":
                 if(bacheca==null)bacheca=new BachecaReader(this,root,data->send("bacheca",data));
                 String act=body.optString("act");

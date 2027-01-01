@@ -15,6 +15,7 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
         reader.onResult = { [weak self] data in self?.deliver(event: "bacheca", data: data) }
         return reader
     }()
+    private let places = PlaceSearch()
     private var lastLocation: CLLocation?
     private var gtfsDownload: URLSessionDataTask?
     private let gtfsURL = URL(string: "https://proxy.busone.app/biv/gtfs.zip")!
@@ -226,6 +227,8 @@ final class NavigatorViewController: UIViewController, WKScriptMessageHandler, W
             }
         case "doveVa":
             if let seq = (body["seq"] as? NSNumber)?.intValue, let view = body["view"] as? [String: Any] { drive?.whereAnswer(seq, view) }
+        case "placeSearch":
+            places.search(body) { [weak self] data in self?.deliver(event: "placeSearch", data: data) }
         case "bacheca":
             switch body["act"] as? String {
             case "logout": bacheca.logout()

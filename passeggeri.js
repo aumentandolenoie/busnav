@@ -120,7 +120,63 @@ function closedStops(){
  return out;
 }
 const MAP_ROW={k:'row',icon:'map',t:'Scegli sulla mappa',s:'Se il posto non si trova per nome',a:'map'};
-const netRow=q=>({k:'row',icon:'net',t:'Cerca «'+q+'» in internet',s:'OpenStreetMap, anche con il numero civico',a:'net'});
+const netRow=q=>({k:'row',icon:'net',t:'Cerca «'+q+'» in internet',s:(nativeMode?(PHONE==='apple'?'Apple Mappe e OpenStreetMap':'Mappe del telefono e OpenStreetMap'):'OpenStreetMap')+', anche con il numero civico',a:'net'});
+
+// ---- Maps of the phone ------------------------------------------------------------------
+// The list of the app comes from OpenStreetMap, where some hotels and shops are missing. The
+// apps also ask the maps of the phone (Apple Maps on iPhone, the geocoder on Android): asked
+// by itself while the driver types, its places go below those of the list. On the web it does
+// not exist. Results are shown and forgotten, never kept.
+const PHONE=window.LineaPilotAndroid?.postMessage?'android':'apple',PHONE_FROM=PHONE==='apple'?'Da Apple Mappe':'Dalle mappe del telefono';
+let asking=0;const waiting=new Map();
+P.found=d=>{const done=waiting.get(+d?.id);if(done){waiting.delete(+d.id);done(d.error||!Array.isArray(d.results)?null:d.results)}};
+function routeBox(pad=.1){
+ const p=current?.points||[];if(!p.length)return [44.9,11,46,12.8];
+ return [Math.min(...p.map(x=>x.lat))-pad,Math.min(...p.map(x=>x.lng))-pad,Math.max(...p.map(x=>x.lat))+pad,Math.max(...p.map(x=>x.lng))+pad].map(x=>+x.toFixed(4));
+}
+/** Raw places of the phone, or null when it cannot answer (no network, web). */
+function askPhone(q){
+ if(!nativeMode)return Promise.resolve(null);
+ const id=++asking;
+ return new Promise(done=>{
+  waiting.set(id,done);setTimeout(()=>P.found({id,error:true}),7000);
+  if(!nativePost({type:'placeSearch',id,q,box:routeBox()}))P.found({id,error:true});
+ });
+}
+const GENERIC=new Set('hotel albergo terme ristorante pizzeria bar via viale piazza corso vicolo largo strada il lo la i gli le l di del della dei delle d da a ad al in e'.split(' '));
+/** Places worth showing: near the route, with the words asked when some have them, those within
+ *  walking distance of the road still ahead first; without the ones already in the list. */
+function phoneResults(list,q,t,known){
+ const words=DoveVa.fold(q).split(' ').filter(w=>w&&!GENERIC.has(w)),pts=t.points.length?t.points:null;
+ const every=pts?Math.max(1,Math.floor(pts.length/400)):1,road=pts?pts.map((p,i)=>({p,d:t.dists[i]??0})).filter((_,i)=>i%every===0||i===pts.length-1):[];
+ const far=(at,ahead)=>{let m=Infinity;for(const r of road)if(!ahead||r.d>=t.along)m=Math.min(m,DoveVa.metres(at,r.p));return m};
+ let out=(list||[]).map(x=>{
+  const at=[+x.lat,+x.lon],street=String(x.street||'').slice(0,90),name=String(x.name||street).slice(0,90),town=String(x.town||'').slice(0,50);
+  const has=(' '+DoveVa.fold(name+' '+street+' '+town)+' ');
+  return {type:'point',name,sub:[DoveVa.fold(street)===DoveVa.fold(name)?'':street,town].filter(Boolean).join(' · '),at,all:words.every(w=>has.includes(' '+w)),near:0};
+ }).filter(e=>e.name&&e.at.every(Number.isFinite));
+ if(road.length)out=out.filter(e=>(e.near=far(e.at))<=25000);
+ if(out.some(e=>e.all))out=out.filter(e=>e.all);
+ const sig=s=>DoveVa.fold(s).split(' ').filter(w=>!GENERIC.has(w)).join(' ');
+ out=out.filter((e,i)=>!known.some(k=>k.at&&DoveVa.metres(k.at,e.at)<300&&sig(k.name)===sig(e.name))&&out.findIndex(o=>o.name===e.name&&DoveVa.metres(o.at,e.at)<80)===i);
+ if(road.length)for(const e of out){const d=far(e.at,true);e.rank=(d<=900?0:1e6)+Math.min(d,999999)}
+ return out.sort((a,b)=>(a.rank||0)-(b.rank||0)).slice(0,5).map(({type,name,sub,at})=>({type,name,sub,at}));
+}
+const pointRow=(e,n)=>({k:'row',icon:'pin',t:e.name,s:e.sub,a:'pick:'+n});
+/** The view of a search with the places of the phone added, or null when there is nothing to add. */
+async function moreView(view,at){
+ const q=state.q,results=state.results;
+ if(!nativeMode||!view?.search||state.dest||DoveVa.fold(q).replace(/ /g,'').length<4)return null;
+ await new Promise(r=>setTimeout(r,450)); // the driver is still typing: one question, not one a letter
+ if(state.results!==results)return null;
+ const list=await askPhone(q);if(!list||state.results!==results)return null;
+ const i=await index(),known=results.filter(e=>e.type==='luogo').map(e=>{const d=DoveVa.destination(i,e);return {name:e.name,at:d.at}});
+ const found=phoneResults(list,q,trip(at),known);if(!found.length||state.results!==results)return null;
+ const from=results.length;results.push(...found);
+ const blocks=view.blocks.filter(b=>b.k!=='warn'),end=blocks.findIndex(b=>b.a==='map'),net=blocks.findIndex(b=>b.a==='net');
+ blocks.splice(net>0?net:end,0,{k:'sec',t:PHONE_FROM},...found.map((e,n)=>pointRow(e,from+n)));
+ return {...view,blocks,more:true};
+}
 async function searchView(q,at){
  const i=await index(),t=trip(at),blocks=[];q=String(q||'').trim();state.q=q;state.dest=null;
  if(DoveVa.fold(q).length<2){
@@ -141,19 +197,23 @@ async function searchView(q,at){
  return {search:true,title:'Dove va il passeggero?',q,blocks,buttons:[],foot:''};
 }
 async function netView(q,at){
- const p=current?.points||[],box=p.length?[Math.min(...p.map(x=>x.lng))-.1,Math.max(...p.map(x=>x.lat))+.1,Math.max(...p.map(x=>x.lng))+.1,Math.min(...p.map(x=>x.lat))-.1]:[11,46,12.8,44.9];
+ const [south,west,north,east]=routeBox(),box=[west,north,east,south],phone=askPhone(q);state.dest=null;
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),9000);let list=null;
  try{
   const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=it&accept-language=it&viewbox='+box.map(x=>x.toFixed(4)).join(',')+'&q='+encodeURIComponent(q),{signal:c.signal});
   if(r.ok)list=await r.json();
  }catch(e){console.warn('Ricerca in internet',e)}finally{clearTimeout(timer)}
  const base={search:true,title:'Dove va il passeggero?',q,buttons:[],foot:'Risultati © OpenStreetMap contributors'};
- if(!Array.isArray(list))return {...base,blocks:[{k:'warn',t:'Ricerca in internet non riuscita',s:'Controlla la rete, oppure cerca la via o la fermata senza numero civico'},MAP_ROW],foot:''};
+ const own=phoneResults(await phone,q,trip(at),[]);
+ if(!Array.isArray(list)&&!own.length)return {...base,blocks:[{k:'warn',t:'Ricerca in internet non riuscita',s:'Controlla la rete, oppure cerca la via o la fermata senza numero civico'},MAP_ROW],foot:''};
  const civic=DoveVa.parse(q).civic;
- state.results=list.map(x=>{const a=x.address||{},town=a.city||a.town||a.village||a.municipality||'';
+ const osm=(list||[]).map(x=>{const a=x.address||{},town=a.city||a.town||a.village||a.municipality||'';
   const street=[a.road,a.house_number].filter(Boolean).join(' '),name=x.name&&x.name!==a.road?x.name:street||String(x.display_name||'').split(',')[0];
   return {type:'point',name,sub:[name===street?'':street,town,civic&&!a.house_number?'numero civico non trovato':''].filter(Boolean).join(' · '),at:[+x.lat,+x.lon]}}).filter(e=>e.at.every(Number.isFinite));
- return {...base,blocks:[...state.results.map((e,n)=>({k:'row',icon:'pin',t:e.name,s:e.sub,a:'pick:'+n})),...(state.results.length?[]:[{k:'warn',t:'Nessun risultato',s:''}]),MAP_ROW]};
+ const rest=osm.filter(e=>!own.some(o=>DoveVa.metres(o.at,e.at)<80&&DoveVa.fold(o.name)===DoveVa.fold(e.name)));
+ state.results=[...own,...rest];
+ const title=t=>own.length?[{k:'sec',t}]:[];
+ return {...base,foot:rest.length?base.foot:'',blocks:[...title(PHONE_FROM),...own.map(pointRow),...(rest.length?title('Da OpenStreetMap'):[]),...rest.map((e,n)=>pointRow(e,own.length+n)),...(state.results.length?[]:[{k:'warn',t:'Nessun risultato',s:''}]),MAP_ROW]};
 }
 async function answerView(e,at){
  const i=await index();state.dest=DoveVa.destination(i,e);
@@ -168,11 +228,14 @@ P.respond=async(act,q,at)=>{
  return searchView(act==='back'?state.q:q,at);
 };
 P.native=async d=>{
- if(!d)return;P.fromNative(d.pins);let view;
- try{view=await P.respond(String(d.act||'search'),d.q||'',{along:+d.along||0,stop:+d.stop||0,delay:Number.isFinite(d.delay)?d.delay:0})}
+ if(!d)return;P.fromNative(d.pins);const mine=++nativeTurn;let view;const at={along:+d.along||0,stop:+d.stop||0,delay:Number.isFinite(d.delay)?d.delay:0};
+ try{view=await P.respond(String(d.act||'search'),d.q||'',at)}
  catch(e){console.error('Dove va?',e);view={title:'Dove va il passeggero?',search:true,q:d.q||'',blocks:[{k:'warn',t:'Ricerca non riuscita',s:'Riprova'}],buttons:[],foot:''}}
  nativePost({type:'doveVa',seq:d.seq,view});
+ const more=await moreView(view,at).catch(e=>{console.warn('Mappe del telefono',e);return null});
+ if(more&&mine===nativeTurn)nativePost({type:'doveVa',seq:d.seq,view:more});
 };
+let nativeTurn=0;
 
 // ---- the card (web) -------------------------------------------------------------------
 let shown=null,picking=false;
