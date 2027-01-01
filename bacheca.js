@@ -63,12 +63,15 @@ function extract(){
   trips.push({shift:owner&&owner.list.length===1?owner.list[0].slice(0,24):'',dep:times[0].text.padStart(5,'0'),arr:times[1].text.padStart(5,'0'),
    desc:desc&&desc.text!=='-'?desc.text.slice(0,120):'',line:line?line.text:'',bus:before?before.text:'',type:type(t)[1]});
  }
+ // Day off: whatever the code, the page gives only 12:00 - 12:00 (often without «TIPO CORSA»).
+ const hours=words.filter(w=>/^\d{1,2}:\d{2}$/.test(w.text)),off=hours.length>1&&hours.every(w=>w.text==='12:00');
+ if(off)trips.length=0;
  // The list can arrive after the page: read when it has stopped growing.
  const seen=window.__lineaPilotSeen||{n:-1,same:0};
- seen.same=seen.n===trips.length?seen.same+1:0;seen.n=trips.length;window.__lineaPilotSeen=seen;
- if(seen.same<(trips.length?1:8))return JSON.stringify({login:false,ready:false,stay:true});
+ seen.same=seen.n===hours.length?seen.same+1:0;seen.n=hours.length;window.__lineaPilotSeen=seen;
+ if(seen.same<(trips.length||off?1:8))return JSON.stringify({login:false,ready:false,stay:true});
  const now=new Date(),two=n=>String(n).padStart(2,'0');
- return JSON.stringify({login:false,ready:true,date:now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate()),
+ return JSON.stringify({login:false,ready:true,rest:off,date:now.getFullYear()+'-'+two(now.getMonth()+1)+'-'+two(now.getDate()),
   shifts:Array.from(new Set(codes.flatMap(c=>c.list))).slice(0,6).map(c=>({code:c.slice(0,24)})),trips:trips});
 }
 
@@ -80,7 +83,7 @@ function read(raw){
  if(d.none)return {none:true};
  if(!d.ready||!/^\d{4}-\d\d-\d\d$/.test(d.date||''))return null;
  const text=(v,n)=>typeof v==='string'?v.slice(0,n):'';
- return {date:d.date,
+ return {date:d.date,rest:d.rest===true,
   shifts:(Array.isArray(d.shifts)?d.shifts:[]).slice(0,6).map(s=>({code:text(s?.code,24)})).filter(s=>s.code),
   trips:(Array.isArray(d.trips)?d.trips:[]).slice(0,80).map(t=>({shift:text(t?.shift,24),dep:text(t?.dep,5),arr:text(t?.arr,5),desc:text(t?.desc,120),line:text(t?.line,12),bus:text(t?.bus,12),type:text(t?.type,6)}))};
 }
@@ -222,7 +225,9 @@ async function received(data){
  // Around midnight the page can still show the day before under "Oggi": read again later.
  const same=daysKept()[yesterdayISO()],late=shiftClockNow()<30&&r.date===todayISO()&&same&&r.trips.length&&!daysKept()[r.date];
  if(late&&same.code===[...new Set(r.shifts.map(s=>Turni.code(s.code)))].join(';')&&same.trips.length===r.trips.filter(t=>t.bus).length&&same.trips.every(t=>r.trips.some(x=>x.dep===t.dep&&x.arr===t.arr))){note='La Bacheca mostra ancora il servizio di ieri: la ricontrollo tra poco';redraw();return}
+ if(r.rest&&shiftClockNow()<30&&store.get().rest?.date===yesterdayISO()){note='La Bacheca mostra ancora il servizio di ieri: la ricontrollo tra poco';redraw();return}
  info=r;readAt=asked;note='';offer=null;waiting=false;
+ store.set({...store.get(),rest:r.rest?{date:r.date,code:r.shifts.map(s=>s.code).join(', '),at:readAt}:null});
  const before=busKey(),changes=keepBuses(r),fresh=before!==busKey();
  if(changes.length){toast(changeText(changes));try{navigator.vibrate?.([300,150,300])}catch{}}
  await choose();
@@ -235,6 +240,7 @@ async function choose(){
  const r=info,turni=await loadTurni();if(!turni||!r||r!==info)return;
  const codes=[...new Set(r.shifts.map(s=>s.code))].filter(c=>/\d/.test(c));
  if(r.date!==todayISO()){redraw();return} // midnight passed while reading: asked again
+ if(r.rest){waiting=!!(nightShift()||started());note=waiting?'Oggi la Bacheca indica riposo':'';redraw(true);return}
  if(!codes.length){note=r.shifts.length?'Oggi la Bacheca indica: '+r.shifts.map(s=>s.code).join(', '):'Nessun turno per oggi nella Bacheca';redraw();return}
  const same=c=>shiftShown&&shiftShown.date===r.date&&Turni.code(shiftShown.code)===Turni.code(c);
  const night=r.date===todayISO()?nightShift():null;
@@ -262,7 +268,7 @@ function text(){
  if(!linked())return 'Collega la Bacheca per avere il turno del giorno già scelto';
  if(state!=='ok'&&!(state==='checking'&&quiet)||!info)return 'Collegata: tocca per leggere il turno di oggi';
  const bus=[...new Set(info.trips.map(t=>t.bus).filter(Boolean))].join(', ');
- return 'Letta alle '+time()+(info?.shifts.length?' · '+info.shifts.map(s=>s.code).join(', '):'')+(bus?' · '+(bus.includes(',')?'vetture ':'vettura ')+bus:'');
+ return 'Letta alle '+time()+(info.rest?' · riposo':'')+(info?.shifts.length?' · '+info.shifts.map(s=>s.code).join(', '):'')+(bus?' · '+(bus.includes(',')?'vetture ':'vettura ')+bus:'');
 }
 const act=()=>state==='login'||store.get().out||!linked()?connect():check(true);
 // The site signs the driver out after a while. Remembered, so that it is said as soon as the
@@ -289,7 +295,16 @@ api.warning=()=>{
  b.addEventListener('click',()=>w.out?connect():check(true));box.append(t,b);return box;
 };
 /** Above the shift on Oggi: seen without scrolling. */
-api.top=home=>{const w=api.warning();if(w)home.append(w)};
+api.top=home=>{
+ const w=api.warning();if(w)home.append(w);
+ // Day off, kept for the whole day; not while the shift of the night before is still going on.
+ const off=linked()?store.get().rest:null;if(!off||off.date!==todayISO()||nightShift()||started())return;
+ const d=new Date(off.at),at=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ const box=el('div','ui-card bacheca-rest');box.setAttribute('role','status');
+ box.append(el('strong','','Oggi sei di riposo'),el('small','',(off.code?'Turno '+off.code+' · ':'')+'letto dalla Bacheca alle '+at));
+ if(shiftShown?.date===off.date)box.append(el('small','','Qui sotto c’è ancora il turno '+shiftShown.code+', scelto prima'));
+ home.append(box);
+};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 function row(){
  const b=el('button','ui-row');b.type='button';const t=el('span','ui-row-text');

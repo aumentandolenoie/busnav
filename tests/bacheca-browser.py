@@ -209,6 +209,24 @@ def run(engine):
             assert not page.errors, page.errors
             page.close()
 
+            # Day off (photo of 1/1/2027): any code, one row 12:00 - 12:00 without bus nor TIPO CORSA.
+            off = lambda code, kind='': (day([code], []).replace('<footer>', f'<ul><li>Turno: <b>{code}</b></li><li>{kind}<h3>-</h3><b>12:00</b><b>12:00</b></li></ul><footer>'))
+            page = start(clock='2027-01-01T19:50:00'); page.evaluate("localStorage.clear();closeShiftSheet();shiftShown=null;$('shiftSearch').value='';Bacheca.connect()")
+            r = answer(page, off('801')); assert r['rest'] is True and not r['trips'] and r['shifts'] == [{'code': '801'}], r
+            box = page.inner_text('#uiHome > .bacheca-rest'); assert 'Oggi sei di riposo' in box and 'Turno 801' in box, box
+            assert page.evaluate("uiHome.firstElementChild.classList.contains('bacheca-rest')&&!shiftShown&&!$('shiftSearch').value") and 'riposo' in page.inner_text('.ui-bacheca') and not page.evaluate('Bacheca.state.note')
+            page.wait_for_timeout(4000); page.screenshot(path=str(out / 'riposo.png'))
+            page.evaluate('Bacheca.check(true)'); r = answer(page, off('P063', '<span>TIPO CORSA 13</span>')); assert r['rest'] and not page.evaluate('shiftShown')
+            again = start(clock='2027-01-01T21:00:00'); assert again.query_selector('#uiHome > .bacheca-rest')     # opened again
+            again.evaluate('Bacheca.check(true)'); answer(again, day(['P004'], trips('P004', cal='holiday')) if 'P004' in json.loads((ROOT / 'turni.json').read_text())['days'].get('holiday', {}).get('shifts', {}) else day(['RIPOSO'], []))
+            assert not again.query_selector('#uiHome > .bacheca-rest')      # the company gave a shift
+            again.close(); next_day = start(clock='2027-01-02T08:00:00'); assert not next_day.query_selector('#uiHome > .bacheca-rest'); next_day.close()
+            # A real trip that starts or ends at 12:00 is not a day off.
+            page.evaluate('Bacheca.check(true)'); rows12 = [('A', '1', '10', '2', 'X', '11:00', '12:00', ''), ('A', '1', '10', '2', 'Y', '12:00', '13:00', '')]
+            assert answer(page, day(['P063'], rows12))['rest'] is False
+            assert not page.errors, page.errors
+            page.close()
+
             # On the web the section does not exist.
             web = browser.new_page(); web.goto(base + '/index.html'); web.wait_for_function('window.LineaUI', timeout=30000)
             assert not web.evaluate("document.querySelector('.ui-bacheca')||[...document.querySelectorAll('.ui-section-title')].some(e=>e.textContent.includes('Bacheca'))")
