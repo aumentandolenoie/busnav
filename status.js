@@ -62,7 +62,7 @@
  /** Reads the state online; resolves true when an answer arrived. */
  function check(){
   if(checking)return checking;
-  lastTry=Date.now();
+  lastTry=Date.now();const before=warns();
   return checking=(async()=>{
    for(const url of SOURCES)try{
     const s=await read(url);
@@ -71,11 +71,22 @@
     saved.at=Date.now();keep();return true;
    }catch(e){console.info('Stato dell’app',e.message)}
    return false;
-  })().finally(()=>{checking=null;apply()});
+  })().finally(()=>{checking=null;apply();if(before!==warns())root.LineaUI?.refresh?.()});
  }
+ // The Beta reads the shift from the Bacheca: there the notice is off unless the file asks for it.
+ const warns=()=>saved?.status?.channels?.[options?.channel]?.shiftsWarning??!/-beta$/.test(options?.channel||'');
  const current=()=>evaluate(saved?.status,{channel:options.channel,builtAt:options.builtAt,lastOk:saved?.at});
  const Status={evaluate,valid,check,blocked:false,
   text(){const v=current(),d=new Date(saved.at);return (v.kind==='ok'?'Attiva':v.title)+(saved.status?' · controllata il '+d.toLocaleDateString('it-IT'):'')},
+  /** The shifts of the app are not those assigned: fixed notice on top of Oggi, which the driver
+   *  cannot close. Shown also without network, until app-status.json says "shiftsWarning": false
+   *  (workflow "Stato dell'app", togli-avviso-turni): no new build needed to take it away. */
+  shiftsWarning(){
+   if(!warns())return null;
+   const n=el('div','shifts-warning');n.setAttribute('role','note');
+   n.append(el('strong','','I turni nell’app non corrispondono a quelli assegnati'),el('p','','Avvia solo corse singole e attieniti a quello che viene comunicato nella Bacheca.'));
+   return n;
+  },
   /** Called before a trip starts: a blocked app says why instead. */
   allows(){apply();return !Status.blocked},
   async start(o){

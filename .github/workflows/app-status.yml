@@ -7,7 +7,7 @@ on:
       azione:
         description: 'Cosa fare'
         type: choice
-        options: [attiva, in-chiusura, chiusa, versione-minima, togli-versione-minima]
+        options: [attiva, in-chiusura, chiusa, versione-minima, togli-versione-minima, metti-avviso-turni, togli-avviso-turni]
       dove:
         description: 'Per chi'
         type: choice

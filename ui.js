@@ -389,6 +389,7 @@ function renderHome(){
  const home=$('uiHome');if(!home)return;
  const d=new Date();$('uiDate').textContent=DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()];
  home.replaceChildren();
+ const shifts=globalThis.LineaStatus?.shiftsWarning?.();if(shifts)home.append(shifts);
  if(typeof Turni!=='undefined')renderShiftCard(home);
  renderInterrupted(home);
  renderSingleCard(home);
